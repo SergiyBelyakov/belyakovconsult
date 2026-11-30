@@ -1303,3 +1303,155 @@
     short: "Receitas ou custos que não se repetem no curso normal do negócio: um negócio excecional, a venda de um ativo, uma anulação pontual."
     why: "Se os itens não recorrentes não forem separados, distorcem as comparações entre anos e as previsões. No orçamento aparecem numa linha separada com a sua própria probabilidade."
     aliases: ["itens não recorrentes", "item não recorrente", "one-off"]
+
+- slug: ebitda
+  service: financial-analytics
+  related: [kpi, run-rate, price-volume-mix]
+  uk:
+    term: "EBITDA"
+    short: "Прибуток до вирахування відсотків, податків і амортизації. Показує операційну прибутковість бізнесу без впливу структури боргу й зносу активів."
+    why: "EBITDA може падати, коли виручка росте: собівартість, знижки чи витрати ростуть швидше. Саме тому керівникові потрібне пояснення зміни за чинниками, а не лише число."
+    aliases: ["EBITDA"]
+  en:
+    term: "EBITDA"
+    short: "Earnings before interest, taxes, depreciation and amortisation. It shows operating profitability without the effect of debt structure and asset wear."
+    why: "EBITDA can fall while revenue grows when costs, discounts or expenses grow faster. That is why a manager needs the change explained by factor, not just the number."
+    aliases: ["EBITDA"]
+  pt:
+    term: "EBITDA"
+    short: "Resultado antes de juros, impostos, depreciações e amortizações. Mostra a rentabilidade operacional sem o efeito da estrutura de dívida e do desgaste dos ativos."
+    why: "O EBITDA pode cair enquanto a receita cresce, quando custos, descontos ou despesas crescem mais depressa. Por isso a gestão precisa da variação explicada por fator, não só do número."
+    aliases: ["EBITDA"]
+
+- slug: dso
+  service: financial-analytics
+  related: [kpi, ebitda]
+  uk:
+    term: "DSO (оборотність дебіторської заборгованості в днях)"
+    short: "Середня кількість днів, за яку компанія отримує оплату від клієнтів після продажу. Рахується як дебіторська заборгованість, поділена на виручку і помножена на кількість днів періоду."
+    why: "Зростання DSO означає, що гроші довше лежать у клієнтів. Прибуток може бути на місці, а грошей на рахунку менше: це ризик для ліквідності."
+    aliases: ["DSO"]
+  en:
+    term: "DSO (days sales outstanding)"
+    short: "The average number of days a company takes to collect payment after a sale. It is receivables divided by revenue, multiplied by the number of days in the period."
+    why: "A rising DSO means cash stays with customers longer. Profit can look fine while cash in the bank shrinks, which is a liquidity risk."
+    aliases: ["DSO", "days sales outstanding"]
+  pt:
+    term: "DSO (prazo médio de recebimento)"
+    short: "Número médio de dias que uma empresa demora a receber dos clientes depois de uma venda. Calcula-se como contas a receber divididas pela receita, vezes o número de dias do período."
+    why: "Um DSO a subir significa que o dinheiro fica mais tempo com os clientes. O lucro pode parecer bem enquanto o dinheiro em conta diminui, o que é um risco de liquidez."
+    aliases: ["DSO", "prazo médio de recebimento"]
+
+- slug: price-volume-mix
+  service: financial-analytics
+  related: [ebitda, kpi, one-off-items]
+  uk:
+    term: "Аналіз ціна, обсяг, структура (PVM)"
+    short: "Розкладання зміни виручки чи прибутку на ефекти ціни, обсягу продажів і структури (міксу) товарів, клієнтів чи каналів, часто ще й собівартості, нових і втрачених позицій."
+    why: "Без такого розкладу «виручка +15%» нічого не каже про прибуток. Аналіз показує, який чинник з'їв зростання і хто за нього відповідає."
+    aliases: ["PVM", "ефект* ціни", "міст прибутку", "мосту прибутку", "мостом прибутку"]
+  en:
+    term: "Price volume mix analysis (PVM)"
+    short: "Splitting a change in revenue or profit into the effects of price, sales volume and the mix of products, customers or channels, often with cost, new and lost items as well."
+    why: "Without this split, revenue +15% says nothing about profit. The analysis shows which factor ate the growth and who owns it."
+    aliases: ["PVM", "price volume mix", "price-volume-mix", "profit bridge"]
+  pt:
+    term: "Análise preço, volume e mix (PVM)"
+    short: "Decomposição da variação da receita ou do lucro nos efeitos de preço, volume de vendas e mix de produtos, clientes ou canais, muitas vezes também custo, itens novos e perdidos."
+    why: "Sem esta decomposição, receita +15% nada diz sobre o lucro. A análise mostra que fator consumiu o crescimento e quem responde por ele."
+    aliases: ["PVM", "preço, volume e mix", "ponte do lucro"]
+
+- slug: logistic-regression
+  service: data-analysis
+  related: [precision-recall, anomaly-detection]
+  uk:
+    term: "Логістична регресія"
+    short: "Статистична модель, яка за ознаками запису оцінює ймовірність події з двома варіантами відповіді, наприклад «шахрайство чи ні»."
+    why: "Модель прозора: видно, які ознаки підвищують ризик і наскільки. Тому її легко пояснити перевіряльникам, аудиторам і керівництву."
+    aliases: ["логістичн* регресі*"]
+  en:
+    term: "Logistic regression"
+    short: "A statistical model that uses a record's features to estimate the probability of a yes or no outcome, for example fraud or not."
+    why: "The model is transparent: you can see which features raise the risk and by how much. That makes it easy to explain to reviewers, auditors and management."
+    aliases: ["logistic regression"]
+  pt:
+    term: "Regressão logística"
+    short: "Modelo estatístico que usa as características de um registo para estimar a probabilidade de um resultado sim ou não, por exemplo fraude ou não."
+    why: "O modelo é transparente: vê-se que características aumentam o risco e quanto. Isso facilita a explicação a revisores, auditores e gestão."
+    aliases: ["regressão logística"]
+
+- slug: precision-recall
+  service: data-analysis
+  related: [logistic-regression, anomaly-detection]
+  uk:
+    term: "Влучність і повнота моделі (precision, recall)"
+    short: "Влучність показує, яка частка позначених моделлю випадків справжні. Повнота показує, яку частку всіх справжніх випадків модель знайшла."
+    why: "Коли команда може перевірити лише частину випадків, обидва числа визначають користь моделі: влучність береже час перевіряльників, повнота показує, скільки проблем лишається поза увагою."
+    aliases: ["влучніст*", "precision", "recall"]
+  en:
+    term: "Precision and recall"
+    short: "Precision is the share of cases flagged by a model that are real. Recall is the share of all real cases that the model found."
+    why: "When a team can review only part of the cases, both numbers decide the model's value: precision saves reviewers' time, recall shows how many problems stay unnoticed."
+    aliases: ["precision", "recall"]
+  pt:
+    term: "Precisão e sensibilidade (precision, recall)"
+    short: "A precisão é a parte dos casos assinalados pelo modelo que são reais. A sensibilidade é a parte de todos os casos reais que o modelo encontrou."
+    why: "Quando a equipa só consegue rever parte dos casos, os dois números decidem o valor do modelo: a precisão poupa tempo aos revisores, a sensibilidade mostra quantos problemas ficam por notar."
+    aliases: ["precision", "recall"]
+
+- slug: naive-forecast
+  service: data-analysis
+  related: [mase, run-rate]
+  uk:
+    term: "Наївний прогноз"
+    short: "Найпростіший прогноз: наступне значення дорівнює останньому відомому. Сезонний варіант бере значення того самого періоду минулого року."
+    why: "Це орієнтир для будь-якої моделі. Якщо складний прогноз не точніший за наївний, він лише додає витрат і ілюзію точності."
+    aliases: ["наївн* прогноз*"]
+  en:
+    term: "Naive forecast"
+    short: "The simplest forecast: the next value equals the last known one. The seasonal version takes the value of the same period last year."
+    why: "It is the baseline for any model. If a complex forecast is not more accurate than the naive one, it only adds cost and an illusion of precision."
+    aliases: ["naive forecast", "seasonal naive"]
+  pt:
+    term: "Previsão ingénua (naive)"
+    short: "A previsão mais simples: o próximo valor é igual ao último conhecido. A versão sazonal usa o valor do mesmo período do ano anterior."
+    why: "É a referência para qualquer modelo. Se uma previsão complexa não é mais exata do que a ingénua, só acrescenta custo e uma ilusão de precisão."
+    aliases: ["previsão ingénua", "naive forecast"]
+
+- slug: mase
+  service: data-analysis
+  related: [naive-forecast]
+  uk:
+    term: "MASE (середня абсолютна масштабована похибка)"
+    short: "Похибка прогнозу, поділена на похибку наївного прогнозу на історичних даних. Значення менше за 1 означає, що модель точніша за наївний орієнтир."
+    why: "MASE дозволяє порівнювати точність на різних рядах і одразу показує, чи модель взагалі краща за «завтра як сьогодні». Чесне порівняння моделей потребує спільного ряду й однакового горизонту."
+    aliases: ["MASE"]
+  en:
+    term: "MASE (mean absolute scaled error)"
+    short: "A forecast's error divided by the error of the naive forecast on historical data. A value below 1 means the model is more accurate than the naive baseline."
+    why: "MASE lets you compare accuracy across different series and shows at once whether a model beats tomorrow equals today. A fair comparison of models needs a common series and the same horizon."
+    aliases: ["MASE"]
+  pt:
+    term: "MASE (erro absoluto médio escalado)"
+    short: "O erro de uma previsão dividido pelo erro da previsão ingénua nos dados históricos. Um valor abaixo de 1 significa que o modelo é mais exato do que a referência ingénua."
+    why: "O MASE permite comparar a exatidão em séries diferentes e mostra logo se um modelo bate o amanhã igual a hoje. Uma comparação justa exige uma série comum e o mesmo horizonte."
+    aliases: ["MASE"]
+
+- slug: anomaly-detection
+  service: data-quality
+  related: [precision-recall, logistic-regression, data-quality]
+  uk:
+    term: "Виявлення аномалій"
+    short: "Пошук записів, які помітно відрізняються від звичних для своєї групи: незвична сума, час, контрагент чи поєднання ознак."
+    why: "Підсумки й помісячні графіки можуть бути в межах плану, а окремі платежі ні. Виявлення аномалій показує, які записи варто перевірити, і чому саме вони."
+    aliases: ["виявлен* аномалій", "аномальн* запис*"]
+  en:
+    term: "Anomaly detection"
+    short: "Finding records that differ noticeably from what is usual for their group: an unusual amount, time, counterparty or combination of features."
+    why: "Totals and monthly charts can stay within plan while individual payments do not. Anomaly detection shows which records are worth checking and why."
+    aliases: ["anomaly detection", "anomalous record*"]
+  pt:
+    term: "Deteção de anomalias"
+    short: "Procura de registos que diferem claramente do habitual para o seu grupo: um montante, uma hora, uma contraparte ou uma combinação de características invulgar."
+    why: "Os totais e os gráficos mensais podem ficar dentro do plano enquanto pagamentos individuais não. A deteção de anomalias mostra que registos vale a pena verificar e porquê."
+    aliases: ["deteção de anomalias", "detecção de anomalias"]
