@@ -1,5 +1,258 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "8bdfb63ab81d12a298b3",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-exchange/": [
+   "a372d700008fa13cf836",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-owner/": [
+   "d275fc336c3ddc3c90a5",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-register/": [
+   "e7399c05357b9e595212",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dbt/": [
+   "27bab61309ba5d85df4b",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/elt/": [
+   "ebae2d478aacd52a9a9d",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/entity-resolution/": [
+   "7607f712ab4486aa3a64",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/one-off-items/": [
+   "25a8c93cd0ddd9f9d8cc",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "e537d6919971020f1dc9",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reproducibility/": [
+   "bc5e1dc573abc4a428a5",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/run-rate/": [
+   "a3ffa66310066455a5f4",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
+   "3498c4759ac04300da0e",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
+   "b96ee0b8aa19c482c9b7",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/analytics-team-sizing/": [
+   "185d5442a19f43937aff",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/bi-architecture-options/": [
+   "729284e3947f553b33c5",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/bi-is-not-for-fixing-sources/": [
+   "ae95251f5091715af507",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/completeness-is-not-quality/": [
+   "e019771ac29b3b313bd5",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/data-architecture-types/": [
+   "5085662339d98d976725",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/document-type-matters/": [
+   "fe8ca7e8af60a7331815",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/duplicates-in-registers/": [
+   "4d75a3d837540b6cea36",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/governance-shows-in-conflict/": [
+   "70024c51c5010b1deed5",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/iso-8000-8-quality-in-registers/": [
+   "d4bb43d5e0402b899a47",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/report-changed-after-month-end/": [
+   "f61178d2cdbadf2c370e",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/which-bi-platform-to-choose/": [
+   "14702751e5399cf7507c",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "9a91e69aaff1a45daaa0",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "fade1a914dc573227fe4",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-exchange/": [
+   "9abfc9085ea37ff2edb1",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-register/": [
+   "d0a1025a4116f4208f5d",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dbt/": [
+   "202a601e73842484d3a1",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/elt/": [
+   "947ce34ef5799797c421",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/entity-resolution/": [
+   "ec8e581ed1df35dc30e4",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/etl/": [
+   "64822b6a8a65f7920d47",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/one-off-items/": [
+   "745451155044a48005a3",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "08331b413a76f47df38b",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reproducibility/": [
+   "a8a0a47355d903a98f68",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/run-rate/": [
+   "233a570b95f744881c11",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/star-schema/": [
+   "5885a65ed403ffe0d2ce",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/analytics-team-sizing/": [
+   "fcf0d5d19133f6853621",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/bi-architecture-options/": [
+   "e890f06a924cbe24c3f8",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/bi-is-not-for-fixing-sources/": [
+   "cfdef9bc5b4a9605058e",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/completeness-is-not-quality/": [
+   "6499428ea199488cd846",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/data-architecture-types/": [
+   "5a1effa3f2be402dd78f",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/document-type-matters/": [
+   "5e23f4665ec0cdacee8c",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/duplicates-in-registers/": [
+   "f9bb37526485fa5e5df1",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/governance-shows-in-conflict/": [
+   "01246670c305f91d0902",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/iso-8000-8-quality-in-registers/": [
+   "47757083a2184d3b8158",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/which-bi-platform-to-choose/": [
+   "51d55cfebd961a055982",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "daeb3d04d2a23a823983",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-exchange/": [
+   "b86113d849dd26f973a9",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-owner/": [
+   "6a3a49703f3d74a47559",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-register/": [
+   "773ff19f3a30f0bd4f0e",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dbt/": [
+   "359318c02ac546487928",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/elt/": [
+   "7d569efa68f864eb45f9",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/entity-resolution/": [
+   "4df4c6e3ef1dd5f3db87",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/one-off-items/": [
+   "71b90b70e0cb4ec55372",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/reporting/": [
+   "361aba89db34b2839b97",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/reproducibility/": [
+   "9cdc88f0f7ad522fd614",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/run-rate/": [
+   "0479bf327df3f03c06ea",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/analytics-team-sizing/": [
+   "838805ba1479cdb08abd",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/bi-architecture-options/": [
+   "a012d38c415b702cccf3",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/document-type-matters/": [
+   "b6d7e15547c39366f328",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/governance-shows-in-conflict/": [
+   "9f62954c41d5ef0c233a",
+   "2026-11-30T08:01:02+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/iso-8000-8-quality-in-registers/": [
+   "1199b0493e1fbb5e025b",
+   "2026-11-30T08:01:02+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fa9d7356f39134e583bc",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "18afa4092c21a0c833c4",

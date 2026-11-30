@@ -91,7 +91,7 @@
 <tr>
 <td>Indicado para</td>
 <td>um piloto, uma equipa</td>
-<td>finanças, reporte regulatório</td>
+<td>finanças, <a class="bc-term" href="/pt/glossary/reporting/" title="Conjunto regular de relatórios com indicadores, períodos e datas de corte acordados, entregue à gestão, ao conselho ou a um regulador.">reporte</a> regulatório</td>
 <td>muitas fontes, crescimento rápido</td>
 <td>grandes volumes no ecossistema Microsoft</td>
 </tr>
@@ -130,9 +130,9 @@
 <li>Os dados costumam ser atualizados uma vez por dia.</li>
 <li>Servidores próprios têm de ser mantidos e escalados à mão.</li>
 </ul>
-<p><strong>Quando escolher.</strong> Finanças, reporte regulatório, processos estáveis em que precisão e reprodutibilidade importam mais do que a rapidez de mudança.</p>
+<p><strong>Quando escolher.</strong> Finanças, reporte regulatório, processos estáveis em que precisão e <a class="bc-term" href="/pt/glossary/reproducibility/" title="Capacidade de obter de novo o mesmo número publicado: com os mesmos dados à data de corte, a mesma lógica de cálculo e a explicação de cada alteração.">reprodutibilidade</a> importam mais do que a rapidez de mudança.</p>
 <h2>3. Warehouse na nuvem com ELT</h2>
-<p><strong>Como funciona.</strong> Os dados são primeiro carregados tal como estão para um warehouse na nuvem (Snowflake, BigQuery, Databricks SQL, <a class="bc-term" href="/pt/glossary/microsoft-fabric/" title="A plataforma de análise da Microsoft que reúne engenharia de dados, data warehouse, lakehouse, Power BI e outras ferramentas em torno do armazenamento partilhado OneLake.">Fabric</a> Warehouse) e transformados lá dentro (<a class="bc-term" href="/pt/glossary/elt/" title="Extract, Load, Transform. Os dados são carregados tal como estão no warehouse e transformados lá dentro, muitas vezes como código (por exemplo em dbt).">ELT</a>). As transformações são muitas vezes escritas como código, por exemplo em <a class="bc-term" href="/pt/glossary/dbt/" title="Uma ferramenta aberta para transformar dados dentro do warehouse: os modelos são escritos como código SQL, com testes, documentação e versões no Git.">dbt</a>, com testes e versões em Git.</p>
+<p><strong>Como funciona.</strong> Os dados são primeiro carregados tal como estão para um warehouse na nuvem (Snowflake, BigQuery, Databricks SQL, <a class="bc-term" href="/pt/glossary/microsoft-fabric/" title="A plataforma de análise da Microsoft que reúne engenharia de dados, data warehouse, lakehouse, Power BI e outras ferramentas em torno do armazenamento partilhado OneLake.">Fabric</a> Warehouse) e transformados lá dentro (ELT). As transformações são muitas vezes escritas como código, por exemplo em dbt, com testes e versões em Git.</p>
 <p><strong>Prós</strong></p>
 <ul>
 <li>A capacidade de cálculo escala a pedido: uma consulta pesada não espera por um servidor novo.</li>
