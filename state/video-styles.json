@@ -190,6 +190,51 @@
     "music": "cinematic",
     "wave": "wave-2.jpg"
   },
+  "demo-anomaly-detection#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-data-analysis.webp",
+    "k": 64,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-4.jpg"
+  },
+  "demo-executive-dashboard#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-quality.webp",
+    "k": 63,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-1.jpg"
+  },
+  "demo-forecast-models#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 62,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-5.jpg"
+  },
+  "demo-fraud-analytics#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 61,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-2.jpg"
+  },
+  "demo-sales-margin#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 60,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-6.jpg"
+  },
   "document-type-matters#1": {
     "cover": "icon",
     "frozen": true,

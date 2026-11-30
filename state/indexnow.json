@@ -1,5 +1,114 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "a7b8abdcb24d761a978a",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/anomaly-detection/": [
+   "03313ad09ea0ca8171b6",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dso/": [
+   "24451a364c17022fbd61",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/ebitda/": [
+   "488c95923ef1c585bd88",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/logistic-regression/": [
+   "badc1ba8c82ef73f03d4",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/mase/": [
+   "126c3c4a75782eb90b69",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/naive-forecast/": [
+   "5a387b82f2dd105bebcc",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/precision-recall/": [
+   "ca52500898e633040db2",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/price-volume-mix/": [
+   "a3dd92908e0c67801975",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "ea780587281a0f4e8d39",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/anomaly-detection/": [
+   "15e5c66e0f75bb11c116",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dso/": [
+   "1e46fd4af1fb3035cdd6",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/ebitda/": [
+   "0720316bf45578469778",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/logistic-regression/": [
+   "0cb8cf919ef53cf11cd6",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/mase/": [
+   "76dfe284be02167d55ea",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/naive-forecast/": [
+   "15d39a6c9b791119c51e",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/precision-recall/": [
+   "4498a007663f3f329b02",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/price-volume-mix/": [
+   "dbb08140e23b31643b35",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "650f39d8df5155d8e439",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/anomaly-detection/": [
+   "5307e38a9e8af69404e1",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dso/": [
+   "66e7bcc3db60a68e8930",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/ebitda/": [
+   "15bd26b6a8b606ad5ed3",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/logistic-regression/": [
+   "8d350f473003390d79ac",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/mase/": [
+   "408b4ad9c7c2eb964d55",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/naive-forecast/": [
+   "3a55299cc465af0d0e65",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/precision-recall/": [
+   "fc9a05202a61574cbda7",
+   "2026-11-30T18:52:25+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/price-volume-mix/": [
+   "6a5403ca4babd964fadc",
+   "2026-11-30T18:52:25+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "8bdfb63ab81d12a298b3",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "18afa4092c21a0c833c4",
