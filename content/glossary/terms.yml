@@ -1170,3 +1170,136 @@
     short: "Ligação direta de cada sistema ou relatório a cada fonte separadamente, sem uma camada comum intermédia."
     why: "Rápida no arranque, mas o número de ligações cresce mais depressa do que o número de sistemas, e cada alteração numa fonte parte vários relatórios de uma vez."
     aliases: ["integração ponto a ponto", "ponto a ponto"]
+
+- slug: data-exchange
+  service: data-architecture
+  related: [point-to-point-integration, data-quality, data-owner]
+  uk:
+    term: "Обмін даними"
+    short: "Передача даних між системами чи організаціями за погодженими правилами: які поля, в якому форматі, як часто і хто відповідає за зміст."
+    why: "Без письмового контракту обміну кожен отримувач по своєму тлумачить поля, і ті самі записи дають різні підсумки. Контракт робить розбіжності видимими ще до звіту."
+    aliases: ["обмін даними", "обміну даними", "обміні даними"]
+  en:
+    term: "Data exchange"
+    short: "Passing data between systems or organisations under agreed rules: which fields, in what format, how often and who is responsible for the content."
+    why: "Without a written exchange contract every receiver reads the fields its own way, and the same records produce different totals. A contract makes the differences visible before they reach a report."
+    aliases: ["data exchange", "data exchanges"]
+  pt:
+    term: "Troca de dados (data exchange)"
+    short: "Passagem de dados entre sistemas ou organizações segundo regras acordadas: que campos, em que formato, com que frequência e quem responde pelo conteúdo."
+    why: "Sem um contrato de troca escrito, cada recetor interpreta os campos à sua maneira e os mesmos registos dão totais diferentes. O contrato torna as diferenças visíveis antes de chegarem a um relatório."
+    aliases: ["troca de dados", "trocas de dados", "data exchange"]
+
+- slug: data-register
+  service: data-governance
+  related: [data-owner, duplicate-record, completeness, entity-resolution]
+  uk:
+    term: "Реєстр"
+    short: "Офіційний перелік записів про людей, організації чи об'єкти, який веде визначений власник за встановленими правилами."
+    why: "Реєстр стає джерелом для рішень і для інших систем, тож його помилки множаться. Повнота полів ще не означає якість: важать точність, актуальність і відсутність дублів."
+    aliases: ["реєстр", "реєстри", "реєстру", "реєстрі", "реєстрів", "реєстрами", "реєстром"]
+  en:
+    term: "Register"
+    short: "An official list of records about people, organisations or objects, kept by a designated owner under set rules."
+    why: "A register feeds decisions and other systems, so its errors multiply. Filled fields are not the same as quality: accuracy, timeliness and the absence of duplicates matter."
+    aliases: ["register", "registers", "registry", "registries"]
+  pt:
+    term: "Registo (registry)"
+    short: "Lista oficial de registos sobre pessoas, organizações ou objetos, mantida por um responsável designado segundo regras definidas."
+    why: "Um registo alimenta decisões e outros sistemas, por isso os seus erros multiplicam-se. Campos preenchidos não são o mesmo que qualidade: contam a exatidão, a atualidade e a ausência de duplicados."
+    aliases: ["registo oficial", "registos oficiais", "registry"]
+
+- slug: entity-resolution
+  service: data-quality
+  related: [duplicate-record, data-register, data-quality]
+  uk:
+    term: "Ідентифікація записів (entity resolution)"
+    short: "Визначення, які записи в одній чи кількох системах описують ту саму людину, організацію чи об'єкт, навіть якщо ідентифікатори й написання відрізняються."
+    why: "Помилки бувають в обидва боки: пропущений збіг роздуває кількість, хибне об'єднання ховає людей. Від правила ідентифікації залежать підсумки, виплати й рішення."
+    aliases: ["ідентифікація записів", "ідентифікації записів", "ідентифікацію записів", "ідентифікаці*", "entity resolution"]
+  en:
+    term: "Entity resolution"
+    short: "Deciding which records in one or several systems describe the same person, organisation or object, even when identifiers and spelling differ."
+    why: "Errors go both ways: a missed match inflates counts, a false merge hides people. Totals, payments and decisions depend on the matching rule."
+    aliases: ["entity resolution", "record linkage", "record matching"]
+  pt:
+    term: "Resolução de entidades (entity resolution)"
+    short: "Determinar que registos, num ou em vários sistemas, descrevem a mesma pessoa, organização ou objeto, mesmo quando os identificadores e a grafia diferem."
+    why: "Os erros acontecem nos dois sentidos: uma correspondência falhada aumenta as contagens, uma fusão falsa esconde pessoas. Totais, pagamentos e decisões dependem da regra de correspondência."
+    aliases: ["resolução de entidades", "entity resolution", "ligação de registos"]
+
+- slug: reporting
+  service: management-analytics
+  related: [dashboard, kpi, data-snapshot, reproducibility]
+  uk:
+    term: "Звітність"
+    short: "Регулярний набір звітів із погодженими показниками, періодами й датами зрізу, який отримують керівники, рада чи регулятор."
+    why: "Звітність цінна, коли число можна відтворити й пояснити. Якщо цифра за минулий місяць тихо змінюється, довіра до всіх звітів падає."
+    aliases: ["звітність", "звітності", "звітністю"]
+  en:
+    term: "Reporting"
+    short: "A regular set of reports with agreed measures, periods and cut-off dates that goes to managers, the board or a regulator."
+    why: "Reporting is valuable when a number can be reproduced and explained. If last month's figure changes silently, trust in every report drops."
+    aliases: ["reporting"]
+  pt:
+    term: "Reporte (reporting)"
+    short: "Conjunto regular de relatórios com indicadores, períodos e datas de corte acordados, entregue à gestão, ao conselho ou a um regulador."
+    why: "O reporte tem valor quando um número pode ser reproduzido e explicado. Se o valor do mês passado muda em silêncio, a confiança em todos os relatórios cai."
+    aliases: ["reporte", "reporting"]
+
+- slug: reproducibility
+  service: data-governance
+  related: [data-snapshot, reporting, data-quality]
+  uk:
+    term: "Відтворюваність звіту"
+    short: "Здатність отримати ту саму опубліковану цифру повторно: з тими самими даними на дату зрізу, тією самою логікою розрахунку й поясненням кожної зміни."
+    why: "Невідтворювану цифру неможливо захистити перед радою чи аудитором. Знімок даних на дату зрізу і журнал переглядів роблять число захищеним."
+    aliases: ["відтворюваніст*", "відтворюван*"]
+  en:
+    term: "Reproducibility"
+    short: "The ability to get the same published figure again: from the same data as of the cut-off date, with the same calculation logic and an explanation for every change."
+    why: "A figure that cannot be reproduced cannot be defended before the board or an auditor. A snapshot on the cut-off date and a revision log make the number defensible."
+    aliases: ["reproducibility", "reproducible"]
+  pt:
+    term: "Reprodutibilidade"
+    short: "Capacidade de obter de novo o mesmo número publicado: com os mesmos dados à data de corte, a mesma lógica de cálculo e a explicação de cada alteração."
+    why: "Um número que não pode ser reproduzido não pode ser defendido perante o conselho ou um auditor. Um instantâneo à data de corte e um registo de revisões tornam o número defensável."
+    aliases: ["reprodutibilidade", "reproduzível", "reproduzíveis"]
+
+- slug: run-rate
+  service: financial-analytics
+  related: [one-off-items, kpi, reporting]
+  uk:
+    term: "Run-rate (поточний темп)"
+    short: "Оцінка річного обсягу за поточним темпом: повторювана виручка чи витрати за останні місяці, перераховані на рік з урахуванням сезонності."
+    why: "Бюджет від річного підсумку успадковує винятки року. Темп повторюваної виручки показує, на що бізнес здатен без разових подій."
+    aliases: ["run-rate", "run rate", "поточн* темп*", "місячн* темп*"]
+  en:
+    term: "Run-rate"
+    short: "An estimate of annual volume from the current pace: recent months of repeat revenue or cost, scaled to a year with seasonality taken into account."
+    why: "A budget built from the annual total inherits the year's exceptions. The run-rate of repeat revenue shows what the business can do without one-off events."
+    aliases: ["run-rate", "run rate"]
+  pt:
+    term: "Run-rate (ritmo atual)"
+    short: "Estimativa do volume anual a partir do ritmo atual: receita ou custos recorrentes dos últimos meses, extrapolados para um ano tendo em conta a sazonalidade."
+    why: "Um orçamento feito a partir do total anual herda as exceções do ano. O run-rate da receita recorrente mostra o que o negócio consegue sem eventos pontuais."
+    aliases: ["run-rate", "run rate"]
+
+- slug: one-off-items
+  service: financial-analytics
+  related: [run-rate, reporting, kpi]
+  uk:
+    term: "Разові статті (one-off)"
+    short: "Доходи чи витрати, які не повторюватимуться в звичайному ході бізнесу: виняткова угода, продаж активу, разове списання."
+    why: "Якщо разові статті не виділити, вони спотворюють порівняння років і прогноз. У бюджеті їх показують окремим рядком із власною ймовірністю."
+    aliases: ["разов* стат*", "разов* угод*", "one-off"]
+  en:
+    term: "One-off items"
+    short: "Income or costs that will not recur in the normal course of business: an exceptional deal, an asset sale, a one-time write-off."
+    why: "If one-off items are not separated, they distort year-on-year comparisons and forecasts. In a budget they belong on a separate line with their own probability."
+    aliases: ["one-off items", "one-off deals", "one-off deal", "non-recurring items"]
+  pt:
+    term: "Itens não recorrentes (one-off)"
+    short: "Receitas ou custos que não se repetem no curso normal do negócio: um negócio excecional, a venda de um ativo, uma anulação pontual."
+    why: "Se os itens não recorrentes não forem separados, distorcem as comparações entre anos e as previsões. No orçamento aparecem numa linha separada com a sua própria probabilidade."
+    aliases: ["itens não recorrentes", "item não recorrente", "one-off"]
