@@ -65,6 +65,10 @@ For the city as a whole the picture differs from a single route:
 
 The load spreads across the whole network: queues grow even on bridges far from the closed one, because drivers from central districts shift south and their place is taken by those who used to cross further north.
 
+## Scenarios with sliders
+
+How much load moves to other bridges depends on how drivers behave. In the demo these are sliders: the share of drivers of a closed bridge who look for another bridge, giving up the trip in jams, overall demand and lane capacity, plus the lanes on each bridge and the hours of works. If nobody gives up the trip without the North Bridge, the load on the remaining bridges at 8:00 grows to 117-122% and the average trip across the Dnipro to 54 minutes. If half of its drivers switch to the metro at once, the average trip grows only to 44 minutes. Scenarios can be saved and compared.
+
 ## The reversible lane
 
 In the morning the city drives to the right bank, in the evening back, while bridge lanes are split evenly. A reversible lane changes direction on a schedule: this is how the scheme the city is testing on the Paton Bridge works, to the right bank from 7:00 to 10:00 and to the left bank from 16:00 to 20:00.

@@ -4,6 +4,7 @@ import { Panel, Button } from '../../../dashboard/src/ui.jsx';
 import { Icon } from '../../../dashboard/src/icons.jsx';
 import { BR } from '../model/graph.js';
 import { lanesAt } from '../model/bridges.js';
+import { openLanes } from '../model/traffic.js';
 import { SHARE } from '../model/traffic.js';
 import { routeOptions } from '../common.jsx';
 import { useWidth } from '../../../sales-demo/src/charts.jsx';
@@ -38,7 +39,7 @@ function Profile({ T, fmt }) {
 }
 
 export default function Method({ ctx }) {
-  const { T, fmt, lang, sim, open, rv, pins, params, track } = ctx;
+  const { T, fmt, lang, sim, S, rv, pins, params, track } = ctx;
   const filesRef = useRef(null);
   useEffect(() => { if (params.files && filesRef.current) setTimeout(() => filesRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }, [params.files]);
   const nm = b => (lang === 'en' ? BR[b].en : BR[b].uk);
@@ -46,13 +47,14 @@ export default function Method({ ctx }) {
     const rows = [];
     for (let h = 0; h < 24; h++) for (let d = 0; d < 2; d++) BR.forEach((B, b) => {
       const r = sim[d][h].res[b];
-      rows.push([h, d === 0 ? T.dir[0] : T.dir[1], nm(b), open[b] ? lanesAt(B, rv[b], h)[d] : 0, open[b] ? r.cap : 0, Math.round(r.v), open[b] && r.cap ? (r.v / r.cap).toFixed(3) : '', open[b] ? r.delay.toFixed(1) : '', Math.round(r.Qe)]);
+      const ol = openLanes(S, b, h);
+      rows.push([h, d === 0 ? T.dir[0] : T.dir[1], nm(b), lanesAt(B, rv[b], h, ol)[d], Math.round(r.cap), Math.round(r.v), r.cap ? (r.v / r.cap).toFixed(3) : '', r.cap ? r.delay.toFixed(1) : '', Math.round(r.Qe)]);
     });
     saveBlob('kyiv-bridges-flows.csv', csvBlob(T.me.csvHead, rows)); track('download', { kind: 'flows' });
   };
   const dlRoutes = () => {
     const rows = [];
-    for (let h = 0; h < 24; h++) for (let d = 0; d < 2; d++) routeOptions(pins, h, d, sim[d][h], open, 6).forEach(o => rows.push([h, T.dir[d], nm(o.b), open[o.b] ? 1 : 0, Number.isFinite(o.time) ? o.time.toFixed(1) : '', o.km ? o.km.toFixed(2) : '']));
+    for (let h = 0; h < 24; h++) for (let d = 0; d < 2; d++) routeOptions(pins, h, d, sim[d][h], BR.map((B, b) => openLanes(S, b, h) > 0), 6).forEach(o => rows.push([h, T.dir[d], nm(o.b), o.ok ? 1 : 0, Number.isFinite(o.time) ? o.time.toFixed(1) : '', o.km ? o.km.toFixed(2) : '']));
     saveBlob('kyiv-bridges-route.csv', csvBlob(T.me.csvRoute, rows)); track('download', { kind: 'route' });
   };
   return (

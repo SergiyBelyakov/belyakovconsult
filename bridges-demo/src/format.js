@@ -21,7 +21,7 @@ export function makeFmt(T) {
     h: v => nf(0, 1).format(v),
     pct: (v, d = 0) => (Number.isFinite(v) ? (v < 0 ? '−' : '') + nf(d).format(Math.abs(v) * 100) + '%' : '·'),
     pctS: (v, d = 0) => (Number.isFinite(v) ? sign(Math.round(v * 10 ** (d + 2))) + nf(d).format(Math.abs(v) * 100) + '%' : '·'),
-    k: v => (Math.abs(v) >= 1e4 ? n0.format(v / 1e3) + (uk ? ' тис.' : 'k') : Math.abs(v) >= 1e3 ? n1.format(v / 1e3) + (uk ? ' тис.' : 'k') : n0.format(v)),
+    k: v => { const a = Math.abs(v), sg = v < 0 && Math.round(a) > 0 ? '−' : ''; return sg + (a >= 1e4 ? n0.format(a / 1e3) + (uk ? ' тис.' : 'k') : a >= 1e3 ? n1.format(a / 1e3) + (uk ? ' тис.' : 'k') : n0.format(a)); },
     vph: v => `${int(v)} ${uk ? 'авт./год' : 'veh/h'}`,
     hour: h => `${String(h % 24).padStart(2, '0')}:00`,
     hh: h => String(h % 24).padStart(2, '0'),

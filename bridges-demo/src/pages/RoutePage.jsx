@@ -5,19 +5,22 @@ import { Icon } from '../../../dashboard/src/icons.jsx';
 import MapView from '../MapView.jsx';
 import { BR, nearest, toMap } from '../model/graph.js';
 import { lanesAt } from '../model/bridges.js';
-import { Stat, routeOptions, HourBar, buzz } from '../common.jsx';
+import { Stat, routeOptions, TimeCtl, ScenBadge, buzz } from '../common.jsx';
+import { isDefPar, openLanes } from '../model/traffic.js';
 import { loadColor, BRAND, TO_R, TO_L } from '../colors.js';
 
 export default function RoutePage({ ctx }) {
-  const { T, fmt, lang, sim, base, open, toggle, setAll, rv, hour, setHour, dir, setDir, pins, setPins, layers, setLayers, go, track, cutting } = ctx;
+  const { T, fmt, lang, sim, base, S, lanes, par, FULL, toggle, setAll, rv, hour, setHour, dir, setDir, pins, setPins, layers, setLayers, go, track, cutting } = ctx;
+  const open = BR.map((B, b) => openLanes(S, b, hour) > 0);
   const [focus, setFocus] = useState(null);
   const H = sim[dir][hour], B0 = base[dir][hour];
-  const routes = useMemo(() => routeOptions(pins, hour, dir, H, open, 3), [pins, hour, dir, H, open]);
+  const openKey = open.join();
+  const routes = useMemo(() => routeOptions(pins, hour, dir, H, open, 3), [pins, hour, dir, H, openKey]);
   const baseBest = useMemo(() => routeOptions(pins, hour, dir, B0, BR.map(() => true), 0)[0], [pins, hour, dir, B0]);
   const best = routes.find(r => r.best);
   const bstate = BR.map((B, b) => {
-    const r = H.res[b], ln = lanesAt(B, rv[b], hour)[dir];
-    return { open: open[b], v: r.v, cap: r.cap, x: r.cap > 0 ? r.v / r.cap : Infinity, delay: r.delay, Q: r.Qe, lanes: ln };
+    const r = H.res[b], ol = openLanes(S, b, hour), ln = lanesAt(B, rv[b], hour, ol)[dir], full = lanesAt(B, rv[b], hour)[dir];
+    return { open: open[b], v: r.v, cap: r.cap, x: r.cap > 0 ? r.v / r.cap : Infinity, delay: r.delay, Q: r.Qe, lanes: ln, full };
   });
   const sumQ = H.res.reduce((s, r, b) => s + (open[b] ? r.Qe : 0), 0), sumQ0 = B0.res.reduce((s, r) => s + r.Qe, 0);
   const lost = H.total > 0 ? 1 - H.served / H.total : 0;
@@ -33,22 +36,12 @@ export default function RoutePage({ ctx }) {
     setPins([nearest(a[0], a[1], 0), nearest(b[0], b[1], 1)]); buzz(8); track('od_preset');
   };
   const nm = b => (lang === 'en' ? BR[b].en : BR[b].uk);
-  const dayVals = sim[dir].map(r => r.avg), dayBase = base[dir].map(r => r.avg);
   const maxT = Math.max(...routes.filter(r => r.ok).map(r => r.time), 1);
 
   return (
     <>
-      <div className="kb-ctl glass">
-        <div className="kb-dir" role="radiogroup" aria-label={T.mp.hour}>
-          {[0, 1].map(d => (
-            <button key={d} type="button" role="radio" aria-checked={dir === d} className={'kb-dir-btn' + (dir === d ? ' on' : '')} style={{ '--dc': d === 0 ? TO_R : TO_L }} onClick={() => { setDir(d); setHour(d === 0 ? 8 : 18); buzz(8); track('dir', { d }); }}>
-              <Icon name="swap" size={15} /><span>{T.dir[d]}</span>
-            </button>
-          ))}
-        </div>
-        <div className="kb-hourlab"><span className="sm-chips-label">{T.mp.hour}</span><b>{fmt.hour(hour)}</b><small>{T.mp.dayBar}</small></div>
-        <HourBar values={dayVals} base={dayBase} hour={hour} setHour={setHour} T={T} fmt={fmt} onPlay={() => track('play')} />
-      </div>
+      <TimeCtl ctx={ctx} />
+      {!isDefPar(par) || lanes.some((v, i) => v > 0 && v < FULL[i]) ? <ScenBadge ctx={ctx} /> : null}
 
       <div className="grid kb-main">
         <div className="kb-mapcol">
@@ -144,9 +137,9 @@ export default function RoutePage({ ctx }) {
         </div>}>
           <div className="kb-brtoggles">
             {BR.map((B, b) => (
-              <button key={B.id} type="button" className={'kb-brt' + (open[b] ? ' on' : '')} aria-pressed={!open[b]} onClick={() => toggle(b, 'chips')} style={{ '--bc': open[b] ? loadColor(bstate[b].x) : BRAND.slate }}>
-                <Icon name={open[b] ? 'span' : 'cut'} size={18} />
-                <span><b>{lang === 'en' ? B.enL : B.ukL}</b><small>{B.lanes[0]}+{B.lanes[1]}{B.ded ? '+1' : ''} {T.pl.lanes(B.lanes[0] + B.lanes[1] + B.ded)} · {open[b] ? T.br.open : T.br.closed}</small></span>
+              <button key={B.id} type="button" className={'kb-brt' + (lanes[b] > 0 ? ' on' : '') + (lanes[b] > 0 && lanes[b] < FULL[b] ? ' part' : '')} aria-pressed={lanes[b] === 0} onClick={() => toggle(b, 'chips')} style={{ '--bc': lanes[b] > 0 ? loadColor(bstate[b].x) : BRAND.slate }}>
+                <Icon name={lanes[b] > 0 ? 'span' : 'cut'} size={18} />
+                <span><b>{lang === 'en' ? B.enL : B.ukL}</b><small>{B.lanes[0]}+{B.lanes[1]}{B.ded ? '+1' : ''} {T.pl.lanes(B.lanes[0] + B.lanes[1] + B.ded)} · {lanes[b] === 0 ? T.br.closed : lanes[b] < FULL[b] ? `${lanes[b]} ${T.sc.of} ${FULL[b]}` : T.br.open}</small></span>
               </button>
             ))}
           </div>

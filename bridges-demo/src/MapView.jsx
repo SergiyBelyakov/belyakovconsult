@@ -204,7 +204,7 @@ export default function MapView({ T, fmt, lang, dir, pins, onPin, bstate, onTogg
           {BR.map((B, b) => {
             const st = bstate[b], [mx, my] = B.mid, px = sx(mx), py = sy(my);
             if (px < -60 || px > W + 60 || py < -20 || py > H + 20) return null;
-            const txt = st.open ? fmt.pct(st.x) : T.br.closed;
+            const txt = st.open ? fmt.pct(st.x) + (st.full && st.lanes < st.full ? ` · ${st.lanes}/${st.full}` : '') : T.br.closed;
             const name = lang === 'en' ? B.en : B.uk, wl = Math.max(name.length, txt.length) * 6.6 + 18;
             return (
               <g key={B.id} transform={`translate(${px + 16} ${py - 12})`} className={'kb-bl' + (st.open ? '' : ' closed')} style={{ '--bc': st.open ? loadColor(st.x) : BRAND.slate }}>

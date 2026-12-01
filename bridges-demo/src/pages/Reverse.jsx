@@ -21,18 +21,18 @@ function bridgeDay(sim, b) {
 }
 
 // Поперечний переріз: ліворуч смуги на лівий берег, посередині окрема реверсна, праворуч на правий берег
-function Deck({ B, r, win, onLane, T }) {
+function Deck({ B, r, win, onLane, T, openN = B.lanes[0] }) {
   const n = B.lanes[1] + B.ded + B.lanes[0], lw = 46, W = n * lw + 28, H = 150;
-  const lanes = [];
-  for (let i = 0; i < B.lanes[1]; i++) { const j = B.lanes[1] - 1 - i; lanes.push({ side: 'L', j, dir: win === 'am' && j < r.k ? 0 : 1, flip: j < r.k }); }
-  if (B.ded) lanes.push({ side: 'C', j: -1, dir: r.ded ? (win === 'am' ? 0 : win === 'pm' ? 1 : -1) : -1, flip: true, ded: true });
-  for (let i = 0; i < B.lanes[0]; i++) lanes.push({ side: 'R', j: i, dir: win === 'pm' && i < r.k ? 1 : 0, flip: i < r.k });
+  const lanes = [], kk = Math.max(0, Math.min(r.k, openN - 1));
+  for (let i = 0; i < B.lanes[1]; i++) { const j = B.lanes[1] - 1 - i, shut = j >= openN; lanes.push({ side: 'L', j, dir: shut ? -1 : win === 'am' && j < kk ? 0 : 1, flip: !shut && j < kk, shut }); }
+  if (B.ded) lanes.push({ side: 'C', j: -1, dir: r.ded && openN > 0 ? (win === 'am' ? 0 : win === 'pm' ? 1 : -1) : -1, flip: true, ded: true });
+  for (let i = 0; i < B.lanes[0]; i++) { const shut = i >= openN; lanes.push({ side: 'R', j: i, dir: shut ? -1 : win === 'pm' && i < kk ? 1 : 0, flip: !shut && i < kk, shut }); }
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="kb-deck" role="group" aria-label={T.rv.deck}>
       <rect x="4" y="6" width={W - 8} height={H - 12} rx="14" className="kb-deck-bg" />
       {lanes.map((l, i) => {
         const x = 14 + i * lw, c = l.dir === 0 ? TO_R : l.dir === 1 ? TO_L : BRAND.slate;
-        const clickable = l.ded || (l.j >= 0 && l.j < maxFlip(B));
+        const clickable = !l.shut && (l.ded ? openN > 0 : l.j >= 0 && l.j < Math.min(maxFlip(B), openN - 1));
         return (
           <g key={i} transform={`translate(${x} 0)`} className={'kb-lane' + (l.flip ? ' flip' : '') + (clickable ? ' click' : '') + (l.dir < 0 ? ' shut' : '')} style={{ '--lc': c }}
             onClick={() => clickable && onLane(l)} role={clickable ? 'button' : undefined} tabIndex={clickable ? 0 : undefined}
@@ -136,12 +136,12 @@ function DayChart({ sim, simNone, b, rv, T, fmt }) {
 }
 
 export default function Reverse({ ctx }) {
-  const { T, fmt, lang, sim, base, open, rv, setRv, track } = ctx;
+  const { T, fmt, lang, sim, base, open, lanes, par, rv, setRv, track } = ctx;
   const [b, setB] = useState(3);
   const [win, setWin] = useState('am');
   const B = BR[b], r = rv[b];
-  const openKey = open.map(Number).join('');
-  const simNone = useMemo(() => simulate(open, REV_PRESETS.none(), base), [openKey]);
+  const sKey = JSON.stringify([lanes, par]);
+  const simNone = useMemo(() => simulate({ lanes, rv: REV_PRESETS.none(), par }, base), [sKey]);
   const setR = nr => { setRv(all => all.map((x, i) => (i === b ? nr : x))); };
   const onLane = l => {
     if (l.ded) { setR({ ...r, ded: r.ded ? 0 : 1 }); buzz(10); track('rev_lane', { b: B.id, ded: 1 }); return; }
@@ -152,7 +152,7 @@ export default function Reverse({ ctx }) {
   const cur = bridgeDay(sim, b), none = bridgeDay(simNone, b);
   const S = daySummary(sim), S0 = daySummary(simNone);
   const nmL = i => (lang === 'en' ? BR[i].enL : BR[i].ukL);
-  const lnAm = lanesAt(B, r, r.am[0]), lnPm = lanesAt(B, r, r.pm[0]), lnOff = lanesAt(B, r, Array.from({ length: 24 }, (_, h) => h).find(h => !inWin(h, r.am) && !inWin(h, r.pm)) ?? 3);
+  const lnAm = lanesAt(B, r, r.am[0], lanes[b]), lnPm = lanesAt(B, r, r.pm[0], lanes[b]), lnOff = lanesAt(B, r, Array.from({ length: 24 }, (_, h) => h).find(h => !inWin(h, r.am) && !inWin(h, r.pm)) ?? 3, lanes[b]);
   const anyRev = r.k > 0 || (B.ded && r.ded);
 
   return (
@@ -176,7 +176,7 @@ export default function Reverse({ ctx }) {
               </button>
             ))}
           </div>
-          <Deck B={B} r={r} win={win} onLane={onLane} T={T} />
+          <Deck B={B} r={r} win={win} onLane={onLane} T={T} openN={lanes[b]} />
           <div className="kb-lanesum">
             {[['am', lnAm], ['pm', lnPm], ['off', lnOff]].map(([w, ln]) => (
               <span key={w} className={win === w ? 'on' : ''}><small>{T.rv.win[w]}</small><b style={{ color: TO_R }}>↑ {ln[0]}</b><b style={{ color: TO_L }}>↓ {ln[1]}</b></span>

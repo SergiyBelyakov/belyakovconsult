@@ -4,7 +4,8 @@ import { BR, pathTo, NX, NY } from './model/graph.js';
 import { BANK_F } from './model/traffic.js';
 import { Icon } from '../../dashboard/src/icons.jsx';
 import { Num, useWidth } from '../../sales-demo/src/charts.jsx';
-import { BRAND } from './colors.js';
+import { BRAND, TO_R, TO_L } from './colors.js';
+import { DEF_PAR } from './model/traffic.js';
 
 export const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch { /* немає вібрації */ } };
 
@@ -80,6 +81,47 @@ export function HourBar({ values, base, hour, setHour, T, fmt, onPlay }) {
           <rect x={hour * bw} y="0" width={bw} height={H} className="kb-hb-sel" />
         </svg>
       </div>
+    </div>
+  );
+}
+
+// Напрямок і година зі шкалою доби (спільне для карти й сценаріїв)
+export function TimeCtl({ ctx }) {
+  const { T, fmt, sim, base, hour, setHour, dir, setDir, track } = ctx;
+  return (
+    <div className="kb-ctl glass">
+      <div className="kb-dir" role="radiogroup" aria-label={T.mp.hour}>
+        {[0, 1].map(d => (
+          <button key={d} type="button" role="radio" aria-checked={dir === d} className={'kb-dir-btn' + (dir === d ? ' on' : '')} style={{ '--dc': d === 0 ? TO_R : TO_L }} onClick={() => { setDir(d); setHour(d === 0 ? 8 : 18); buzz(8); track('dir', { d }); }}>
+            <Icon name="swap" size={15} /><span>{T.dir[d]}</span>
+          </button>
+        ))}
+      </div>
+      <div className="kb-hourlab"><span className="sm-chips-label">{T.mp.hour}</span><b>{fmt.hour(hour)}</b><small>{T.mp.dayBar}</small></div>
+      <HourBar values={sim[dir].map(r => r.avg)} base={base[dir].map(r => r.avg)} hour={hour} setHour={setHour} T={T} fmt={fmt} onPlay={() => track('play')} />
+    </div>
+  );
+}
+
+// Підпис сценарію: що змінено проти базового дня, з переходом на сторінку сценаріїв
+export function scenTags(ctx) {
+  const { T, fmt, lang, lanes, par, FULL } = ctx, out = [];
+  lanes.forEach((v, i) => { if (v > 0 && v < FULL[i]) out.push(`${lang === 'en' ? BR[i].en : BR[i].uk} ${v}/${FULL[i]}`); });
+  if (par.demand !== DEF_PAR.demand) out.push(`${T.sc.p.demand[0]} ${fmt.pct(par.demand)}`);
+  if (par.stay !== DEF_PAR.stay) out.push(`${T.sc.p.stay[0]} ${fmt.pct(par.stay)}`);
+  if (par.kappa !== DEF_PAR.kappa) out.push(`${T.sc.p.kappa[0]} ${fmt.h(par.kappa * 100)}%`);
+  if (par.capK !== DEF_PAR.capK) out.push(`${T.sc.p.capK[0]} ${fmt.pct(par.capK)}`);
+  if (!(par.win[0] === 0 && par.win[1] === 24) && lanes.some((v, i) => v < FULL[i])) out.push(`${T.sc.win} ${fmt.hh(par.win[0])}:00-${par.win[1] === 24 ? '24' : fmt.hh(par.win[1])}:00`);
+  return out;
+}
+export function ScenBadge({ ctx }) {
+  const tags = scenTags(ctx);
+  if (!tags.length) return null;
+  return (
+    <div className="kb-scen-badge">
+      <Icon name="sliders" size={15} /><span className="sm-chips-label">{ctx.T.sc.badge}</span>
+      {tags.map(t => <span key={t} className="tag">{t}</span>)}
+      <button type="button" className="sm-chip sm" onClick={() => ctx.go('scen')}>{ctx.T.sc.edit}</button>
     </div>
   );
 }

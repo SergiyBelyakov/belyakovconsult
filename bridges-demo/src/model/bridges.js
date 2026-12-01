@@ -24,9 +24,11 @@ export const REV_PRESETS = {
   max: () => BRIDGES.map(b => mk(b.ded, b.lanes[0] >= 3 ? 1 : 0, [7, 10], [17, 20])),
 };
 export const inWin = (h, w) => w[0] !== w[1] && (w[0] < w[1] ? h >= w[0] && h < w[1] : h >= w[0] || h < w[1]);
-// Смуги моста b у годину h: [на правий берег, на лівий берег]
-export function lanesAt(b, r, h) {
-  const am = inWin(h, r.am), pm = !am && inWin(h, r.pm), extra = (b.ded && r.ded ? 1 : 0) + r.k;
-  return [b.lanes[0] + (am ? extra : 0) - (pm ? r.k : 0), b.lanes[1] + (pm ? extra : 0) - (am ? r.k : 0)];
+// Смуги моста b у годину h: [на правий берег, на лівий берег]. open: скільки звичайних смуг у кожен бік відкрито
+// (часткове перекриття на ремонт); реверс не забирає в зустрічного напрямку останню смугу.
+export function lanesAt(b, r, h, open = b.lanes[0]) {
+  if (open <= 0) return [0, 0];
+  const am = inWin(h, r.am), pm = !am && inWin(h, r.pm), k = Math.max(0, Math.min(r.k, open - 1)), extra = (b.ded && r.ded ? 1 : 0) + k;
+  return [open + (am ? extra : 0) - (pm ? k : 0), open + (pm ? extra : 0) - (am ? k : 0)];
 }
 export const sameRev = (a, b) => a.ded === b.ded && a.k === b.k && a.am[0] === b.am[0] && a.am[1] === b.am[1] && a.pm[0] === b.pm[0] && a.pm[1] === b.pm[1];

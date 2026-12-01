@@ -1070,19 +1070,19 @@
       "lang": {
         "uk": {
           "title": "Мости Києва: що буде з рухом, якщо перекрити міст | Belyakov Consult",
-          "description": "Інтерактивна модель руху через Дніпро на відкритих даних OpenStreetMap: перекрийте будь-який із шести мостів і подивіться, як зміниться ваш маршрут з лівого берега на правий, де виростуть черги, що дає реверсний рух і як об’їхати, якщо не працює жоден міст.",
+          "description": "Інтерактивна модель руху через Дніпро на відкритих даних OpenStreetMap: перекрийте будь-який із шести мостів чи окремі смуги, задайте попит і поведінку водіїв повзунками й подивіться, як зміниться ваш маршрут з лівого берега на правий, як пропорційно зросте навантаження на решту мостів, що дає реверсний рух і як об’їхати, якщо не працює жоден міст.",
           "name": "Мости Києва",
           "noscript": "Для роботи демо потрібен JavaScript. Демо моделює рух авто через шість мостів Києва: маршрути з лівого берега на правий, перекриття мостів, реверсні смуги й регіональні об’їзди через греблі ГЕС.",
           "kind": "Транспортна аналітика · ГІС",
-          "teaser": "Перекрийте міст і подивіться, як зміниться маршрут з лівого берега на правий: черги, реверсний рух і об’їзди через греблі ГЕС."
+          "teaser": "Перекрийте міст і подивіться, як зміниться маршрут з лівого берега на правий: черги, сценарії з повзунками, реверсний рух і об’їзди через греблі ГЕС."
         },
         "en": {
           "title": "Kyiv bridges: what happens to traffic when a bridge closes | Belyakov Consult",
-          "description": "An interactive model of traffic across the Dnipro on OpenStreetMap data: close any of the six bridges and see how your route from the left bank to the right bank changes, where queues grow, what reversible lanes give and how to get around if no bridge works.",
+          "description": "An interactive model of traffic across the Dnipro on OpenStreetMap data: close any of the six bridges or single lanes, set demand and driver behaviour with sliders and see how your route from the left bank to the right bank changes, how the load on the remaining bridges grows, what reversible lanes give and how to get around if no bridge works.",
           "name": "Kyiv bridges",
           "noscript": "The demo needs JavaScript. It models car traffic across the six Kyiv bridges: routes from the left bank to the right bank, bridge closures, reversible lanes and regional detours over hydropower dams.",
           "kind": "Transport analytics · GIS",
-          "teaser": "Close a bridge and see how the route from the left bank to the right bank changes: queues, reversible lanes and detours over hydropower dams."
+          "teaser": "Close a bridge and see how the route from the left bank to the right bank changes: queues, scenarios with sliders, reversible lanes and detours over hydropower dams."
         }
       },
       "audiences": [

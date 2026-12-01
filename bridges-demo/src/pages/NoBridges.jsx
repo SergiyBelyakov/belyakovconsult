@@ -86,14 +86,14 @@ function RegionMap({ T, lang, fmt, sel, setSel, open }) {
 }
 
 export default function NoBridges({ ctx }) {
-  const { T, fmt, lang, base, sim, open, setAll, go, track } = ctx;
+  const { T, fmt, lang, base, sim, open, par, setAll, go, track } = ctx;
   const [sel, setSel] = useState('north');
   const [rail, setRail] = useState(true);
   const [boats, setBoats] = useState(0);
   const [temp, setTemp] = useState(0);
   const [remote, setRemote] = useState(0.1);
   const allClosed = open.every(o => !o);
-  const peakVeh = base[0][8].total, demand = peakVeh * 1.3, avgNow = Number.isFinite(sim[0][8].avg) ? sim[0][8].avg : base[0][8].avg;
+  const peakVeh = base[0][8].total * par.demand, demand = peakVeh * 1.3, avgNow = Number.isFinite(sim[0][8].avg) ? sim[0][8].avg : base[0][8].avg;
   const caps = { detour: 2 * 1200 * 1.3, metro: rail ? 15000 : 0, boats: boats * 300, temp: temp * 900 * 1.3 };
   // розподіл: спершу віддалена робота і зсув часу, далі метро й електричка, тимчасові переправи, судна, об'їзди
   let left = demand;
