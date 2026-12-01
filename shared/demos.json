@@ -920,6 +920,66 @@
       "group": "games"
     },
     {
+      "slug": "kpi-practice",
+      "dir": "kpi-practice",
+      "attr": "data-kpi-practice",
+      "anchor": "kpi-practice",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en",
+        "pt"
+      ],
+      "services": [
+        "business-intelligence",
+        "data-analysis",
+        "management-analytics"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "kpi-practice/src/main.mjs",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Один KPI, три цифри: 50 навчальних кейсів | Belyakov Consult",
+          "description": "50 інтерактивних задач про показники в продажах, фінансах, операціях і ще семи напрямах. Оберіть цифру, перевірте розрахунок на прикладі й завантажте паспорт KPI.",
+          "name": "Один KPI, три цифри",
+          "noscript": "Увімкніть JavaScript, щоб пройти 50 кейсів із прикладами, розбором трьох варіантів розрахунку й паспортами KPI.",
+          "kind": "Навчання · показники",
+          "teaser": "50 кейсів. Звірте три цифри з даними, розберіть формули й збережіть паспорт показника."
+        },
+        "en": {
+          "title": "One KPI, three figures: 50 practice cases | Belyakov Consult",
+          "description": "50 interactive indicator exercises across sales, finance, operations and seven more topics. Choose the figure, check the worked calculation and download the KPI passport.",
+          "name": "One KPI, three figures",
+          "noscript": "Enable JavaScript to explore 50 cases with example data, worked reviews of three calculations and KPI passports.",
+          "kind": "Learning · KPIs",
+          "teaser": "50 cases. Compare three figures against the data, review the calculations and save the KPI passport."
+        },
+        "pt": {
+          "title": "Um KPI, três números: 50 casos práticos | Belyakov Consult",
+          "description": "50 exercícios interativos sobre indicadores em vendas, finanças, operações e mais sete temas. Escolha o valor, confira o cálculo e transfira a ficha de KPI.",
+          "name": "Um KPI, três números",
+          "noscript": "Ative o JavaScript para explorar 50 casos com exemplos, análise dos três cálculos e fichas de KPI.",
+          "kind": "Formação · indicadores",
+          "teaser": "50 casos. Verifique três valores com os dados, analise as fórmulas e guarde a ficha do indicador."
+        }
+      },
+      "audiences": [
+        "learning"
+      ],
+      "first_for": [
+        "learning"
+      ]
+    },
+    {
       "slug": "forecast-models",
       "dir": "forecast-demo",
       "attr": "data-forecast-demo",
