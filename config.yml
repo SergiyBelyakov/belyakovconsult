@@ -280,6 +280,7 @@ post_links:
   vacuum: /cases/vacuum-graph/
   forecast: /cases/forecast-models/
   sales: /cases/sales-margin/
+  bridges: /cases/kyiv-bridges/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:
