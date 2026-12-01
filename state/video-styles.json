@@ -416,6 +416,15 @@
     "music": "pulse",
     "wave": "wave-1.jpg"
   },
+  "kyiv-bridges-video#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 65,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-7.jpg"
+  },
   "laser-cats#1": {
     "cover": "typewriter",
     "globe": "globe-1.jpg",
