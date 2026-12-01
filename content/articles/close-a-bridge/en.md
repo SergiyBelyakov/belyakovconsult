@@ -1,6 +1,6 @@
 ---
 title: "A bridge closes: where the city drives and how many minutes it costs"
-description: A model on OpenStreetMap data: where trips go when a bridge closes, where queues grow, what a reversible lane gives and how to get around without bridges.
+description: "A model on OpenStreetMap data: where trips go when a bridge closes, where queues grow, what a reversible lane gives and how to get around without bridges."
 date: 2027-04-05
 draft: true
 services: [geospatial-analysis, data-analysis]
