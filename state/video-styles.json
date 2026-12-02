@@ -381,6 +381,15 @@
     "music": "pulse",
     "wave": "wave-3.jpg"
   },
+  "hol-route-peak#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 66,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-3.jpg"
+  },
   "iso-8000-8-quality-in-registers#1": {
     "cover": "frame",
     "globe": "globe-2.jpg",
