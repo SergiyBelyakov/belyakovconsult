@@ -1,0 +1,400 @@
+"""Живі демонстрації демо сайту для Reels і Shorts (з 02.12.2026), 9:16, 24 с, EN і UA.
+
+Записується справжня сторінка демо в мобільному вигляді (432×768 CSS px, щільність 2.5 = рівно 1080×1920, без обрізання):
+сценарій натискає кнопки, гортає й відтворює, після кожної дії знімаються стани сторінки. Ролик показує ці стани на весь
+екран з дотиком у місці натискання, плавним наїздом і перетіканням між станами, підписом кроку на склі внизу.
+  0.0   хук на кадрі 0 поверх живого демо (мітка, велике число чи слово, ставка) і якір болю
+  2.4   кроки сценарію рівними частинами до 19.2 (крок result: якір полегшення)
+  19.2  фінал: логотип, адреса демо, одна дія, фраза бренду (звуковий логотип)
+Цифри в підписах беруться лише зі сторінки демо; що дані синтетичні чи модель спрощена, сказано в кадрі.
+
+Запуск (сайт має бути доступний за адресою BASE, напр. `python -m http.server 8765 -d site`):
+  python scripts/make_live_demo.py --record <сценарій> [en uk]    стани сторінки в .cache/live-demo/
+  python scripts/make_live_demo.py <сценарій> <en|uk> <out.mp4>    рендер (сам запише стани, якщо їх ще немає)
+  python scripts/make_live_demo.py --list                          сценарії
+  python scripts/make_live_demo.py --cards <demo> <en|uk> <папка> "<гачок обкладинки>" <орієнтир> [<орієнтир> ...]
+        карусель Instagram 1080×1350 (4:5, без обрізання): знімок сторінки /cases/<demo>/ на кожному орієнтирі
+        (число px або початок тексту), перша картка з гачком і брендом, файли card-1.jpg .. card-N.jpg
+"""
+from __future__ import annotations
+
+import base64
+import json
+import math
+import os
+import subprocess
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brand  # noqa: E402
+import make_nightdrive as nd  # noqa: E402
+import premium_anchors as pa  # noqa: E402
+from make_nightdrive import CHAMPAGNE, GRAPHITE, RUBY, SILVER, WHITE, bwrap, clamp, comp, ease, tracked  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache" / "live-demo"
+BASE = os.environ.get("LIVE_DEMO_BASE", "http://localhost:8765")
+W, H, FPS = 1080, 1920, 30
+TOTAL, T_HOOK, T_END = 24.0, 2.4, 19.2
+VW, VH, DPR = 432, 768, 2.5
+
+# Сценарій: path (сторінка демо без /en), track (мелодія make_nightdrive), start (дії до першого кадру),
+# steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
+# hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
+# ("wait", мс). Текст кнопки шукається як початок видимого тексту кнопки.
+SCEN = {
+    "hol-route-peak": {
+        "path": "/cases/route-planning/", "track": 3,
+        "start": [("scroll", 200), ("wait", 1500)],
+        "steps": [
+            {"act": [("click", {"en": "Play the day", "uk": "Відтворити день"})], "shots": 3, "gap": 900,
+             "cap": {"en": ("THE DAY", "66 orders: shops, hospitals, schools. Two depots, 12 vehicles."),
+                     "uk": ("ДЕНЬ", "66 замовлень: магазини, лікарні, школи. Два склади, 12 машин.")}},
+            {"act": [("scroll", 1420), ("wait", 600), ("click", {"en": "Manual", "uk": "Ручний"}), ("wait", 700), ("scroll", {"en": "Cost of the day", "uk": "Вартість дня"}), ("wait", 600)], "shots": 1,
+             "cap": {"en": ("MANUAL PLAN", "Zones by direction, as in a spreadsheet: UAH 77,039 a day, 2,072 km."),
+                     "uk": ("РУЧНИЙ ПЛАН", "Зони за напрямками, як у таблиці: 77 039 грн за день, 2 072 км.")}},
+            {"act": [("scroll", 1420), ("click", {"en": "Optimised", "uk": "Оптимізований"}), ("wait", 700), ("scroll", {"en": "Cost of the day", "uk": "Вартість дня"}), ("wait", 600)], "shots": 1,
+             "cap": {"en": ("OPTIMISER", "Same orders, same fleet: UAH 51,246, 1,410 km."),
+                     "uk": ("ОПТИМІЗАТОР", "Ті самі замовлення й машини: 51 246 грн, 1 410 км.")}},
+            {"act": [("scroll", {"en": "Optimised vs manual plan", "uk": "Оптимізований план проти ручного"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("RESULT", "Cost of the day −33%. 100% on time. CO₂ −32%."),
+                     "uk": ("РЕЗУЛЬТАТ", "Вартість дня −33%. Вчасно 100%. CO₂ −32%.")}},
+        ],
+        "hook": {"en": ("BEFORE NEW YEAR  ·  66 DELIVERIES", "−33%", "Cost of the peak delivery day. Same orders, same 12 vehicles."),
+                 "uk": ("ПЕРЕД НОВИМ РОКОМ  ·  66 ДОСТАВОК", "−33%", "Вартість пікового дня доставок. Ті самі замовлення і 12 машин.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever plans your deliveries.", "uk": "Перешліть тому, хто планує ваші доставки."},
+    },
+}
+
+
+def url_of(sc, lang):
+    return ("/en" if lang == "en" else "") + SCEN[sc]["path"]
+
+
+def F(kind, size):
+    return brand.font(kind, size)
+
+
+def fit(kind, size, text, maxw, minsize=24):
+    while size > minsize and F(kind, size).getlength(text) > maxw:
+        size -= 2
+    return F(kind, size)
+
+
+# ---------------------------------------------------------------- запис станів сторінки
+JS_BTN = """(t) => {
+  const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const hits = [...document.querySelectorAll('button, [role=button], a')].filter(e => vis(e) && [e.innerText, e.getAttribute('aria-label'), e.title].some(x => (x || '').trim().toLowerCase().startsWith(t.toLowerCase())));
+  if (!hits.length) return null;
+  const e = hits[0]; e.scrollIntoView({block: 'nearest'});
+  const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
+}"""
+JS_SCROLL = """(t) => {
+  if (typeof t === 'number') { scrollTo(0, t); return true; }
+  const e = [...document.querySelectorAll('h1,h2,h3,h4,p,span,div,button')].find(x => (x.innerText || '').trim().toLowerCase().startsWith(t.toLowerCase()));
+  if (!e) return false; scrollTo(0, e.getBoundingClientRect().top + scrollY - 110); return true;
+}"""
+
+
+def record(sc, langs=("en", "uk")):
+    from playwright.sync_api import sync_playwright
+    S = SCEN[sc]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        for lang in langs:
+            pg = b.new_page(viewport={"width": VW, "height": VH}, device_scale_factor=DPR)
+            pg.goto(BASE + url_of(sc, lang), wait_until="networkidle")
+            pg.wait_for_timeout(2500)
+            cdp = pg.context.new_cdp_session(pg)
+
+            def shot(name):
+                sx, sy = pg.evaluate("[scrollX, scrollY]")          # clip у координатах документа
+                r = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 92,
+                                                        "clip": {"x": sx, "y": sy, "width": VW, "height": VH, "scale": DPR}})
+                (CACHE / name).write_bytes(base64.b64decode(r["data"]))
+
+            def run(acts):
+                tap = None
+                for kind, arg in acts:
+                    if kind == "wait":
+                        pg.wait_for_timeout(arg)
+                    elif kind == "scroll":
+                        arg = arg[lang] if isinstance(arg, dict) else arg
+                        tap = None                                    # після прокрутки місце дотику вже не те
+                        if not pg.evaluate(JS_SCROLL, arg):
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено орієнтир «{arg}»")
+                        pg.wait_for_timeout(500)
+                    elif kind == "click":
+                        t = arg[lang] if isinstance(arg, dict) else arg
+                        pg.wait_for_timeout(200)
+                        xy = pg.evaluate(JS_BTN, t)
+                        if not xy:
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено кнопку «{t}»")
+                        pg.wait_for_timeout(250)
+                        xy = pg.evaluate(JS_BTN, t)
+                        pg.mouse.click(*xy)
+                        tap = [xy[0] * DPR, xy[1] * DPR]
+                return tap
+
+            run(S.get("start", []))
+            shot(f"{sc}-{lang}-0-0.jpg")
+            meta = []
+            for i, st in enumerate(S["steps"], 1):
+                tap = run(st["act"])
+                pg.wait_for_timeout(st.get("settle", 700))
+                n = st.get("shots", 1)
+                for k in range(n):
+                    shot(f"{sc}-{lang}-{i}-{k}.jpg")
+                    if k < n - 1:
+                        pg.wait_for_timeout(st.get("gap", 800))
+                meta.append({"tap": tap, "n": n})
+            (CACHE / f"{sc}-{lang}.json").write_text(json.dumps(meta))
+            pg.close()
+        b.close()
+
+
+# ---------------------------------------------------------------- кадр
+class Film:
+    def __init__(self, sc, lang):
+        self.S, self.lang = SCEN[sc], lang
+        self.meta = json.loads((CACHE / f"{sc}-{lang}.json").read_text())
+        ld = lambda n: Image.open(CACHE / n).convert("RGB").resize((W, H), Image.LANCZOS)
+        self.shots = [[ld(f"{sc}-{lang}-0-0.jpg")]]
+        for i, m in enumerate(self.meta, 1):
+            self.shots.append([ld(f"{sc}-{lang}-{i}-{k}.jpg") for k in range(m["n"])])
+        n = len(self.meta)
+        self.t0 = [T_HOOK + (T_END - T_HOOK) * i / n for i in range(n)] + [T_END]
+        self.logo = brand.logo(200)
+        self.lock = brand.lockup(46)
+        g = np.clip(np.linspace(1.6, 0, 1250, dtype=np.float32), 0, 1) ** 1.2   # темна підкладка під хуком
+        self.top = Image.fromarray(np.dstack([np.full((1250, W), c, np.uint8) for c in GRAPHITE] +
+                                             [(np.repeat(g[:, None], W, 1) * 240).astype(np.uint8)]), "RGBA")
+        gb = np.linspace(0, 1, 520, dtype=np.float32) ** 1.3
+        self.bot = Image.fromarray(np.dstack([np.full((520, W), c, np.uint8) for c in GRAPHITE] +
+                                             [(np.repeat(gb[:, None], W, 1) * 225).astype(np.uint8)]), "RGBA")
+
+    def base(self, t):
+        """Стан сторінки в момент t: знімок кроку з наїздом до місця дотику і перетіканням між знімками."""
+        i = 0 if t < T_HOOK else min(len(self.meta), 1 + sum(1 for x in self.t0[1:-1] if t >= x))
+        a, b = (0.0, T_HOOK) if i == 0 else (self.t0[i - 1], self.t0[i])
+        u = (t - a) / (b - a)
+        imgs = self.shots[i]
+        k = min(len(imgs) - 1, int(u * len(imgs)))
+        img = imgs[k]
+        if k > 0 and (u * len(imgs) - k) < 0.18:                                 # перетікання між знімками кроку
+            img = Image.blend(imgs[k - 1], img, (u * len(imgs) - k) / 0.18)
+        if i > 0 and t - a < 0.45:                                             # перетікання від попереднього кроку
+            prev = self.shots[i - 1][-1]
+            img = Image.blend(prev, img, ease((t - a - 0.12) / 0.33))
+        tap = self.meta[i - 1]["tap"] if i > 0 else None
+        cx, cy = tap if tap else (W / 2, H * 0.55)
+        z = 1.0 + 0.07 * ease(u)                                               # повільний наїзд
+        w, h = W / z, H / z
+        x0 = clamp((cx - w / 2) / (W - w), 0, 1) * (W - w) if z > 1.0001 else 0
+        y0 = clamp((cy - h / 2) / (H - h), 0, 1) * (H - h) if z > 1.0001 else 0
+        img = img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
+        return img.convert("RGBA"), i, t - a, (tap and ((tap[0] - x0) * z, (tap[1] - y0) * z))
+
+    def ripple(self, fr, xy, u):
+        if not xy or u > 0.9:
+            return
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        x, y = xy
+        r0 = 26 + 70 * ease(u / 0.9)
+        d.ellipse([x - r0, y - r0, x + r0, y + r0], outline=(*WHITE, int(220 * (1 - u / 0.9))), width=5)
+        r1 = 24 * (1 - 0.3 * ease(u / 0.3))
+        d.ellipse([x - r1, y - r1, x + r1, y + r1], fill=(*WHITE, int(150 * (1 - clamp(u / 0.6)))))
+        fr.alpha_composite(lay)
+
+    def caption(self, fr, i, u):
+        st = self.S["steps"][i - 1]
+        lab, txt = st["cap"][self.lang]
+        k = ease(u / 0.35)
+        fr.alpha_composite(self.bot, (0, H - 520))
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        y0 = 1540 + (1 - k) * 30
+        d.rounded_rectangle([56, y0, W - 56, y0 + 300], 30, fill=(18, 20, 26, int(238 * k)),
+                            outline=(*(CHAMPAGNE if st.get("result") else SILVER), int(120 * k)), width=2)
+        d.text((100, y0 + 38), f"{i} / {len(self.meta)}  ·  {lab}", font=F("body-semi", 30),
+               fill=(*(CHAMPAGNE if st.get("result") else RUBY), int(255 * k)))
+        y = y0 + 92
+        for ln in bwrap(txt, F("body-semi", 46), W - 200)[:3]:
+            d.text((100, y), ln, font=F("body-semi", 46), fill=(*WHITE, int(255 * k)))
+            y += 60
+        fr.alpha_composite(lay)
+        if st.get("result") and u < 1.0:
+            pa.relief_sweep(fr, (56, int(y0), W - 56, int(y0) + 300), u)
+
+    def hook(self, fr, t):
+        lab, big, sub = self.S["hook"][self.lang]
+        a = 1 - ease((t - (T_HOOK - 0.35)) / 0.35)
+        if a <= 0:
+            return
+        fr.alpha_composite(self.top if a >= 1 else Image.fromarray(
+            (np.asarray(self.top) * np.array([1, 1, 1, a], np.float32)).astype(np.uint8), "RGBA"), (0, 0))
+        if t < 0.8:
+            pa.pain_rings(fr, 540, 470, t / 0.8, 1.0)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        tracked(d, lab, fit("body-semi", 30, lab, 960, 20), 540, 250, (*RUBY, int(255 * a)), 6)
+        fb = fit("head", 260, big, 980, 120)
+        d.text((540, 300), big, font=fb, fill=(*WHITE, int(255 * a)), anchor="ma")
+        y = 300 + fb.size + 30
+        for ln in bwrap(sub, F("body-semi", 46), 920)[:3]:
+            d.text((540, y), ln, font=F("body-semi", 46), fill=(*SILVER, int(255 * a)), anchor="ma")
+            y += 60
+        note = self.S["note"][self.lang]
+        d.rounded_rectangle([540 - F("body-semi", 26).getlength(note) / 2 - 22, y + 18,
+                             540 + F("body-semi", 26).getlength(note) / 2 + 22, y + 66], 22,
+                            outline=(*CHAMPAGNE, int(200 * a)), width=2)
+        d.text((540, y + 42), note, font=F("body-semi", 26), fill=(*CHAMPAGNE, int(255 * a)), anchor="mm")
+        fr.alpha_composite(lay)
+
+    def end(self, fr, t):
+        u = t - T_END
+        fr.alpha_composite(Image.new("RGBA", (W, H), (*GRAPHITE, int(222 * ease(u / 0.5)))))
+        k = ease((u - 0.2) / 0.5)
+        comp(fr, self.logo, W / 2 - self.logo.width / 2, 600 + (1 - k) * 30, k)
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        k2 = ease((u - 0.45) / 0.5)
+        y = 900 + (1 - k2) * 20
+        for ln in bwrap(self.S["end"][self.lang], F("body", 46), 900):
+            d.text((540, y), ln, font=F("body", 46), fill=(*WHITE, int(255 * k2)), anchor="ma")
+            y += 62
+        k3 = ease((u - 0.75) / 0.5)
+        d.line([540 - 60 * k3, y + 22, 540 + 60 * k3, y + 22], fill=(*RUBY, int(255 * k3)), width=3)
+        site = "belyakovconsult.com" + url_of(self._sc, self.lang).rstrip("/")
+        d.text((540, y + 44), site, font=fit("body-semi", 32, site, 960, 22), fill=(*SILVER, int(255 * k3)), anchor="ma")
+        k4 = ease((u - 1.0) / 0.5)
+        tracked(d, pa.TAGLINE[self.lang], F("body-semi", 26), 540, y + 110, (*pa.CHAMPAGNE, int(235 * k4)), 5)
+        fr.alpha_composite(lay)
+
+    def frame(self, t):
+        fr, i, u, tap = self.base(t)
+        if i > 0 and t < T_END:
+            self.ripple(fr, tap, u)
+            self.caption(fr, i, u)
+        if t < T_HOOK:
+            self.hook(fr, t)
+        if t >= T_END:
+            self.end(fr, t)
+        elif t >= T_HOOK:
+            fr.alpha_composite(Image.new("RGBA", (W, 230), (*GRAPHITE, 235)), (0, 0))     # бренд замість шапки сайту
+            fr.alpha_composite(self.lock, (64, 92))
+        return np.asarray(fr.convert("RGB"))
+
+
+def sfx_for(film):
+    def sfx(dry, send):
+        dry.put(pa.pain(), 0.0, 0.5)
+        for i, t0 in enumerate(film.t0[:-1]):
+            dry.put(nd.scan_sfx(), t0 - 0.3, 0.1, pan=0.2)
+            dry.put(nd.tick_sfx(1900), t0 + 0.05, 0.08)
+            if film.S["steps"][i].get("result"):
+                dry.put(pa.relief(), t0, 0.32, pan=0.1)
+        send.put(pa.logo(), T_END + 0.45, 0.38)
+    return sfx
+
+
+_F = None
+
+
+def _init(sc, lang):
+    global _F
+    _F = Film(sc, lang)
+    _F._sc = sc
+
+
+def _frame(k):
+    return _F.frame(k / FPS).tobytes()
+
+
+def render(sc, lang, out: Path):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not (CACHE / f"{sc}-{lang}.json").exists():
+        record(sc, (lang,))
+    film = Film(sc, lang)
+    film._sc = sc
+    wav = out.with_suffix(".wav")
+    nd.soundtrack(wav, sfx_for(film), 0, SCEN[sc]["track"])
+    Image.fromarray(film.frame(0.0)).save(out.with_name(out.stem + "-cover.jpg"), "JPEG", quality=92)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+           "-maxrate", "5000k", "-bufsize", "10M", "-pix_fmt", "yuv420p", "-profile:v", "high",
+           "-af", "loudnorm=I=-14:TP=-1.0:LRA=9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{TOTAL}",
+           "-movflags", "+faststart", str(out)]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        with Pool(2, initializer=_init, initargs=(sc, lang)) as pool:
+            for buf in pool.imap(_frame, range(int(TOTAL * FPS)), chunksize=8):
+                proc.stdin.write(buf)
+    finally:
+        proc.stdin.close()
+        proc.wait()
+    wav.unlink(missing_ok=True)
+    if proc.returncode:
+        raise RuntimeError(f"ffmpeg завершився з кодом {proc.returncode}")
+    return out
+
+
+def cards(demo, lang, out: Path, title: str, marks):
+    """Карусель знімків демо 1080×1350: viewport 432×540 при щільності 2.5, обкладинка з гачком і брендом."""
+    from playwright.sync_api import sync_playwright
+    out.mkdir(parents=True, exist_ok=True)
+    cw, ch = 432, 540
+    files = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
+        pg = b.new_page(viewport={"width": cw, "height": ch}, device_scale_factor=DPR)
+        pg.goto(BASE + ("/en" if lang == "en" else "") + f"/cases/{demo}/", wait_until="networkidle")
+        pg.wait_for_timeout(2500)
+        cdp = pg.context.new_cdp_session(pg)
+        for i, m in enumerate(marks, 1):
+            m = int(m) if str(m).isdigit() else m
+            if not pg.evaluate(JS_SCROLL, m):
+                raise RuntimeError(f"{demo}/{lang}: не знайдено орієнтир «{m}»")
+            pg.wait_for_timeout(1200)
+            sx, sy = pg.evaluate("[scrollX, scrollY]")
+            r = cdp.send("Page.captureScreenshot", {"format": "png", "clip": {"x": sx, "y": sy, "width": cw, "height": ch, "scale": DPR}})
+            img = Image.open(__import__("io").BytesIO(base64.b64decode(r["data"]))).convert("RGBA")
+            bar = Image.new("RGBA", (img.width, 150), (*GRAPHITE, 240))                # бренд замість шапки сайту
+            img.alpha_composite(bar, (0, 0))
+            img.alpha_composite(brand.lockup(40), (48, 56))
+            if i == 1 and title:
+                g = np.clip(np.linspace(1.5, 0, 900, dtype=np.float32), 0, 1)
+                ov = Image.fromarray(np.dstack([np.full((900, img.width), c, np.uint8) for c in GRAPHITE] +
+                                               [(np.repeat(g[:, None], img.width, 1) * 238).astype(np.uint8)]), "RGBA")
+                img.alpha_composite(ov, (0, 150))
+                d = ImageDraw.Draw(img)
+                y = 250
+                for ln in bwrap(title, F("head", 84), img.width - 140)[:4]:
+                    d.text((70, y), ln, font=F("head", 84), fill=WHITE)
+                    y += 98
+                d.line([70, y + 20, 250, y + 20], fill=RUBY, width=6)
+            f = out / f"card-{i}.jpg"
+            img.convert("RGB").save(f, "JPEG", quality=92)
+            files.append(f)
+        b.close()
+    return files
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "--cards":
+        print("\n".join(map(str, cards(sys.argv[2], sys.argv[3], Path(sys.argv[4]), sys.argv[5], sys.argv[6:]))))
+        sys.exit(0)
+    if sys.argv[1] == "--list":
+        print("\n".join(SCEN))
+    elif sys.argv[1] == "--record":
+        record(sys.argv[2], tuple(sys.argv[3:]) or ("en", "uk"))
+    else:
+        print(render(sys.argv[1], sys.argv[2], Path(sys.argv[3])))

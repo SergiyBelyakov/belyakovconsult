@@ -1,0 +1,85 @@
+# Святковий «золотий період» 30.12.2026..08.01.2027: ×5 публікацій (запит власника 27.11, уточнення 02.12).
+#
+# Головне правило (02.12, EXPERIMENTS_UA.md): найбільше дають прикладні кейси аналітики на живих демо сайту,
+# прив'язані до інфоприводу (сезон, подія, новина). Тому кожен ролик: сезонний чи подієвий гачок + жива демонстрація
+# справжньої сторінки демо (scripts/make_live_demo.py) або яскравий моушн на даних демо. Візуал яскравий: карти, мережі,
+# 3D, кольорові графіки; хук повністю видно на кадрі 0 (validate.py перевіряє).
+#
+# Слоти дня (Київ). Явний publish_at, конвеєр їх не рухає. Ліміт «2 на день у каналі» на цей період знято рішенням власника.
+#   A 09:00  telegram-uk, instagram-en, instagram-uk (лише Shorts UA, 09:30), threads-uk 09:15, threads-en 09:30
+#   K 11:30  instagram-en: карусель знімків демо 1080×1350 (4:5, без обрізання), 4..8 слайдів, поле images
+#   B 13:00  telegram-uk, instagram-en, threads-uk 13:15, threads-en 13:30
+#   C 17:00  слот новин: як A (з instagram-uk). Зранку того ж дня «редакція новин» може замінити гачок і текст
+#            на свіжий інфопривід; якщо доречної новини немає, іде запасний ролик з цього плану
+#   D 21:00  telegram-uk, instagram-en, threads-uk 21:15, threads-en 21:30
+# YouTube Shorts бере відео з instagram-en і instagram-uk (+30 хв): EN 4 і UA 2 на день (6 завантажень, у межах квоти).
+#
+# Поля одиниці: id (= slug дописів і назва сценарію), day, slot, demo (сторінка /cases/<demo>/), peg (інфопривід),
+# angle (про що ролик), status: plan | built | posted. Цифри в роликах і текстах лише зі сторінки демо;
+# що дані синтетичні чи модель спрощена, сказано в кадрі й у тексті. Без вигаданих фактів і без тире.
+# Ігри сайту (jackpot-cat, scooter-cat, laser-kitty, vacuum-graph) у відео не беремо: піксель-арт у відео заборонено
+# рішенням власника 13.11.2026; додати їх можна лише за окремою згодою власника.
+# Дописи: content/articles/<id>/posts/<канал>-<мова>.md, link: false, посилання на демо текстом у Threads і Telegram.
+
+period: {from: 2026-12-30, to: 2027-01-08}
+units:
+  # 30.12, ср: останній робочий день перед Новим роком
+  - {id: hol-route-peak, day: 2026-12-30, slot: A, demo: route-planning, peg: "останні доставки перед Новим роком", angle: "ручний план проти оптимізатора: −33% вартості дня", status: built}
+  - {id: hol-lab-tour, day: 2026-12-30, slot: K, demo: "kyiv-bridges, route-planning, anomaly-detection, community-terrain, graph-analytics, executive-dashboard", peg: "6 демо, які можна спробувати на канікулах", angle: "карусель: знімок кожного демо і одне питання, на яке воно відповідає", status: plan}
+  - {id: hol-sales-gifts, day: 2026-12-30, slot: B, demo: sales-margin, peg: "святкові продажі", angle: "виручка росте, прибуток ні: розклад на обсяг, ціну, знижки", status: plan}
+  - {id: hol-bridges-eve, day: 2026-12-30, slot: C, demo: kyiv-bridges, peg: "вечірній пік перед Новим роком", angle: "перекрийте міст у пік: куди поїде місто (інший міст, ніж у ролику 01.12)", status: plan}
+  - {id: hol-dq-close, day: 2026-12-30, slot: D, demo: data-quality-dashboard, peg: "закриття року", angle: "перевірка якості даних перед річним звітом за хвилину", status: plan}
+  # 31.12, чт: рік закривається
+  - {id: hol-exec-year, day: 2026-12-31, slot: A, demo: executive-dashboard, peg: "підсумки року для ради", angle: "три рішення на січень з причиною і ефектом", status: plan}
+  - {id: hol-yearend-check, day: 2026-12-31, slot: K, demo: "data-quality-dashboard, executive-dashboard, kpi-practice", peg: "чекліст закриття року", angle: "карусель: 5 перевірок цифр перед річним звітом", status: plan}
+  - {id: hol-charts-2026, day: 2026-12-31, slot: B, demo: chart-gallery, peg: "рік у графіках", angle: "42 типи графіків: який графік для якого питання підсумків року", status: plan}
+  - {id: hol-forecast-2027, day: 2026-12-31, slot: C, demo: forecast-models, peg: "план на 2027", angle: "прогноз одним числом чи діапазоном: 22 моделі проти наївного", status: plan}
+  - {id: hol-terrain-flood, day: 2026-12-31, slot: D, demo: community-terrain, peg: "новорічна ніч, служби на чергуванні", angle: "3D рельєф громади: де вода, сирени і зв'язок", status: plan}
+  # 01.01, пт: новий рік, нові звички
+  - {id: hol-maturity-2027, day: 2027-01-01, slot: A, demo: data-maturity, peg: "новорічні обіцянки компанії", angle: "самоперевірка зрілості даних за 10 хвилин: 32 питання, 8 вимірів", status: plan}
+  - {id: hol-kpi-cards, day: 2027-01-01, slot: K, demo: kpi-practice, peg: "KPI на новий рік", angle: "карусель: один KPI, три цифри, яка правильна", status: plan}
+  - {id: hol-kpi-2027, day: 2027-01-01, slot: B, demo: kpi-practice, peg: "цілі на 2027", angle: "50 вправ: один показник, три різні цифри", status: plan}
+  - {id: hol-access-holiday, day: 2027-01-01, slot: C, demo: transport-accessibility, peg: "свята, менше автобусів", angle: "хто доїде до лікарні за 30 хвилин автобусом, авто, пішки (ізохрони)", status: plan}
+  - {id: hol-graph-ties, day: 2027-01-01, slot: D, demo: graph-analytics, peg: "сімейні свята, зв'язки між людьми", angle: "граф зв'язків і сигнали для соціальної роботи", status: plan}
+  # 02.01, сб
+  - {id: hol-anomaly-spike, day: 2027-01-02, slot: A, demo: anomaly-detection, peg: "післясвятковий сплеск платежів", angle: "сезонність чи аномалія: 3D хмара 6 000 платежів, три методи", status: plan}
+  - {id: hol-bridges-cards, day: 2027-01-02, slot: K, demo: kyiv-bridges, peg: "повернення в місто після свят", angle: "карусель: 6 мостів, перекрийте кожен", status: plan}
+  - {id: hol-twin-winter, day: 2027-01-02, slot: B, demo: community-twin, peg: "зима в громаді", angle: "паспорт громади з 50 показників і статусом даних", status: plan}
+  - {id: hol-bridges-lane, day: 2027-01-02, slot: C, demo: kyiv-bridges, peg: "перший робочий понеділок близько", angle: "реверсна смуга на мосту Патона: −20% затримки в моделі", status: plan}
+  - {id: hol-terrain-thaw, day: 2027-01-02, slot: D, demo: community-terrain, peg: "відлига, талі води", angle: "3D рельєф: зони затоплення і відрізані села", status: plan}
+  # 03.01, нд
+  - {id: hol-fraud-audit, day: 2027-01-03, slot: A, demo: fraud-analytics, peg: "план перевірок виплат на рік", angle: "які 360 справ перевіряти: правила проти моделі", status: plan}
+  - {id: hol-route-cards, day: 2027-01-03, slot: K, demo: route-planning, peg: "логістика після свят", angle: "карусель: пульт диспетчера, графік машин, порівняння планів", status: plan}
+  - {id: hol-me-reports, day: 2027-01-03, slot: B, demo: monitoring-evaluation, peg: "річні звіти донорам", angle: "22 показники, охоплення без подвійного рахунку", status: plan}
+  - {id: hol-route-snow, day: 2027-01-03, slot: C, demo: route-planning, peg: "дорогу закрито (сніг, ремонт)", angle: "розріжте дорогу ножем: план перебудовується за мілісекунди", status: plan}
+  - {id: hol-twin-passport, day: 2027-01-03, slot: D, demo: community-twin, peg: "громада на початку року", angle: "паспорт кожного населеного пункту на карті", status: plan}
+  # 04.01, пн: перший робочий тиждень
+  - {id: hol-exec-cash, day: 2027-01-04, slot: A, demo: executive-dashboard, peg: "перший робочий понеділок", angle: "гроші осідають у дебіторці: DSO і рішення", status: plan}
+  - {id: hol-charts-cards, day: 2027-01-04, slot: K, demo: chart-gallery, peg: "звіти за рік", angle: "карусель: 6 графіків для річного звіту", status: plan}
+  - {id: hol-sales-discounts, day: 2027-01-04, slot: B, demo: sales-margin, peg: "січневі розпродажі", angle: "знижки 14,5% → 18,1%: що вони роблять з прибутком", status: plan}
+  - {id: hol-anomaly-explain, day: 2027-01-04, slot: C, demo: anomaly-detection, peg: "новини дня (запасний)", angle: "пояснення для кожного сигналу: чому платіж підозрілий", status: plan}
+  - {id: hol-graph-clean, day: 2027-01-04, slot: D, demo: graph-analytics, peg: "прибирання даних на новий рік", angle: "граф зв'язків: дублі й хибні зв'язки спотворюють сигнали", status: plan}
+  # 05.01, вт
+  - {id: hol-access-hospital, day: 2027-01-05, slot: A, demo: transport-accessibility, peg: "зимові дороги", angle: "покриття населення: скільки людей поза 30 хвилинами", status: plan}
+  - {id: hol-terrain-cards, day: 2027-01-05, slot: K, demo: community-terrain, peg: "зима", angle: "карусель: рельєф, повінь, сирени, зв'язок", status: plan}
+  - {id: hol-forecast-season, day: 2027-01-05, slot: B, demo: forecast-models, peg: "сезонний спад січня", angle: "сезонність у прогнозі: чесне порівняння моделей", status: plan}
+  - {id: hol-twin-registers, day: 2027-01-05, slot: C, demo: community-twin, peg: "новини дня (запасний)", angle: "скільки насправді жителів: зведення з реєстрів", status: plan}
+  - {id: hol-maturity-levels, day: 2027-01-05, slot: D, demo: data-maturity, peg: "стратегія даних на рік", angle: "рівні зрілості і що робити на кожному", status: plan}
+  # 06.01, ср
+  - {id: hol-fraud-schemes, day: 2027-01-06, slot: A, demo: fraud-analytics, peg: "схеми на спільних рахунках", angle: "мережі шахрайства: 90 зі 107 потрапляють у чергу", status: plan}
+  - {id: hol-graph-cards, day: 2027-01-06, slot: K, demo: graph-analytics, peg: "зв'язки", angle: "карусель: граф, індекс потреби, сигнали", status: plan}
+  - {id: hol-dq-regions, day: 2027-01-06, slot: B, demo: data-quality-dashboard, peg: "звітність регіонів", angle: "якість даних за джерелами й регіонами, PDF-звіт за хвилину", status: plan}
+  - {id: hol-bridges-all, day: 2027-01-06, slot: C, demo: kyiv-bridges, peg: "новини дня (запасний)", angle: "відтворіть добу: як змінюються затори на всіх мостах", status: plan}
+  - {id: hol-forecast-range, day: 2027-01-06, slot: D, demo: forecast-models, peg: "«цей рік буде кращим»", angle: "діапазон прогнозу замість обіцянки", status: plan}
+  # 07.01, чт
+  - {id: hol-me-earned, day: 2027-01-07, slot: A, demo: monitoring-evaluation, peg: "планування програм на рік", angle: "освоєна вартість і прогноз показників", status: plan}
+  - {id: hol-anomaly-cards, day: 2027-01-07, slot: K, demo: anomaly-detection, peg: "контроль платежів", angle: "карусель: хмара, методи, поріг, пояснення", status: plan}
+  - {id: hol-kpi-passport, day: 2027-01-07, slot: B, demo: kpi-practice, peg: "KPI для команд на рік", angle: "паспорт KPI: формула, джерело, власник", status: plan}
+  - {id: hol-route-day, day: 2027-01-07, slot: C, demo: route-planning, peg: "новини дня (запасний)", angle: "інший день, інші замовлення: план за мілісекунди", status: plan}
+  - {id: hol-terrain-sites, day: 2027-01-07, slot: D, demo: community-terrain, peg: "де будувати укриття чи школу", angle: "вибір ділянки на 3D рельєфі", status: plan}
+  # 08.01, пт: тиждень завершується
+  - {id: hol-exec-board, day: 2027-01-08, slot: A, demo: executive-dashboard, peg: "перша рада директорів року", angle: "панель, що закінчується рішенням", status: plan}
+  - {id: hol-best-cards, day: 2027-01-08, slot: K, demo: "усі демо", peg: "підсумок канікул", angle: "карусель: 8 демо Лабораторії даних і посилання", status: plan}
+  - {id: hol-sales-mix, day: 2027-01-08, slot: B, demo: sales-margin, peg: "план продажів на рік", angle: "структура асортименту: нові й втрачені позиції", status: plan}
+  - {id: hol-access-centre, day: 2027-01-08, slot: C, demo: transport-accessibility, peg: "новини дня (запасний)", angle: "ЦНАП за 30 хвилин: хто поза зоною", status: plan}
+  - {id: hol-graph-need, day: 2027-01-08, slot: D, demo: graph-analytics, peg: "соціальні служби після свят", angle: "індекс потреби: кому допомогти першим", status: plan}
