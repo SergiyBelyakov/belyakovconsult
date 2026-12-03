@@ -97,7 +97,7 @@
 </table>
 <p>Regra simples: se faz sentido somar um valor, é um facto. Se agrupa ou filtra por ele, é uma dimensão. O preço de tabela fica na dimensão de produtos; o valor real da venda fica na tabela de factos.</p>
 <h2>Granularidade: o que significa uma linha</h2>
-<p>Antes de desenhar tabelas, decida a <strong>granularidade</strong> da tabela de factos: o que significa exatamente uma linha. Por exemplo, «uma linha é uma linha de talão» ou «uma linha é o stock de um produto num armazém no fim do dia».</p>
+<p>Antes de desenhar tabelas, decida a <strong><a class="bc-term" href="/pt/glossary/granularity/" title="O nível de detalhe de uma tabela de factos, ou seja, o que significa uma linha: uma linha de talão, uma encomenda, o stock de um produto no fim do dia.">granularidade</a></strong> da tabela de factos: o que significa exatamente uma linha. Por exemplo, «uma linha é uma linha de talão» ou «uma linha é o stock de um produto num armazém no fim do dia».</p>
 <p>A granularidade determina tudo o resto: que dimensões se podem ligar e a que perguntas o modelo consegue responder. O erro de modelação mais comum é a granularidade misturada: linhas de talão e o plano mensal de vendas na mesma tabela. A soma de uma tabela assim não significa nada.</p>
 <p>Prefira a granularidade mais fina disponível. Dos detalhes obtêm-se agregados com facilidade; dos agregados não se recuperam detalhes.</p>
 <h2>Para que serve o esquema em estrela</h2>
@@ -105,7 +105,7 @@
 <li><strong>É fácil de compreender.</strong> Os utilizadores veem palavras conhecidas: produtos, clientes, datas. Não precisam de saber como funciona o sistema de origem.</li>
 <li><strong>É rápido.</strong> Os motores de BI (<a class="bc-term" href="/pt/glossary/vertipaq/" title="O motor colunar em memória dos modelos do Power BI e do Analysis Services. Comprime os dados e calcula DAX rapidamente nos modos Import e Direct Lake.">VertiPaq</a> no Power BI, Hyper no Tableau, warehouses colunares) estão otimizados para esta forma: factos estreitos e longos e dimensões curtas comprimem bem e filtram depressa.</li>
 <li><strong>As fórmulas ficam simples.</strong> A medida «Receita» é a soma de uma coluna, e o corte por qualquer dimensão funciona automaticamente. Sem estrela, a mesma medida é reescrita em cada relatório.</li>
-<li><strong>Uma única versão da verdade.</strong> Dimensões partilhadas (uma tabela de datas, uma dimensão de clientes para vendas, pagamentos e suporte) permitem comparar processos no mesmo relatório, e os números batem certo.</li>
+<li><strong>Uma única versão da verdade.</strong> Dimensões partilhadas (uma <a class="bc-term" href="/pt/glossary/date-table/" title="Uma dimensão com todos os dias, sem falhas, com mês, trimestre, ano, dia da semana e indicação de dia útil.">tabela de datas</a>, uma dimensão de clientes para vendas, pagamentos e suporte) permitem comparar processos no mesmo relatório, e os números batem certo.</li>
 <li><strong>Histórico sob controlo.</strong> As dimensões podem guardar o histórico de alterações, por exemplo em que região estava o cliente no momento da venda.</li>
 </ul>
 <h2>Estrela, floco de neve e uma tabela larga</h2>
@@ -157,7 +157,7 @@
 </tr>
 </tbody>
 </table>
-<p>No data warehouse, o floco de neve é comum e justificado. No modelo de uma ferramenta de BI, porém, convém achatar as dimensões: produto com a sua categoria e grupo numa só tabela.</p>
+<p>No data warehouse, o <a class="bc-term" href="/pt/glossary/snowflake-schema/" title="Uma variante do esquema em estrela em que as dimensões se dividem em subdimensões: produto, depois categoria à parte, depois grupo de produtos à parte.">floco de neve</a> é comum e justificado. No modelo de uma ferramenta de BI, porém, convém achatar as dimensões: produto com a sua categoria e grupo numa só tabela.</p>
 <h2>Como construir um esquema em estrela: seis passos</h2>
 <ol>
 <li><strong>Escolha um processo de negócio.</strong> Não «todos os dados da empresa», mas uma coisa: vendas, compras, pedidos de suporte, expedições.</li>
@@ -169,7 +169,7 @@
 </ol>
 <p>Para dimensões que mudam, decida à partida se o histórico importa. Se um cliente se mudou de Kyiv para Lviv, pode reescrever a cidade (todas as vendas antigas «mudam-se» para Lviv) ou acrescentar uma nova versão da linha com datas de validade (as vendas antigas ficam em Kyiv). A segunda opção chama-se dimensão de alteração lenta do tipo 2 (SCD Type 2).</p>
 <h2>Esquema em estrela no Power BI e no Tableau</h2>
-<p><strong>Power BI.</strong> Pode construir a estrela no <a class="bc-term" href="/pt/glossary/power-query/" title="A ferramenta de preparação de dados do Power BI e do Excel, com a linguagem M: ligação às fontes, limpeza, junção de tabelas.">Power Query</a> ou recebê-la pronta do warehouse. Depois, relações de um para muitos com filtragem num só sentido, uma tabela de datas própria marcada como tabela de datas e indicadores em <a class="bc-term" href="/pt/glossary/measure/" title="Uma fórmula DAX que calcula um valor no momento da consulta, respeitando os filtros do relatório, como a receita ou a margem.">medidas DAX</a>, e não em colunas calculadas. Relações bidirecionais só quando não há alternativa. Mais sobre a arquitetura à volta do modelo: <a href="/pt/insights/bi-architecture-options/">Arquitetura de BI: quatro opções</a>.</p>
+<p><strong>Power BI.</strong> Pode construir a estrela no Power Query ou recebê-la pronta do warehouse. Depois, relações de um para muitos com filtragem num só sentido, uma tabela de datas própria marcada como tabela de datas e indicadores em medidas DAX, e não em colunas calculadas. Relações bidirecionais só quando não há alternativa. Mais sobre a arquitetura à volta do modelo: <a href="/pt/insights/bi-architecture-options/">Arquitetura de BI: quatro opções</a>.</p>
 <p><strong>Tableau.</strong> Prepare a estrela no warehouse e, no Tableau, combine as tabelas com relações (relationships) da camada lógica: o Tableau escolhe as junções de que cada consulta precisa e não duplica linhas. Publique o modelo como fonte de dados partilhada e ligue os livros de trabalho a ela. Mais: <a href="/pt/insights/tableau-bi-architecture/">Arquitetura de BI com Tableau</a>.</p>
 <p>Nas duas ferramentas a estrela faz o mesmo: um indicador é definido uma vez e os relatórios só escolhem os cortes.</p>
 <h2>Erros comuns</h2>
@@ -177,7 +177,7 @@
 <li><strong>Uma relação entre duas tabelas de factos.</strong> Vendas e devoluções não se ligam diretamente; ligam-se através de dimensões partilhadas: data, produto, cliente.</li>
 <li><strong>Granularidade misturada.</strong> Factos de vendas e plano mensal na mesma tabela. Guarde o plano numa tabela de factos à parte, com granularidade «mês × produto».</li>
 <li><strong>Descrições nos factos.</strong> O nome do produto ou a morada do cliente em cada linha de vendas incham o modelo e, com o tempo, afastam-se da dimensão.</li>
-<li><strong><a class="bc-term" href="/pt/glossary/duplicate-record/" title="Vários registos num sistema que descrevem a mesma coisa, como uma pessoa ou um contrato.">Duplicados</a> numa dimensão.</strong> Se um cliente aparece duas vezes, a relação de um para muitos quebra-se e as contagens de clientes ficam inflacionadas.</li>
+<li><strong>Duplicados numa dimensão.</strong> Se um cliente aparece duas vezes, a relação de um para muitos quebra-se e as contagens de clientes ficam inflacionadas.</li>
 <li><strong>Sem tabela de datas.</strong> Sem ela, comparações com o ano anterior, totais acumulados e dias úteis tornam-se fórmulas complexas.</li>
 <li><strong>Relações de muitos para muitos em todo o lado.</strong> Às vezes são necessárias, mas normalmente indicam que falta uma tabela intermédia ou que a granularidade está mal definida.</li>
 </ul>
