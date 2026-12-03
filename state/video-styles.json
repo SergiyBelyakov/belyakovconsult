@@ -381,6 +381,42 @@
     "music": "pulse",
     "wave": "wave-3.jpg"
   },
+  "hol-bridges-eve#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 69,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-5.jpg"
+  },
+  "hol-dq-close#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 70,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-1.jpg"
+  },
+  "hol-exec-year#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 71,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-4.jpg"
+  },
+  "hol-lab-tour#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 67,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-6.jpg"
+  },
   "hol-route-peak#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -389,6 +425,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-3.jpg"
+  },
+  "hol-sales-gifts#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 68,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-2.jpg"
   },
   "iso-8000-8-quality-in-registers#1": {
     "cover": "frame",
