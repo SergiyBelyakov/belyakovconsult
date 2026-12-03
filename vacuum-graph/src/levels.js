@@ -26,7 +26,7 @@ const F = (a, b, t) => ({ a, b, t, fake: true });
 export const PLACEHOLDERS = ['ph0', 'addr0', 'mail0', 'tax0'];
 
 export const LEVELS = [
-  // 1. Сироти: тестові записи без зв’язків і один новий запис, який ще не встигли пов’язати
+  // 1. Сиротські записи: тестові записи без зв’язків і один новий запис, який ще не встигли пов’язати
   {
     id: 1, time: 120, par: 75, start: 'i1', scanner: false,
     bugs: [{ home: 'j3', ai: 'patrol', delay: 3 }],
