@@ -18,6 +18,7 @@ export function calculate(expression, records, format, medianLabel) {
   switch (operator) {
     case 'add': return { value: sum(values), formula: parts.join(' + ') };
     case 'sub': return { value: a - b, formula: `${left} − ${right}` };
+    case 'mul': return { value: a * b, formula: `${left} × ${right}` };
     case 'div': return { value: a / b, formula: `${left} ÷ ${right}` };
     case 'pct': return { value: 100 * a / b, formula: `${left} ÷ ${right} × 100` };
     case 'per1000': return { value: 1000 * a / b, formula: `${left} ÷ ${right} × ${format(1000)}` };

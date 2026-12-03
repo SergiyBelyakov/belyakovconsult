@@ -38,7 +38,7 @@ units:
   # 01.01, пт: новий рік, нові звички
   - {id: hol-maturity-2027, day: 2027-01-01, slot: A, demo: data-maturity, peg: "новорічні обіцянки компанії", angle: "самоперевірка зрілості даних за 10 хвилин: 32 питання, 8 вимірів", status: plan}
   - {id: hol-kpi-cards, day: 2027-01-01, slot: K, demo: kpi-practice, peg: "KPI на новий рік", angle: "карусель: один KPI, три цифри, яка правильна", status: plan}
-  - {id: hol-kpi-2027, day: 2027-01-01, slot: B, demo: kpi-practice, peg: "цілі на 2027", angle: "50 вправ: один показник, три різні цифри", status: plan}
+  - {id: hol-kpi-2027, day: 2027-01-01, slot: B, demo: kpi-practice, peg: "цілі на 2027", angle: "150 вправ: один показник, три різні цифри", status: plan}
   - {id: hol-access-holiday, day: 2027-01-01, slot: C, demo: transport-accessibility, peg: "свята, менше автобусів", angle: "хто доїде до лікарні за 30 хвилин автобусом, авто, пішки (ізохрони)", status: plan}
   - {id: hol-graph-ties, day: 2027-01-01, slot: D, demo: graph-analytics, peg: "сімейні свята, зв'язки між людьми", angle: "граф зв'язків і сигнали для соціальної роботи", status: plan}
   # 02.01, сб

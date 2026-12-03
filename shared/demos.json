@@ -937,39 +937,43 @@
       ],
       "stages": [],
       "build": {
-        "entry": "kpi-practice/src/main.mjs",
+        "entry": "kpi-practice/src/main.jsx",
         "charset": "utf8",
         "copy": [
           [
             "dashboard/public/img/wave.webp",
             "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
           ]
         ]
       },
       "lang": {
         "uk": {
-          "title": "Один KPI, три цифри: 50 навчальних кейсів | Belyakov Consult",
-          "description": "50 інтерактивних задач про показники в продажах, фінансах, операціях і ще семи напрямах. Оберіть цифру, перевірте розрахунок на прикладі й завантажте паспорт KPI.",
+          "title": "Один KPI, три цифри: 150 кейсів про показники | Belyakov Consult",
+          "description": "150 інтерактивних задач про KPI у 15 темах: продажі, фінанси, клієнти, операції, логістика, люди, якість даних, громади, програми, прогнози, цифровий продукт, виробництво, закупівлі, ІТ і охорона здоров’я. Оберіть одну з трьох цифр, розберіть формули, впізнайте одну з дев’яти пасток і завантажте паспорт KPI або весь словник показників.",
           "name": "Один KPI, три цифри",
-          "noscript": "Увімкніть JavaScript, щоб пройти 50 кейсів із прикладами, розбором трьох варіантів розрахунку й паспортами KPI.",
+          "noscript": "Увімкніть JavaScript, щоб пройти 150 кейсів у 15 темах із прикладами, розбором трьох варіантів розрахунку, дев’ятьма типовими пастками й паспортами KPI.",
           "kind": "Навчання · показники",
-          "teaser": "50 кейсів. Звірте три цифри з даними, розберіть формули й збережіть паспорт показника."
+          "teaser": "150 кейсів у 15 темах. Оберіть одну з трьох цифр, розберіть пастку й заберіть паспорт KPI або весь словник показників."
         },
         "en": {
-          "title": "One KPI, three figures: 50 practice cases | Belyakov Consult",
-          "description": "50 interactive indicator exercises across sales, finance, operations and seven more topics. Choose the figure, check the worked calculation and download the KPI passport.",
+          "title": "One KPI, three figures: 150 KPI practice cases | Belyakov Consult",
+          "description": "150 interactive KPI exercises across 15 topics: sales, finance, customers, operations, logistics, people, data quality, communities, programmes, forecasting, digital product, manufacturing, procurement, IT and healthcare. Pick one of three figures, review the formulas, spot one of nine traps and download the KPI passport or the whole indicator dictionary.",
           "name": "One KPI, three figures",
-          "noscript": "Enable JavaScript to explore 50 cases with example data, worked reviews of three calculations and KPI passports.",
+          "noscript": "Enable JavaScript to explore 150 cases across 15 topics with example data, worked reviews of three calculations, nine typical traps and KPI passports.",
           "kind": "Learning · KPIs",
-          "teaser": "50 cases. Compare three figures against the data, review the calculations and save the KPI passport."
+          "teaser": "150 cases across 15 topics. Pick one of three figures, learn the trap and take the KPI passport or the whole indicator dictionary."
         },
         "pt": {
-          "title": "Um KPI, três números: 50 casos práticos | Belyakov Consult",
-          "description": "50 exercícios interativos sobre indicadores em vendas, finanças, operações e mais sete temas. Escolha o valor, confira o cálculo e transfira a ficha de KPI.",
+          "title": "Um KPI, três números: 150 casos práticos | Belyakov Consult",
+          "description": "150 exercícios interativos sobre KPI em 15 temas: vendas, finanças, clientes, operações, logística, pessoas, qualidade de dados, municípios, programas, previsões, produto digital, produção, compras, TI e saúde. Escolha um de três números, analise as fórmulas, reconheça uma de nove armadilhas e transfira a ficha de KPI ou todo o dicionário de indicadores.",
           "name": "Um KPI, três números",
-          "noscript": "Ative o JavaScript para explorar 50 casos com exemplos, análise dos três cálculos e fichas de KPI.",
+          "noscript": "Ative o JavaScript para explorar 150 casos em 15 temas com exemplos, análise dos três cálculos, nove armadilhas típicas e fichas de KPI.",
           "kind": "Formação · indicadores",
-          "teaser": "50 casos. Verifique três valores com os dados, analise as fórmulas e guarde a ficha do indicador."
+          "teaser": "150 casos em 15 temas. Escolha um de três números, conheça a armadilha e leve a ficha de KPI ou todo o dicionário de indicadores."
         }
       },
       "audiences": [
