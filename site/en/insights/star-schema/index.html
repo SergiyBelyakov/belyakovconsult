@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>Star schema: what it is, why BI needs it and how to build one | Belyakov Consult</title>
+<meta content="Fact and dimension tables, grain, snowflake versus star, build steps, Power BI and Tableau, common mistakes. In plain words with examples." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Sergiy Belyakov" name="author"/>
+<link href="https://www.belyakovconsult.com/en/insights/star-schema/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/star-schema/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/star-schema/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/star-schema/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/star-schema/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/feed.xml" rel="alternate" title="Belyakov Consult · Articles" type="application/rss+xml"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="Star schema: what it is, why BI needs it and how to build one | Belyakov Consult" property="og:title"/>
+<meta content="Fact and dimension tables, grain, snowflake versus star, build steps, Power BI and Tableau, common mistakes. In plain words with examples." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/en/insights/star-schema/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/star-schema/en/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Star schema: what it is, why BI needs it and how to build one | Belyakov Consult" name="twitter:title"/>
+<meta content="Fact and dimension tables, grain, snowflake versus star, build steps, Power BI and Tableau, common mistakes. In plain words with examples." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/star-schema/en/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/en/insights/star-schema/#article", "headline": "Star schema: what it is, why BI needs it and how to build one", "description": "Fact and dimension tables, grain, snowflake versus star, build steps, Power BI and Tableau, common mistakes. In plain words with examples.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "image": "https://www.belyakovconsult.com/assets/insights/star-schema/en/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/en/insights/star-schema/", "wordCount": 2005, "keywords": "BI, star schema, data modelling, data warehouse, Power BI, Tableau, fact table, dimension table", "author": {"@type": "Person", "name": "Sergiy Belyakov", "url": "https://www.belyakovconsult.com/en/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.belyakovconsult.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "Star schema: what it is, why BI needs it and how to build one", "item": "https://www.belyakovconsult.com/en/insights/star-schema/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/en/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/en/#services">Services</a><a href="/en/cases/">Data Lab</a><a href="/en/insights/">Articles</a><a href="/en/sergiy-belyakov/">About</a><a href="/en/#contact">Contact</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<div aria-label="Language" class="lang-switch"><a href="/insights/star-schema/" lang="uk">UA</a><a aria-current="page" class="active" href="/en/insights/star-schema/" lang="en">EN</a><a href="/pt/insights/star-schema/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/en/">Belyakov Consult</a><span>/</span><a href="/en/insights/">Articles</a><span>/</span><span>Star schema: what it is, why BI needs it and how to build one</span></nav>
+<span class="section-kicker">Articles</span>
+<h1>Star schema: what it is, why BI needs it and how to build one</h1>
+<p>Fact and dimension tables, grain, snowflake versus star, build steps, Power BI and Tableau, common mistakes. In plain words with examples.</p>
+<div class="bc-meta"><time datetime="2026-12-03">3 December 2026</time><span>10 min read</span><span>Sergiy Belyakov</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p>The report is slow, its formulas fill half the screen, and the monthly total does not match the sum of the days. Very often the cause is neither the tool nor the analyst but the way the data under the report is arranged. The <a class="bc-term" href="/en/glossary/star-schema/" title="A way to organise data for analytics: a fact table in the centre, surrounded by dimension tables linked one-to-many.">star schema</a> is the most common and best-tested way to arrange data for analytics. It is used in <a class="bc-term" href="/en/glossary/data-warehouse/" title="A separate database where data from different systems is collected on a schedule and reconciled for analytics and reporting.">data warehouses</a>, <a class="bc-term" href="/en/glossary/power-bi/" title="Microsoft&#x27;s BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric.">Power BI</a>, <a class="bc-term" href="/en/glossary/tableau/" title="A Salesforce BI platform for visual data analysis and dashboards, known for flexible charting.">Tableau</a>, <a class="bc-term" href="/en/glossary/qlik/" title="A BI platform (Qlik Sense, Qlik Cloud Analytics) with an associative engine: click any value and see what is related to it and what is not.">Qlik</a> and almost every <a class="bc-term" href="/en/glossary/business-intelligence/" title="The processes and tools that turn a company&#x27;s data into reports, dashboards and measures for decision making.">BI</a> tool.</p>
+<p>Below: what it is, what it is made of, why it is needed, how to build it and where people most often trip up.</p>
+<h2>What a star schema is</h2>
+<p>A star schema splits data into two kinds of tables.</p>
+<ul>
+<li><strong>The <a class="bc-term" href="/en/glossary/fact-table/" title="A table of events or transactions and their numeric values: sales, payments, shipments. Each row is one event.">fact table</a></strong> sits in the centre. It holds the events you measure: sales, payments, support requests, shipments. Each row is one event, and the columns hold numbers (quantity, amount, duration) and keys pointing to the dimensions.</li>
+<li><strong><a class="bc-term" href="/en/glossary/dimension-table/" title="A table describing what facts are analysed by: customers, products, departments, dates.">Dimension tables</a></strong> sit around it. They are the lookups you analyse facts by: date, product, customer, store, employee. They hold descriptions: name, category, region, segment.</li>
+</ul>
+<p>Each dimension is linked to the fact table one-to-many: one product appears in thousands of sales rows. Draw it on paper and the facts end up in the centre with the dimensions radiating out. Hence the name.</p>
+<figure class="bc-star"><svg viewBox="0 0 720 400" role="img" aria-label="Star schema: the Sales fact table in the centre and four dimension tables around it" style="width:100%;height:auto;max-width:720px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><line x1="210" y1="69.0" x2="250" y2="135" stroke="#8A93A1" stroke-width="1.5"/><text x="222" y="61.0" fill="#C9CED6" font-size="13" text-anchor="middle">1</text><text x="238" y="127" fill="#C9CED6" font-size="15" text-anchor="middle">∞</text><line x1="510" y1="69.0" x2="470" y2="135" stroke="#8A93A1" stroke-width="1.5"/><text x="498" y="61.0" fill="#C9CED6" font-size="13" text-anchor="middle">1</text><text x="482" y="127" fill="#C9CED6" font-size="15" text-anchor="middle">∞</text><line x1="210" y1="331.0" x2="250" y2="265" stroke="#8A93A1" stroke-width="1.5"/><text x="222" y="323.0" fill="#C9CED6" font-size="13" text-anchor="middle">1</text><text x="238" y="257" fill="#C9CED6" font-size="15" text-anchor="middle">∞</text><line x1="510" y1="331.0" x2="470" y2="265" stroke="#8A93A1" stroke-width="1.5"/><text x="498" y="323.0" fill="#C9CED6" font-size="13" text-anchor="middle">1</text><text x="482" y="257" fill="#C9CED6" font-size="15" text-anchor="middle">∞</text><rect x="250" y="105" width="220" height="190" rx="6" fill="rgba(217,4,41,0.12)" stroke="#D90429" stroke-width="2"/><text x="266" y="135" fill="#F4F6F8" font-size="18" font-weight="700">Sales</text><text x="454" y="135" fill="#FF8A9B" font-size="11" text-anchor="end">fact table</text><line x1="266" y1="147" x2="454" y2="147" stroke="rgba(255,255,255,0.15)"/><text x="266" y="173" fill="#C9CED6" font-size="13">date key</text><text x="266" y="197" fill="#C9CED6" font-size="13">product key</text><text x="266" y="221" fill="#C9CED6" font-size="13">customer key</text><text x="266" y="245" fill="#C9CED6" font-size="13">store key</text><text x="266" y="269" fill="#F4F6F8" font-size="13" font-weight="600">quantity, amount</text><rect x="30" y="24" width="180" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.5"/><text x="44" y="54" fill="#F4F6F8" font-size="16" font-weight="700">Date</text><text x="196" y="54" fill="#8A93A1" font-size="11" text-anchor="end">dimension</text><text x="44" y="84" fill="#C9CED6" font-size="13">day, month, year</text><rect x="510" y="24" width="180" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.5"/><text x="524" y="54" fill="#F4F6F8" font-size="16" font-weight="700">Product</text><text x="676" y="54" fill="#8A93A1" font-size="11" text-anchor="end">dimension</text><text x="524" y="84" fill="#C9CED6" font-size="13">name, category</text><rect x="30" y="286" width="180" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.5"/><text x="44" y="316" fill="#F4F6F8" font-size="16" font-weight="700">Customer</text><text x="196" y="316" fill="#8A93A1" font-size="11" text-anchor="end">dimension</text><text x="44" y="346" fill="#C9CED6" font-size="13">segment, region</text><rect x="510" y="286" width="180" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.5"/><text x="524" y="316" fill="#F4F6F8" font-size="16" font-weight="700">Store</text><text x="676" y="316" fill="#8A93A1" font-size="11" text-anchor="end">dimension</text><text x="524" y="346" fill="#C9CED6" font-size="13">city, format</text></svg><figcaption>A star schema for sales: the fact table in the centre, four dimensions around it, each linked one-to-many.</figcaption></figure>
+
+<p>Questions to such a model always take the same shape: <strong>filter the dimensions and aggregate the facts</strong>. "November revenue for the Drinks category in Kyiv stores" means: pick the November dates, the category in the product dimension and the city in the store dimension, then add up the amount in the sales table.</p>
+<h2>Facts and dimensions: how to tell them apart</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fact table</th>
+<th>Dimension table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it stores</td>
+<td>events and numbers</td>
+<td>descriptions and attributes</td>
+</tr>
+<tr>
+<td>Example columns</td>
+<td>date, product, customer, quantity, amount</td>
+<td>product name, category, brand, list price</td>
+</tr>
+<tr>
+<td>Number of rows</td>
+<td>millions or more</td>
+<td>hundreds or thousands</td>
+</tr>
+<tr>
+<td>How it grows</td>
+<td>new rows every day</td>
+<td>slowly, rows change</td>
+</tr>
+<tr>
+<td>What reports do with it</td>
+<td>sum, count, average</td>
+<td>filter, group, label</td>
+</tr>
+</tbody>
+</table>
+<p>A simple rule: if it makes sense to add a value up, it is a fact. If you group or filter by it, it is a dimension. The list price belongs in the product dimension; the actual sale amount belongs in the fact table.</p>
+<h2>Grain: what one row means</h2>
+<p>Before drawing tables, decide the <strong>grain</strong> of the fact table: what exactly one row means. For example, "one row is one line on a receipt" or "one row is the stock of a product in a warehouse at the end of the day".</p>
+<p>The grain drives everything else. It determines which dimensions can be attached and which questions the model can answer. The most common modelling mistake is mixed grain: receipt lines and the monthly sales plan in the same table. A sum over such a table means nothing.</p>
+<p>Prefer the finest grain available. Aggregates are easy to get from detail; detail cannot be recovered from aggregates.</p>
+<h2>Why use a star schema</h2>
+<ul>
+<li><strong>It is easy to understand.</strong> Users see familiar words: products, customers, dates. They do not need to know how the source system works.</li>
+<li><strong>It is fast.</strong> BI engines (<a class="bc-term" href="/en/glossary/vertipaq/" title="The in-memory columnar engine behind Power BI and Analysis Services models. It compresses data and evaluates DAX quickly in Import and Direct Lake modes.">VertiPaq</a> in Power BI, Hyper in Tableau, columnar warehouses) are optimised for this shape: narrow, long facts and short dimensions compress well and filter quickly.</li>
+<li><strong>Formulas become simple.</strong> A "Revenue" measure is the sum of one column, and slicing by any dimension works automatically. Without a star, the same measure gets rewritten for every report.</li>
+<li><strong>One version of the truth.</strong> Shared dimensions (one date table, one customer dimension for sales, payments and support) let you compare processes in one report, and the numbers agree.</li>
+<li><strong>History under control.</strong> Dimensions can keep a history of changes, for example which region a customer was in at the time of a sale.</li>
+</ul>
+<h2>Star, snowflake and one wide table</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One wide table</th>
+<th>Star schema</th>
+<th>Snowflake schema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it looks like</td>
+<td>everything in one table</td>
+<td>facts and flat dimensions</td>
+<td>dimensions split into sub-dimensions (product, category, group)</td>
+</tr>
+<tr>
+<td>Ease for users</td>
+<td>high while columns are few</td>
+<td>high</td>
+<td>lower, more tables and relationships</td>
+</tr>
+<tr>
+<td>Speed in BI</td>
+<td>good on small volumes</td>
+<td>best</td>
+<td>worse because of relationship chains</td>
+</tr>
+<tr>
+<td>Model size</td>
+<td>large, descriptions repeat on every row</td>
+<td>moderate</td>
+<td>smallest</td>
+</tr>
+<tr>
+<td>Several processes together</td>
+<td>hard, each process its own table</td>
+<td>easy through shared dimensions</td>
+<td>easy but more complex</td>
+</tr>
+<tr>
+<td>When it fits</td>
+<td>quick analysis of one file</td>
+<td>the default for BI</td>
+<td>in a warehouse, when dimensions are large and change often</td>
+</tr>
+</tbody>
+</table>
+<p>A snowflake is common and justified in a warehouse. In a BI tool's model, though, flatten the dimensions: product together with its category and group in one table.</p>
+<h2>How to build a star schema: six steps</h2>
+<ol>
+<li><strong>Pick a business process.</strong> Not "all company data" but one thing: sales, purchasing, support requests, shipments.</li>
+<li><strong>Define the grain.</strong> What one fact row means. Write it down in one sentence.</li>
+<li><strong>List the dimensions.</strong> Answer "who, what, where, when, how": customer, product, store, date, sales channel.</li>
+<li><strong>Define the facts.</strong> Numbers describing the event at that grain: quantity, amount, discount, cost.</li>
+<li><strong>Create keys and a date table.</strong> Each dimension has a unique key; facts hold only keys and numbers. The date table has every day with no gaps, with month, quarter, year and working days.</li>
+<li><strong>Add an "Unknown" row.</strong> If a sale has no customer, its key points to an "Unknown customer" row instead of staying empty. Totals are not lost, and the problem is visible in the report.</li>
+</ol>
+<p>For dimensions that change, decide up front whether history matters. If a customer moved from Kyiv to Lviv, you can overwrite the city (all old sales then "move" to Lviv) or add a new version of the row with validity dates (old sales stay in Kyiv). The second approach is known as a type 2 slowly changing dimension (SCD Type 2).</p>
+<h2>Star schema in Power BI and Tableau</h2>
+<p><strong>Power BI.</strong> You can build the star in <a class="bc-term" href="/en/glossary/power-query/" title="The data preparation tool in Power BI and Excel, using the M language: connecting to sources, cleaning, combining tables.">Power Query</a> or take it ready-made from the warehouse. Then one-to-many relationships filtering in a single direction, a separate date table marked as a date table, and indicators as <a class="bc-term" href="/en/glossary/measure/" title="A DAX formula that calculates a value at query time, respecting the report&#x27;s filters, such as revenue or margin.">DAX measures</a> rather than calculated columns. Bidirectional relationships only where there is no other way. More on the architecture around the model: <a href="/en/insights/bi-architecture-options/">BI architecture: four options</a>.</p>
+<p><strong>Tableau.</strong> Prepare the star in the warehouse and, in Tableau, combine tables with logical-layer relationships: Tableau picks the joins each query needs and does not <a class="bc-term" href="/en/glossary/duplicate-record/" title="Several records in one system describing the same thing, such as one person or one contract.">duplicate</a> rows. Publish the model as a shared data source and connect workbooks to it. More: <a href="/en/insights/tableau-bi-architecture/">BI architecture on Tableau</a>.</p>
+<p>In both tools the star does the same job: an indicator is defined once, and reports only choose the slices.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>A relationship between two fact tables.</strong> Sales and returns are not joined directly; they are linked through shared dimensions: date, product, customer.</li>
+<li><strong>Mixed grain.</strong> Sales facts and the monthly plan in one table. Keep the plan in a separate fact table with a "month × product" grain.</li>
+<li><strong>Descriptions in the facts.</strong> A product name or customer address on every sales row bloats the model and drifts away from the dimension over time.</li>
+<li><strong>Duplicates in a dimension.</strong> If a customer appears twice, the one-to-many relationship breaks and customer counts in reports are inflated.</li>
+<li><strong>No date table.</strong> Without it, year-on-year comparisons, running totals and working days turn into complex formulas.</li>
+<li><strong>Many-to-many relationships everywhere.</strong> Sometimes they are needed, but usually they signal a missing bridge table or an imprecise grain.</li>
+</ul>
+<h2>Where to start</h2>
+<p>Take the report people use most and draw it on paper: what in it is a fact, what is a dimension, and what grain the facts have. Then try to phrase the three main questions to the report as "filter the dimensions and aggregate the facts". If you cannot, the model is worth rebuilding. I help with this as part of <a href="/en/data-architecture/">data architecture</a> and <a href="/en/business-intelligence/">business intelligence</a>.</p>
+<p>So how many tables in your model are linked to each other directly, bypassing the dimensions?</p>
+<div class="bc-chips"><a class="text-link" href="/en/business-intelligence/">Business Intelligence</a><a class="text-link" href="/en/data-architecture/">Data Architecture</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>A similar problem in your team?</h2>
+<p>Describe the situation in a few sentences. I will reply with where I would start and whether I can help.</p>
+<a class="btn btn-primary" href="#contact">Discuss your project</a>
+<p class="bc-channel">Short weekly notes on data in the Telegram channel (in Ukrainian): <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/en/insights/">All articles</a></p>
+<p class="bc-back"><a class="text-link" href="/en/glossary/">Glossary</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Sergiy Belyakov. A focused consultation, a defined analytical project or ongoing support for your team. Get in touch when the problem sits somewhere between data, systems and a decision that has to hold up.</p>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Let’s discuss your project</h3>
+<div class="form-row">
+<label for="name">Your name</label><input autocomplete="name" id="name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Work email</label><input autocomplete="email" id="email" name="email" placeholder="Work email" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Your project</label><textarea id="message" name="message" placeholder="Organisation, service area, your challenge, expected deliverables and deadline." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Send enquiry</button>
+<p class="form-note">When you submit this form, your details are sent through Formspree so I can respond to your enquiry. Please do not include confidential information. <a class="text-link" href="/en/privacy/">Privacy policy</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>
