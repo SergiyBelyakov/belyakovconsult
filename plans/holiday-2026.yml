@@ -25,12 +25,12 @@ period: {from: 2026-12-30, to: 2027-01-08}
 units:
   # 30.12, ср: останній робочий день перед Новим роком
   - {id: hol-route-peak, day: 2026-12-30, slot: A, demo: route-planning, peg: "останні доставки перед Новим роком", angle: "ручний план проти оптимізатора: −33% вартості дня", status: built}
-  - {id: hol-lab-tour, day: 2026-12-30, slot: K, demo: "kyiv-bridges, route-planning, anomaly-detection, community-terrain, graph-analytics, executive-dashboard", peg: "6 демо, які можна спробувати на канікулах", angle: "карусель: знімок кожного демо і одне питання, на яке воно відповідає", status: plan}
-  - {id: hol-sales-gifts, day: 2026-12-30, slot: B, demo: sales-margin, peg: "святкові продажі", angle: "виручка росте, прибуток ні: розклад на обсяг, ціну, знижки", status: plan}
-  - {id: hol-bridges-eve, day: 2026-12-30, slot: C, demo: kyiv-bridges, peg: "вечірній пік перед Новим роком", angle: "перекрийте міст у пік: куди поїде місто (інший міст, ніж у ролику 01.12)", status: plan}
-  - {id: hol-dq-close, day: 2026-12-30, slot: D, demo: data-quality-dashboard, peg: "закриття року", angle: "перевірка якості даних перед річним звітом за хвилину", status: plan}
+  - {id: hol-lab-tour, day: 2026-12-30, slot: K, demo: "kyiv-bridges, route-planning, anomaly-detection, community-terrain, graph-analytics, executive-dashboard", peg: "6 демо, які можна спробувати на канікулах", angle: "карусель: знімок кожного демо і одне питання, на яке воно відповідає", status: built}
+  - {id: hol-sales-gifts, day: 2026-12-30, slot: B, demo: sales-margin, peg: "святкові продажі", angle: "виручка росте, прибуток ні: розклад на обсяг, ціну, знижки", status: built}
+  - {id: hol-bridges-eve, day: 2026-12-30, slot: C, demo: kyiv-bridges, peg: "вечірній пік перед Новим роком", angle: "перекрийте міст у пік: куди поїде місто (інший міст, ніж у ролику 01.12)", status: built}
+  - {id: hol-dq-close, day: 2026-12-30, slot: D, demo: data-quality-dashboard, peg: "закриття року", angle: "перевірка якості даних перед річним звітом за хвилину", status: built}
   # 31.12, чт: рік закривається
-  - {id: hol-exec-year, day: 2026-12-31, slot: A, demo: executive-dashboard, peg: "підсумки року для ради", angle: "три рішення на січень з причиною і ефектом", status: plan}
+  - {id: hol-exec-year, day: 2026-12-31, slot: A, demo: executive-dashboard, peg: "підсумки року для ради", angle: "три рішення на січень з причиною і ефектом", status: built}
   - {id: hol-yearend-check, day: 2026-12-31, slot: K, demo: "data-quality-dashboard, executive-dashboard, kpi-practice", peg: "чекліст закриття року", angle: "карусель: 5 перевірок цифр перед річним звітом", status: plan}
   - {id: hol-charts-2026, day: 2026-12-31, slot: B, demo: chart-gallery, peg: "рік у графіках", angle: "42 типи графіків: який графік для якого питання підсумків року", status: plan}
   - {id: hol-forecast-2027, day: 2026-12-31, slot: C, demo: forecast-models, peg: "план на 2027", angle: "прогноз одним числом чи діапазоном: 22 моделі проти наївного", status: plan}
