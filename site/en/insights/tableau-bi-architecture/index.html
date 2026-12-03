@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>BI architecture on Tableau: 4 options and practices that pay off | Belyakov Consult</title>
+<meta content="Workbooks, Tableau Server with a warehouse, Tableau Cloud with a cloud warehouse and Tableau Next: pros, cons and when to pick each." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Sergiy Belyakov" name="author"/>
+<link href="https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/tableau-bi-architecture/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/tableau-bi-architecture/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/tableau-bi-architecture/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/feed.xml" rel="alternate" title="Belyakov Consult · Articles" type="application/rss+xml"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="BI architecture on Tableau: 4 options and practices that pay off | Belyakov Consult" property="og:title"/>
+<meta content="Workbooks, Tableau Server with a warehouse, Tableau Cloud with a cloud warehouse and Tableau Next: pros, cons and when to pick each." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/tableau-bi-architecture/en/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="BI architecture on Tableau: 4 options and practices that pay off | Belyakov Consult" name="twitter:title"/>
+<meta content="Workbooks, Tableau Server with a warehouse, Tableau Cloud with a cloud warehouse and Tableau Next: pros, cons and when to pick each." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/tableau-bi-architecture/en/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/#article", "headline": "BI architecture on Tableau: 4 options and practices that pay off", "description": "Workbooks, Tableau Server with a warehouse, Tableau Cloud with a cloud warehouse and Tableau Next: pros, cons and when to pick each.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "en", "image": "https://www.belyakovconsult.com/assets/insights/tableau-bi-architecture/en/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/", "wordCount": 1973, "keywords": "BI, data architecture, Tableau, Tableau Cloud, Tableau Server, Tableau Next, data warehouse, semantic layer", "author": {"@type": "Person", "name": "Sergiy Belyakov", "url": "https://www.belyakovconsult.com/en/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.belyakovconsult.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "BI architecture on Tableau: 4 options and practices that pay off", "item": "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/en/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/en/#services">Services</a><a href="/en/cases/">Data Lab</a><a href="/en/insights/">Articles</a><a href="/en/sergiy-belyakov/">About</a><a href="/en/#contact">Contact</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<div aria-label="Language" class="lang-switch"><a href="/insights/tableau-bi-architecture/" lang="uk">UA</a><a aria-current="page" class="active" href="/en/insights/tableau-bi-architecture/" lang="en">EN</a><a href="/pt/insights/tableau-bi-architecture/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/en/">Belyakov Consult</a><span>/</span><a href="/en/insights/">Articles</a><span>/</span><span>BI architecture on Tableau: 4 options and practices that pay off</span></nav>
+<span class="section-kicker">Articles</span>
+<h1>BI architecture on Tableau: 4 options and practices that pay off</h1>
+<p>Workbooks, Tableau Server with a warehouse, Tableau Cloud with a cloud warehouse and Tableau Next: pros, cons and when to pick each.</p>
+<div class="bc-meta"><time datetime="2026-12-03">3 December 2026</time><span>10 min read</span><span>Sergiy Belyakov</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p>Good-looking <a class="bc-term" href="/en/glossary/dashboard/" title="An interactive panel that brings key measures and charts together for a quick view of how things stand.">dashboards</a> come quickly in <a class="bc-term" href="/en/glossary/tableau/" title="A Salesforce BI platform for visual data analysis and dashboards, known for flexible charting.">Tableau</a>. The problems come later: revenue differs between two workbooks, nightly extract refreshes do not finish by morning, and a regional sales team gets its own copy of a report because otherwise it would see someone else's data. Usually this is not a flaw of Tableau. It is a consequence of the architecture behind the dashboards.</p>
+<p>Below are the four options I see most often: what each does well, what it does badly, when to choose it and when to outgrow it. They are not mutually exclusive: companies move from the first to the second or third, and large organisations often live in a hybrid. At the end: Tableau practices that pay off with any architecture. A general comparison of architectures using <a class="bc-term" href="/en/glossary/power-bi/" title="Microsoft&#x27;s BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric.">Power BI</a> is in a separate piece: <a href="/en/insights/bi-architecture-options/">BI architecture: four options</a>.</p>
+<h2>In short</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Workbooks with their own data</th>
+<th>Tableau Server and a classic warehouse</th>
+<th>Tableau Cloud and a cloud warehouse</th>
+<th>Tableau Next on Data 360</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time to start</td>
+<td>days</td>
+<td>months</td>
+<td>weeks or months</td>
+<td>weeks or months</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>small</td>
+<td>medium to large</td>
+<td>large</td>
+<td>large</td>
+</tr>
+<tr>
+<td>Main strength</td>
+<td>speed</td>
+<td>control and one version of the truth</td>
+<td>no servers of your own, scales on demand</td>
+<td>semantic layer and agents next to the CRM</td>
+</tr>
+<tr>
+<td>Main risk</td>
+<td>several versions of one number</td>
+<td>administering and upgrading servers</td>
+<td>on-premises data needs Bridge</td>
+<td>dependence on Salesforce, a new platform</td>
+</tr>
+<tr>
+<td>Fits</td>
+<td>a pilot, one team</td>
+<td>regulated sectors, data must stay in your perimeter</td>
+<td>many sources, several teams</td>
+<td>companies already living in Salesforce</td>
+</tr>
+</tbody>
+</table>
+<p>The table is a rough guide. Real timelines and costs depend on the number of sources, their quality, volumes and the team.</p>
+<h2>1. Workbooks with their own data</h2>
+<p><strong>What it looks like.</strong> An analyst connects Tableau Desktop to the accounting system, the CRM and Excel files, builds the data model inside the workbook, creates an extract and publishes everything together to Tableau Cloud or Server. Each workbook has its own embedded data source and its own refresh schedule.</p>
+<p><strong>Pros</strong></p>
+<ul>
+<li>The first dashboard in a few days, with no separate data infrastructure.</li>
+<li>The analyst decides what to connect, and the business sees results quickly.</li>
+<li>The cheapest way to test whether analytics is needed at all.</li>
+</ul>
+<p><strong>Cons</strong></p>
+<ul>
+<li>Logic and calculated fields are scattered across workbooks. The same indicator is calculated differently in two of them.</li>
+<li>Ten workbooks pull ten extracts of the same table and hit the source ten times.</li>
+<li><a class="bc-term" href="/en/glossary/row-level-security/" title="Rules in the semantic model that limit which rows of data a user can see, for example only their own region.">Row-level security</a> has to be repeated in every workbook, so it is often replaced with copies of reports.</li>
+<li>The model and calculations depend on one person.</li>
+</ul>
+<p><strong>When to choose it.</strong> A pilot, one team, a few sources, testing a hypothesis before investing in a warehouse.</p>
+<p><strong>Signs it is time to move on.</strong> Two versions of one number in a meeting. The same calculated field copied into five workbooks. Extract refreshes still queued in the morning. Why fixing sources inside <a class="bc-term" href="/en/glossary/business-intelligence/" title="The processes and tools that turn a company&#x27;s data into reports, dashboards and measures for decision making.">BI</a> is a bad idea is covered separately: <a href="/en/insights/bi-is-not-for-fixing-sources/">BI should not be the place where source systems are repaired</a>.</p>
+<h2>2. Tableau Server and a classic warehouse</h2>
+<p><strong>What it looks like.</strong> Tableau Server runs on your own servers or private cloud. Source data goes through scheduled <a class="bc-term" href="/en/glossary/etl/" title="Extract, Transform, Load. Data is extracted from sources, transformed and only then loaded into the warehouse.">ETL</a> into a relational warehouse arranged as a <a class="bc-term" href="/en/glossary/star-schema/" title="A way to organise data for analytics: a fact table in the centre, surrounded by dimension tables linked one-to-many.">star schema</a>. On top of the warehouse, analysts publish shared published data sources, and workbooks connect to those rather than to tables directly.</p>
+<p><strong>Pros</strong></p>
+<ul>
+<li>Data and reports stay inside your perimeter. This is often the deciding argument for banks, the public sector and healthcare.</li>
+<li>One version of the truth: indicators are defined in the warehouse and the published data source.</li>
+<li>Full control over versions, refresh schedules and integration with corporate sign-in.</li>
+<li>The Enterprise edition adds Data Management (catalogue, lineage, Prep Conductor, virtual connections) and Advanced Management (activity log, Content Migration Tool).</li>
+</ul>
+<p><strong>Cons</strong></p>
+<ul>
+<li>Servers, version upgrades, backups and monitoring are on your team.</li>
+<li>New features reach Tableau Cloud first or only. Some agentic features on Server are available only in the Server+ edition.</li>
+<li>Every change to an indicator goes through the data team, so a new indicator takes weeks.</li>
+</ul>
+<p><strong>When to choose it.</strong> Regulated sectors, requirements to keep data in your own perimeter, stable processes where accuracy and <a class="bc-term" href="/en/glossary/reproducibility/" title="The ability to get the same published figure again: from the same data as of the cut-off date, with the same calculation logic and an explanation for every change.">reproducibility</a> matter more than speed of change.</p>
+<h2>3. Tableau Cloud and a cloud warehouse</h2>
+<p><strong>What it looks like.</strong> Tableau Cloud runs as a service, with no servers to manage. Data is loaded into a <a class="bc-term" href="/en/glossary/data-warehouse/" title="A separate database where data from different systems is collected on a schedule and reconciled for analytics and reporting.">cloud warehouse</a> (Snowflake, BigQuery, Databricks, Redshift) and transformed inside it, often as code in <a class="bc-term" href="/en/glossary/dbt/" title="An open tool for transforming data inside the warehouse: models are written as SQL code with tests, documentation and versions in Git.">dbt</a>. Tableau connects live or uses extracts, and data that stays on your own servers reaches the cloud through Tableau Bridge.</p>
+<p><strong>Pros</strong></p>
+<ul>
+<li>No Tableau servers of your own; upgrades arrive automatically.</li>
+<li>A <a class="bc-term" href="/en/glossary/live-connection/" title="A way for a Power BI report to connect to an already published semantic model or Analysis Services without copying data or changing the model.">live connection</a> to a cloud warehouse gives fresh data without copies, and compute scales on the warehouse side.</li>
+<li>Virtual connections with data policies define row access once for all workbooks.</li>
+<li>New capabilities (Tableau Pulse, Tableau Agent, Tableau Studio) appear here first.</li>
+</ul>
+<p><strong>Cons</strong></p>
+<ul>
+<li>The cloud warehouse bill depends on queries: a live dashboard opened by hundreds of people sends hundreds of queries.</li>
+<li>On-premises data needs Tableau Bridge, which has to be deployed, scaled and monitored.</li>
+<li>Data and reports leave your infrastructure, so security, storage region and regulatory requirements need thought.</li>
+<li>Agentic features and Tableau Knowledge are only in the higher editions (Cloud+ and the Tableau+ bundle).</li>
+</ul>
+<p><strong>When to choose it.</strong> Many sources, fast-growing volumes, several teams consuming the same data, and no wish to run your own servers.</p>
+<h2>4. Tableau Next on Data 360</h2>
+<p><strong>What it looks like.</strong> Tableau Next is built on the Salesforce platform. Data lives in Data 360 (formerly Data Cloud), and on top of it sits the Tableau Semantics layer: a data model with business definitions, fields and calculations. Above that come metrics, visualisations, dashboards and Agentforce agents that help build analysis and answer questions.</p>
+<p><strong>Pros</strong></p>
+<ul>
+<li>The semantic layer defines an indicator once for people, dashboards and agents.</li>
+<li>Analytics next to the CRM: dashboard actions can trigger Salesforce Flow processes.</li>
+<li>Tableau Cloud, Server and Desktop can connect to Tableau Semantics models through a dedicated connector, so some users can stay in familiar tools.</li>
+</ul>
+<p><strong>Cons</strong></p>
+<ul>
+<li>Tableau Next comes only in the Tableau+ bundle, and data must be Data 360 objects. For companies outside Salesforce this is a large new platform.</li>
+<li>The product is young: features ship monthly, and some are still in beta.</li>
+<li>Agents answer only as well as the data is described. Without a clean foundation and indicator definitions, they confidently repeat the same discrepancies.</li>
+</ul>
+<p><strong>When to choose it.</strong> The company already works in Salesforce, customer data is gathered in Data 360, and the goal is analytics and agents inside sales and service workflows. Start with a pilot in one subject area.</p>
+<h2>How to choose: five questions</h2>
+<ol>
+<li><strong>Where must the data live?</strong> If a regulator or security policy rules out the cloud, the choice between Tableau Server and Server+ is already made.</li>
+<li><strong>Who will run the servers?</strong> Tableau Server without an administrator is worse than Tableau Cloud with the same data.</li>
+<li><strong>How fresh must the data be?</strong> If decisions are made weekly, a live connection only adds queries and cost.</li>
+<li><strong>Does the business live in Salesforce?</strong> If so, Tableau Next is worth considering. If not, a cloud warehouse with Tableau Cloud is usually the simpler path.</li>
+<li><strong>What are the reproducibility requirements?</strong> Financial and regulatory <a class="bc-term" href="/en/glossary/reporting/" title="A regular set of reports with agreed measures, periods and cut-off dates that goes to managers, the board or a regulator.">reporting</a> needs history in the warehouse, not just the current state in an extract.</li>
+</ol>
+<p>If you are still choosing the platform rather than the architecture, start with the <a href="/en/insights/which-bi-platform-to-choose/">BI platform comparison map</a>.</p>
+<h2>How Tableau gets data: which method when</h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>When to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract (Hyper)</td>
+<td>fast queries, no daytime load on the source</td>
+<td>data is fresh only after a refresh, a copy of the data</td>
+<td>the default for most dashboards</td>
+</tr>
+<tr>
+<td>Incremental extract</td>
+<td>only new rows are refreshed</td>
+<td>changes to older rows need watching</td>
+<td>large fact tables that only grow</td>
+</tr>
+<tr>
+<td>Live connection</td>
+<td>always current data, no copy</td>
+<td>every action in the dashboard queries the source</td>
+<td>a fast cloud warehouse, need for fresh data</td>
+</tr>
+<tr>
+<td>Published data source</td>
+<td>one model and one set of calculations for many workbooks</td>
+<td>changes need planning because every workbook depends on them</td>
+<td>shared indicators for a subject area</td>
+</tr>
+<tr>
+<td>Virtual connection</td>
+<td>row access is defined once in a data policy</td>
+<td>needs an edition with Data Management</td>
+<td>many workbooks over the same tables with different access</td>
+</tr>
+</tbody>
+</table>
+<h2>Tableau practices that pay off with any architecture</h2>
+<p><strong>Model</strong></p>
+<ul>
+<li><strong>Star schema in the warehouse, not in the workbook.</strong> Prepare facts and dimensions before Tableau, and in Tableau combine them with logical-layer relationships rather than heavy joins.</li>
+<li><strong>Keep custom SQL to a minimum.</strong> Custom SQL stops Tableau from optimising queries and hides logic from the catalogue.</li>
+<li><strong>Only the fields and detail you need.</strong> Hide unused fields before extracting, aggregate extracts to the level you need, filter at the data source.</li>
+</ul>
+<p><strong>Shared sources and indicators</strong></p>
+<ul>
+<li><strong>One published data source per subject area</strong> and thin workbooks on top. Calculated fields that define an indicator live in the source, not in each workbook.</li>
+<li><strong>Certify trusted sources</strong> and set data quality warnings so users know what to rely on.</li>
+<li><strong>Row-level security in one place:</strong> USERNAME() or ISMEMBEROF() filters in the published data source, or data policies in a virtual connection. Not a copy of the report for each region.</li>
+</ul>
+<p><strong>Performance</strong></p>
+<ul>
+<li><strong>Check workbooks with Tableau's own tools:</strong> Workbook Optimizer flags common problems, and Performance Recording shows what exactly is slow.</li>
+<li><strong>Fewer sheets and quick filters per dashboard.</strong> Filters set to "only relevant values" run a separate query each time.</li>
+<li><strong>Refresh schedules driven by business need,</strong> not "hourly just in case". Refresh large tables incrementally.</li>
+</ul>
+<p><strong>Development and release</strong></p>
+<ul>
+<li><strong>Separate projects or sites for development, test and production,</strong> and content moved between them (Content Migration Tool in Advanced Management, or the REST API).</li>
+<li><strong>Automation with the REST API and the Tableau Server Client library:</strong> publishing, permissions, refresh checks. Workbook .twb files are XML, so you can keep them in Git and compare versions.</li>
+<li><strong>Revision history turned on,</strong> so you can restore a previous version of a workbook or data source after a bad change.</li>
+</ul>
+<p><strong>Operations</strong></p>
+<ul>
+<li><strong>Monitor refreshes and usage:</strong> Admin Insights in Tableau Cloud, the activity log, view statistics. You should see refresh failures before the managing director does in the morning.</li>
+<li><strong>Clean up unused content.</strong> Workbooks nobody has opened in six months still refresh and confuse users.</li>
+<li><strong>An owner for every published data source and a short description of indicators.</strong> The catalogue and lineage show which workbooks will break if a table changes.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li>Every workbook with its own extract of the same table. Numbers diverge and the server is busy refreshing.</li>
+<li>A live connection straight to the accounting system. The dashboard is slow and accounting complains about a sluggish system.</li>
+<li>A copy of the report for each region instead of row-level security.</li>
+<li>Buying a higher edition for the agents while indicators are still undefined. The agent will just show the same discrepancy faster.</li>
+<li>Moving dashboards to Tableau Cloud without planning Tableau Bridge for on-premises data.</li>
+</ul>
+<h2>Where to start</h2>
+<p>Count how many workbooks pull the same sales table into their own extract and how many calculated fields are called "Revenue". If the answer is more than one, the next step is not a new dashboard but <a href="/en/data-architecture/">data architecture</a> and shared published data sources for <a href="/en/business-intelligence/">business intelligence</a>.</p>
+<p>How many people and which skills each of these architectures needs is covered separately: <a href="/en/insights/analytics-team-sizing/">BI team sizing: how many people and which skills</a>.</p>
+<p>Tableau editions, names and capabilities change every quarter. This description reflects Tableau documentation and pricing pages as of December 2026; check current terms with the vendor before making licensing decisions.</p>
+<p>So how many copies of one table live in your workbooks?</p>
+<div class="bc-chips"><a class="text-link" href="/en/business-intelligence/">Business Intelligence</a><a class="text-link" href="/en/data-architecture/">Data Architecture</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>A similar problem in your team?</h2>
+<p>Describe the situation in a few sentences. I will reply with where I would start and whether I can help.</p>
+<a class="btn btn-primary" href="#contact">Discuss your project</a>
+<p class="bc-channel">Short weekly notes on data in the Telegram channel (in Ukrainian): <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/en/insights/">All articles</a></p>
+<p class="bc-back"><a class="text-link" href="/en/glossary/">Glossary</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Sergiy Belyakov. A focused consultation, a defined analytical project or ongoing support for your team. Get in touch when the problem sits somewhere between data, systems and a decision that has to hold up.</p>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Let’s discuss your project</h3>
+<div class="form-row">
+<label for="name">Your name</label><input autocomplete="name" id="name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Work email</label><input autocomplete="email" id="email" name="email" placeholder="Work email" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Your project</label><textarea id="message" name="message" placeholder="Organisation, service area, your challenge, expected deliverables and deadline." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Send enquiry</button>
+<p class="form-note">When you submit this form, your details are sent through Formspree so I can respond to your enquiry. Please do not include confidential information. <a class="text-link" href="/en/privacy/">Privacy policy</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>
