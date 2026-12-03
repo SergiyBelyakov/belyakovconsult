@@ -1455,3 +1455,136 @@
     short: "Procura de registos que diferem claramente do habitual para o seu grupo: um montante, uma hora, uma contraparte ou uma combinação de características invulgar."
     why: "Os totais e os gráficos mensais podem ficar dentro do plano enquanto pagamentos individuais não. A deteção de anomalias mostra que registos vale a pena verificar e porquê."
     aliases: ["deteção de anomalias", "detecção de anomalias"]
+
+- slug: granularity
+  service: data-architecture
+  related: [fact-table, star-schema, dimension-table]
+  uk:
+    term: "Гранулярність (grain)"
+    short: "Рівень деталізації таблиці фактів, тобто що означає один її рядок: позиція в чеку, замовлення, залишок товару на кінець дня."
+    why: "Від гранулярності залежить, які питання модель може відповісти і чи правильні підсумки. Змішана гранулярність в одній таблиці дає суми, які нічого не означають."
+    aliases: ["гранулярн*"]
+  en:
+    term: "Granularity (grain)"
+    short: "The level of detail of a fact table, that is, what one row means: a receipt line, an order, a product's stock at the end of the day."
+    why: "Granularity decides which questions the model can answer and whether totals are right. Mixed granularity in one table produces sums that mean nothing."
+    aliases: ["granularity", "grain of the fact*"]
+  pt:
+    term: "Granularidade (grain)"
+    short: "O nível de detalhe de uma tabela de factos, ou seja, o que significa uma linha: uma linha de talão, uma encomenda, o stock de um produto no fim do dia."
+    why: "A granularidade decide a que perguntas o modelo responde e se os totais estão certos. Granularidade misturada numa tabela dá somas que não significam nada."
+    aliases: ["granularidade"]
+
+- slug: snowflake-schema
+  service: data-architecture
+  related: [star-schema, dimension-table, data-warehouse]
+  uk:
+    term: "Схема «сніжинка»"
+    short: "Різновид схеми «зірка», у якому довідники розбиті на під-довідники: товар, окремо категорія, окремо група товарів."
+    why: "У сховищі сніжинка заощаджує місце й спрощує зміни довідників, але в моделі BI ланцюжки зв'язків уповільнюють звіти й ускладнюють їх для користувачів."
+    aliases: ["схем* «сніжинка»", "сніжинк*"]
+  en:
+    term: "Snowflake schema"
+    short: "A variant of the star schema in which dimensions are split into sub-dimensions: product, then a separate category, then a separate product group."
+    why: "In a warehouse a snowflake saves space and simplifies dimension changes, but in a BI model chains of relationships slow reports down and make them harder for users."
+    aliases: ["snowflake schema*"]
+  pt:
+    term: "Esquema em floco de neve"
+    short: "Uma variante do esquema em estrela em que as dimensões se dividem em subdimensões: produto, depois categoria à parte, depois grupo de produtos à parte."
+    why: "No data warehouse, o floco de neve poupa espaço e simplifica alterações nas dimensões, mas num modelo de BI as cadeias de relações tornam os relatórios mais lentos e mais difíceis para os utilizadores."
+    aliases: ["floco de neve", "esquema* em floco de neve"]
+
+- slug: slowly-changing-dimension
+  service: data-architecture
+  related: [dimension-table, data-warehouse, star-schema]
+  uk:
+    term: "Повільно змінюваний вимір (SCD)"
+    short: "Спосіб зберігати зміни в довіднику: перезаписати значення (тип 1) або додати нову версію рядка з датами дії (тип 2)."
+    why: "Від вибору залежить, чи «переїдуть» старі продажі разом із клієнтом у новий регіон. Для фінансової й регуляторної звітності зазвичай потрібна історія, тобто тип 2."
+    aliases: ["повільно змінюван* вимір*", "SCD"]
+  en:
+    term: "Slowly changing dimension (SCD)"
+    short: "A way to store changes in a dimension: overwrite the value (type 1) or add a new version of the row with validity dates (type 2)."
+    why: "The choice decides whether old sales \"move\" to a new region along with the customer. Financial and regulatory reporting usually needs history, which means type 2."
+    aliases: ["slowly changing dimension*", "SCD"]
+  pt:
+    term: "Dimensão de alteração lenta (SCD)"
+    short: "Uma forma de guardar alterações numa dimensão: reescrever o valor (tipo 1) ou acrescentar uma nova versão da linha com datas de validade (tipo 2)."
+    why: "A escolha decide se as vendas antigas «se mudam» com o cliente para uma nova região. O reporte financeiro e regulamentar precisa normalmente de histórico, ou seja, do tipo 2."
+    aliases: ["dimensão de alteração lenta", "dimensões de alteração lenta", "SCD"]
+
+- slug: date-table
+  service: business-intelligence
+  related: [dimension-table, star-schema, dax]
+  uk:
+    term: "Таблиця дат (календар)"
+    short: "Довідник, у якому є кожен день без пропусків з місяцем, кварталом, роком, днем тижня й ознакою робочого дня."
+    why: "Без таблиці дат порівняння з минулим роком, накопичувальні підсумки й розрахунки за робочими днями перетворюються на складні й крихкі формули."
+    aliases: ["таблиц* дат"]
+  en:
+    term: "Date table (calendar)"
+    short: "A dimension with every day and no gaps, plus month, quarter, year, weekday and a working-day flag."
+    why: "Without a date table, year-on-year comparisons, running totals and working-day calculations become complex and fragile formulas."
+    aliases: ["date table*"]
+  pt:
+    term: "Tabela de datas (calendário)"
+    short: "Uma dimensão com todos os dias, sem falhas, com mês, trimestre, ano, dia da semana e indicação de dia útil."
+    why: "Sem tabela de datas, comparações com o ano anterior, totais acumulados e cálculos por dias úteis tornam-se fórmulas complexas e frágeis."
+    aliases: ["tabela* de datas"]
+
+- slug: published-data-source
+  service: business-intelligence
+  related: [tableau, semantic-model, row-level-security]
+  uk:
+    term: "Опубліковане джерело даних (Tableau)"
+    short: "Модель даних, обчислення й правила доступу, опубліковані на Tableau Cloud чи Server окремо від робочих книг, щоб багато звітів брали дані з одного місця."
+    why: "Показник визначається один раз, а не в кожній робочій книзі. Це головний спосіб прибрати різні версії однієї цифри в Tableau."
+    aliases: ["опублікован* джерел* даних"]
+  en:
+    term: "Published data source (Tableau)"
+    short: "A data model, calculations and access rules published to Tableau Cloud or Server separately from workbooks, so many reports take data from one place."
+    why: "An indicator is defined once rather than in every workbook. It is the main way to remove several versions of one number in Tableau."
+    aliases: ["published data source*"]
+  pt:
+    term: "Fonte de dados publicada (Tableau)"
+    short: "Um modelo de dados, cálculos e regras de acesso publicados no Tableau Cloud ou Server separadamente dos livros de trabalho, para que muitos relatórios usem os mesmos dados."
+    why: "Um indicador é definido uma vez, e não em cada livro de trabalho. É a principal forma de eliminar várias versões do mesmo número no Tableau."
+    aliases: ["fonte* de dados publicada*"]
+
+- slug: tableau-extract
+  service: business-intelligence
+  related: [tableau, live-connection, incremental-refresh]
+  uk:
+    term: "Екстракт Tableau (Hyper)"
+    short: "Копія даних у швидкому форматі Hyper, яку Tableau оновлює за розкладом замість запитів до джерела під час кожного перегляду звіту."
+    why: "Екстракт робить дашборди швидкими й не навантажує облікові системи вдень, але дані в ньому свіжі лише на момент останнього оновлення."
+    aliases: ["екстракт*"]
+  en:
+    term: "Tableau extract (Hyper)"
+    short: "A copy of data in the fast Hyper format that Tableau refreshes on a schedule instead of querying the source every time a report is viewed."
+    why: "An extract makes dashboards fast and keeps daytime load off operational systems, but its data is only as fresh as the last refresh."
+    aliases: ["Tableau extract*", "Extract (Hyper)"]
+  pt:
+    term: "Extrato Tableau (Hyper)"
+    short: "Uma cópia dos dados no formato rápido Hyper que o Tableau atualiza por agendamento, em vez de consultar a fonte sempre que um relatório é aberto."
+    why: "O extrato torna os dashboards rápidos e não sobrecarrega os sistemas operacionais durante o dia, mas os dados só estão frescos até à última atualização."
+    aliases: ["extrato (Hyper)", "extratos"]
+
+- slug: tableau-bridge
+  service: data-architecture
+  related: [tableau, live-connection, tableau-extract]
+  uk:
+    term: "Tableau Bridge"
+    short: "Програма-посередник, яка дає Tableau Cloud доступ до даних на ваших серверах: для живих підключень і оновлення екстрактів."
+    why: "Без Bridge хмарний Tableau не бачить локальних баз. Його треба розгорнути, масштабувати й моніторити, інакше оновлення зупиняються непомітно."
+    aliases: ["Tableau Bridge"]
+  en:
+    term: "Tableau Bridge"
+    short: "An intermediary application that gives Tableau Cloud access to data on your own servers, for live connections and extract refreshes."
+    why: "Without Bridge, cloud Tableau cannot see on-premises databases. It has to be deployed, scaled and monitored, or refreshes stop without anyone noticing."
+    aliases: ["Tableau Bridge"]
+  pt:
+    term: "Tableau Bridge"
+    short: "Uma aplicação intermediária que dá ao Tableau Cloud acesso a dados nos seus servidores, para ligações em direto e atualização de extratos."
+    why: "Sem o Bridge, o Tableau na nuvem não vê bases de dados locais. É preciso instalá-lo, dimensioná-lo e monitorizá-lo, ou as atualizações param sem ninguém dar por isso."
+    aliases: ["Tableau Bridge"]
