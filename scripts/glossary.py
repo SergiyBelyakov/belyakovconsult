@@ -24,7 +24,7 @@ TERMS_FILE = ROOT / "content" / "glossary" / "terms.yml"
 LANGS = ("uk", "en", "pt")
 FIELDS = ("term", "short", "why", "aliases")
 LINK_LIMIT = 12
-SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "code", "pre", "th", "script", "style", "title"}
+SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "code", "pre", "th", "script", "style", "title", "svg"}
 UK_ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
 
 UI = {
