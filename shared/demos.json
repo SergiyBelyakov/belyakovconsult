@@ -1156,6 +1156,67 @@
       "featured": [
         "geospatial-analysis"
       ]
+    },
+    {
+      "slug": "hospital-index",
+      "dir": "hospital-demo",
+      "attr": "data-hospital-demo",
+      "anchor": "hospital-index",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "management-analytics",
+        "business-intelligence",
+        "data-strategy",
+        "data-analysis"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "hospital-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Інтегральний показник лікарень: рейтинг і аналіз мережі області | Belyakov Consult",
+          "description": "Інтерактивний дашборд інтегрального показника для порівняння лікарень області: 7 блоків (потужність, ефективність, якість, досвід пацієнтів, фінанси, спроможність, доступність), 28 індикаторів, ваги з перетягуванням, рейтинг за блоками й індикаторами, перевірка стійкості місць, карта мережі й сигнали для планування. Дані синтетичні.",
+          "name": "Інтегральний показник лікарень",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо зводить 28 індикаторів 22 лікарень умовної області в інтегральний показник із вагами, показує рейтинг загалом, за блоками й індикаторами, стійкість місць і карту мережі для планування.",
+          "kind": "Охорона здоров’я · Складений індекс",
+          "teaser": "Порівняйте 22 лікарні умовної області на одній шкалі: перетягніть ваги семи блоків, оберіть блок чи індикатор і подивіться, які місця стійкі, а які залежать від домовленостей."
+        },
+        "en": {
+          "title": "Hospital composite index: ranking and regional network analysis | Belyakov Consult",
+          "description": "An interactive composite index dashboard to compare a region’s hospitals: 7 blocks (capacity, efficiency, quality, patient experience, finance, readiness, access), 28 indicators, draggable weights, rankings by block and indicator, a robustness check of places, a network map and planning signals. Synthetic data.",
+          "name": "Hospital composite index",
+          "noscript": "The demo needs JavaScript. It combines 28 indicators of 22 hospitals in a fictional region into a weighted composite index and shows the overall ranking, rankings by block and indicator, the robustness of places and a network map for planning.",
+          "kind": "Healthcare · Composite index",
+          "teaser": "Compare 22 hospitals of a fictional region on one scale: drag the weights of seven blocks, pick a block or an indicator and see which places are robust and which depend on agreements."
+        }
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors"
+      ],
+      "first_for": [
+        "public"
+      ],
+      "featured": [
+        "management-analytics"
+      ]
     }
   ],
   "exhibits": [
