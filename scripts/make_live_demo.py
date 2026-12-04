@@ -46,7 +46,7 @@ VW, VH, DPR = 432, 768, 2.5
 # Сценарій: path (сторінка демо без /en), track (мелодія make_nightdrive), start (дії до першого кадру),
 # steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
 # hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
-# ("wait", мс). Текст кнопки шукається як початок видимого тексту кнопки.
+# ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання. Текст кнопки шукається як початок видимого тексту кнопки.
 SCEN = {
     "hol-route-peak": {
         "path": "/cases/route-planning/", "track": 3,
@@ -161,6 +161,101 @@ SCEN = {
         "note": {"en": "Live demo on synthetic data, illustrative model", "uk": "Живе демо на синтетичних даних, модель ілюстративна"},
         "end": {"en": "Send this to your CEO before the board meeting.", "uk": "Перешліть генеральному директору до засідання ради."},
     },
+    "hol-charts-2026": {
+        "path": "/cases/chart-gallery/", "track": 1,
+        "start": [("scroll", 150), ("wait", 1500)],
+        "steps": [
+            {"act": [("click", {"en": "Change over time", "uk": "Динаміка"}), ("wait", 1500), ("scroll", 900), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("CHANGE OVER TIME", "8 of the 42 types show change over time: from a line to a whole-year calendar."),
+                     "uk": ("ДИНАМІКА", "8 із 42 типів показують зміну в часі: від лінії до календаря цілого року.")}},
+            {"act": [("click", {"en": "Calendar heatmap", "uk": "Календарна теплова карта"}), ("wait", 2500)], "shots": 1,
+             "cap": {"en": ("CALENDAR HEATMAP", "Daily values across a year: weekdays, seasons, spikes in one picture."),
+                     "uk": ("КАЛЕНДАРНА ТЕПЛОВА КАРТА", "Щоденні значення за рік: дні тижня, сезони, сплески на одній картинці.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "How to choose", "uk": "Як обрати"}), ("wait", 2500),
+                     ("scroll", {"en": "What should the chart show", "uk": "Що має показати графік"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("HOW TO CHOOSE", "Question first, then the form: compare, show change, structure, flows."),
+                     "uk": ("ЯК ОБРАТИ", "Спершу питання, потім форма: порівняти, показати зміну, структуру, потоки.")}},
+            {"act": [("scroll", {"en": "Mistakes that distort data", "uk": "Помилки, що спотворюють дані"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("BEFORE THE ANNUAL REPORT", "5 mistakes: two Y axes, 3D, a pie with ten slices, a truncated axis, a rainbow."),
+                     "uk": ("ДО РІЧНОГО ЗВІТУ", "5 помилок: дві осі Y, об’ємні діаграми, кругова з десятьма секторами, обрізана вісь, веселка.")}},
+        ],
+        "hook": {"en": ("YEAR IN CHARTS  ·  ANNUAL REPORT", "42", "chart types for reports. Pick by the question, not by the software menu."),
+                 "uk": ("РІК У ГРАФІКАХ  ·  РІЧНИЙ ЗВІТ", "42", "типи графіків для звітів. Обирайте за питанням, а не за меню програми.")},
+        "note": {"en": "Interactive guide, sample data is illustrative", "uk": "Інтерактивний посібник, дані зразків умовні"},
+        "end": {"en": "Send this to whoever builds your annual report.", "uk": "Перешліть тому, хто збирає ваш річний звіт."},
+    },
+    "hol-forecast-2027": {
+        "path": "/cases/forecast-models/", "track": 4,
+        "start": [("scroll", {"en": "Baselines", "uk": "Базові орієнтири"}), ("wait", 1500)],
+        "steps": [
+            {"act": [("click", {"en": "Fair comparison", "uk": "Чесне порівняння"}), ("wait", 2500),
+                     ("mouse", (420, 6)), ("scroll", {"en": "Forecasts in the last test", "uk": "Прогнози останньої перевірки"}), ("wait", 3000)], "shots": 2, "gap": 900,
+             "cap": {"en": ("4 TESTS × 12 MONTHS", "Each model forecasts months it has not seen. Coffee chain revenue, 2020 to 2025."),
+                     "uk": ("4 ПЕРЕВІРКИ × 12 МІС.", "Кожна модель прогнозує місяці, яких не бачила. Виручка мережі кав’ярень з 2020 по 2025 рік.")}},
+            {"act": [("scroll", {"en": "Accuracy of all models", "uk": "Точність усіх моделей"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("RANKING", "Most accurate here: Monte Carlo, MASE 0.38. Seasonal naive: 1.25, 18th of 20."),
+                     "uk": ("РЕЙТИНГ", "Найточніша тут: Монте-Карло, MASE 0,38. Сезонний наївний: 1,25, 18-те місце з 20.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 3000),
+                     ("scroll", {"en": "Online shop orders", "uk": "Замовлення інтернет-магазину"}), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("SCENARIOS", "Online shop orders: base forecast with an 80% band, optimistic and stress."),
+                     "uk": ("СЦЕНАРІЇ", "Замовлення інтернет-магазину: базовий прогноз з коридором 80%, оптимістичний і стресовий.")}},
+            {"act": [("scroll", {"en": "Three scenarios side by side", "uk": "Три сценарії поруч"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("THE RANGE", "Total for 2026: stress 133,175, base 165,188, optimistic 184,027 orders."),
+                     "uk": ("ДІАПАЗОН", "Разом за 2026 рік: стрес 133 175, база 165 188, оптимізм 184 027 замовлень.")}},
+        ],
+        "hook": {"en": ("PLAN FOR 2027  ·  ONE NUMBER OR A RANGE", "−14% / +19%", "Orders against last year in the stress and optimistic scenarios. Same plan, two very different years."),
+                 "uk": ("ПЛАН НА 2027  ·  ЧИСЛО ЧИ ДІАПАЗОН", "−14% / +19%", "Замовлення до минулого року в стресовому й оптимістичному сценарії. Один план, два дуже різні роки.")},
+        "note": {"en": "Learning demo on synthetic data", "uk": "Навчальне демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever writes the 2027 plan.", "uk": "Перешліть тому, хто пише план на 2027 рік."},
+    },
+    "hol-terrain-flood": {
+        "path": "/cases/community-terrain/", "track": 2,
+        "start": [("scroll", 280), ("wait", 2500)],
+        "steps": [
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Flooding", "uk": "Затоплення"}), ("wait", 3500),
+                     ("scroll", 290), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("RIVER +3.0 M", "99.8 km² under water. 4 settlements, 1,440 residents, lose the road to a hospital."),
+                     "uk": ("РІЧКА +3,0 М", "Під водою 99,8 км². 4 населені пункти, 1 440 мешканців, без дороги до лікарні.")}},
+            {"act": [("click", {"en": "Raise the water", "uk": "Підняти воду"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("RAISE THE WATER", "Mala Ruta floods from +4.8 m, Zarichchia with 3,500 residents from +5.2 m."),
+                     "uk": ("ПІДНІМАЄМО ВОДУ", "Мала Рута в зоні з +4,8 м, Заріччя з 3 500 мешканцями з +5,2 м.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Warning and coverage", "uk": "Оповіщення"}), ("wait", 3500),
+                     ("scroll", 280), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("SIRENS", "5 existing sirens heard up to 3 km: 50% of residents, 30 settlements out of reach."),
+                     "uk": ("СИРЕНИ", "5 наявних сирен, чутність до 3 км: 50% мешканців, 30 населених пунктів поза покриттям.")}},
+            {"act": [("click", {"en": "Telecom towers", "uk": "Вежі зв’язку"}), ("wait", 3000)], "shots": 1, "result": True,
+             "cap": {"en": ("TELECOM TOWERS", "3 towers on the best peaks: 92% of residents covered, 3,720 still without signal."),
+                     "uk": ("ВЕЖІ ЗВ’ЯЗКУ", "3 вежі на найкращих вершинах: 92% мешканців, 3 720 ще без зв’язку.")}},
+        ],
+        "hook": {"en": ("NEW YEAR'S NIGHT  ·  SERVICES ON DUTY", "50%", "of residents hear a warning siren in this community. The terrain decides who is left out."),
+                 "uk": ("НОВОРІЧНА НІЧ  ·  СЛУЖБИ НА ЧЕРГУВАННІ", "50%", "мешканців чують сирену оповіщення в цій громаді. Хто поза зоною, вирішує рельєф.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to whoever runs civil protection in your community.", "uk": "Перешліть тому, хто відповідає за цивільний захист громади."},
+    },
+    "hol-maturity-2027": {
+        "path": "/cases/data-maturity/", "track": 3,
+        "start": [("scroll", {"en": "About your organisation", "uk": "Про вашу організацію"}), ("wait", 1500)],
+        "steps": [
+            {"act": [("click", {"en": "Start the assessment", "uk": "Почати оцінку"}), ("wait", 1500),
+                     ("click", {"en": "Data comes up when a report is needed urgently.", "uk": "Про дані згадують, коли терміново потрібен звіт."}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("32 QUESTIONS", "8 dimensions, about 10 minutes. Answer how things are now, not how they should be."),
+                     "uk": ("32 ПИТАННЯ", "8 вимірів, близько 10 хвилин. Відповідайте, як є зараз, а не як має бути.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Start", "uk": "Початок"}), ("wait", 1500),
+                     ("click", {"en": "Company", "uk": "Компанія"}), ("wait", 2500)], "shots": 1,
+             "cap": {"en": ("EXAMPLE: A COMPANY", "Nice dashboards: level 3 of 5, maturity index 42 of 100."),
+                     "uk": ("ПРИКЛАД: КОМПАНІЯ", "Гарні дашборди: рівень 3 з 5, індекс зрілості 42 зі 100.")}},
+            {"act": [("scroll", {"en": "Maturity profile", "uk": "Профіль зрілості"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("THE GAP", "Analytics 3.5, quality 2.3, reference data 1.8: analytics is ahead of the foundation."),
+                     "uk": ("РОЗРИВ", "Аналітика 3,5, якість 2,3, довідники 1,8: аналітика випереджає основу.")}},
+            {"act": [("scroll", {"en": "Three priorities", "uk": "Три пріоритети"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("3 PRIORITIES", "Data quality, reference data, architecture. Not a new BI platform first."),
+                     "uk": ("3 ПРІОРИТЕТИ", "Якість даних, довідники, архітектура. Не нова BI-платформа першою.")}},
+        ],
+        "hook": {"en": ("NEW YEAR'S RESOLUTIONS  ·  DATA", "42/100", "Data maturity of a company with nice dashboards. Check yours in 10 minutes."),
+                 "uk": ("НОВОРІЧНІ ОБІЦЯНКИ  ·  ДАНІ", "42/100", "Зрілість даних компанії з гарними дашбордами. Перевірте свою за 10 хвилин.")},
+        "note": {"en": "Self assessment, example on illustrative answers", "uk": "Самооцінка, приклад на умовних відповідях"},
+        "end": {"en": "Send this to whoever owns your data strategy for 2027.", "uk": "Перешліть тому, хто відповідає за стратегію даних на 2027 рік."},
+    },
 }
 
 
@@ -181,7 +276,11 @@ def fit(kind, size, text, maxw, minsize=24):
 # ---------------------------------------------------------------- запис станів сторінки
 JS_BTN = """(t) => {
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
-  const hits = [...document.querySelectorAll('button, [role=button], a')].filter(e => vis(e) && [e.innerText, e.getAttribute('aria-label'), e.title].some(x => (x || '').trim().toLowerCase().startsWith(t.toLowerCase())));
+  const all = [...document.querySelectorAll('button, [role=button], a')].filter(vis);
+  let hits = all.filter(e => [e.innerText, e.getAttribute('aria-label'), e.title].some(x => (x || '').trim().toLowerCase().startsWith(t.toLowerCase())));
+  // запасний варіант (04.12.2026): картка-посилання, де текст стоїть не першим рядком (над назвою мітка розділу)
+  // і варіант відповіді-радіокнопка (label)
+  if (!hits.length) hits = [...document.querySelectorAll('button, [role=button], a, label')].filter(vis).filter(e => (e.innerText || '').split('\\n').some(x => x.trim().toLowerCase() === t.toLowerCase()));
   if (!hits.length) return null;
   const e = hits[0]; e.scrollIntoView({block: 'nearest'});
   const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
@@ -216,6 +315,8 @@ def record(sc, langs=("en", "uk")):
                 for kind, arg in acts:
                     if kind == "wait":
                         pg.wait_for_timeout(arg)
+                    elif kind == "mouse":                         # прибрати курсор, щоб не лишалось підсвічування під ним
+                        pg.mouse.move(*arg)
                     elif kind == "scroll":
                         arg = arg[lang] if isinstance(arg, dict) else arg
                         tap = None                                    # після прокрутки місце дотику вже не те
