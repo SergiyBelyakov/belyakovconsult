@@ -391,6 +391,15 @@
     "music": "cinematic",
     "wave": "wave-5.jpg"
   },
+  "hol-charts-2026#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-data-analysis.webp",
+    "k": 73,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-3.jpg"
+  },
   "hol-dq-close#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -409,6 +418,15 @@
     "music": "analytic",
     "wave": "wave-4.jpg"
   },
+  "hol-forecast-2027#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 74,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-6.jpg"
+  },
   "hol-lab-tour#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -417,6 +435,15 @@
     "look": "glass",
     "music": "ambient",
     "wave": "wave-6.jpg"
+  },
+  "hol-maturity-2027#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 76,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-5.jpg"
   },
   "hol-route-peak#1": {
     "cover": "icon",
@@ -435,6 +462,24 @@
     "look": "glass",
     "music": "ambient",
     "wave": "wave-2.jpg"
+  },
+  "hol-terrain-flood#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 75,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-2.jpg"
+  },
+  "hol-yearend-check#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-quality.webp",
+    "k": 72,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-7.jpg"
   },
   "iso-8000-8-quality-in-registers#1": {
     "cover": "frame",
