@@ -1071,6 +1071,15 @@
     "music": "analytic",
     "wave": "wave-1.jpg"
   },
+  "semantic-model-guide#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 83,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-5.jpg"
+  },
   "six-seven#1": {
     "cover": "icon",
     "frozen": true,

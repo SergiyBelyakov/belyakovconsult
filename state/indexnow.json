@@ -1,5 +1,230 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "49479da4b50815af16c7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "526228724a70a6ce2d47",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dax/": [
+   "674649dbb0422d294eb7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dbt/": [
+   "336649f3921c4b6c755d",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dso/": [
+   "405bed24d2f3361ec996",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/kpi/": [
+   "d70e3b06c4bfd46a510c",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/looker/": [
+   "1d108ddee637a0f9102a",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/object-level-security/": [
+   "ec063c87d5cff6c69001",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/olap-cube/": [
+   "efe203e643f8ba31b94f",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "425eb268316d4cb039a4",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/published-data-source/": [
+   "b020ea8eb87145896f6a",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-layer/": [
+   "c95db7f2c56d64a3255d",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
+   "cca39f2205bee6c2a525",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/thin-report/": [
+   "b9688c9c5da47156a925",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "e26aa56cead41cb86c05",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/row-level-security/": [
+   "a52ac46d33089ed50ec8",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/semantic-model-guide/": [
+   "e9b0bb81eac992f367b3",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/": [
+   "7e11455a41022c700667",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "fd48bdce3f10afa1aab7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "a76282f45306f1029286",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dax/": [
+   "f3418e203f57758abb50",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dbt/": [
+   "a968099111658a97e0be",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dso/": [
+   "c29c5f140fdacf5de059",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/looker/": [
+   "3ced165477276eb22b92",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/object-level-security/": [
+   "5e78d86d4165ad767719",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/olap-cube/": [
+   "2a89dcfe794bd93430c7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "b3def6baee0aa248f4b6",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/published-data-source/": [
+   "554554cb0742f8a0bcdc",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-layer/": [
+   "35f478f90cb181c6d33f",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-model/": [
+   "772c7838962258489db8",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau-bridge/": [
+   "613481357cc3ddaa81e4",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "2ebd8800e5a1f1e403ce",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/thin-report/": [
+   "4608437e253d4afa8f2b",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "e30a049b688f38a5dc9f",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/row-level-security/": [
+   "536537c880eb79acb93d",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/semantic-model-guide/": [
+   "8e4748159a0d383a1c33",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/tableau-bi-architecture/": [
+   "ab93693b7e5c21fde6f5",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "d841475db12637e78216",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "e38bbadf159b114f5ad3",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-warehouse/": [
+   "73f6158e88f1d58a5c67",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dax/": [
+   "6f945643162b10b89724",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dbt/": [
+   "1b66a50145d7a6f53134",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dso/": [
+   "7b08afc991869e48fdb5",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/looker/": [
+   "308ac47fe43d2cee3734",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/object-level-security/": [
+   "4d193e2c5f8ac4346ac7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/olap-cube/": [
+   "5b9cba045a08d6db26b6",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "9528a1babca14d11a682",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/published-data-source/": [
+   "f6222f8398f22a45ea19",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-layer/": [
+   "0b4d35297e7e4ad83919",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
+   "36979c4b9e10b77843fa",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau-bridge/": [
+   "b2512589fb58149983f8",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/thin-report/": [
+   "f63607f35fcd10f3de21",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "896645bc4d02861774f7",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/row-level-security/": [
+   "da0761b5a2293986e3b5",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/semantic-model-guide/": [
+   "a77e33a41f5fd5941ecd",
+   "2026-12-05T11:23:07+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/tableau-bi-architecture/": [
+   "24679035d1d0a2aba2d8",
+   "2026-12-05T11:23:07+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "4b4f9bde93a39d3634e1",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "18afa4092c21a0c833c4",
