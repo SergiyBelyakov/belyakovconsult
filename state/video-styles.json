@@ -990,6 +990,15 @@
     "music": "pulse",
     "wave": "wave-7.jpg"
   },
+  "olap-cubes#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-bi.webp",
+    "k": 85,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-4.jpg"
+  },
   "pixel-audit#1": {
     "cover": "icon",
     "frozen": true,

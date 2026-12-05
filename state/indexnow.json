@@ -16,17 +16,37 @@
    "858b49dde0c47a7c80df",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/en/glossary/dax/": [
+   "668be7411f6c7a66cffc",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/en/glossary/delta-lake/": [
    "9d2bbc18a196ef7ac514",
    "2026-12-05T18:09:36+00:00"
   ],
   "https://www.belyakovconsult.com/en/glossary/dimension-table/": [
-   "7219d85e45e30a3cbdae",
-   "2026-12-05T18:09:36+00:00"
+   "0674365b6b5f46c68da2",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/directquery/": [
+   "8b7b23a3d02c7b107091",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/fact-table/": [
+   "2b52e2c11ba1f3e76fc5",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/granularity/": [
+   "18ba9f95c627d4aee740",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/en/glossary/lakehouse/": [
    "97b8cbc22dc7c1429622",
    "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/measure/": [
+   "083e8ad5d11bc020e6c3",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/en/glossary/medallion-architecture/": [
    "040d4b1c12e14dac1559",
@@ -36,29 +56,57 @@
    "7162015c618b6b9e8bd1",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/en/glossary/olap-cube/": [
+   "be49dd2882c9e636d9a6",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/en/glossary/power-bi/": [
-   "8f0f03b8efc462629cc6",
-   "2026-12-05T18:09:36+00:00"
+   "6d75a83fb1a8fa83cb46",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/en/glossary/reporting/": [
    "2fb18996d21e2ed7b2fd",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-layer/": [
+   "dda62aea155430131af9",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
+   "4846cc1f066ebfbdb8fc",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
+   "a242ad66320137d31bb1",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/en/glossary/streaming/": [
    "53e09ea34ec19136b662",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/en/glossary/vertipaq/": [
+   "1803a999f029b634de5f",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/en/insights/": [
-   "f1f5d3fcfb5b3e23ed44",
-   "2026-12-05T18:09:36+00:00"
+   "f3482e078027b3a21207",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/en/insights/apache-spark-in-analytics/": [
    "d53eaf40196e76b4d31d",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/en/insights/olap-cubes/": [
+   "f496ba7796eb0351e84e",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/glossary/apache-spark/": [
    "ab563e054ed098f9a662",
    "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "59a238cfece6f4cee59e",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/data-architecture/": [
    "1465ec9741ce5757c698",
@@ -72,13 +120,25 @@
    "6de407d3d9c908fc0036",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/glossary/dax/": [
+   "f3fa83e62d9cbcd98d0f",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/glossary/delta-lake/": [
    "a562fe8af0e61548a18d",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/glossary/directquery/": [
+   "9d754b10f585b08242bf",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/duplicate-record/": [
+   "52be941bd1254b490858",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/glossary/fact-table/": [
-   "826930fdd046a2931d4a",
-   "2026-12-05T18:09:36+00:00"
+   "870f2b7e18e2d4628df8",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/lakehouse/": [
    "03525aa553f5c6d58a06",
@@ -88,29 +148,45 @@
    "1a2e3da7e169d8d92141",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/glossary/olap-cube/": [
+   "80a3ce16e63b21dea220",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/glossary/power-bi/": [
-   "ca422ba6fc361f7bb7e7",
-   "2026-12-05T18:09:36+00:00"
+   "63b0d1ea0009f870c432",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/reporting/": [
-   "169b46a986215bfc3c30",
-   "2026-12-05T18:09:36+00:00"
+   "1e370112597b66480ec1",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-layer/": [
+   "ffff0b27c14bebc244c0",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/semantic-model/": [
-   "7115383703864cdb1342",
-   "2026-12-05T18:09:36+00:00"
+   "76501ab09107d380f101",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/star-schema/": [
+   "6e2db007874779f7aeec",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/streaming/": [
    "f6e53863f5db9fadda94",
    "2026-12-05T18:09:36+00:00"
   ],
   "https://www.belyakovconsult.com/insights/": [
-   "b9fa55db9d41d792612b",
-   "2026-12-05T18:09:36+00:00"
+   "0085f4861a6c1b179ca0",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/insights/apache-spark-in-analytics/": [
    "30ea8bd05f8cf6a2ff72",
    "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/olap-cubes/": [
+   "73277ca0635ee8ef947d",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/apache-spark/": [
    "1d9526a6945821748d9d",
@@ -128,13 +204,33 @@
    "6a7c7bfbd9686a632241",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/pt/glossary/dax/": [
+   "443ae314290d5141bb93",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/glossary/delta-lake/": [
    "904de76fbacba750e81d",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/pt/glossary/dimension-table/": [
+   "fdb1d411307e99206186",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/directquery/": [
+   "2b2270f4dece1405d5ba",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/glossary/fact-table/": [
-   "74a587f2791163bb17a0",
-   "2026-12-05T18:09:36+00:00"
+   "f40a268e7c2418692827",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/granularity/": [
+   "28f49d17bf8c6376f559",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/incremental-refresh/": [
+   "f3c275e6dc49a232e042",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/lakehouse/": [
    "ef95fb364ce8c1044a4b",
@@ -144,13 +240,25 @@
    "357449cd0a05a791406c",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/pt/glossary/olap-cube/": [
+   "7e241f0b7c3e843c027c",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
-   "c2ab4bfeb96cab821053",
-   "2026-12-05T18:09:36+00:00"
+   "0789934a7a41d55e2ce7",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-layer/": [
+   "e28e068a51b977c2d05a",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
-   "bb57729b5334f22f6071",
-   "2026-12-05T18:09:36+00:00"
+   "c5dc4d563913c8c8cd7c",
+   "2026-12-05T18:15:34+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/star-schema/": [
+   "b043389eda61f4c9b60e",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/streaming/": [
    "7403aef2207f233f2cb4",
@@ -160,13 +268,21 @@
    "6a1f8a6f0370ac897f5e",
    "2026-12-05T18:09:36+00:00"
   ],
+  "https://www.belyakovconsult.com/pt/glossary/vertipaq/": [
+   "5b3c7594404d5de6d989",
+   "2026-12-05T18:15:34+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/insights/": [
-   "389cb849f681fce1fdd2",
-   "2026-12-05T18:09:36+00:00"
+   "09e343de62ee4393f811",
+   "2026-12-05T18:15:34+00:00"
   ],
   "https://www.belyakovconsult.com/pt/insights/apache-spark-in-analytics/": [
    "ff7bb45b4b715e627c7f",
    "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/olap-cubes/": [
+   "c91d6df38dd411a40df6",
+   "2026-12-05T18:15:34+00:00"
   ]
  },
  "sent": {
