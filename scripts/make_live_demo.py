@@ -14,7 +14,9 @@
   python scripts/make_live_demo.py --list                          сценарії
   python scripts/make_live_demo.py --cards <demo> <en|uk> <папка> "<гачок обкладинки>" <орієнтир> [<орієнтир> ...]
         карусель Instagram 1080×1350 (4:5, без обрізання): знімок сторінки /cases/<demo>/ на кожному орієнтирі
-        (число px або початок тексту), перша картка з гачком і брендом, файли card-1.jpg .. card-N.jpg
+        (число px або початок тексту), перша картка з гачком і брендом, файли card-1.jpg .. card-N.jpg.
+        Орієнтир «click:<текст кнопки>», «select:<значення>» чи «wait:<мс>» лише виконує дію без картки (05.12.2026);
+        --start <N> перед аргументами нумерує картки з N (кілька демо в одній каруселі).
 """
 from __future__ import annotations
 
@@ -46,7 +48,8 @@ VW, VH, DPR = 432, 768, 2.5
 # Сценарій: path (сторінка демо без /en), track (мелодія make_nightdrive), start (дії до першого кадру),
 # steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
 # hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
-# ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання. Текст кнопки шукається як початок видимого тексту кнопки.
+# ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
+# <select>, де є такий option (05.12.2026). Текст кнопки шукається як початок видимого тексту кнопки.
 SCEN = {
     "hol-route-peak": {
         "path": "/cases/route-planning/", "track": 3,
@@ -256,6 +259,102 @@ SCEN = {
         "note": {"en": "Self assessment, example on illustrative answers", "uk": "Самооцінка, приклад на умовних відповідях"},
         "end": {"en": "Send this to whoever owns your data strategy for 2027.", "uk": "Перешліть тому, хто відповідає за стратегію даних на 2027 рік."},
     },
+    "hol-kpi-2027": {
+        "path": "/cases/kpi-practice/", "track": 0,
+        "start": [("scroll", {"en": "Case 001", "uk": "Кейс 001"}), ("wait", 1500)],
+        "steps": [
+            {"act": [("scroll", {"en": "Which figure goes in the report", "uk": "Яку цифру поставити у звіт"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("THREE SOURCES", "April shipments: CRM UAH 1,240,000, ERP 1,108,000, accounting 987,000."),
+                     "uk": ("ТРИ ДЖЕРЕЛА", "Відвантаження у квітні: CRM 1 240 000 ₴, ERP 1 108 000 ₴, бухгалтерія 987 000 ₴.")}},
+            {"act": [("click", {"en": "ERP · Confirmed shipments", "uk": "ERP · Підтверджені відвантаження"}), ("wait", 600),
+                     ("click", {"en": "Check", "uk": "Перевірити"}), ("wait", 1800)], "shots": 1,
+             "cap": {"en": ("THE CHECK", "UAH 1,108,000: four April shipments. OR-063 was cancelled, OR-067 belongs to May."),
+                     "uk": ("ПЕРЕВІРКА", "1 108 000 ₴: чотири квітневі відвантаження. ЗМ-063 скасовано, ЗМ-067 належить до травня.")}},
+            {"act": [("scroll", {"en": "Why the three figures differ", "uk": "Чому три цифри різні"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("WHY THEY DIFFER", "CRM counts the signing, accounting counts the payment. Trap: period and date."),
+                     "uk": ("ЧОМУ РІЗНІ", "CRM рахує підписання, бухгалтерія рахує оплату. Пастка: період і дата.")}},
+            {"act": [("click", {"en": "KPI passport", "uk": "Паспорт KPI"}), ("wait", 1500), ("scroll", {"en": "Indicator", "uk": "Показник"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("KPI PASSPORT", "Question, selection rule, period, inputs, calculation, owner: head of sales."),
+                     "uk": ("ПАСПОРТ KPI", "Питання, правило відбору, період, дані, розрахунок, власник: керівник продажів.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Nine traps", "uk": "Дев’ять пасток"}), ("wait", 2000),
+                     ("scroll", {"en": "01 · 37 cases", "uk": "01 · 37"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("150 CASES, 9 TRAPS", "Wrong denominator 37 cases, sample scope 36, unit of count 23. Learn them before setting targets."),
+                     "uk": ("150 КЕЙСІВ, 9 ПАСТОК", "Хибний знаменник 37 кейсів, межі вибірки 36, одиниця рахунку 23. Вивчіть їх до цілей на рік.")}},
+        ],
+        "hook": {"en": ("TARGETS FOR 2027  ·  ONE KPI", "3 FIGURES", "for April shipments from CRM, ERP and accounting. Which one goes in the report?"),
+                 "uk": ("ЦІЛІ НА 2027  ·  ОДИН KPI", "3 ЦИФРИ", "відвантажень за квітень з CRM, ERP і бухгалтерії. Яку поставити у звіт?")},
+        "note": {"en": "Training cases on synthetic data", "uk": "Навчальні кейси на синтетичних даних"},
+        "end": {"en": "Send this to whoever sets your team's KPIs for 2027.", "uk": "Перешліть тому, хто ставить KPI вашій команді на 2027 рік."},
+    },
+    "hol-access-holiday": {
+        "path": "/cases/transport-accessibility/", "track": 2,
+        "start": [("select", "hospital"), ("wait", 1500), ("scroll", 860), ("wait", 2000)],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 2, "gap": 1100,
+             "cap": {"en": ("HOSPITAL  ·  BUS  ·  DAYTIME", "55% of residents within an hour. Median trip 54 min."),
+                     "uk": ("ЛІКАРНЯ  ·  АВТОБУС  ·  ДЕНЬ", "55% мешканців у межах години. Медіанна дорога 54 хв.")}},
+            {"act": [("click", {"en": "Car", "uk": "Авто"}), ("wait", 1500), ("scroll", 860), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("BY CAR", "100% within an hour, median 13 min. No settlement beyond the limit."),
+                     "uk": ("АВТО", "100% у межах години, медіана 13 хв. Жодного населеного пункту поза межею.")}},
+            {"act": [("click", {"en": "On foot", "uk": "Пішки"}), ("wait", 1500), ("scroll", 860), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("ON FOOT", "40% within an hour, median 100 min. 26,770 residents beyond the limit."),
+                     "uk": ("ПІШКИ", "40% у межах години, медіана 100 хв. 26 770 мешканців поза межею.")}},
+            {"act": [("click", {"en": "Bus", "uk": "Автобус"}), ("wait", 800), ("click", {"en": "Evening", "uk": "Вечір"}), ("wait", 1500),
+                     ("scroll", 860), ("wait", 1200)], "shots": 2, "gap": 1100, "result": True,
+             "cap": {"en": ("EVENING BUS", "48% within an hour, median 69 min. 8 settlements with no bus at all."),
+                     "uk": ("ВЕЧІРНІЙ АВТОБУС", "48% у межах години, медіана 69 хв. 8 населених пунктів зовсім без автобуса.")}},
+        ],
+        "hook": {"en": ("HOLIDAYS  ·  FEWER BUSES", "48%", "of residents reach the hospital within an hour by evening bus. By car: 100%."),
+                 "uk": ("СВЯТА  ·  МЕНШЕ АВТОБУСІВ", "48%", "мешканців доїдуть до лікарні за годину вечірнім автобусом. Авто: 100%.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to whoever plans transport in your community.", "uk": "Перешліть тому, хто планує транспорт у вашій громаді."},
+    },
+    "hol-graph-ties": {
+        "path": "/cases/graph-analytics/", "track": 4,
+        "start": [("scroll", 800), ("wait", 2500)],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 2, "gap": 1100,
+             "cap": {"en": ("THE NETWORK", "242 people, 541 ties: 268 informal, 273 with services. Colour shows need."),
+                     "uk": ("МЕРЕЖА", "242 людини, 541 зв’язок: 268 неформальних, 273 зі службами. Колір показує потребу.")}},
+            {"act": [("click", {"en": "No support network", "uk": "Без мережі підтримки"}), ("wait", 1800), ("scroll", 800), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("NO SUPPORT NETWORK", "14 people with high or critical need. The rest of the network is dimmed."),
+                     "uk": ("БЕЗ МЕРЕЖІ ПІДТРИМКИ", "14 людей з високою або критичною потребою. Решту мережі приглушено.")}},
+            {"act": [("select", "signal:careGap"), ("wait", 1800), ("scroll", 800), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("SIGNAL", "Needs care, no caregiver: 9 people. A task for a social worker, not a guess."),
+                     "uk": ("СИГНАЛ", "Догляд потрібен, доглядальника немає: 9 людей. Задача для соцпрацівника, а не здогадка.")}},
+            {"act": [("click", "P-6722"), ("wait", 2500), ("scroll", {"en": "Profile", "uk": "Профіль"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("NO. 1 OF 242", "Aged 82, lives alone: need index 67, critical. Signal: chronic conditions without follow-up."),
+                     "uk": ("№ 1 З 242", "82 роки, живе сам: індекс потреби 67, критичний. Сигнал: хронічні стани без нагляду.")}},
+        ],
+        "hook": {"en": ("FAMILY HOLIDAYS  ·  WHO IS ALONE", "14", "people with high or critical need and no support network, in a graph of 242."),
+                 "uk": ("СІМЕЙНІ СВЯТА  ·  ХТО САМ", "14", "людей з високою або критичною потребою без мережі підтримки, у графі з 242.")},
+        "note": {"en": "Demo on synthetic data, no real personal data", "uk": "Демо на синтетичних даних, без реальних персональних даних"},
+        "end": {"en": "Send this to whoever runs social services in your community.", "uk": "Перешліть тому, хто керує соціальними службами громади."},
+    },
+    "hol-anomaly-spike": {
+        "path": "/cases/anomaly-detection/", "track": 1,
+        "start": [("scroll", {"en": 640, "uk": 657}), ("wait", 900)],                 # дашборд сам перемикається на хмару за кілька секунд
+        "steps": [
+            {"act": [("click", {"en": "Records", "uk": "Записи"}), ("wait", 3500), ("scroll", {"en": "Features", "uk": "Ознаки"}), ("wait", 800)], "shots": 3, "gap": 900,
+             "cap": {"en": ("5,897 PAYMENTS", "Each point is a payment, 6 expense groups. Feature deviation: 117 signals."),
+                     "uk": ("5 897 ПЛАТЕЖІВ", "Кожна точка є платежем, 6 груп витрат. Відхилення ознак: 117 сигналів.")}},
+            {"act": [("click", {"en": "Isolation forest", "uk": "Ліс ізоляції"}), ("wait", 3000), ("scroll", {"en": "Features", "uk": "Ознаки"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("ISOLATION FOREST", "Another method, 69 signals: none in travel, 28 in goods."),
+                     "uk": ("ЛІС ІЗОЛЯЦІЇ", "Інший метод, 69 сигналів: у відрядженнях жодного, у товарах 28.")}},
+            {"act": [("click", {"en": "Nearest neighbours", "uk": "Найближчі сусіди"}), ("wait", 3000), ("scroll", {"en": "Features", "uk": "Ознаки"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("NEAREST NEIGHBOURS", "73 signals. Each method sees its own part of the unusual."),
+                     "uk": ("НАЙБЛИЖЧІ СУСІДИ", "73 сигнали. Кожен метод бачить свою частину незвичного.")}},
+            {"act": [("click", {"en": "Feature deviation", "uk": "Відхилення ознак"}), ("wait", 3000),
+                     ("click", {"en": "Start with the most unusual", "uk": "Почати з найнезвичнішого"}), ("wait", 3000),
+                     ("scroll", {"en": 960, "uk": 975}), ("wait", 900)], "shots": 2, "gap": 1000, "result": True,
+             "cap": {"en": ("#1 OF 5,897", "Internet, branch 3: UAH 30,200, 10 times the usual payment. Flagged by 3 of 3 methods."),
+                     "uk": ("№ 1 З 5 897", "Інтернет, філія 3: 30 200 грн, у 10 разів більше за звичний платіж. Позначили 3 методи з 3.")}},
+        ],
+        "hook": {"en": ("AFTER THE HOLIDAYS  ·  PAYMENT SPIKE", "117", "unusual payments, while every month stays within ±5% of plan. Season or anomaly?"),
+                 "uk": ("ПІСЛЯ СВЯТ  ·  СПЛЕСК ПЛАТЕЖІВ", "117", "нетипових платежів, хоча кожен місяць у межах ±5% від плану. Сезон чи аномалія?")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever approves payments in your organisation.", "uk": "Перешліть тому, хто погоджує платежі у вашій організації."},
+    },
 }
 
 
@@ -284,6 +383,13 @@ JS_BTN = """(t) => {
   if (!hits.length) return null;
   const e = hits[0]; e.scrollIntoView({block: 'nearest'});
   const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
+}"""
+JS_SELECT = """(v) => {
+  const s = [...document.querySelectorAll('select')].find(x => [...x.options].some(o => o.value === v));
+  if (!s) return null;
+  s.scrollIntoView({block: 'nearest'}); s.value = v;
+  s.dispatchEvent(new Event('input', {bubbles: true})); s.dispatchEvent(new Event('change', {bubbles: true}));
+  const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
 }"""
 JS_SCROLL = """(t) => {
   if (typeof t === 'number') { scrollTo(0, t); return true; }
@@ -332,6 +438,12 @@ def record(sc, langs=("en", "uk")):
                         pg.wait_for_timeout(250)
                         xy = pg.evaluate(JS_BTN, t)
                         pg.mouse.click(*xy)
+                        tap = [xy[0] * DPR, xy[1] * DPR]
+                    elif kind == "select":
+                        v = arg[lang] if isinstance(arg, dict) else arg
+                        xy = pg.evaluate(JS_SELECT, v)
+                        if not xy:
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено список з пунктом «{v}»")
                         tap = [xy[0] * DPR, xy[1] * DPR]
                 return tap
 
@@ -539,7 +651,7 @@ def render(sc, lang, out: Path):
     return out
 
 
-def cards(demo, lang, out: Path, title: str, marks):
+def cards(demo, lang, out: Path, title: str, marks, start=1):
     """Карусель знімків демо 1080×1350: viewport 432×540 при щільності 2.5, обкладинка з гачком і брендом."""
     from playwright.sync_api import sync_playwright
     out.mkdir(parents=True, exist_ok=True)
@@ -551,7 +663,21 @@ def cards(demo, lang, out: Path, title: str, marks):
         pg.goto(BASE + ("/en" if lang == "en" else "") + f"/cases/{demo}/", wait_until="networkidle")
         pg.wait_for_timeout(2500)
         cdp = pg.context.new_cdp_session(pg)
-        for i, m in enumerate(marks, 1):
+        i = start - 1
+        for m in marks:
+            if isinstance(m, str) and m.split(":", 1)[0] in ("click", "select", "wait") and ":" in m:
+                kind, arg = m.split(":", 1)
+                if kind == "wait":
+                    pg.wait_for_timeout(int(arg))
+                    continue
+                xy = pg.evaluate(JS_BTN if kind == "click" else JS_SELECT, arg)
+                if not xy:
+                    raise RuntimeError(f"{demo}/{lang}: не знайдено «{m}»")
+                if kind == "click":
+                    pg.mouse.click(*xy)
+                pg.wait_for_timeout(1200)
+                continue
+            i += 1
             m = int(m) if str(m).isdigit() else m
             if not pg.evaluate(JS_SCROLL, m):
                 raise RuntimeError(f"{demo}/{lang}: не знайдено орієнтир «{m}»")
@@ -562,7 +688,7 @@ def cards(demo, lang, out: Path, title: str, marks):
             bar = Image.new("RGBA", (img.width, 150), (*GRAPHITE, 240))                # бренд замість шапки сайту
             img.alpha_composite(bar, (0, 0))
             img.alpha_composite(brand.lockup(40), (48, 56))
-            if i == 1 and title:
+            if i == start and title:
                 g = np.clip(np.linspace(1.5, 0, 900, dtype=np.float32), 0, 1)
                 ov = Image.fromarray(np.dstack([np.full((900, img.width), c, np.uint8) for c in GRAPHITE] +
                                                [(np.repeat(g[:, None], img.width, 1) * 238).astype(np.uint8)]), "RGBA")
@@ -582,7 +708,10 @@ def cards(demo, lang, out: Path, title: str, marks):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--cards":
-        print("\n".join(map(str, cards(sys.argv[2], sys.argv[3], Path(sys.argv[4]), sys.argv[5], sys.argv[6:]))))
+        a, st = sys.argv[2:], 1
+        if a[0] == "--start":
+            st, a = int(a[1]), a[2:]
+        print("\n".join(map(str, cards(a[0], a[1], Path(a[2]), a[3], a[4:], st))))
         sys.exit(0)
     if sys.argv[1] == "--list":
         print("\n".join(SCEN))
