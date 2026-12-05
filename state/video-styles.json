@@ -1,4 +1,13 @@
 {
+  "apache-spark-in-analytics#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-bi.webp",
+    "k": 84,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-1.jpg"
+  },
   "bi-architecture-options#1": {
     "cover": "icon",
     "frozen": true,

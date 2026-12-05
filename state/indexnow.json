@@ -1,5 +1,174 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/apache-spark/": [
+   "74a3e52de7c3829bba3a",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "f5e1b97ac6c800033a95",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-lake/": [
+   "ba9067856416a2cc766e",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-warehouse/": [
+   "858b49dde0c47a7c80df",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/delta-lake/": [
+   "9d2bbc18a196ef7ac514",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dimension-table/": [
+   "7219d85e45e30a3cbdae",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/lakehouse/": [
+   "97b8cbc22dc7c1429622",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/medallion-architecture/": [
+   "040d4b1c12e14dac1559",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/microsoft-fabric/": [
+   "7162015c618b6b9e8bd1",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "8f0f03b8efc462629cc6",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "2fb18996d21e2ed7b2fd",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/streaming/": [
+   "53e09ea34ec19136b662",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "f1f5d3fcfb5b3e23ed44",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/apache-spark-in-analytics/": [
+   "d53eaf40196e76b4d31d",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/apache-spark/": [
+   "ab563e054ed098f9a662",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-architecture/": [
+   "1465ec9741ce5757c698",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-lake/": [
+   "42c49f01c3d58cf09759",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-warehouse/": [
+   "6de407d3d9c908fc0036",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/delta-lake/": [
+   "a562fe8af0e61548a18d",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/fact-table/": [
+   "826930fdd046a2931d4a",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/lakehouse/": [
+   "03525aa553f5c6d58a06",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/microsoft-fabric/": [
+   "1a2e3da7e169d8d92141",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "ca422ba6fc361f7bb7e7",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "169b46a986215bfc3c30",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-model/": [
+   "7115383703864cdb1342",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/streaming/": [
+   "f6e53863f5db9fadda94",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "b9fa55db9d41d792612b",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/apache-spark-in-analytics/": [
+   "30ea8bd05f8cf6a2ff72",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/apache-spark/": [
+   "1d9526a6945821748d9d",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "f7dfc3ed8eb698cec139",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-lake/": [
+   "586d99754f6475cdf088",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-warehouse/": [
+   "6a7c7bfbd9686a632241",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/delta-lake/": [
+   "904de76fbacba750e81d",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/fact-table/": [
+   "74a587f2791163bb17a0",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/lakehouse/": [
+   "ef95fb364ce8c1044a4b",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/microsoft-fabric/": [
+   "357449cd0a05a791406c",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "c2ab4bfeb96cab821053",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
+   "bb57729b5334f22f6071",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/streaming/": [
+   "7403aef2207f233f2cb4",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "6a1f8a6f0370ac897f5e",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "389cb849f681fce1fdd2",
+   "2026-12-05T18:09:36+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/apache-spark-in-analytics/": [
+   "ff7bb45b4b715e627c7f",
+   "2026-12-05T18:09:36+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "49479da4b50815af16c7",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "18afa4092c21a0c833c4",
