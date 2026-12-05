@@ -1588,3 +1588,79 @@
     short: "Uma aplicação intermediária que dá ao Tableau Cloud acesso a dados nos seus servidores, para ligações em direto e atualização de extratos."
     why: "Sem o Bridge, o Tableau na nuvem não vê bases de dados locais. É preciso instalá-lo, dimensioná-lo e monitorizá-lo, ou as atualizações param sem ninguém dar por isso."
     aliases: ["Tableau Bridge"]
+
+- slug: olap-cube
+  service: business-intelligence
+  related: [semantic-model, dimension-table, fact-table]
+  uk:
+    term: "OLAP-куб"
+    short: "Багатовимірна модель даних, яка заздалегідь агрегує показники за вимірами (час, товар, регіон) для швидкого аналізу. Формули в ній пишуть мовою MDX."
+    why: "Куби досі працюють у багатьох корпоративних системах, але змінювати їх важче, ніж табличні моделі, тому нові проєкти зазвичай будують на табличних."
+    aliases: ["OLAP-куб*", "re:(?<![\\w-])OLAP(?![\\w-])"]
+  en:
+    term: "OLAP cube"
+    short: "A multidimensional data model that pre-aggregates measures along dimensions (time, product, region) for fast analysis. Its formulas are written in MDX."
+    why: "Cubes still run in many enterprise systems, but they are harder to change than tabular models, so new projects usually start on tabular ones."
+    aliases: ["OLAP cube*", "re:(?<![\\w-])OLAP(?![\\w-])"]
+  pt:
+    term: "Cubo OLAP"
+    short: "Um modelo de dados multidimensional que pré-agrega medidas pelas dimensões (tempo, produto, região) para análise rápida. As fórmulas escrevem-se em MDX."
+    why: "Os cubos ainda funcionam em muitos sistemas empresariais, mas são mais difíceis de alterar do que os modelos tabulares, por isso os projetos novos começam nos tabulares."
+    aliases: ["cubo* OLAP", "re:(?<![\\w-])OLAP(?![\\w-])"]
+
+- slug: semantic-layer
+  service: data-architecture
+  related: [semantic-model, dbt, looker, data-warehouse]
+  uk:
+    term: "Семантичний шар (шар метрик)"
+    short: "Опис показників і зв'язків кодом поруч зі сховищем даних, який віддає однакові метрики різним інструментам: BI, Excel, Python, ШІ-агентам."
+    why: "Коли в компанії кілька BI-інструментів, семантичний шар не дає кожному з них рахувати ту саму метрику по-своєму."
+    aliases: ["семантичн* шар*", "шар* метрик"]
+  en:
+    term: "Semantic layer (metrics layer)"
+    short: "Metrics and relationships defined in code next to the data warehouse and served the same way to different tools: BI, Excel, Python, AI agents."
+    why: "When a company runs several BI tools, a semantic layer stops each of them from calculating the same metric its own way."
+    aliases: ["semantic layer*", "metrics layer*"]
+  pt:
+    term: "Camada semântica (camada de métricas)"
+    short: "Métricas e relações definidas em código junto ao data warehouse e servidas da mesma forma a várias ferramentas: BI, Excel, Python, agentes de IA."
+    why: "Quando uma empresa usa várias ferramentas de BI, a camada semântica impede que cada uma calcule a mesma métrica à sua maneira."
+    aliases: ["camada* semântica*", "camada* de métricas"]
+
+- slug: object-level-security
+  service: data-governance
+  related: [row-level-security, semantic-model, power-bi]
+  uk:
+    term: "Безпека на рівні об'єктів (OLS)"
+    short: "Правило семантичної моделі, яке ховає від частини користувачів цілі таблиці чи стовпці, наприклад зарплати чи персональні дані."
+    why: "OLS дозволяє тримати одну модель для всіх, не створюючи окремих копій без чутливих полів."
+    aliases: ["безпек* на рівні об'єкт*", "re:(?<![\\w-])OLS(?![\\w-])"]
+  en:
+    term: "Object-level security (OLS)"
+    short: "A semantic model rule that hides whole tables or columns, such as salaries or personal data, from some users."
+    why: "OLS lets one model serve everyone without separate copies stripped of sensitive fields."
+    aliases: ["object-level security", "re:(?<![\\w-])OLS(?![\\w-])"]
+  pt:
+    term: "Segurança ao nível do objeto (OLS)"
+    short: "Uma regra do modelo semântico que oculta tabelas ou colunas inteiras, como salários ou dados pessoais, a alguns utilizadores."
+    why: "A OLS permite manter um só modelo para todos, sem cópias separadas sem os campos sensíveis."
+    aliases: ["segurança ao nível do objeto", "re:(?<![\\w-])OLS(?![\\w-])"]
+
+- slug: thin-report
+  service: business-intelligence
+  related: [semantic-model, live-connection, power-bi]
+  uk:
+    term: "Тонкий звіт"
+    short: "Звіт без власних даних і мір, підключений до опублікованої спільної семантичної моделі."
+    why: "Тонкі звіти на одній моделі показують однакові цифри, а зміна формули робиться один раз у моделі, а не в кожному звіті."
+    aliases: ["тонк* звіт*"]
+  en:
+    term: "Thin report"
+    short: "A report with no data or measures of its own, connected to a published shared semantic model."
+    why: "Thin reports on one model show the same numbers, and a formula change happens once in the model rather than in every report."
+    aliases: ["thin report*"]
+  pt:
+    term: "Relatório fino"
+    short: "Um relatório sem dados nem medidas próprias, ligado a um modelo semântico partilhado e publicado."
+    why: "Os relatórios finos sobre um modelo mostram os mesmos números, e uma alteração de fórmula faz-se uma vez no modelo e não em cada relatório."
+    aliases: ["relatório* fino*"]
