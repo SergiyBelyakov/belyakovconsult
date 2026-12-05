@@ -3269,6 +3269,13 @@
     "publish_at": "2026-11-12 10:00",
     "status": "failed"
   },
+  "semantic-model-guide/telegram-uk": {
+    "at": "2026-12-05 15:04",
+    "attempts": 1,
+    "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "publish_at": "2026-12-05 15:00",
+    "status": "retry"
+  },
   "semantic-model-guide/threads-uk": {
     "at": "2026-12-05 14:32",
     "id": "18085480571417394",
