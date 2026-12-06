@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-06 17:04
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-06 17:33
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: olap-cubes
-https://www.instagram.com/reel/DgnIkZThdmc/
+✅ Опубліковано в YouTube Shorts: olap-cubes
+https://youtube.com/shorts/mgRqVJzqsSg
 ```
