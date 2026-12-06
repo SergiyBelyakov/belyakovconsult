@@ -43,12 +43,12 @@ units:
   - {id: hol-graph-ties, day: 2027-01-01, slot: D, demo: graph-analytics, peg: "сімейні свята, зв'язки між людьми", angle: "граф зв'язків і сигнали для соціальної роботи", status: built}
   # 02.01, сб
   - {id: hol-anomaly-spike, day: 2027-01-02, slot: A, demo: anomaly-detection, peg: "післясвятковий сплеск платежів", angle: "сезонність чи аномалія: 3D хмара 6 000 платежів, три методи", status: built}
-  - {id: hol-bridges-cards, day: 2027-01-02, slot: K, demo: kyiv-bridges, peg: "повернення в місто після свят", angle: "карусель: 6 мостів, перекрийте кожен", status: plan}
-  - {id: hol-twin-winter, day: 2027-01-02, slot: B, demo: community-twin, peg: "зима в громаді", angle: "паспорт громади з 50 показників і статусом даних", status: plan}
-  - {id: hol-bridges-lane, day: 2027-01-02, slot: C, demo: kyiv-bridges, peg: "перший робочий понеділок близько", angle: "реверсна смуга на мосту Патона: −20% затримки в моделі", status: plan}
-  - {id: hol-terrain-thaw, day: 2027-01-02, slot: D, demo: community-terrain, peg: "відлига, талі води", angle: "3D рельєф: зони затоплення і відрізані села", status: plan}
+  - {id: hol-bridges-cards, day: 2027-01-02, slot: K, demo: kyiv-bridges, peg: "повернення в місто після свят", angle: "карусель: 6 мостів, перекрийте кожен", status: built}
+  - {id: hol-twin-winter, day: 2027-01-02, slot: B, demo: community-twin, peg: "зима в громаді", angle: "паспорт громади з 50 показників і статусом даних", status: built}
+  - {id: hol-bridges-lane, day: 2027-01-02, slot: C, demo: kyiv-bridges, peg: "перший робочий понеділок близько", angle: "реверсна смуга на мосту Патона: −20% затримки в моделі", status: built}
+  - {id: hol-terrain-thaw, day: 2027-01-02, slot: D, demo: community-terrain, peg: "відлига, талі води", angle: "3D рельєф: зони затоплення і відрізані села", status: built}
   # 03.01, нд
-  - {id: hol-fraud-audit, day: 2027-01-03, slot: A, demo: fraud-analytics, peg: "план перевірок виплат на рік", angle: "які 360 справ перевіряти: правила проти моделі", status: plan}
+  - {id: hol-fraud-audit, day: 2027-01-03, slot: A, demo: fraud-analytics, peg: "план перевірок виплат на рік", angle: "які 360 справ перевіряти: правила проти моделі", status: built}
   - {id: hol-route-cards, day: 2027-01-03, slot: K, demo: route-planning, peg: "логістика після свят", angle: "карусель: пульт диспетчера, графік машин, порівняння планів", status: plan}
   - {id: hol-me-reports, day: 2027-01-03, slot: B, demo: monitoring-evaluation, peg: "річні звіти донорам", angle: "22 показники, охоплення без подвійного рахунку", status: plan}
   - {id: hol-route-snow, day: 2027-01-03, slot: C, demo: route-planning, peg: "дорогу закрито (сніг, ремонт)", angle: "розріжте дорогу ножем: план перебудовується за мілісекунди", status: plan}

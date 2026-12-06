@@ -49,7 +49,8 @@ VW, VH, DPR = 432, 768, 2.5
 # steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
 # hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
 # ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
-# <select>, де є такий option (05.12.2026). Текст кнопки шукається як початок видимого тексту кнопки.
+# <select>, де є такий option (05.12.2026), ("range", (aria-label повзунка, значення)) довести повзунок до значення
+# справжніми подіями миші й клавіш (06.12.2026). Текст кнопки шукається як початок видимого тексту кнопки.
 SCEN = {
     "hol-route-peak": {
         "path": "/cases/route-planning/", "track": 3,
@@ -355,6 +356,107 @@ SCEN = {
         "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
         "end": {"en": "Send this to whoever approves payments in your organisation.", "uk": "Перешліть тому, хто погоджує платежі у вашій організації."},
     },
+    "hol-twin-winter": {
+        "path": "/cases/community-twin/", "track": 0,
+        "start": [("scroll", 330), ("wait", 2500)],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 3, "gap": 900,
+             "cap": {"en": ("THE TWIN", "Velyka Ruta: 32 settlements, 44,670 residents. 6 layers, 139 objects, 17 sources."),
+                     "uk": ("ДВІЙНИК", "Велика Рута: 32 населені пункти, 44 670 мешканців. 6 шарів, 139 об’єктів, 17 джерел.")}},
+            {"act": [("click", {"en": "06", "uk": "06"}), ("wait", 2500), ("scroll", 330), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("SAFETY AND RISKS", "Shelters, resilience points, pumping stations, the 1% flood zone and siren range."),
+                     "uk": ("БЕЗПЕКА Й РИЗИКИ", "Укриття, пункти незламності, насосні станції, зона паводку 1% і чутність сирен.")}},
+            {"act": [("scroll", {"en": "Passport data status", "uk": "Стан даних паспорта"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("DATA STATUS", "84%: 43 of 50 indicators up to date. 5 stale, 1 where sources disagree, 1 with no data."),
+                     "uk": ("СТАН ДАНИХ", "84%: 43 з 50 показників актуальні. 5 застарілі, 1 з розбіжністю джерел, 1 без даних.")}},
+            {"act": [("click", {"en": "Stale", "uk": "Застаріло"}), ("wait", 1500), ("scroll", {"en": 2390, "uk": 2420}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("STALE BEFORE WINTER", "Roads in poor condition 42%, data from June 2024. Street lighting 70%, from March 2023."),
+                     "uk": ("ЗАСТАРІЛО ДО ЗИМИ", "Дороги в поганому стані 42%, дані червня 2024. Вулиці з освітленням 70%, дані березня 2023.")}},
+            {"act": [("scroll", {"en": "Community card", "uk": "Картка громади"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("SOURCES DISAGREE", "Register: 49,050 residents. Twin estimate from electricity meters: 44,670. Gap +9.8%."),
+                     "uk": ("РОЗБІЖНІСТЬ ДЖЕРЕЛ", "У реєстрі 49 050 мешканців. Оцінка двійника за лічильниками: 44 670. Різниця +9,8%.")}},
+        ],
+        "hook": {"en": ("WINTER IN THE COMMUNITY  ·  DATA PASSPORT", "84%", "of 50 indicators are up to date. Shelters, roads and lighting are not."),
+                 "uk": ("ЗИМА В ГРОМАДІ  ·  ПАСПОРТ ДАНИХ", "84%", "із 50 показників актуальні. Укриття, дороги й освітлення ні.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to whoever gets your community ready for winter.", "uk": "Перешліть тому, хто готує вашу громаду до зими."},
+    },
+    "hol-bridges-lane": {
+        "path": "/cases/kyiv-bridges/", "track": 3,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Reversible lanes", "uk": "Реверсний рух"}), ("wait", 2500),
+                  ("scroll", {"en": "Roadway", "uk": "Проїзна частина"}), ("wait", 1200)],
+        "steps": [
+            {"act": [("click", {"en": "Morning window", "uk": "Ранкове вікно"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("07:00-10:00  ·  MORNING", "Paton Bridge, 2+2+1: the middle lane goes to the right bank. 3 lanes against 2."),
+                     "uk": ("07:00-10:00  ·  РАНОК", "Міст Патона, 2+2+1: середня смуга йде на правий берег. 3 смуги проти 2.")}},
+            {"act": [("click", {"en": "Evening window", "uk": "Вечірнє вікно"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("16:00-20:00  ·  EVENING", "The same lane turns to the left bank: 2 lanes against 3."),
+                     "uk": ("16:00-20:00  ·  ВЕЧІР", "Та сама смуга повертає на лівий берег: 2 смуги проти 3.")}},
+            {"act": [("scroll", {"en": "Daily delay on the bridge", "uk": "Затримки на мосту"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("ONE LANE, AS IN THE CITY", "Delay on all bridges 8.4k vehicle-hours a day: −2.1k against no reversible lanes."),
+                     "uk": ("ОДНА СМУГА, ЯК У МІСТІ", "Затримки на всіх мостах 8,4 тис. авто-год за добу: −2,1 тис. проти схеми без реверсу.")}},
+            {"act": [("scroll", {"en": "A day on the bridge", "uk": "Доба на мосту"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("A DAY ON THE BRIDGE", "Fill is the flow, the line is capacity, red is the queue: the morning and evening peaks."),
+                     "uk": ("ДОБА НА МОСТУ", "Заливка: потік, лінія: пропускна здатність, червоне: черга. Ранковий і вечірній пік.")}},
+            {"act": [("click", {"en": "Reversible lanes on all", "uk": "Реверс на всіх"}), ("wait", 2500),
+                     ("scroll", {"en": "Daily delay on the bridge", "uk": "Затримки на мосту"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("ALL THREE-LANE BRIDGES", "Delay on all bridges 6.9k vehicle-hours, −3.7k. Longest queue on Paton 470 instead of 578."),
+                     "uk": ("УСІ ТРИСМУГОВІ МОСТИ", "Затримки на всіх мостах 6,9 тис. авто-год, −3,7 тис. Найдовша черга на Патона 470 замість 578.")}},
+        ],
+        "hook": {"en": ("FIRST WORKING MONDAY AHEAD  ·  PATON BRIDGE", "−2.1K", "vehicle-hours of delay a day on all Kyiv bridges. One reversible lane does it."),
+                 "uk": ("ПЕРШИЙ РОБОЧИЙ ПОНЕДІЛОК  ·  МІСТ ПАТОНА", "−2,1 ТИС.", "авто-годин затримок за добу на всіх мостах Києва. Це робить одна реверсна смуга.")},
+        "note": {"en": "Teaching model on open data, simplified", "uk": "Навчальна модель на відкритих даних, спрощена"},
+        "end": {"en": "Send this to whoever manages traffic in your city.", "uk": "Перешліть тому, хто керує організацією руху у вашому місті."},
+    },
+    "hol-terrain-thaw": {
+        "path": "/cases/community-terrain/", "track": 1,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Flooding", "uk": "Затоплення"}), ("wait", 3500),
+                  ("scroll", 450), ("wait", 1500)],
+        "steps": [
+            {"act": [("range", ({"en": "Water rise", "uk": "Підйом води"}, 1.8)), ("wait", 2500), ("scroll", 450), ("wait", 1500)], "shots": 2, "gap": 1000,
+             "cap": {"en": ("+1.8 M  ·  ONCE IN 3 YEARS", "52.8 km² under water. Ostriv, 260 residents, is in the flood zone."),
+                     "uk": ("+1,8 М  ·  РАЗ НА 3 РОКИ", "Під водою 52,8 км². Острів, 260 мешканців, у зоні затоплення.")}},
+            {"act": [("range", ({"en": "Water rise", "uk": "Підйом води"}, 2.6)), ("wait", 2500), ("scroll", 450), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("+2.6 M  ·  ONCE IN 5 YEARS", "Zaplavne floods too. Ostriv loses the road to a hospital."),
+                     "uk": ("+2,6 М  ·  РАЗ НА 5 РОКІВ", "Заплавне теж під водою. Острів втрачає дорогу до лікарні.")}},
+            {"act": [("range", ({"en": "Water rise", "uk": "Підйом води"}, 3.0)), ("wait", 2500), ("scroll", 450), ("wait", 1500)], "shots": 2, "gap": 1000,
+             "cap": {"en": ("+3.0 M  ·  ONCE IN 7 YEARS", "4 settlements, 1,440 residents, have no road to a hospital. Only 2 are under water."),
+                     "uk": ("+3,0 М  ·  РАЗ НА 7 РОКІВ", "4 населені пункти, 1 440 мешканців, без дороги до лікарні. Під водою лише 2.")}},
+            {"act": [("scroll", {"en": "Who is at risk", "uk": "Хто під загрозою"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("CUT OFF, NOT FLOODED", "Luhove floods only from +3.8 m, Stepove at 165 m from above 10 m. Both lose the road first."),
+                     "uk": ("ВІДРІЗАНІ, НЕ ЗАТОПЛЕНІ", "Лугове топить лише з +3,8 м, Степове на 165 м понад 10 м. Обидва першими втрачають дорогу.")}},
+        ],
+        "hook": {"en": ("THAW  ·  MELTWATER", "165 M", "Stepove sits high above the river. When it rises 3 m, the village still loses the road to a hospital."),
+                 "uk": ("ВІДЛИГА  ·  ТАЛІ ВОДИ", "165 М", "Степове стоїть високо над річкою. Коли вона підніметься на 3 м, село все одно втратить дорогу до лікарні.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to whoever plans the spring flood response in your community.", "uk": "Перешліть тому, хто готує громаду до весняної повені."},
+    },
+    "hol-fraud-audit": {
+        "path": "/cases/fraud-analytics/", "track": 2,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Schemes and networks", "uk": "Схеми й мережі"}), ("wait", 3000),
+                  ("scroll", 680), ("wait", 1500)],                      # кадр 0: граф мережі під хуком, а не текст сторінки
+        "steps": [
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Overview", "uk": "Огляд"}), ("wait", 2500),
+                     ("scroll", 280), ("wait", 500), ("click", {"en": "Rules", "uk": "Правила"}), ("wait", 1800), ("scroll", {"en": "Sent to review", "uk": "На перевірку"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("RULES", "8 transparent rules: 470 cases to review, 39% real fraud, net benefit UAH 3.7m a year."),
+                     "uk": ("ПРАВИЛА", "8 прозорих правил: 470 справ на перевірку, 39% справжні, чиста вигода 3,7 млн грн на рік.")}},
+            {"act": [("scroll", 280), ("wait", 500), ("click", {"en": "Logistic regression", "uk": "Логістична регресія"}), ("wait", 1800),
+                     ("scroll", {"en": "Sent to review", "uk": "На перевірку"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("RISK MODEL", "360 reviews, 3.0% of recipients: UAH 13.1m under suspicion, net benefit UAH 5.6m a year."),
+                     "uk": ("МОДЕЛЬ РИЗИКУ", "360 перевірок, 3,0% отримувачів: 13,1 млн грн під підозрою, чиста вигода 5,6 млн грн на рік.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Model and threshold", "uk": "Модель і поріг"}), ("wait", 2500),
+                     ("scroll", {"en": "ROC curve", "uk": "ROC-крива"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("ROC CURVE", "Rules AUC 0.90, regression 0.98: the model separates fraud from honest cases better."),
+                     "uk": ("ROC-КРИВА", "Правила AUC 0,90, регресія 0,98: модель краще відділяє шахрайство від чесних випадків.")}},
+            {"act": [("scroll", {"en": "Confusion matrix", "uk": "Матриця помилок"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("THE 360 REVIEWS", "Test sample: 72 frauds caught, 27 honest people bothered. The top 5% of scores hold 80% of fraud."),
+                     "uk": ("360 ПЕРЕВІРОК", "72 випадки шахрайства спіймано, 27 чесних потурбовано. У верхніх 5% оцінок 80% шахрайства.")}},
+        ],
+        "hook": {"en": ("AUDIT PLAN FOR 2027  ·  360 REVIEWS", "39% → 71%", "of flagged cases are real fraud: rules against a risk model, same review capacity."),
+                 "uk": ("ПЛАН ПЕРЕВІРОК НА 2027  ·  360 СПРАВ", "39% → 71%", "позначених справ справді шахрайські: правила проти моделі ризику, той самий обсяг перевірок.")},
+        "note": {"en": "Demo on synthetic data, fictional region", "uk": "Демо на синтетичних даних, область умовна"},
+        "end": {"en": "Send this to whoever plans payment audits for 2027.", "uk": "Перешліть тому, хто планує перевірки виплат на 2027 рік."},
+    },
 }
 
 
@@ -390,6 +492,13 @@ JS_SELECT = """(v) => {
   s.scrollIntoView({block: 'nearest'}); s.value = v;
   s.dispatchEvent(new Event('input', {bubbles: true})); s.dispatchEvent(new Event('change', {bubbles: true}));
   const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
+}"""
+JS_RANGE = """(l) => {
+  const s = [...document.querySelectorAll('input[type=range]')].find(x => (x.getAttribute('aria-label') || '').toLowerCase().startsWith(l.toLowerCase()));
+  if (!s) return null;
+  s.scrollIntoView({block: 'nearest'}); s.focus();
+  const r = s.getBoundingClientRect();
+  return [r.left, r.top, r.width, r.height, +s.min, +s.max, +s.value, +(s.step || 1)];
 }"""
 JS_SCROLL = """(t) => {
   if (typeof t === 'number') { scrollTo(0, t); return true; }
@@ -445,6 +554,21 @@ def record(sc, langs=("en", "uk")):
                         if not xy:
                             raise RuntimeError(f"{sc}/{lang}: не знайдено список з пунктом «{v}»")
                         tap = [xy[0] * DPR, xy[1] * DPR]
+                    elif kind == "range":                         # повзунок: натиснути на доріжку, довести стрілками до значення
+                        lab, v = arg
+                        lab = lab[lang] if isinstance(lab, dict) else lab
+                        r = pg.evaluate(JS_RANGE, lab)
+                        if not r:
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено повзунок «{lab}»")
+                        x0, y0, w, h, lo, hi, cur, step = r
+                        x = x0 + 8 + (w - 16) * (v - lo) / (hi - lo)
+                        pg.mouse.click(x, y0 + h / 2)
+                        for _ in range(200):
+                            cur = pg.evaluate(JS_RANGE, lab)[6]
+                            if abs(cur - v) < step / 2:
+                                break
+                            pg.keyboard.press("ArrowRight" if cur < v else "ArrowLeft")
+                        tap = [x * DPR, (y0 + h / 2) * DPR]
                 return tap
 
             run(S.get("start", []))
