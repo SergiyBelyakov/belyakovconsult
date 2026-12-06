@@ -411,6 +411,15 @@
     "music": "cinematic",
     "wave": "wave-2.jpg"
   },
+  "hol-bridges-cards#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 86,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-7.jpg"
+  },
   "hol-bridges-eve#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -419,6 +428,15 @@
     "look": "glass",
     "music": "cinematic",
     "wave": "wave-5.jpg"
+  },
+  "hol-bridges-lane#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 88,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-6.jpg"
   },
   "hol-charts-2026#1": {
     "cover": "icon",
@@ -455,6 +473,15 @@
     "look": "glass",
     "music": "ambient",
     "wave": "wave-6.jpg"
+  },
+  "hol-fraud-audit#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-quality.webp",
+    "k": 90,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-5.jpg"
   },
   "hol-graph-ties#1": {
     "cover": "icon",
@@ -527,6 +554,24 @@
     "look": "glass",
     "music": "cinematic",
     "wave": "wave-2.jpg"
+  },
+  "hol-terrain-thaw#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 89,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-2.jpg"
+  },
+  "hol-twin-winter#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 87,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-3.jpg"
   },
   "hol-yearend-check#1": {
     "cover": "icon",
