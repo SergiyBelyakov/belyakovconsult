@@ -1,18 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2026-12-06 10:03
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-06 10:33
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Telegram: demo-forecast-models
-https://t.me/belyakovconsult/87
-```
-
-## 2
-
-```
-✅ Опубліковано в YouTube Shorts: demo-forecast-models
-https://youtube.com/shorts/juZQ7rn4gQ8
+✅ Опубліковано в Threads: demo-forecast-models
+https://www.threads.com/@belyakovconsult/post/Dgmb4g9Kxec
 ```
