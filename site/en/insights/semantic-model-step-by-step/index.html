@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>How to plan and build a semantic model: step by step, with a sample | Belyakov Consult</title>
+<meta content="What to plan before the first table, 10 steps to build a sales semantic model, the measures layer, DAX, RLS, storage mode, Git and quality checks." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Sergiy Belyakov" name="author"/>
+<link href="https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/semantic-model-step-by-step/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/semantic-model-step-by-step/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/semantic-model-step-by-step/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/feed.xml" rel="alternate" title="Belyakov Consult · Articles" type="application/rss+xml"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="How to plan and build a semantic model: step by step, with a sample | Belyakov Consult" property="og:title"/>
+<meta content="What to plan before the first table, 10 steps to build a sales semantic model, the measures layer, DAX, RLS, storage mode, Git and quality checks." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/semantic-model-step-by-step/en/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="How to plan and build a semantic model: step by step, with a sample | Belyakov Consult" name="twitter:title"/>
+<meta content="What to plan before the first table, 10 steps to build a sales semantic model, the measures layer, DAX, RLS, storage mode, Git and quality checks." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/semantic-model-step-by-step/en/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/#article", "headline": "How to plan and build a semantic model: step by step, with a sample", "description": "What to plan before the first table, 10 steps to build a sales semantic model, the measures layer, DAX, RLS, storage mode, Git and quality checks.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "en", "image": "https://www.belyakovconsult.com/assets/insights/semantic-model-step-by-step/en/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/", "wordCount": 5011, "keywords": "semantic model, Power BI, star schema, DAX, date table, RLS, TMDL, Best Practice Analyzer", "author": {"@type": "Person", "name": "Sergiy Belyakov", "url": "https://www.belyakovconsult.com/en/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.belyakovconsult.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "How to plan and build a semantic model: step by step, with a sample", "item": "https://www.belyakovconsult.com/en/insights/semantic-model-step-by-step/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/en/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/en/#services">Services</a><a href="/en/cases/">Data Lab</a><a href="/en/insights/">Articles</a><a href="/en/sergiy-belyakov/">About</a><a href="/en/#contact">Contact</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<div aria-label="Language" class="lang-switch"><a href="/insights/semantic-model-step-by-step/" lang="uk">UA</a><a aria-current="page" class="active" href="/en/insights/semantic-model-step-by-step/" lang="en">EN</a><a href="/pt/insights/semantic-model-step-by-step/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/en/">Belyakov Consult</a><span>/</span><a href="/en/insights/">Articles</a><span>/</span><span>How to plan and build a semantic model: step by step, with a sample</span></nav>
+<span class="section-kicker">Articles</span>
+<h1>How to plan and build a semantic model: step by step, with a sample</h1>
+<p>What to plan before the first table, 10 steps to build a sales semantic model, the measures layer, DAX, RLS, storage mode, Git and quality checks.</p>
+<div class="bc-meta"><time datetime="2026-12-07">7 December 2026</time><span>25 min read</span><span>Sergiy Belyakov</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p>Most <a class="bc-term" href="/en/glossary/semantic-model/" title="The layer between data and reports that defines tables, relationships, measures and access rules. In Power BI it used to be called a dataset.">semantic models</a> get built like this: connect the tables at hand, draw some relationships, write measures for the first report. A year later the model has 300 measures, among them “Margin”, “Margin 2” and “Margin new”, and the report takes a minute to open.</p>
+<p>The problem is not <a class="bc-term" href="/en/glossary/dax/" title="Data Analysis Expressions, the formula language of Power BI and Analysis Services for measures and calculations in the model.">DAX</a> and not <a class="bc-term" href="/en/glossary/power-bi/" title="Microsoft&#x27;s BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric.">Power BI</a>. The model was started without a plan. Below: what to plan before the first table, how to assemble the model step by step and how to check that it is good. What a semantic model is and which kinds exist, I covered separately: <a href="/en/insights/semantic-model-guide/">semantic model: types, purpose and how to build one</a>.</p>
+<p>Here is the sample we are heading for: a made-up “Sales” model, assembled in the order it is worth building.</p>
+<figure class="bc-sem"><svg viewBox="0 0 520 1010" role="img" aria-label="A sample sales semantic model assembles step by step: facts, date table, dimensions with relationships, measures, hierarchies, an RLS role and a quality badge" style="width:100%;height:auto;max-width:620px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes sbIn{0%{opacity:0}100%{opacity:1}}@media (prefers-reduced-motion:no-preference){@keyframes sbS0{0%,0.0%{opacity:0;transform:translateY(8px)}2.5%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS0{animation:sbS0 24s ease-out infinite}@keyframes sbC0{0%,0.0%{opacity:0}1.5%,13.3%{opacity:1}14.3%,100%{opacity:0}}.sbC0{animation:sbC0 24s linear infinite}@keyframes sbS1{0%,14.3%{opacity:0;transform:translateY(8px)}16.8%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS1{animation:sbS1 24s ease-out infinite}@keyframes sbC1{0%,14.3%{opacity:0}15.8%,27.6%{opacity:1}28.6%,100%{opacity:0}}.sbC1{animation:sbC1 24s linear infinite}@keyframes sbS2{0%,28.6%{opacity:0;transform:translateY(8px)}31.1%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS2{animation:sbS2 24s ease-out infinite}@keyframes sbC2{0%,28.6%{opacity:0}30.1%,41.9%{opacity:1}42.9%,100%{opacity:0}}.sbC2{animation:sbC2 24s linear infinite}@keyframes sbS3{0%,42.9%{opacity:0;transform:translateY(8px)}45.4%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS3{animation:sbS3 24s ease-out infinite}@keyframes sbC3{0%,42.9%{opacity:0}44.4%,56.1%{opacity:1}57.1%,100%{opacity:0}}.sbC3{animation:sbC3 24s linear infinite}@keyframes sbS4{0%,57.1%{opacity:0;transform:translateY(8px)}59.6%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS4{animation:sbS4 24s ease-out infinite}@keyframes sbC4{0%,57.1%{opacity:0}58.6%,70.4%{opacity:1}71.4%,100%{opacity:0}}.sbC4{animation:sbC4 24s linear infinite}@keyframes sbS5{0%,71.4%{opacity:0;transform:translateY(8px)}73.9%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS5{animation:sbS5 24s ease-out infinite}@keyframes sbC5{0%,71.4%{opacity:0}72.9%,84.7%{opacity:1}85.7%,100%{opacity:0}}.sbC5{animation:sbC5 24s linear infinite}@keyframes sbS6{0%,85.7%{opacity:0;transform:translateY(8px)}88.2%,94%{opacity:1;transform:none}98%,100%{opacity:0}}.sbS6{animation:sbS6 24s ease-out infinite}@keyframes sbC6{0%,85.7%{opacity:0}87.2%,99.0%{opacity:1}100.0%,100%{opacity:0}}.sbC6{animation:sbC6 24s linear infinite}@keyframes sbF{to{stroke-dashoffset:-24}}.sbf{animation:sbF 1.1s linear infinite}.sbFinal{display:none}@keyframes sbG{0%,100%{opacity:.35}50%{opacity:1}}.sbg{animation:sbG 1.6s ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.sbCap{display:none}}.sbC0{opacity:0}.sbC1{opacity:0}.sbC2{opacity:0}.sbC3{opacity:0}.sbC4{opacity:0}.sbC5{opacity:0}.sbC6{opacity:0}@media (prefers-reduced-motion:reduce){.sbC0{opacity:0}.sbC1{opacity:0}.sbC2{opacity:0}.sbC3{opacity:0}.sbC4{opacity:0}.sbC5{opacity:0}.sbC6{opacity:0}}</style><g class="sbS0"><rect x="150" y="290" width="220" height="254" rx="6" fill="rgba(226,184,92,0.10)" stroke="#E2B85C" stroke-width="2"/><text x="164" y="320" fill="#F4F6F8" font-size="22" font-weight="700">Sales</text><line x1="150" y1="332" x2="370" y2="332" stroke="#E2B85C" stroke-opacity=".5"/><text x="164" y="358" fill="#8A93A1" font-size="18">Date (key)</text><text x="164" y="384" fill="#8A93A1" font-size="18">Product (key)</text><text x="164" y="410" fill="#8A93A1" font-size="18">Customer (key)</text><text x="164" y="436" fill="#8A93A1" font-size="18">Store (key)</text><text x="164" y="462" fill="#C9CED6" font-size="18">Quantity</text><text x="164" y="488" fill="#C9CED6" font-size="18">Net amount</text><text x="260.0" y="530" fill="#E2B85C" font-size="16" font-weight="600" text-anchor="middle">1 row = receipt line</text></g><g class="sbS1"><rect x="10" y="64" width="205" height="182" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="24" y="94" fill="#F4F6F8" font-size="22" font-weight="700">Date</text><line x1="10" y1="106" x2="215" y2="106" stroke="#C9CED6" stroke-opacity=".5"/><text x="24" y="132" fill="#C9CED6" font-size="18">Date</text><text x="24" y="158" fill="#C9CED6" font-size="18">Month</text><text x="24" y="184" fill="#C9CED6" font-size="18">Year</text><rect x="123" y="76" width="84" height="24" rx="4" fill="rgba(226,184,92,0.18)"/><text x="165.0" y="93" fill="#E2B85C" font-size="13" font-weight="600" text-anchor="middle">date table</text><g><path class="sbf" d="M112 246 L180 290" stroke="#E2B85C" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/><circle cx="180" cy="290" r="5" fill="#E2B85C"/><text x="100" y="270" fill="#E2B85C" font-size="20" font-weight="700" text-anchor="middle">1</text><text x="190" y="284" fill="#E2B85C" font-size="22" font-weight="700" text-anchor="middle">*</text></g></g><g class="sbS2"><rect x="305" y="64" width="205" height="182" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="319" y="94" fill="#F4F6F8" font-size="22" font-weight="700">Product</text><line x1="305" y1="106" x2="510" y2="106" stroke="#C9CED6" stroke-opacity=".5"/><text x="319" y="132" fill="#C9CED6" font-size="18">Product</text><text x="319" y="158" fill="#C9CED6" font-size="18">Category</text><text x="319" y="184" fill="#C9CED6" font-size="18">Brand</text><rect x="10" y="586" width="205" height="154" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="24" y="616" fill="#F4F6F8" font-size="22" font-weight="700">Customer</text><line x1="10" y1="628" x2="215" y2="628" stroke="#C9CED6" stroke-opacity=".5"/><text x="24" y="654" fill="#C9CED6" font-size="18">Customer</text><text x="24" y="680" fill="#C9CED6" font-size="18">Segment</text><rect x="305" y="586" width="205" height="154" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="319" y="616" fill="#F4F6F8" font-size="22" font-weight="700">Store</text><line x1="305" y1="628" x2="510" y2="628" stroke="#C9CED6" stroke-opacity=".5"/><text x="319" y="654" fill="#C9CED6" font-size="18">Store</text><text x="319" y="680" fill="#C9CED6" font-size="18">Region</text><g><path class="sbf" d="M408 246 L340 290" stroke="#E2B85C" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/><circle cx="340" cy="290" r="5" fill="#E2B85C"/><text x="420" y="270" fill="#E2B85C" font-size="20" font-weight="700" text-anchor="middle">1</text><text x="330" y="284" fill="#E2B85C" font-size="22" font-weight="700" text-anchor="middle">*</text></g><g><path class="sbf" d="M112 586 L180 544" stroke="#E2B85C" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/><circle cx="180" cy="544" r="5" fill="#E2B85C"/><text x="98" y="574" fill="#E2B85C" font-size="20" font-weight="700" text-anchor="middle">1</text><text x="192" y="562" fill="#E2B85C" font-size="22" font-weight="700" text-anchor="middle">*</text></g><g><path class="sbf" d="M408 586 L340 544" stroke="#E2B85C" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/><circle cx="340" cy="544" r="5" fill="#E2B85C"/><text x="422" y="574" fill="#E2B85C" font-size="20" font-weight="700" text-anchor="middle">1</text><text x="328" y="562" fill="#E2B85C" font-size="22" font-weight="700" text-anchor="middle">*</text></g></g><g class="sbS3"><rect x="30" y="786" width="460" height="150" rx="6" fill="rgba(226,184,92,0.10)" stroke="#E2B85C" stroke-width="2"/><text x="44" y="816" fill="#F4F6F8" font-size="22" font-weight="700">_Measures</text><line x1="30" y1="828" x2="490" y2="828" stroke="#E2B85C" stroke-opacity=".5"/><path d="M44.0 842 h14 l4 4 h16 v14 h-34 z" fill="none" stroke="#E2B85C" stroke-width="1.6"/><text x="86.0" y="858" fill="#F4F6F8" font-size="18" font-weight="600">Sales</text><text x="52.0" y="888" fill="#C9CED6" font-size="17">∑ Revenue</text><text x="52.0" y="914" fill="#C9CED6" font-size="17">∑ Quantity</text><path d="M197.33333333333334 842 h14 l4 4 h16 v14 h-34 z" fill="none" stroke="#E2B85C" stroke-width="1.6"/><text x="239.33333333333334" y="858" fill="#F4F6F8" font-size="18" font-weight="600">Margin</text><text x="205.33333333333334" y="888" fill="#C9CED6" font-size="17">∑ Margin</text><text x="205.33333333333334" y="914" fill="#C9CED6" font-size="17">∑ Margin %</text><path d="M350.6666666666667 842 h14 l4 4 h16 v14 h-34 z" fill="none" stroke="#E2B85C" stroke-width="1.6"/><text x="392.6666666666667" y="858" fill="#F4F6F8" font-size="18" font-weight="600">Time</text><text x="358.6666666666667" y="888" fill="#C9CED6" font-size="17">∑ Revenue PY</text><text x="358.6666666666667" y="914" fill="#C9CED6" font-size="17">∑ Δ vs PY</text><path class="sbf" d="M260 740 V786" stroke="#E2B85C" stroke-width="2" stroke-dasharray="5 5"/></g><g class="sbS4"><rect x="18" y="204" width="189" height="32" rx="4" fill="rgba(34,211,238,0.12)" stroke="#22D3EE"/><text x="112.5" y="226" fill="#7FE3F2" font-size="15" font-weight="600" text-anchor="middle">Year › Quarter › Month</text><rect x="313" y="204" width="189" height="32" rx="4" fill="rgba(34,211,238,0.12)" stroke="#22D3EE"/><text x="407.5" y="226" fill="#7FE3F2" font-size="15" font-weight="600" text-anchor="middle">Category › Product</text></g><g class="sbS5"><rect x="313" y="698" width="189" height="32" rx="4" fill="rgba(217,4,41,0.18)" stroke="#D90429" stroke-width="1.8"/><rect x="325" y="712" width="12" height="10" rx="2" fill="#D90429"/><path d="M327 712 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#D90429" stroke-width="2"/><text x="345" y="720" fill="#FF8A9B" font-size="15" font-weight="700">Role “Region”</text></g><g class="sbS6"><rect x="160" y="8" width="200" height="44" rx="22" fill="rgba(226,184,92,0.16)" stroke="#E2B85C" stroke-width="2"/><circle class="sbg" cx="186" cy="30" r="11" fill="#E2B85C"/><path d="M180 30 l4 4 l8 -8" stroke="#14161c" stroke-width="2.6" fill="none"/><text x="276" y="37" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Certified</text></g><circle cx="170" cy="958" r="6" fill="#5A6475"/><circle class="sbS0" cx="170" cy="958" r="6" fill="#E2B85C"/><circle cx="200" cy="958" r="6" fill="#5A6475"/><circle class="sbS1" cx="200" cy="958" r="6" fill="#E2B85C"/><circle cx="230" cy="958" r="6" fill="#5A6475"/><circle class="sbS2" cx="230" cy="958" r="6" fill="#E2B85C"/><circle cx="260" cy="958" r="6" fill="#5A6475"/><circle class="sbS3" cx="260" cy="958" r="6" fill="#E2B85C"/><circle cx="290" cy="958" r="6" fill="#5A6475"/><circle class="sbS4" cx="290" cy="958" r="6" fill="#E2B85C"/><circle cx="320" cy="958" r="6" fill="#5A6475"/><circle class="sbS5" cx="320" cy="958" r="6" fill="#E2B85C"/><circle cx="350" cy="958" r="6" fill="#5A6475"/><circle class="sbS6" cx="350" cy="958" r="6" fill="#E2B85C"/><text class="sbCap sbC0" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">1. Facts at one grain</text><text class="sbCap sbC1" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">2. A date table with no gaps</text><text class="sbCap sbC2" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">3. Dimensions, 1:* relationships, one way</text><text class="sbCap sbC3" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">4. A separate measures table with folders</text><text class="sbCap sbC4" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">5. Hierarchies for drill-down</text><text class="sbCap sbC5" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">6. RLS role: a region sees its own</text><text class="sbCap sbC6" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">7. Reconciled with source and certified</text><text class="sbFinal" x="260" y="992" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">Sample “Sales” model: 7 steps</text></svg><figcaption>Made-up example. The model assembles in the order it is worth building: facts, date, dimensions, measures, hierarchies, security, checks.</figcaption></figure>
+
+<h2>Plan first: five documents before the first table</h2>
+<p>A plan takes a day or two and saves months of rework. This is what goes into it.</p>
+<p><strong>1. Questions and decisions.</strong> Write down 10 to 20 questions the model must answer: “what is the margin by category this month against last year”, “which stores are behind plan”. Each question is a future measure plus a set of dimensions.</p>
+<p><strong>2. A measure dictionary.</strong> For each metric: a name for people, the formula in words, the source, the owner, the format. If two managers calculate margin differently, you see it here, not in a meeting after launch.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula in words</th>
+<th>Source</th>
+<th>Owner</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>sum of receipt lines excluding VAT and returns</td>
+<td>point of sale system</td>
+<td>CFO</td>
+<td>currency, no decimals</td>
+</tr>
+<tr>
+<td>Margin %</td>
+<td>(revenue minus cost) / revenue</td>
+<td>point of sale, accounting</td>
+<td>CFO</td>
+<td>percent, 1 decimal</td>
+</tr>
+<tr>
+<td>Average basket</td>
+<td>revenue / number of receipts</td>
+<td>point of sale system</td>
+<td>commercial director</td>
+<td>currency</td>
+</tr>
+</tbody>
+</table>
+<p>Made-up example. The formula in words matters more than DAX: it shows what was agreed.</p>
+<p><strong>3. A bus matrix of processes and dimensions.</strong> Rows are business processes that will become <a class="bc-term" href="/en/glossary/fact-table/" title="A table of events or transactions and their numeric values: sales, payments, shipments. Each row is one event.">fact tables</a>, columns are shared dimensions. A tick means the process is analysed by that dimension.</p>
+<table>
+<thead>
+<tr>
+<th>Process (fact)</th>
+<th>Date</th>
+<th>Product</th>
+<th>Customer</th>
+<th>Store</th>
+<th>Manager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>Stock</td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td>Sales plan</td>
+<td>✓ (month)</td>
+<td>✓ (category)</td>
+<td></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Made-up example. The matrix shows two things at once. Date, Product and Store are shared, so you build them once for all facts. The plan is set by month and category, so you cannot join it to daily sales directly.</p>
+<p><strong>4. The grain of each fact table.</strong> One sentence: “one sales row is one receipt line”. A wrong grain breaks every number downstream, and it is the most expensive thing to fix.</p>
+<p><strong>5. Non-functional requirements.</strong> Who looks and what each person may see (future <a class="bc-term" href="/en/glossary/row-level-security/" title="Rules in the semantic model that limit which rows of data a user can see, for example only their own region.">RLS</a> roles), how fresh the data must be, how many rows over a few years. The storage mode below follows from this.</p>
+<h2>Building it: 10 steps on the “Sales” model</h2>
+<p>The example is made up and in Power BI. For Analysis Services Tabular the steps are the same.</p>
+<h3>Step 1. Source: warehouse views, not files</h3>
+<p>Take data from warehouse tables or views where it is already cleaned. In <a class="bc-term" href="/en/glossary/power-query/" title="The data preparation tool in Power BI and Excel, using the M language: connecting to sources, cleaning, combining tables.">Power Query</a> keep only renaming, types and filters the engine can push to the source (<a href="/en/glossary/query-folding/">query folding</a>). Complex transformations inside a report model quickly become one more version of the truth.</p>
+<h3>Step 2. A fact table at one grain</h3>
+<p>The fact holds only dimension keys and numbers: quantity, amount, cost. Text descriptions (product name, store address) live in dimensions. Integer keys keep the model smaller and faster.</p>
+<h3>Step 3. Dimensions: one row per key</h3>
+<p>Check key uniqueness in every dimension before creating a relationship. A <a class="bc-term" href="/en/glossary/duplicate-record/" title="Several records in one system describing the same thing, such as one person or one contract.">duplicate</a> key in a lookup gives either a relationship error or many-to-many and doubled numbers. Where history matters (a customer moved to another manager), you need a type 2 <a href="/en/glossary/slowly-changing-dimension/">slowly changing dimension</a>.</p>
+<h3>Step 4. The date table</h3>
+<p>A separate dimension with every day and no gaps, from the first to the last fact date, marked as a <a href="/en/glossary/date-table/">date table</a>. Columns: date, month, month number for sorting, quarter, year, fiscal year if it differs.</p>
+<p>If the fact has several dates (order and shipment), only one relationship to the <a class="bc-term" href="/en/glossary/date-table/" title="A dimension with every day and no gaps, plus month, quarter, year, weekday and a working-day flag.">date table</a> is active. The other is inactive and switched on inside a measure with <code>USERELATIONSHIP</code>.</p>
+<h3>Step 5. Relationships: one to many, filtering one way</h3>
+<p>Each dimension filters the fact, in that direction only. Bidirectional filters and many-to-many only where there is no other way, with a comment on why. Hide the keys in facts: users take fields from dimensions.</p>
+<h3>Step 6. The measures layer</h3>
+<p>Create a separate table for measures and organise them in display folders. Base measures first, then derived ones that reference them:</p>
+<pre><code>Revenue = SUM ( 'Sales'[Net amount] )
+
+Cost = SUM ( 'Sales'[Cost] )
+
+Margin = [Revenue] - [Cost]
+
+Margin % = DIVIDE ( [Margin], [Revenue] )
+
+Revenue PY =
+CALCULATE (
+    [Revenue],
+    SAMEPERIODLASTYEAR ( 'Date'[Date] )
+)
+</code></pre>
+<p>Rules that pay off:</p>
+<ul>
+<li><strong>Explicit measures instead of implicit sums.</strong> Hide numeric fact columns so reports never show “Sum of Net amount”.</li>
+<li><strong>Business names</strong>, no technical prefixes. “Margin %”, not “m_pct_2”.</li>
+<li><strong>A format and a description on every measure.</strong> The description is seen by users and by the AI assistant answering questions over the model.</li>
+<li><strong>Calculation groups</strong> when the same variants are needed for many measures: year to date, prior year, change against prior year. One group with three items instead of 30 near-identical measures. Power BI Desktop lets you author them right in the model view.</li>
+</ul>
+<h3>Step 7. Hierarchies, sorting, names</h3>
+<p>Hierarchies “Year › Quarter › Month” and “Category › Product” give drill-down in one click. Sort the month name by month number, or April comes first. Hide technical columns and name the rest the way the company talks.</p>
+<h3>Step 8. Security</h3>
+<p><a href="/en/insights/row-level-security/">RLS</a> roles for rows (a regional manager sees their region) and <a href="/en/glossary/object-level-security/">OLS</a> for sensitive tables or columns. Test each role as a test user and reconcile: the sum over all roles equals the overall total.</p>
+<h3>Step 9. Storage mode and refresh</h3>
+<ul>
+<li><strong><a href="/en/glossary/import-mode/">Import</a></strong> with <a href="/en/glossary/incremental-refresh/">incremental refresh</a> fits most models: fast and predictable.</li>
+<li><strong><a href="/en/glossary/directquery/">DirectQuery</a></strong> where you need freshness in minutes, at the cost of speed and source load.</li>
+<li><strong><a href="/en/glossary/direct-lake/">Direct Lake</a></strong> in <a class="bc-term" href="/en/glossary/microsoft-fabric/" title="Microsoft&#x27;s analytics platform that brings data engineering, warehousing, lakehouse, Power BI and other tools together around the shared OneLake storage.">Microsoft Fabric</a> reads <a class="bc-term" href="/en/glossary/delta-lake/" title="An open table format on top of Parquet files with a transaction log, giving reliable changes and version history. In Microsoft Fabric it is the standard table format in OneLake.">Delta</a> tables from <a class="bc-term" href="/en/glossary/onelake/" title="Microsoft Fabric&#x27;s single logical data store for the whole organisation, where tables are kept in the open Delta format.">OneLake</a> without a separate import.</li>
+<li><strong>Aggregations</strong> for very large facts: some queries hit a summary table, details go to the source.</li>
+</ul>
+<h3>Step 10. Code, environments, publishing</h3>
+<p>Store the model as a <a href="/en/glossary/pbip-tmdl/">PBIP project with TMDL</a> in Git: changes are visible line by line and can be reviewed before merging. Power BI Desktop has a <a class="bc-term" href="/en/glossary/pbip-tmdl/" title="The Power BI Project format (PBIP) stores a report and model as text files; TMDL is the text language that describes a semantic model.">TMDL</a> view where you edit the model as text. Publish through a <a href="/en/glossary/deployment-pipeline/">deployment pipeline</a> with development, test and production stages. Mark the finished, checked model as certified, and build “thin” reports on top of it.</p>
+<h2>How to check the model is good</h2>
+<p><strong>Reconcile the numbers.</strong> Take 5 to 10 key measures and reconcile them with the source or signed-off reports over several periods. Record the result: measure, period, source value, model value, difference, explanation.</p>
+<p><strong>Speed.</strong> DAX Studio shows how long a query spent in the storage engine and the formula engine. VertiPaq Analyzer shows which columns take the most space. The usual culprit is a high <a href="/en/glossary/cardinality/">cardinality</a> column, such as a timestamp to the second or a transaction id nobody filters by.</p>
+<p><strong>Rules.</strong> Best Practice Analyzer in Tabular Editor checks the model for dozens of common issues: bidirectional relationships, measures without a format, visible keys, floating point types. In Microsoft Fabric you can run the same from a notebook with the semantic-link-labs library.</p>
+<p><strong>Security.</strong> View as each role and reconcile the sums across roles with the total.</p>
+<p>This is the difference between a model built without a plan and one built by the steps above:</p>
+<figure class="bc-sem"><svg viewBox="0 0 520 872" role="img" aria-label="A bad model with spaghetti of bidirectional relationships versus a clean star" style="width:100%;height:auto;max-width:620px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@media (prefers-reduced-motion:no-preference){@keyframes sgF{to{stroke-dashoffset:-20}}.sgf{animation:sgF .9s linear infinite}@keyframes sgR{to{stroke-dashoffset:20}}.sgr{animation:sgR .9s linear infinite}@keyframes sgP{0%,100%{opacity:.4}50%{opacity:1}}.sgp{animation:sgP 1.4s ease-in-out infinite}}</style><rect x="6" y="6" width="508" height="420" rx="6" fill="rgba(217,4,41,0.05)" stroke="#D90429" stroke-opacity=".5"/><text x="24" y="40" fill="#FF8A9B" font-size="22" font-weight="700">Bad: “spaghetti”</text><path class="sgf" d="M80 110 L420 100" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M80 110 L420 100" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M80 110 L90 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M80 110 L90 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M80 110 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M80 110 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M420 100 L90 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M420 100 L90 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M420 100 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M420 100 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M90 290 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M90 290 L430 290" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M80 110 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M80 110 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M420 100 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M420 100 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M90 290 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M90 290 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><path class="sgf" d="M430 290 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="6 4"/><path class="sgr" d="M430 290 L255 200" stroke="#C86A7E" stroke-width="1.8" stroke-dasharray="3 9" stroke-opacity=".7"/><rect x="16.0" y="88.0" width="128" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="80" y="116" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Excel</text><rect x="356.0" y="78.0" width="128" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="420" y="106" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Report 1</text><rect x="26.0" y="268.0" width="128" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="90" y="296" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Report 2</text><rect x="366.0" y="268.0" width="128" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="430" y="296" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Lookup</text><rect x="180.0" y="165.0" width="150" height="70" rx="6" fill="#14161c" stroke="#D90429" stroke-width="2"/><text x="255" y="206" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">All in one</text><g class="sgp"><circle cx="255" cy="138" r="13" fill="#D90429"/><text x="255" y="144" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">↔</text></g><text x="260" y="356" fill="#FF8A9B" font-size="18" text-anchor="middle">✕ Bidirectional relationships</text><text x="260" y="382" fill="#FF8A9B" font-size="18" text-anchor="middle">✕ A 140-column table</text><text x="260" y="408" fill="#FF8A9B" font-size="18" text-anchor="middle">✕ Measures in reports</text><rect x="6" y="446" width="508" height="420" rx="6" fill="rgba(226,184,92,0.05)" stroke="#E2B85C" stroke-opacity=".6"/><text x="24" y="480" fill="#E2B85C" font-size="22" font-weight="700">Good: “star”</text><path class="sgf" d="M176 558 L185 606" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="185" cy="606" r="5" fill="#E2B85C"/><path class="sgf" d="M344 558 L335 606" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="335" cy="606" r="5" fill="#E2B85C"/><path class="sgf" d="M176 714 L185 666" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="185" cy="666" r="5" fill="#E2B85C"/><path class="sgf" d="M344 714 L335 666" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="335" cy="666" r="5" fill="#E2B85C"/><rect x="44" y="514" width="132" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="110" y="542" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Date</text><rect x="344" y="514" width="132" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="410" y="542" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Product</text><rect x="44" y="714" width="132" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="110" y="742" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Customer</text><rect x="344" y="714" width="132" height="44" rx="6" fill="#14161c" stroke="#C9CED6" stroke-width="1.5"/><text x="410" y="742" fill="#F4F6F8" font-size="18" font-weight="600" text-anchor="middle">Store</text><rect x="185" y="606" width="150" height="60" rx="6" fill="rgba(226,184,92,0.14)" stroke="#E2B85C" stroke-width="2"/><text x="260" y="643" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="middle">Sales</text><text x="260" y="796" fill="#E2B85C" font-size="18" text-anchor="middle">✓ 1:*, filter one way</text><text x="260" y="822" fill="#E2B85C" font-size="18" text-anchor="middle">✓ Narrow facts, descriptive dimensions</text><text x="260" y="848" fill="#E2B85C" font-size="18" text-anchor="middle">✓ Measures in the model, described</text></svg><figcaption>Made-up example. On the left a filter can reach a table by several paths, and the number depends on which. On the right there is one path.</figcaption></figure>
+
+<h2>Signs of a bad model</h2>
+<ul>
+<li>Measures called “Margin 2”, “Margin new”, “Margin (do not touch)”.</li>
+<li>A wide table with a hundred columns instead of facts and dimensions.</li>
+<li>Bidirectional relationships “just in case”.</li>
+<li>Logic in visuals and page filters instead of measures.</li>
+<li>Keys and technical columns visible to users.</li>
+<li>No owner and no measure descriptions.</li>
+<li>The model lives only in a file on someone’s laptop.</li>
+</ul>
+<h2>Checklist: the model is ready to publish</h2>
+<ul>
+<li>A measure dictionary with formulas in words and owners exists.</li>
+<li>The grain of each fact table is written in one sentence.</li>
+<li>A star schema, dimension keys are unique.</li>
+<li>The date table has no gaps and is marked.</li>
+<li>Relationships are one to many, filtering one way; exceptions are explained.</li>
+<li>Measures sit in a separate table with folders, formats and descriptions; numeric columns are hidden.</li>
+<li>RLS roles are tested, sums across roles match the total.</li>
+<li>The storage mode fits freshness and volume requirements.</li>
+<li>The model is in Git, deployed through stages.</li>
+<li>Key measures are reconciled with the source, Best Practice Analyzer shows no critical issues.</li>
+</ul>
+<h2>Where to start</h2>
+<p>If you already have a model, run Best Practice Analyzer and VertiPaq Analyzer on it. Within an hour you have a list of what to fix first. If there is no model yet, start with the measure dictionary: it is the cheapest step and saves the most later.</p>
+<p>More on where the model sits in the architecture: <a href="/en/insights/star-schema/">star schema</a>, <a href="/en/insights/olap-cubes/">OLAP cubes</a>, <a href="/en/insights/bi-architecture-options/">BI architecture options</a>. I can help plan a model or audit an existing one: <a href="/en/business-intelligence/">business intelligence</a>, <a href="/en/data-architecture/">data architecture</a>. Terms are in the <a href="/en/glossary/">glossary</a>.</p>
+<p>How many measures in your model have a description?</p>
+<div class="bc-chips"><a class="text-link" href="/en/business-intelligence/">Business Intelligence</a><a class="text-link" href="/en/data-architecture/">Data Architecture</a><a class="text-link" href="/en/data-governance/">Data Governance</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>A similar problem in your team?</h2>
+<p>Describe the situation in a few sentences. I will reply with where I would start and whether I can help.</p>
+<a class="btn btn-primary" href="#contact">Discuss your project</a>
+<p class="bc-channel">Short weekly notes on data in the Telegram channel (in Ukrainian): <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/en/insights/">All articles</a></p>
+<p class="bc-back"><a class="text-link" href="/en/glossary/">Glossary</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Sergiy Belyakov. A focused consultation, a defined analytical project or ongoing support for your team. Get in touch when the problem sits somewhere between data, systems and a decision that has to hold up.</p>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Let’s discuss your project</h3>
+<div class="form-row">
+<label for="name">Your name</label><input autocomplete="name" id="name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Work email</label><input autocomplete="email" id="email" name="email" placeholder="Work email" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Your project</label><textarea id="message" name="message" placeholder="Organisation, service area, your challenge, expected deliverables and deadline." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Send enquiry</button>
+<p class="form-note">When you submit this form, your details are sent through Formspree so I can respond to your enquiry. Please do not include confidential information. <a class="text-link" href="/en/privacy/">Privacy policy</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>
