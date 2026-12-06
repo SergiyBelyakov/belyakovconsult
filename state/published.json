@@ -820,6 +820,19 @@
     "status": "published",
     "url": "https://youtube.com/shorts/-wHlvPH35v8"
   },
+  "demo-forecast-models/telegram-uk": {
+    "at": "2026-12-06 10:03",
+    "id": 87,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/87"
+  },
+  "demo-forecast-models/youtube-uk": {
+    "at": "2026-12-06 10:03",
+    "id": "juZQ7rn4gQ8",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/juZQ7rn4gQ8"
+  },
   "demo-fraud-analytics/instagram-en": {
     "at": "2026-12-04 09:03",
     "id": "18172433515466152",
