@@ -2956,11 +2956,10 @@
     "url": "https://www.threads.com/@belyakovconsult/post/DglJcZ2HRYU"
   },
   "olap-cubes/threads-uk": {
-    "at": "2026-12-06 09:04",
-    "auth_error": true,
-    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":\"AMWJ9mKt8ugl85S0Yw",
-    "publish_at": "2026-12-06 09:00",
-    "status": "retry"
+    "at": "2026-12-06 09:18",
+    "id": "17913033429596849",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DgmTOwBSac3"
   },
   "pipeline-test/instagram-uk": {
     "at": "2026-10-25 03:03",
