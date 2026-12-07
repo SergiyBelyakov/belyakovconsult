@@ -50,7 +50,8 @@ VW, VH, DPR = 432, 768, 2.5
 # hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
 # ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
 # <select>, де є такий option (05.12.2026), ("range", (aria-label повзунка, значення)) довести повзунок до значення
-# справжніми подіями миші й клавіш (06.12.2026). Текст кнопки шукається як початок видимого тексту кнопки.
+# справжніми подіями миші й клавіш (06.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
+# (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
     "hol-route-peak": {
         "path": "/cases/route-planning/", "track": 3,
@@ -457,6 +458,105 @@ SCEN = {
         "note": {"en": "Demo on synthetic data, fictional region", "uk": "Демо на синтетичних даних, область умовна"},
         "end": {"en": "Send this to whoever plans payment audits for 2027.", "uk": "Перешліть тому, хто планує перевірки виплат на 2027 рік."},
     },
+    "hol-me-reports": {
+        "path": "/cases/monitoring-evaluation/", "track": 3,
+        "start": [("scroll", {"en": "Reach against need", "uk": "Охоплення проти потреби"}), ("wait", 1500)],     # кадр 0: карта охоплення
+        "steps": [
+            {"act": [("scroll", {"en": "People reached", "uk": "Охоплено людей"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("THE PROGRAMME", "32,870 people reached, 104% of plan. 16 of 22 indicators on track, 4 off track."),
+                     "uk": ("ПРОГРАМА", "Охоплено 32 870 людей, 104% плану. 16 з 22 показників за планом, 4 відстають.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Data quality", "uk": "Якість даних"}), ("wait", 2500),
+                     ("scroll", {"en": "Scores on the DQA standards", "uk": "Оцінка за стандартами DQA"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("DATA QUALITY", "Index 88 of 100. Partner D: 70, source checks confirm 85.9% against a 90% threshold."),
+                     "uk": ("ЯКІСТЬ ДАНИХ", "Індекс 88 зі 100. Партнер D: 70, звірка з документами 85,9% при порозі 90%.")}},
+            {"act": [("scroll", {"en": "Double counting", "uk": "Подвійний облік"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("DOUBLE COUNTING", "Partner reports add up to 35,760. The same people in A and D: −1,840. Twice in D: −620."),
+                     "uk": ("ПОДВІЙНИЙ ОБЛІК", "Сума звітів партнерів 35 760. Ті самі люди в базах A і D: −1 840. Двічі в базі D: −620.")}},
+            {"act": [("scroll", {"en": "Unique people", "uk": "Унікальних людей"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("FOR THE DONOR REPORT", "32,870 unique people by pseudonymous ID. Confirmed by source checks: 30,568."),
+                     "uk": ("У ЗВІТ ДОНОРУ", "32 870 унікальних людей за знеособленим ID. Підтверджено звіркою: 30 568.")}},
+        ],
+        "hook": {"en": ("ANNUAL DONOR REPORTS  ·  REACH", "35,760 → 32,870", "Sum of partner reports against unique people. 2,890 were counted twice."),
+                 "uk": ("РІЧНІ ЗВІТИ ДОНОРАМ  ·  ОХОПЛЕННЯ", "35 760 → 32 870", "Сума звітів партнерів проти унікальних людей. 2 890 пораховано двічі.")},
+        "note": {"en": "Live demo on synthetic data, fictional programme", "uk": "Живе демо на синтетичних даних, програма умовна"},
+        "end": {"en": "Send this to whoever signs your programme's annual report.", "uk": "Перешліть тому, хто підписує річний звіт програми."},
+    },
+    "hol-route-snow": {
+        "path": "/cases/route-planning/", "track": 1,
+        "start": [("scroll", 200), ("wait", 1500)],
+        "steps": [
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 2500),
+                     ("scroll", {"en": "A normal day", "uk": "Звичайний день"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("WHAT HAPPENS IF", "A normal day: UAH 51.2k, 1,410 km. City bridge under repair: +185 km, +0.6%."),
+                     "uk": ("ЩО БУДЕ, ЯКЩО", "Звичайний день: 51,2 тис. грн, 1 410 км. Міст на ремонті: +185 км, +0,6%.")}},
+            {"act": [("click", {"en": ("Open in dispatch", 1), "uk": ("Відкрити в диспетчерській", 1)}), ("wait", 2500), ("scroll", 200), ("wait", 600),
+                     ("click", {"en": "Play the day", "uk": "Відтворити день"}), ("wait", 1500)], "shots": 3, "gap": 900,
+             "cap": {"en": ("BRIDGE CLOSED", "The optimiser rebuilt every route: 1,594 km instead of 1,410, all delivered."),
+                     "uk": ("МІСТ ЗАКРИТО", "Оптимізатор перебудував маршрути: 1 594 км замість 1 410, усе доставлено.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 2500),
+                     ("click", {"en": ("Open in dispatch", 3), "uk": ("Відкрити в диспетчерській", 3)}), ("wait", 3000), ("scroll", 200), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("PLUS BLACK ICE", "Speeds drop by a quarter, on dirt roads by 40%. The routes are rebuilt again."),
+                     "uk": ("ЩЕ Й ОЖЕЛЕДЬ", "Швидкість нижча на чверть, на ґрунтових дорогах на 40%. Маршрути перебудовано ще раз.")}},
+            {"act": [("scroll", {"en": "Change log", "uk": "Журнал змін"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("BRIDGE AND ICE", "UAH 52,126 for the day, +UAH 880 in total. 98% on time, all delivered."),
+                     "uk": ("МІСТ І ОЖЕЛЕДЬ", "52 126 грн за день, разом +880 грн. Вчасно 98%, усе доставлено.")}},
+        ],
+        "hook": {"en": ("ROAD CLOSED  ·  SNOW AND REPAIRS", "+185 KM", "A bridge under repair, yet the day costs only 0.6% more: the optimiser rebuilt the routes."),
+                 "uk": ("ДОРОГУ ЗАКРИТО  ·  СНІГ І РЕМОНТ", "+185 КМ", "Міст на ремонті, а день дорожчий лише на 0,6%: оптимізатор перебудував маршрути.")},
+        "note": {"en": "Synthetic region, real optimiser", "uk": "Регіон синтетичний, оптимізатор справжній"},
+        "end": {"en": "Send this to whoever plans your winter deliveries.", "uk": "Перешліть тому, хто планує доставки взимку."},
+    },
+    "hol-twin-passport": {
+        "path": "/cases/community-twin/", "track": 4,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Twin map", "uk": "Карта двійника"}), ("wait", 3000),
+                  ("scroll", 250), ("wait", 1500)],                       # кадр 0: карта громади з об'єктами
+        "steps": [
+            {"act": [("click", {"en": "1% flood", "uk": "Паводок 1%"}), ("wait", 2000)], "shots": 2, "gap": 900,
+             "cap": {"en": ("ONE MAP", "Schools, clinics, shelters, pumping stations and the 1-in-100-year flood zone on one terrain."),
+                     "uk": ("ОДНА КАРТА", "Школи, амбулаторії, укриття, насосні й зона паводку раз на 100 років на одному рельєфі.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Settlements", "uk": "Населені пункти"}), ("wait", 2500),
+                     ("scroll", 250), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("LUHOVE", "610 residents by the twin estimate, 731 in the register: +19.8%. Aged 65+: 35%."),
+                     "uk": ("ЛУГОВЕ", "610 мешканців за оцінкою двійника, у реєстрі 731: +19,8%. Віком 65+: 35%.")}},
+            {"act": [("scroll", {"en": "Travel time", "uk": "Час у дорозі"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("TRAVEL TIME", "Clinic and hospital: 40 min by car, 121 min by bus."),
+                     "uk": ("ЧАС У ДОРОЗІ", "Амбулаторія й лікарня: 40 хв авто, 121 хв автобусом.")}},
+            {"act": [("scroll", {"en": "Risks", "uk": "Ризики"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("8 SIGNALS", "The siren cannot be heard. Public facilities in the 1-in-100-year flood zone. Too few shelter places for pupils."),
+                     "uk": ("8 СИГНАЛІВ", "Сирену не чути. Соціальні об’єкти в зоні паводку раз на 100 років. Учням бракує місць в укритті.")}},
+            {"act": [("click", {"en": "On the map", "uk": "На карті"}), ("wait", 2500), ("scroll", 330), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("35 PASSPORTS", "Every settlement opens in one tap, on the map and as an XLSX passport."),
+                     "uk": ("35 ПАСПОРТІВ", "Кожен населений пункт відкривається одним дотиком: на карті й паспортом XLSX.")}},
+        ],
+        "hook": {"en": ("START OF THE YEAR  ·  VILLAGE PASSPORT", "8 SIGNALS", "in one village of 610 residents. No siren heard, a hospital 121 min away by bus."),
+                 "uk": ("ГРОМАДА НА ПОЧАТКУ РОКУ  ·  ПАСПОРТ СЕЛА", "8 СИГНАЛІВ", "в одному селі з 610 мешканців. Сирени не чути, до лікарні 121 хв автобусом.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to the head of your community.", "uk": "Перешліть голові вашої громади."},
+    },
+    "hol-exec-cash": {
+        "path": "/cases/executive-dashboard/", "track": 0,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Cash", "uk": "Гроші"}), ("wait", 3000),
+                  ("scroll", {"en": 610, "uk": 628}), ("wait", 1500)],     # кадр 0: потік грошей
+        "steps": [
+            {"act": [("scroll", {"en": "Cash now", "uk": "Гроші зараз"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("CASH NOW", "UAH 37.1m against a UAH 27.0m threshold. DSO 63 days, a year ago 45."),
+                     "uk": ("ГРОШІ ЗАРАЗ", "37,1 млн грн при порозі 27,0 млн грн. DSO 63 дні, рік тому 45.")}},
+            {"act": [("scroll", {"en": "Receivables by client", "uk": "Дебіторка за клієнтами"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("KEY CLIENT A", "24% of revenue, DSO 98 days, +39 in 6 months. UAH 19.3m overdue beyond 60 days."),
+                     "uk": ("КЛЮЧОВИЙ КЛІЄНТ А", "24% виручки, DSO 98 днів, +39 за 6 місяців. 19,3 млн грн прострочено понад 60 днів.")}},
+            {"act": [("mouse", (420, 6)), ("scroll", {"en": "12-month cash forecast", "uk": "Прогноз грошей на 12 місяців"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("IF NOTHING CHANGES", "Lowest cash point −UAH 13.1m. Below the threshold from March 2027, for 8 months."),
+                     "uk": ("ЯКЩО НІЧОГО НЕ МІНЯТИ", "Найнижча точка грошей −13,1 млн грн. Нижче порогу з березня 2027, 8 місяців.")}},
+            {"act": [("range", ({"en": "Key client A", "uk": "Ключовий клієнт А"}, -45)), ("wait", 1500),
+                     ("mouse", (420, 6)), ("scroll", {"en": "Other clients pay", "uk": "Інші клієнти платять"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("CLIENT A PAYS 45 DAYS EARLIER", "Lowest cash point UAH 8.6m instead of −13.1m. Below the threshold from June 2027, not March."),
+                     "uk": ("КЛІЄНТ А ПЛАТИТЬ НА 45 ДН. РАНІШЕ", "Найнижча точка грошей 8,6 млн грн замість −13,1 млн. Нижче порогу з червня 2027, а не з березня.")}},
+        ],
+        "hook": {"en": ("FIRST WORKING MONDAY  ·  RECEIVABLES", "UAH 34.6M", "stuck in receivables above last year's level. DSO 63 days against 45."),
+                 "uk": ("ПЕРШИЙ РОБОЧИЙ ПОНЕДІЛОК  ·  ДЕБІТОРКА", "34,6 МЛН ГРН", "осіли в дебіторці понад рівень року тому. DSO 63 дні проти 45.")},
+        "note": {"en": "Live demo on synthetic data, illustrative model", "uk": "Живе демо на синтетичних даних, модель ілюстративна"},
+        "end": {"en": "Send this to your CFO on the first working day.", "uk": "Перешліть фінансовому директору в перший робочий день."},
+    },
     # Ролик тижня 07.12.2026 (IG13: кейс з інфоприводом): у грудні громади й області ухвалюють бюджети на 2027 рік,
     # рейтинги закладів впливають на розподіл коштів; той самий рейтинг лікарень з іншими вагами дає інший порядок.
     "hospital-weights": {
@@ -506,14 +606,16 @@ def fit(kind, size, text, maxw, minsize=24):
 
 # ---------------------------------------------------------------- запис станів сторінки
 JS_BTN = """(t) => {
+  let nth = 0;                                          // [текст, N]: N-та з однакових кнопок (07.12.2026)
+  if (Array.isArray(t)) { nth = t[1]; t = t[0]; }
   const vis = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const all = [...document.querySelectorAll('button, [role=button], a')].filter(vis);
   let hits = all.filter(e => [e.innerText, e.getAttribute('aria-label'), e.title].some(x => (x || '').trim().toLowerCase().startsWith(t.toLowerCase())));
   // запасний варіант (04.12.2026): картка-посилання, де текст стоїть не першим рядком (над назвою мітка розділу)
   // і варіант відповіді-радіокнопка (label)
   if (!hits.length) hits = [...document.querySelectorAll('button, [role=button], a, label')].filter(vis).filter(e => (e.innerText || '').split('\\n').some(x => x.trim().toLowerCase() === t.toLowerCase()));
-  if (!hits.length) return null;
-  const e = hits[0]; e.scrollIntoView({block: 'nearest'});
+  if (hits.length <= nth) return null;
+  const e = hits[nth]; e.scrollIntoView({block: 'nearest'});
   const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
 }"""
 JS_SELECT = """(v) => {
@@ -570,6 +672,7 @@ def record(sc, langs=("en", "uk")):
                         pg.wait_for_timeout(500)
                     elif kind == "click":
                         t = arg[lang] if isinstance(arg, dict) else arg
+                        t = list(t) if isinstance(t, tuple) else t        # (текст, N): N-та однакова кнопка
                         pg.wait_for_timeout(200)
                         xy = pg.evaluate(JS_BTN, t)
                         if not xy:

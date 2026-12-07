@@ -49,12 +49,12 @@ units:
   - {id: hol-terrain-thaw, day: 2027-01-02, slot: D, demo: community-terrain, peg: "відлига, талі води", angle: "3D рельєф: зони затоплення і відрізані села", status: built}
   # 03.01, нд
   - {id: hol-fraud-audit, day: 2027-01-03, slot: A, demo: fraud-analytics, peg: "план перевірок виплат на рік", angle: "які 360 справ перевіряти: правила проти моделі", status: built}
-  - {id: hol-route-cards, day: 2027-01-03, slot: K, demo: route-planning, peg: "логістика після свят", angle: "карусель: пульт диспетчера, графік машин, порівняння планів", status: plan}
-  - {id: hol-me-reports, day: 2027-01-03, slot: B, demo: monitoring-evaluation, peg: "річні звіти донорам", angle: "22 показники, охоплення без подвійного рахунку", status: plan}
-  - {id: hol-route-snow, day: 2027-01-03, slot: C, demo: route-planning, peg: "дорогу закрито (сніг, ремонт)", angle: "розріжте дорогу ножем: план перебудовується за мілісекунди", status: plan}
-  - {id: hol-twin-passport, day: 2027-01-03, slot: D, demo: community-twin, peg: "громада на початку року", angle: "паспорт кожного населеного пункту на карті", status: plan}
+  - {id: hol-route-cards, day: 2027-01-03, slot: K, demo: route-planning, peg: "логістика після свят", angle: "карусель: пульт диспетчера, графік машин, порівняння планів", status: built}
+  - {id: hol-me-reports, day: 2027-01-03, slot: B, demo: monitoring-evaluation, peg: "річні звіти донорам", angle: "22 показники, охоплення без подвійного рахунку", status: built}
+  - {id: hol-route-snow, day: 2027-01-03, slot: C, demo: route-planning, peg: "дорогу закрито (сніг, ремонт)", angle: "розріжте дорогу ножем: план перебудовується за мілісекунди", status: built}
+  - {id: hol-twin-passport, day: 2027-01-03, slot: D, demo: community-twin, peg: "громада на початку року", angle: "паспорт кожного населеного пункту на карті", status: built}
   # 04.01, пн: перший робочий тиждень
-  - {id: hol-exec-cash, day: 2027-01-04, slot: A, demo: executive-dashboard, peg: "перший робочий понеділок", angle: "гроші осідають у дебіторці: DSO і рішення", status: plan}
+  - {id: hol-exec-cash, day: 2027-01-04, slot: A, demo: executive-dashboard, peg: "перший робочий понеділок", angle: "гроші осідають у дебіторці: DSO і рішення", status: built}
   - {id: hol-charts-cards, day: 2027-01-04, slot: K, demo: chart-gallery, peg: "звіти за рік", angle: "карусель: 6 графіків для річного звіту", status: plan}
   - {id: hol-sales-discounts, day: 2027-01-04, slot: B, demo: sales-margin, peg: "січневі розпродажі", angle: "знижки 14,5% → 18,1%: що вони роблять з прибутком", status: plan}
   - {id: hol-anomaly-explain, day: 2027-01-04, slot: C, demo: anomaly-detection, peg: "новини дня (запасний)", angle: "пояснення для кожного сигналу: чому платіж підозрілий", status: plan}
