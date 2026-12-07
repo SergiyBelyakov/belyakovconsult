@@ -1664,3 +1664,175 @@
     short: "Um relatório sem dados nem medidas próprias, ligado a um modelo semântico partilhado e publicado."
     why: "Os relatórios finos sobre um modelo mostram os mesmos números, e uma alteração de fórmula faz-se uma vez no modelo e não em cada relatório."
     aliases: ["relatório* fino*"]
+
+# 07.12.2026, тижневий цикл: терміни статей 03..07.12 (OLAP, Spark, семантична модель) і ролика тижня «Рейтинг лікарень».
+- slug: ssas
+  service: business-intelligence
+  related: [olap-cube, semantic-model, vertipaq, mdx]
+  uk:
+    term: "SSAS (SQL Server Analysis Services)"
+    short: "Аналітичний рушій Microsoft для OLAP-кубів і табличних моделей. Той самий табличний рушій працює всередині семантичних моделей Power BI."
+    why: "Багато компаній досі тримають куби на SSAS. Розуміння, багатовимірна там модель чи таблична, визначає, чи можна перенести її в Power BI без переписування."
+    aliases: ["SSAS", "Analysis Services"]
+  en:
+    term: "SSAS (SQL Server Analysis Services)"
+    short: "Microsoft's analytical engine for OLAP cubes and tabular models. The same tabular engine runs inside Power BI semantic models."
+    why: "Many companies still run cubes on SSAS. Whether the model is multidimensional or tabular decides whether it can move to Power BI without a rewrite."
+    aliases: ["SSAS", "Analysis Services"]
+  pt:
+    term: "SSAS (SQL Server Analysis Services)"
+    short: "O motor analítico da Microsoft para cubos OLAP e modelos tabulares. O mesmo motor tabular funciona dentro dos modelos semânticos do Power BI."
+    why: "Muitas empresas ainda mantêm cubos em SSAS. Saber se o modelo é multidimensional ou tabular decide se pode passar para o Power BI sem ser reescrito."
+    aliases: ["SSAS", "Analysis Services"]
+
+- slug: mdx
+  service: business-intelligence
+  related: [olap-cube, ssas, dax]
+  uk:
+    term: "MDX"
+    short: "Мова запитів до багатовимірних OLAP-кубів (Multidimensional Expressions): вибирає зрізи за вимірами, ієрархіями й мірами."
+    why: "Звіти й розрахунки на MDX не переносяться в табличну модель автоматично: під час міграції куба їх переписують на DAX, і це варто закласти в план."
+    aliases: ["MDX"]
+  en:
+    term: "MDX"
+    short: "The query language for multidimensional OLAP cubes (Multidimensional Expressions): it selects slices by dimensions, hierarchies and measures."
+    why: "Reports and calculations written in MDX do not move to a tabular model by themselves: a cube migration rewrites them in DAX, and the plan should allow for it."
+    aliases: ["MDX"]
+  pt:
+    term: "MDX"
+    short: "A linguagem de consulta dos cubos OLAP multidimensionais (Multidimensional Expressions): seleciona fatias por dimensões, hierarquias e medidas."
+    why: "Relatórios e cálculos escritos em MDX não passam sozinhos para um modelo tabular: numa migração do cubo são reescritos em DAX, e o plano deve contar com isso."
+    aliases: ["MDX"]
+
+- slug: databricks
+  service: data-architecture
+  related: [apache-spark, lakehouse, delta-lake]
+  uk:
+    term: "Databricks"
+    short: "Хмарна платформа даних на основі Apache Spark і Delta Lake, побудована навколо архітектури lakehouse: обробка, сховище, машинне навчання й SQL в одному місці."
+    why: "Databricks доречний, коли даних і потоків справді багато. Для кількох мільйонів рядків на день він часто дорожчий і складніший за звичайне сховище даних."
+    aliases: ["Databricks"]
+  en:
+    term: "Databricks"
+    short: "A cloud data platform built on Apache Spark and Delta Lake around the lakehouse architecture: processing, storage, machine learning and SQL in one place."
+    why: "Databricks fits when data and pipelines are genuinely large. For a few million rows a day it is often more expensive and complex than a plain data warehouse."
+    aliases: ["Databricks"]
+  pt:
+    term: "Databricks"
+    short: "Uma plataforma de dados na nuvem baseada em Apache Spark e Delta Lake, construída em torno da arquitetura lakehouse: processamento, armazenamento, machine learning e SQL num só lugar."
+    why: "O Databricks faz sentido quando os dados e os fluxos são realmente grandes. Para alguns milhões de linhas por dia é muitas vezes mais caro e complexo do que um data warehouse comum."
+    aliases: ["Databricks"]
+
+- slug: best-practice-analyzer
+  service: business-intelligence
+  related: [semantic-model, dax, pbip-tmdl]
+  uk:
+    term: "Best Practice Analyzer"
+    short: "Набір правил у Tabular Editor, який перевіряє семантичну модель на типові проблеми: зайві стовпці, неправильні типи даних, ризиковані формули DAX, відсутні описи."
+    why: "Автоматична перевірка ловить помилки моделі до публікації, а не після скарги користувача. Її можна запускати при кожній зміні моделі."
+    aliases: ["Best Practice Analyzer", "BPA"]
+  en:
+    term: "Best Practice Analyzer"
+    short: "A rule set in Tabular Editor that checks a semantic model for common problems: unused columns, wrong data types, risky DAX patterns, missing descriptions."
+    why: "An automatic check catches model errors before publishing rather than after a user complains. It can run on every change to the model."
+    aliases: ["Best Practice Analyzer", "BPA"]
+  pt:
+    term: "Best Practice Analyzer"
+    short: "Um conjunto de regras no Tabular Editor que verifica um modelo semântico quanto a problemas comuns: colunas sem uso, tipos de dados errados, padrões DAX arriscados, descrições em falta."
+    why: "Uma verificação automática apanha erros do modelo antes da publicação e não depois da queixa de um utilizador. Pode correr a cada alteração do modelo."
+    aliases: ["Best Practice Analyzer", "BPA"]
+
+- slug: calculation-group
+  service: business-intelligence
+  related: [semantic-model, dax, measure, date-table]
+  uk:
+    term: "Група обчислень"
+    short: "Об'єкт табличної моделі, що задає повторно вживані обчислення (наприклад, з початку року, минулий рік) і застосовує їх до будь-якої міри."
+    why: "Замість десятків копій кожної міри для різних періодів модель має одну міру й одну групу обчислень. Менше формул, менше розбіжностей."
+    aliases: ["груп* обчислень", "calculation group*"]
+  en:
+    term: "Calculation group"
+    short: "A tabular model object that defines reusable calculations (for example year to date or prior year) and applies them to any measure."
+    why: "Instead of dozens of copies of each measure for different periods, the model has one measure and one calculation group. Fewer formulas, fewer mismatches."
+    aliases: ["calculation group*"]
+  pt:
+    term: "Grupo de cálculo"
+    short: "Um objeto do modelo tabular que define cálculos reutilizáveis (por exemplo, acumulado do ano ou ano anterior) e os aplica a qualquer medida."
+    why: "Em vez de dezenas de cópias de cada medida para períodos diferentes, o modelo tem uma medida e um grupo de cálculo. Menos fórmulas, menos divergências."
+    aliases: ["grupo* de cálculo", "calculation group*"]
+
+- slug: spark-shuffle
+  service: data-architecture
+  related: [apache-spark, databricks, lakehouse]
+  uk:
+    term: "Shuffle (перерозподіл даних у Spark)"
+    short: "Етап, на якому Spark пересилає дані між виконавцями мережею, щоб зібрати рядки з однаковим ключем разом, наприклад для об'єднання чи групування."
+    why: "Shuffle найчастіше робить завдання Spark повільним і дорогим. Менше перерозподілів означає швидше оновлення і менший рахунок за обчислення."
+    aliases: ["shuffle"]
+  en:
+    term: "Shuffle (in Spark)"
+    short: "The stage where Spark sends data between executors over the network to bring rows with the same key together, for example for a join or a group by."
+    why: "Shuffles are the most common reason a Spark job is slow and expensive. Fewer shuffles mean faster refreshes and a smaller compute bill."
+    aliases: ["shuffle*"]
+  pt:
+    term: "Shuffle (no Spark)"
+    short: "A etapa em que o Spark envia dados entre executores pela rede para juntar linhas com a mesma chave, por exemplo para um join ou um group by."
+    why: "O shuffle é a razão mais comum para um trabalho Spark ser lento e caro. Menos shuffles significam atualizações mais rápidas e uma fatura de computação menor."
+    aliases: ["shuffle"]
+
+- slug: composite-index
+  service: management-analytics
+  related: [normalisation, ranking-robustness, kpi]
+  uk:
+    term: "Інтегральний показник"
+    short: "Одне число, зведене з кількох індикаторів: кожен індикатор приводять до спільної шкали, множать на вагу й додають."
+    why: "Інтегральний показник дозволяє порівняти заклади чи громади за однаковими правилами, але його результат залежить від вибору ваг і способу нормування, тож їх треба публікувати поруч із рейтингом."
+    aliases: ["інтегральн* показник*", "складен* індекс*"]
+  en:
+    term: "Composite index"
+    short: "A single number built from several indicators: each indicator is brought to a common scale, multiplied by a weight and added up."
+    why: "A composite index compares hospitals or communities under the same rules, but its result depends on the weights and the normalisation method, so both belong next to the ranking."
+    aliases: ["composite index*", "composite indicator*"]
+  pt:
+    term: "Índice composto"
+    short: "Um único número construído a partir de vários indicadores: cada indicador é levado a uma escala comum, multiplicado por um peso e somado."
+    why: "Um índice composto compara hospitais ou municípios com as mesmas regras, mas o resultado depende dos pesos e do método de normalização, por isso ambos devem aparecer junto do ranking."
+    aliases: ["índice* composto*", "indicador* composto*"]
+
+- slug: normalisation
+  service: data-analysis
+  related: [composite-index, ranking-robustness]
+  uk:
+    term: "Нормування індикаторів"
+    short: "Приведення індикаторів у різних одиницях (гривні, відсотки, дні) до спільної шкали, наприклад від 0 до 100 за мінімумом і максимумом, за z-оцінкою чи за рангом."
+    why: "Без нормування індикатор із великими числами переважає решту. Різні методи нормування можуть змінити місця в рейтингу, тому метод обирають свідомо."
+    aliases: ["нормуванн*"]
+  en:
+    term: "Normalisation (of indicators)"
+    short: "Bringing indicators in different units (money, percentages, days) to a common scale, for example 0 to 100 by minimum and maximum, by z-score or by rank."
+    why: "Without normalisation the indicator with the biggest numbers dominates. Different methods can change places in a ranking, so the method is a deliberate choice."
+    aliases: ["normalisation", "normalization", "normalised", "normalized"]
+  pt:
+    term: "Normalização (de indicadores)"
+    short: "Levar indicadores em unidades diferentes (dinheiro, percentagens, dias) a uma escala comum, por exemplo de 0 a 100 pelo mínimo e máximo, por z-score ou por posição."
+    why: "Sem normalização, o indicador com os números maiores domina. Métodos diferentes podem mudar posições num ranking, por isso o método é uma escolha consciente."
+    aliases: ["normalizaç*"]
+
+- slug: ranking-robustness
+  service: management-analytics
+  related: [composite-index, normalisation]
+  uk:
+    term: "Стійкість рейтингу"
+    short: "Наскільки зберігаються місця в рейтингу, якщо змінити ваги чи метод розрахунку. Перевіряють сотнями перерахунків з іншими припущеннями."
+    why: "Рішення про бюджет варто ухвалювати лише за стійкими відмінностями: якщо заклад стрибає з 1 на 8 місце від зміни ваг, його місце відбиває вибір ваг, а не роботу."
+    aliases: ["стійкіст* рейтинг*", "аналіз* чутливості"]
+  en:
+    term: "Ranking robustness"
+    short: "How well places in a ranking hold when the weights or the calculation method change. It is checked by hundreds of recalculations under other assumptions."
+    why: "Budget decisions should rest only on differences that hold: if a hospital jumps from 1st to 8th when the weights change, its place reflects the weights, not its work."
+    aliases: ["ranking robustness", "sensitivity analys*"]
+  pt:
+    term: "Robustez do ranking"
+    short: "Até que ponto as posições num ranking se mantêm quando mudam os pesos ou o método de cálculo. Verifica-se com centenas de recálculos sob outros pressupostos."
+    why: "As decisões de orçamento devem assentar apenas em diferenças que se mantêm: se um hospital salta do 1.º para o 8.º lugar quando os pesos mudam, a posição reflete os pesos e não o trabalho."
+    aliases: ["robustez do ranking", "análise* de sensibilidade"]

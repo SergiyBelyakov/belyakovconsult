@@ -457,6 +457,36 @@ SCEN = {
         "note": {"en": "Demo on synthetic data, fictional region", "uk": "Демо на синтетичних даних, область умовна"},
         "end": {"en": "Send this to whoever plans payment audits for 2027.", "uk": "Перешліть тому, хто планує перевірки виплат на 2027 рік."},
     },
+    # Ролик тижня 07.12.2026 (IG13: кейс з інфоприводом): у грудні громади й області ухвалюють бюджети на 2027 рік,
+    # рейтинги закладів впливають на розподіл коштів; той самий рейтинг лікарень з іншими вагами дає інший порядок.
+    "hospital-weights": {
+        "path": "/cases/hospital-index/", "track": 2,
+        "start": [("scroll", {"en": "With the whole network", "uk": "З усією мережею"}), ("wait", 1500)],
+        "steps": [
+            {"act": [("scroll", {"en": "Range of places", "uk": "Діапазон місць"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("BASELINE WEIGHTS", "22 hospitals, 28 indicators, one scale. Regional clinical is #1, City hospital No. 2 is #8."),
+                     "uk": ("БАЗОВІ ВАГИ", "22 лікарні, 28 індикаторів, одна шкала. Обласна клінічна перша, Міська лікарня №2 восьма.")}},
+            {"act": [("scroll", {"en": "Block weights", "uk": "Ваги блоків"}), ("wait", 700),
+                     ("click", {"en": "Patient first", "uk": "Пацієнт у центрі"}), ("wait", 2500)], "shots": 1,
+             "cap": {"en": ("PATIENT FIRST", "Same data, another weight set: the patient block counts for more."),
+                     "uk": ("ПАЦІЄНТ У ЦЕНТРІ", "Ті самі дані, інший набір ваг: блок «Пацієнти» важить більше.")}},
+            {"act": [("scroll", {"en": "Range of places", "uk": "Діапазон місць"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("NEW ORDER", "Yasenove is now #1, Vyshneve #5, Regional clinical #8."),
+                     "uk": ("НОВИЙ ПОРЯДОК", "Ясенове тепер перше, Вишневе п'яте, Обласна клінічна восьма.")}},
+            {"act": [("scroll", {"en": "Biggest moves", "uk": "Найбільше змінили місце"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("WHO MOVED", "City hospital No. 2: 8 → 17. Regional clinical: 1 → 8. Vyshneve: 12 → 5."),
+                     "uk": ("ХТО ЗСУНУВСЯ", "Міська лікарня №2: 8 → 17. Обласна клінічна: 1 → 8. Вишневе: 12 → 5.")}},
+            {"act": [("scroll", {"en": "Block weights", "uk": "Ваги блоків"}), ("wait", 500),
+                     ("click", {"en": "Conditional expert", "uk": "Умовні експертні"}), ("wait", 2500),
+                     ("scroll", {"en": "Gap between", "uk": "Розрив між"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("CHECK ROBUSTNESS", "Only 15 of 22 places hold within 2 positions across 300 runs. Fund the gaps that hold."),
+                     "uk": ("ПЕРЕВІРТЕ СТІЙКІСТЬ", "Лише 15 з 22 місць тримаються в межах 2 позицій у 300 прогонах. Фінансуйте стійкі відмінності.")}},
+        ],
+        "hook": {"en": ("2027 BUDGETS  ·  HOSPITAL RANKING", "1 → 8", "The top hospital drops to 8th when only the weights change. Same 22 hospitals, same data."),
+                 "uk": ("БЮДЖЕТИ 2027  ·  РЕЙТИНГ ЛІКАРЕНЬ", "1 → 8", "Перша лікарня стає восьмою, якщо змінити лише ваги. Ті самі 22 лікарні, ті самі дані.")},
+        "note": {"en": "Live demo on synthetic data, fictional region", "uk": "Живе демо на синтетичних даних, область умовна"},
+        "end": {"en": "Send this to whoever splits the hospital budget for 2027.", "uk": "Перешліть тому, хто ділить бюджет лікарень на 2027 рік."},
+    },
 }
 
 
