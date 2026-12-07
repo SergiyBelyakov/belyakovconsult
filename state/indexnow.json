@@ -4,18 +4,6 @@
    "a090cf942ddc085b7bcd",
    "2026-12-07T13:16:59+00:00"
   ],
-  "https://www.belyakovconsult.com/en/glossary/data-quality/": [
-   "5b764309d9e1d2028576",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/duplicate-record/": [
-   "c36e395b8b57798d36af",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/kpi/": [
-   "305d0f0b96e92b53d1d7",
-   "2026-12-07T13:11:01+00:00"
-  ],
   "https://www.belyakovconsult.com/en/glossary/live-connection/": [
    "d22178640b00059c5f0a",
    "2026-12-07T13:16:59+00:00"
@@ -44,10 +32,6 @@
    "9ae1028a60e3038fedf8",
    "2026-12-07T13:16:59+00:00"
   ],
-  "https://www.belyakovconsult.com/en/insights/kpi-how-to-define/": [
-   "6df85647b0b20cda8a50",
-   "2026-12-07T13:11:01+00:00"
-  ],
   "https://www.belyakovconsult.com/en/insights/tableau-practical-guide/": [
    "95637c6b62b828e43fed",
    "2026-12-07T13:16:59+00:00"
@@ -60,21 +44,9 @@
    "61358b90de78222006ef",
    "2026-12-07T13:16:59+00:00"
   ],
-  "https://www.belyakovconsult.com/glossary/data-quality/": [
-   "2ac19bbade692f1458bb",
-   "2026-12-07T13:11:01+00:00"
-  ],
   "https://www.belyakovconsult.com/glossary/data-warehouse/": [
    "4052b789967ea1e6a189",
    "2026-12-07T13:16:59+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/duplicate-record/": [
-   "88c881b0f20cb787ddde",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/kpi/": [
-   "53157624630437f72eed",
-   "2026-12-07T13:11:01+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/published-data-source/": [
    "e427303b65b89ea1d961",
@@ -104,10 +76,6 @@
    "e9478eba8b72e9041e17",
    "2026-12-07T13:16:59+00:00"
   ],
-  "https://www.belyakovconsult.com/insights/kpi-how-to-define/": [
-   "9334d26a00fe82231088",
-   "2026-12-07T13:11:01+00:00"
-  ],
   "https://www.belyakovconsult.com/insights/tableau-practical-guide/": [
    "500e7c56e62aa08a82ea",
    "2026-12-07T13:16:59+00:00"
@@ -115,22 +83,6 @@
   "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
    "b4b0d51146da79a224c5",
    "2026-12-07T13:16:59+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/data-quality/": [
-   "8864707cc9fb95f4fddd",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": [
-   "6baf0a3d4d1774685ced",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/granularity/": [
-   "c0fedd439215b15bb99f",
-   "2026-12-07T13:11:01+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/kpi/": [
-   "eeeaab8ade7b3310e095",
-   "2026-12-07T13:11:01+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/published-data-source/": [
    "49e982b581300f7c5b88",
@@ -151,10 +103,6 @@
   "https://www.belyakovconsult.com/pt/insights/": [
    "bd5b9aac68689a6ef729",
    "2026-12-07T13:16:59+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/insights/kpi-how-to-define/": [
-   "b45fb1691d4b8675897a",
-   "2026-12-07T13:11:01+00:00"
   ],
   "https://www.belyakovconsult.com/pt/insights/tableau-practical-guide/": [
    "c88f15aba3bc9336eed1",
@@ -186,7 +134,7 @@
   "https://www.belyakovconsult.com/en/glossary/data-mesh/": "c8278639f835fa58ebfe",
   "https://www.belyakovconsult.com/en/glossary/data-owner/": "d275fc336c3ddc3c90a5",
   "https://www.belyakovconsult.com/en/glossary/data-product/": "19bd812880a885c68bbe",
-  "https://www.belyakovconsult.com/en/glossary/data-quality/": "5b1fbb506139da6d34de",
+  "https://www.belyakovconsult.com/en/glossary/data-quality/": "5b764309d9e1d2028576",
   "https://www.belyakovconsult.com/en/glossary/data-register/": "e7399c05357b9e595212",
   "https://www.belyakovconsult.com/en/glossary/data-snapshot/": "e5b5ccc1272a04db16bc",
   "https://www.belyakovconsult.com/en/glossary/data-steward/": "fa7a681b28a8eade9f2a",
@@ -201,7 +149,7 @@
   "https://www.belyakovconsult.com/en/glossary/direct-lake/": "cf0c5e6fde354b3ff9aa",
   "https://www.belyakovconsult.com/en/glossary/directquery/": "8b7b23a3d02c7b107091",
   "https://www.belyakovconsult.com/en/glossary/dso/": "405bed24d2f3361ec996",
-  "https://www.belyakovconsult.com/en/glossary/duplicate-record/": "4e67e7533a2753dfb87c",
+  "https://www.belyakovconsult.com/en/glossary/duplicate-record/": "c36e395b8b57798d36af",
   "https://www.belyakovconsult.com/en/glossary/ebitda/": "488c95923ef1c585bd88",
   "https://www.belyakovconsult.com/en/glossary/elt/": "ebae2d478aacd52a9a9d",
   "https://www.belyakovconsult.com/en/glossary/entity-resolution/": "7607f712ab4486aa3a64",
@@ -213,7 +161,7 @@
   "https://www.belyakovconsult.com/en/glossary/import-mode/": "c7f616b511b5bf77e791",
   "https://www.belyakovconsult.com/en/glossary/incremental-refresh/": "b2caa338c17ddc22dae6",
   "https://www.belyakovconsult.com/en/glossary/iso-8000/": "1b7feed12830d6215c8c",
-  "https://www.belyakovconsult.com/en/glossary/kpi/": "d70e3b06c4bfd46a510c",
+  "https://www.belyakovconsult.com/en/glossary/kpi/": "305d0f0b96e92b53d1d7",
   "https://www.belyakovconsult.com/en/glossary/lakehouse/": "97b8cbc22dc7c1429622",
   "https://www.belyakovconsult.com/en/glossary/live-connection/": "c4fece15b0b275bc0d9e",
   "https://www.belyakovconsult.com/en/glossary/logistic-regression/": "badc1ba8c82ef73f03d4",
@@ -271,6 +219,7 @@
   "https://www.belyakovconsult.com/en/insights/duplicates-in-registers/": "b88137d3ae56d35ace8f",
   "https://www.belyakovconsult.com/en/insights/governance-shows-in-conflict/": "70024c51c5010b1deed5",
   "https://www.belyakovconsult.com/en/insights/iso-8000-8-quality-in-registers/": "d4bb43d5e0402b899a47",
+  "https://www.belyakovconsult.com/en/insights/kpi-how-to-define/": "6df85647b0b20cda8a50",
   "https://www.belyakovconsult.com/en/insights/olap-cubes/": "ca9155c02f664b42b376",
   "https://www.belyakovconsult.com/en/insights/report-changed-after-month-end/": "f61178d2cdbadf2c370e",
   "https://www.belyakovconsult.com/en/insights/row-level-security/": "a52ac46d33089ed50ec8",
@@ -303,7 +252,7 @@
   "https://www.belyakovconsult.com/glossary/data-mesh/": "26b2cff85fd8afc36b64",
   "https://www.belyakovconsult.com/glossary/data-owner/": "50b4fde9771978648e6a",
   "https://www.belyakovconsult.com/glossary/data-product/": "476c257cc821b7cc7be2",
-  "https://www.belyakovconsult.com/glossary/data-quality/": "9ae789041188d68ef5e2",
+  "https://www.belyakovconsult.com/glossary/data-quality/": "2ac19bbade692f1458bb",
   "https://www.belyakovconsult.com/glossary/data-register/": "d0a1025a4116f4208f5d",
   "https://www.belyakovconsult.com/glossary/data-snapshot/": "6d304666b8d7297d5c12",
   "https://www.belyakovconsult.com/glossary/data-steward/": "c6958cf4048947c318d6",
@@ -318,7 +267,7 @@
   "https://www.belyakovconsult.com/glossary/direct-lake/": "5249d0f8b2fbb5a92525",
   "https://www.belyakovconsult.com/glossary/directquery/": "9d754b10f585b08242bf",
   "https://www.belyakovconsult.com/glossary/dso/": "c29c5f140fdacf5de059",
-  "https://www.belyakovconsult.com/glossary/duplicate-record/": "52be941bd1254b490858",
+  "https://www.belyakovconsult.com/glossary/duplicate-record/": "88c881b0f20cb787ddde",
   "https://www.belyakovconsult.com/glossary/ebitda/": "0720316bf45578469778",
   "https://www.belyakovconsult.com/glossary/elt/": "947ce34ef5799797c421",
   "https://www.belyakovconsult.com/glossary/entity-resolution/": "ec8e581ed1df35dc30e4",
@@ -330,7 +279,7 @@
   "https://www.belyakovconsult.com/glossary/import-mode/": "36c6f13a1d4547ae2679",
   "https://www.belyakovconsult.com/glossary/incremental-refresh/": "cc8347e931a159995852",
   "https://www.belyakovconsult.com/glossary/iso-8000/": "5286d7def60a776c0f40",
-  "https://www.belyakovconsult.com/glossary/kpi/": "f6797a577d295c5fd8b2",
+  "https://www.belyakovconsult.com/glossary/kpi/": "53157624630437f72eed",
   "https://www.belyakovconsult.com/glossary/lakehouse/": "03525aa553f5c6d58a06",
   "https://www.belyakovconsult.com/glossary/live-connection/": "f8016e591619bfa47f15",
   "https://www.belyakovconsult.com/glossary/logistic-regression/": "0cb8cf919ef53cf11cd6",
@@ -388,6 +337,7 @@
   "https://www.belyakovconsult.com/insights/duplicates-in-registers/": "f9bb37526485fa5e5df1",
   "https://www.belyakovconsult.com/insights/governance-shows-in-conflict/": "01246670c305f91d0902",
   "https://www.belyakovconsult.com/insights/iso-8000-8-quality-in-registers/": "47757083a2184d3b8158",
+  "https://www.belyakovconsult.com/insights/kpi-how-to-define/": "9334d26a00fe82231088",
   "https://www.belyakovconsult.com/insights/olap-cubes/": "8baa09e329dfeec6d279",
   "https://www.belyakovconsult.com/insights/report-changed-after-month-end/": "a0b26e76262116a1c680",
   "https://www.belyakovconsult.com/insights/row-level-security/": "536537c880eb79acb93d",
@@ -420,7 +370,7 @@
   "https://www.belyakovconsult.com/pt/glossary/data-mesh/": "68fc3d5f8917c5abb0e4",
   "https://www.belyakovconsult.com/pt/glossary/data-owner/": "6a3a49703f3d74a47559",
   "https://www.belyakovconsult.com/pt/glossary/data-product/": "a37813b563f884a9beb9",
-  "https://www.belyakovconsult.com/pt/glossary/data-quality/": "901ee1ec96c32680d653",
+  "https://www.belyakovconsult.com/pt/glossary/data-quality/": "8864707cc9fb95f4fddd",
   "https://www.belyakovconsult.com/pt/glossary/data-register/": "773ff19f3a30f0bd4f0e",
   "https://www.belyakovconsult.com/pt/glossary/data-snapshot/": "f0eee85be7b545dd448e",
   "https://www.belyakovconsult.com/pt/glossary/data-steward/": "a7da01d38631c7ea547c",
@@ -435,7 +385,7 @@
   "https://www.belyakovconsult.com/pt/glossary/direct-lake/": "05ca75744043f7eb95ad",
   "https://www.belyakovconsult.com/pt/glossary/directquery/": "2b2270f4dece1405d5ba",
   "https://www.belyakovconsult.com/pt/glossary/dso/": "7b08afc991869e48fdb5",
-  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": "3eadd3377c6e126c61d1",
+  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": "6baf0a3d4d1774685ced",
   "https://www.belyakovconsult.com/pt/glossary/ebitda/": "15bd26b6a8b606ad5ed3",
   "https://www.belyakovconsult.com/pt/glossary/elt/": "7d569efa68f864eb45f9",
   "https://www.belyakovconsult.com/pt/glossary/entity-resolution/": "4df4c6e3ef1dd5f3db87",
@@ -443,11 +393,11 @@
   "https://www.belyakovconsult.com/pt/glossary/fabric-capacity/": "84f672cbfa2dc8865a42",
   "https://www.belyakovconsult.com/pt/glossary/fact-table/": "b630535e4d4f8ee0d40e",
   "https://www.belyakovconsult.com/pt/glossary/fte/": "5e3262f5f9d97952e9af",
-  "https://www.belyakovconsult.com/pt/glossary/granularity/": "a723fee07c496c1ec389",
+  "https://www.belyakovconsult.com/pt/glossary/granularity/": "c0fedd439215b15bb99f",
   "https://www.belyakovconsult.com/pt/glossary/import-mode/": "c7f04ba431971a1e7f0d",
   "https://www.belyakovconsult.com/pt/glossary/incremental-refresh/": "2c2672d82a7dfca4b076",
   "https://www.belyakovconsult.com/pt/glossary/iso-8000/": "cedca763b02041dc8eec",
-  "https://www.belyakovconsult.com/pt/glossary/kpi/": "7da25b69ea523e493408",
+  "https://www.belyakovconsult.com/pt/glossary/kpi/": "eeeaab8ade7b3310e095",
   "https://www.belyakovconsult.com/pt/glossary/lakehouse/": "ef95fb364ce8c1044a4b",
   "https://www.belyakovconsult.com/pt/glossary/live-connection/": "5b675219bf8b842970fd",
   "https://www.belyakovconsult.com/pt/glossary/logistic-regression/": "8d350f473003390d79ac",
@@ -505,6 +455,7 @@
   "https://www.belyakovconsult.com/pt/insights/duplicates-in-registers/": "49c292488ea0024ad09c",
   "https://www.belyakovconsult.com/pt/insights/governance-shows-in-conflict/": "9f62954c41d5ef0c233a",
   "https://www.belyakovconsult.com/pt/insights/iso-8000-8-quality-in-registers/": "1199b0493e1fbb5e025b",
+  "https://www.belyakovconsult.com/pt/insights/kpi-how-to-define/": "b45fb1691d4b8675897a",
   "https://www.belyakovconsult.com/pt/insights/olap-cubes/": "6320ff5b01d2fe91691c",
   "https://www.belyakovconsult.com/pt/insights/report-changed-after-month-end/": "5d82b9aa99aabb4eb578",
   "https://www.belyakovconsult.com/pt/insights/row-level-security/": "da0761b5a2293986e3b5",
