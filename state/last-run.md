@@ -1,34 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 0. Час: 2026-12-07 10:08
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-07 12:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-⏭ Пропущено прострочений допис (685 год): Instagram, note-2026-11-08. Змініть publish_at у instagram-en-1.md, якщо його треба опублікувати.
-```
-
-## 2
-
-```
-⏭ Пропущено прострочений допис (637 год): Instagram, note-2026-11-10. Змініть publish_at у instagram-en-1.md, якщо його треба опублікувати.
-```
-
-## 3
-
-```
-⏭ Пропущено прострочений допис (589 год): Instagram, note-2026-11-12. Змініть publish_at у instagram-en-1.md, якщо його треба опублікувати.
-```
-
-## 4
-
-```
-⏭ Пропущено прострочений допис (541 год): Instagram, note-2026-11-14. Змініть publish_at у instagram-en-1.md, якщо його треба опублікувати.
-```
-
-## 5
-
-```
-⏭ Пропущено прострочений допис (517 год): Instagram, note-2026-11-15. Змініть publish_at у instagram-en-1.md, якщо його треба опублікувати.
+✅ Опубліковано в Threads: semantic-model-step-by-step
+https://www.threads.com/@belyakovconsult/post/DgpK5AOB25U
 ```
