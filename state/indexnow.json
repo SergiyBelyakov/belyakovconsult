@@ -1,5 +1,82 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "8607a2ccab9af7878300",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-quality/": [
+   "5b764309d9e1d2028576",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/duplicate-record/": [
+   "c36e395b8b57798d36af",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/kpi/": [
+   "305d0f0b96e92b53d1d7",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "64c74efcd803ce1334c4",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/kpi-how-to-define/": [
+   "6df85647b0b20cda8a50",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "7c9f53c027589d7b5e06",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-quality/": [
+   "2ac19bbade692f1458bb",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/duplicate-record/": [
+   "88c881b0f20cb787ddde",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/kpi/": [
+   "53157624630437f72eed",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "8fa8602950b91d654930",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/kpi-how-to-define/": [
+   "9334d26a00fe82231088",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "7c18c3e9987dd5c3420b",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-quality/": [
+   "8864707cc9fb95f4fddd",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": [
+   "6baf0a3d4d1774685ced",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/granularity/": [
+   "c0fedd439215b15bb99f",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/kpi/": [
+   "eeeaab8ade7b3310e095",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "9cd8d41afa6340299444",
+   "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/kpi-how-to-define/": [
+   "b45fb1691d4b8675897a",
+   "2026-12-07T13:11:01+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "18afa4092c21a0c833c4",

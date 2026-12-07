@@ -672,6 +672,15 @@
     "music": "pulse",
     "wave": "wave-1.jpg"
   },
+  "kpi-how-to-define#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 98,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-1.jpg"
+  },
   "kyiv-bridges-video#1": {
     "cover": "icon",
     "frozen": true,
