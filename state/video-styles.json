@@ -582,6 +582,15 @@
     "music": "analytic",
     "wave": "wave-7.jpg"
   },
+  "hospital-weights#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 92,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-4.jpg"
+  },
   "iso-8000-8-quality-in-registers#1": {
     "cover": "frame",
     "globe": "globe-2.jpg",
