@@ -1,8 +1,8 @@
 {
  "pending": {
   "https://www.belyakovconsult.com/en/glossary/dashboard/": [
-   "8607a2ccab9af7878300",
-   "2026-12-07T13:11:01+00:00"
+   "a090cf942ddc085b7bcd",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/en/glossary/data-quality/": [
    "5b764309d9e1d2028576",
@@ -16,21 +16,57 @@
    "305d0f0b96e92b53d1d7",
    "2026-12-07T13:11:01+00:00"
   ],
+  "https://www.belyakovconsult.com/en/glossary/live-connection/": [
+   "d22178640b00059c5f0a",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/published-data-source/": [
+   "34e108ca471d077082da",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "149a8d0f1a2e979c5534",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/row-level-security/": [
+   "6e63663e478c5a9f749c",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
+   "63efb6e4cba01a2e3c8b",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau/": [
+   "6bc14a7097f8140f9605",
+   "2026-12-07T13:16:59+00:00"
+  ],
   "https://www.belyakovconsult.com/en/insights/": [
-   "64c74efcd803ce1334c4",
-   "2026-12-07T13:11:01+00:00"
+   "9ae1028a60e3038fedf8",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/en/insights/kpi-how-to-define/": [
    "6df85647b0b20cda8a50",
    "2026-12-07T13:11:01+00:00"
   ],
+  "https://www.belyakovconsult.com/en/insights/tableau-practical-guide/": [
+   "95637c6b62b828e43fed",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "1ca6971afc6f941a9a52",
+   "2026-12-07T13:16:59+00:00"
+  ],
   "https://www.belyakovconsult.com/glossary/dashboard/": [
-   "7c9f53c027589d7b5e06",
-   "2026-12-07T13:11:01+00:00"
+   "61358b90de78222006ef",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/data-quality/": [
    "2ac19bbade692f1458bb",
    "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-warehouse/": [
+   "4052b789967ea1e6a189",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/glossary/duplicate-record/": [
    "88c881b0f20cb787ddde",
@@ -40,17 +76,45 @@
    "53157624630437f72eed",
    "2026-12-07T13:11:01+00:00"
   ],
+  "https://www.belyakovconsult.com/glossary/published-data-source/": [
+   "e427303b65b89ea1d961",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "ed29f1ed6742250a96b9",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/row-level-security/": [
+   "a5e98b5f74e1b90dc007",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/star-schema/": [
+   "5558af361aae36bdd512",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau-extract/": [
+   "ae10cb49a7c72181afa8",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "96ab14c04831efb5abc2",
+   "2026-12-07T13:16:59+00:00"
+  ],
   "https://www.belyakovconsult.com/insights/": [
-   "8fa8602950b91d654930",
-   "2026-12-07T13:11:01+00:00"
+   "e9478eba8b72e9041e17",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/insights/kpi-how-to-define/": [
    "9334d26a00fe82231088",
    "2026-12-07T13:11:01+00:00"
   ],
+  "https://www.belyakovconsult.com/insights/tableau-practical-guide/": [
+   "500e7c56e62aa08a82ea",
+   "2026-12-07T13:16:59+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
-   "7c18c3e9987dd5c3420b",
-   "2026-12-07T13:11:01+00:00"
+   "b4b0d51146da79a224c5",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/pt/glossary/data-quality/": [
    "8864707cc9fb95f4fddd",
@@ -68,13 +132,33 @@
    "eeeaab8ade7b3310e095",
    "2026-12-07T13:11:01+00:00"
   ],
+  "https://www.belyakovconsult.com/pt/glossary/published-data-source/": [
+   "49e982b581300f7c5b88",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/row-level-security/": [
+   "1fcbf95a5e9bb3494607",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/star-schema/": [
+   "cc3b0d9e63b58cd8432f",
+   "2026-12-07T13:16:59+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "77cbf24a58fb8c98cd10",
+   "2026-12-07T13:16:59+00:00"
+  ],
   "https://www.belyakovconsult.com/pt/insights/": [
-   "9cd8d41afa6340299444",
-   "2026-12-07T13:11:01+00:00"
+   "bd5b9aac68689a6ef729",
+   "2026-12-07T13:16:59+00:00"
   ],
   "https://www.belyakovconsult.com/pt/insights/kpi-how-to-define/": [
    "b45fb1691d4b8675897a",
    "2026-12-07T13:11:01+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/tableau-practical-guide/": [
+   "c88f15aba3bc9336eed1",
+   "2026-12-07T13:16:59+00:00"
   ]
  },
  "sent": {

@@ -1230,6 +1230,15 @@
     "music": "analytic",
     "wave": "wave-5.jpg"
   },
+  "tableau-practical-guide#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-bi.webp",
+    "k": 99,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-4.jpg"
+  },
   "teen-3am#1": {
     "cover": "icon",
     "frozen": true,
