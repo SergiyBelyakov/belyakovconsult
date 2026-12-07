@@ -1830,6 +1830,12 @@
     "status": "published",
     "url": "https://youtube.com/shorts/OhaqKMDWffc"
   },
+  "kpi-how-to-define/instagram-en": {
+    "at": "2026-12-07 21:36",
+    "id": "18067171955640787",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DgqMtR3BTwM/"
+  },
   "kpi-how-to-define/telegram-uk": {
     "at": "2026-12-07 16:33",
     "extra_ids": [
@@ -1925,6 +1931,30 @@
     "privacy": "public",
     "status": "published",
     "url": "https://youtube.com/shorts/5plyi1coNCQ"
+  },
+  "laser-chaos/instagram-en": {
+    "at": "2026-12-07 21:36",
+    "id": "18120737156155427",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DgqMeR4BNLc/"
+  },
+  "laser-chaos/telegram-uk": {
+    "at": "2026-12-07 21:36",
+    "id": 94,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/94"
+  },
+  "laser-chaos/threads-en": {
+    "at": "2026-12-07 21:36",
+    "id": "18450212380178369",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DgqMjifPf4h"
+  },
+  "laser-chaos/threads-uk": {
+    "at": "2026-12-07 21:36",
+    "id": "18148712959603704",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DgqMoErN_H3"
   },
   "laser-kitty-game/instagram-en": {
     "at": "2026-11-09 01:05",
