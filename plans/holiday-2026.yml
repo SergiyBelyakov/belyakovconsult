@@ -55,12 +55,12 @@ units:
   - {id: hol-twin-passport, day: 2027-01-03, slot: D, demo: community-twin, peg: "громада на початку року", angle: "паспорт кожного населеного пункту на карті", status: built}
   # 04.01, пн: перший робочий тиждень
   - {id: hol-exec-cash, day: 2027-01-04, slot: A, demo: executive-dashboard, peg: "перший робочий понеділок", angle: "гроші осідають у дебіторці: DSO і рішення", status: built}
-  - {id: hol-charts-cards, day: 2027-01-04, slot: K, demo: chart-gallery, peg: "звіти за рік", angle: "карусель: 6 графіків для річного звіту", status: plan}
-  - {id: hol-sales-discounts, day: 2027-01-04, slot: B, demo: sales-margin, peg: "січневі розпродажі", angle: "знижки 14,5% → 18,1%: що вони роблять з прибутком", status: plan}
-  - {id: hol-anomaly-explain, day: 2027-01-04, slot: C, demo: anomaly-detection, peg: "новини дня (запасний)", angle: "пояснення для кожного сигналу: чому платіж підозрілий", status: plan}
-  - {id: hol-graph-clean, day: 2027-01-04, slot: D, demo: graph-analytics, peg: "прибирання даних на новий рік", angle: "граф зв'язків: дублі й хибні зв'язки спотворюють сигнали", status: plan}
+  - {id: hol-charts-cards, day: 2027-01-04, slot: K, demo: chart-gallery, peg: "звіти за рік", angle: "карусель: 6 графіків для річного звіту", status: built}
+  - {id: hol-sales-discounts, day: 2027-01-04, slot: B, demo: sales-margin, peg: "січневі розпродажі", angle: "знижки 14,5% → 18,1%: що вони роблять з прибутком", status: built}
+  - {id: hol-anomaly-explain, day: 2027-01-04, slot: C, demo: anomaly-detection, peg: "новини дня (запасний)", angle: "пояснення для кожного сигналу: чому платіж підозрілий", status: built}
+  - {id: hol-graph-clean, day: 2027-01-04, slot: D, demo: graph-analytics, peg: "прибирання даних на новий рік", angle: "граф зв'язків: дублі й хибні зв'язки спотворюють сигнали", status: built}
   # 05.01, вт
-  - {id: hol-access-hospital, day: 2027-01-05, slot: A, demo: transport-accessibility, peg: "зимові дороги", angle: "покриття населення: скільки людей поза 30 хвилинами", status: plan}
+  - {id: hol-access-hospital, day: 2027-01-05, slot: A, demo: transport-accessibility, peg: "зимові дороги", angle: "покриття населення: скільки людей поза 30 хвилинами", status: built}
   - {id: hol-terrain-cards, day: 2027-01-05, slot: K, demo: community-terrain, peg: "зима", angle: "карусель: рельєф, повінь, сирени, зв'язок", status: plan}
   - {id: hol-forecast-season, day: 2027-01-05, slot: B, demo: forecast-models, peg: "сезонний спад січня", angle: "сезонність у прогнозі: чесне порівняння моделей", status: plan}
   - {id: hol-twin-registers, day: 2027-01-05, slot: C, demo: community-twin, peg: "новини дня (запасний)", angle: "скільки насправді жителів: зведення з реєстрів", status: plan}

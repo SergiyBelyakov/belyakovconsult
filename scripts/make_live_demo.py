@@ -557,6 +557,108 @@ SCEN = {
         "note": {"en": "Live demo on synthetic data, illustrative model", "uk": "Живе демо на синтетичних даних, модель ілюстративна"},
         "end": {"en": "Send this to your CFO on the first working day.", "uk": "Перешліть фінансовому директору в перший робочий день."},
     },
+    "hol-sales-discounts": {
+        "path": "/cases/sales-margin/", "track": 2,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Sales managers", "uk": "Менеджери"}), ("wait", 2500),
+                  ("scroll", {"en": "Ranking by revenue against", "uk": "Рейтинг за виручкою проти"}), ("wait", 1500)],   # кадр 0: два рейтинги з лініями
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("REVENUE OR PROFIT", "Andrii M.: #3 by revenue growth (+29%), #7 by profit growth (−3%)."),
+                     "uk": ("ВИРУЧКА ЧИ ПРИБУТОК", "Андрій М.: 3-й за зростанням виручки (+29%), 7-й за прибутком (−3%).")}},
+            {"act": [("scroll", {"en": "Discounts off list: 2025", "uk": "Знижки від прайсу: 2025"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("DISCOUNTS BY MANAGER", "Andrii M. 24.9% off list, +5.6 pp. Dmytro L. +5.4 pp, Tetiana H. +4.7 pp."),
+                     "uk": ("ЗНИЖКИ ЗА МЕНЕДЖЕРАМИ", "Андрій М.: 24,9% від прайсу, +5,6 п.п. Дмитро Л. +5,4 п.п., Тетяна Г. +4,7 п.п.")}},
+            {"act": [("range", ({"en": "Bonus base", "uk": "База"}, 0)), ("wait", 1500),
+                     ("scroll", {"en": "Bonus simulator", "uk": "Симулятор бонусу"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("BONUS ON PROFIT", "Same UAH 3.4m fund, shared by profit: Andrii M. −UAH 236.5k, Yuliia B. +UAH 129.3k."),
+                     "uk": ("БОНУС ЗА ПРИБУТОК", "Той самий фонд 3,4 млн грн за прибутком: Андрій М. −236,5 тис. грн, Юлія Б. +129,3 тис. грн.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 2500),
+                     ("click", {"en": "Reset", "uk": "Скинути"}), ("wait", 1000), ("click", {"en": "Discount discipline", "uk": "Дисципліна знижок"}), ("wait", 2000),
+                     ("scroll", {"en": "Restore the 2025 margin", "uk": "Повернути маржу"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("DISCOUNT DISCIPLINE", "Roll back the extra discounts, cut promotions 40%: gross profit +UAH 18.0m, margin 25.5%."),
+                     "uk": ("ДИСЦИПЛІНА ЗНИЖОК", "Повернути надбавки до знижок, промо −40%: валовий прибуток +18,0 млн грн, маржа 25,5%.")}},
+        ],
+        "hook": {"en": ("JANUARY SALES  ·  DISCOUNTS", "14.5% → 18.1%", "Discounts off list, Jan to Oct against 2025. The cost: −UAH 17.3m of gross profit."),
+                 "uk": ("СІЧНЕВІ РОЗПРОДАЖІ  ·  ЗНИЖКИ", "14,5% → 18,1%", "Знижки від прайсу, січень-жовтень проти 2025. Ціна: −17,3 млн грн валового прибутку.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "end": {"en": "Send this to your sales director before the January sales.", "uk": "Перешліть комерційному директору до січневих розпродажів."},
+    },
+    "hol-anomaly-explain": {
+        "path": "/cases/anomaly-detection/", "track": 4,
+        "start": [("scroll", {"en": 640, "uk": 657}), ("wait", 900), ("click", {"en": "Records", "uk": "Записи"}), ("wait", 3500)],   # кадр 0: хмара платежів
+        "steps": [
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Signals", "uk": "Сигнали"}), ("wait", 2500),
+                     ("scroll", {"en": "Signals: 117", "uk": "Сигнали: 117"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("117 SIGNALS", "The most unusual first. Each row: group, amount, deviation level and the reasons."),
+                     "uk": ("117 СИГНАЛІВ", "Від найнезвичнішого. У кожному рядку: група, сума, рівень відхилення і причини.")}},
+            {"act": [("click", "P-03453"), ("wait", 1800), ("scroll", "P-03453 ·"), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("WHY IT WAS FLAGGED", "Cleaning, UAH 1,539,539: 98 times the usual payment of UAH 15,700. Flagged by 3 of 3 methods."),
+                     "uk": ("ЧОМУ ПОЗНАЧЕНО", "Прибирання, 1 539 539 грн: у 98 разів більше за звичний платіж 15 700 грн. Позначили 3 методи з 3.")}},
+            {"act": [("scroll", {"en": "May be normal if", "uk": "Може бути нормою"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("NORMAL OR A PROBLEM", "May be normal: an annual payment, an advance. May be a problem: an extra zero, an inflated invoice."),
+                     "uk": ("НОРМА ЧИ ПРОБЛЕМА", "Може бути нормою: річний платіж, аванс. Може бути проблемою: зайвий нуль, завищений рахунок.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Threshold and review", "uk": "Поріг і перевірка"}), ("wait", 2500),
+                     ("scroll", {"en": "Deviation threshold", "uk": "Поріг відхилення"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("THE COST OF A THRESHOLD", "At 3.5σ: 117 signals, 62% useful, 78% of problems found. 15.6 h of review."),
+                     "uk": ("ЦІНА ПОРОГУ", "При 3,5σ: 117 сигналів, 62% корисні, знайдено 78% проблем. 15,6 год на перевірку.")}},
+        ],
+        "hook": {"en": ("AFTER THE HOLIDAYS  ·  PAYMENT REVIEW", "98×", "the usual payment to one counterparty. The demo says why it is flagged and what to check."),
+                 "uk": ("ПІСЛЯ СВЯТ  ·  ПЕРЕВІРКА ПЛАТЕЖІВ", "98×", "звичного платежу одному контрагенту. Демо пояснює, чому платіж позначено і що перевірити.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever reviews payments in your finance team.", "uk": "Перешліть тому, хто перевіряє платежі у фінансовій службі."},
+    },
+    "hol-graph-clean": {
+        "path": "/cases/graph-analytics/", "track": 3,
+        "start": [("scroll", 800), ("wait", 2500)],                          # кадр 0: мережа зв'язків
+        "steps": [
+            {"act": [("select", "signal:duplicates"), ("wait", 1800), ("scroll", 800), ("wait", 1200)], "shots": 2, "gap": 1000,
+             "cap": {"en": ("POSSIBLE DUPLICATES", "4 pairs of records: same age, sex and community, similar data. 8 people highlighted."),
+                     "uk": ("МОЖЛИВІ ДУБЛІ", "4 пари записів: збіг віку, статі, громади і схожі дані. Виділено 8 людей.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Signals", "uk": "Сигнали"}), ("wait", 2500),
+                     ("scroll", {"en": "Limited mobility or a serious", "uk": "Обмежена мобільність"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("NEEDS CARE, NO CAREGIVER", "9 people on the list. P-7103 and P-5909: both women aged 86, community B."),
+                     "uk": ("ПОТРІБЕН ДОГЛЯД", "9 людей у списку. P-7103 і P-5909: обидві жінки 86 років, громада Б.")}},
+            {"act": [("click", {"en": "Possible duplicate records", "uk": "Можливі дублікати"}), ("wait", 1800),
+                     ("scroll", {"en": "Same age, sex", "uk": "Збіг віку"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("THE SAME PERSON?", "P-5909 ↔ P-7103: record similarity 87%. A duplicate looks like an isolated person and distorts the analysis."),
+                     "uk": ("ТА САМА ЛЮДИНА?", "P-5909 ↔ P-7103: схожість записів 87%. Дубль виглядає як ізольована людина і спотворює аналіз.")}},
+            {"act": [("click", {"en": "Show in the network", "uk": "Показати в мережі"}), ("wait", 2500), ("scroll", 800), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("WHAT TO DO", "Check the 4 pairs and merge the records if it is the same person."),
+                     "uk": ("ЩО ЗРОБИТИ", "Перевірити 4 пари й об’єднати записи, якщо це та сама людина.")}},
+        ],
+        "hook": {"en": ("NEW YEAR DATA CLEAN-UP  ·  DUPLICATES", "4 PAIRS", "of possible duplicate records. A duplicate looks like an isolated person and distorts the analysis."),
+                 "uk": ("ПРИБИРАННЯ ДАНИХ НА НОВИЙ РІК  ·  ДУБЛІ", "4 ПАРИ", "можливих дублікатів записів. Дубль виглядає як ізольована людина і спотворює аналіз.")},
+        "note": {"en": "Demo on synthetic data, no real personal data", "uk": "Демо на синтетичних даних, без реальних персональних даних"},
+        "end": {"en": "Send this to whoever keeps your register of service users.", "uk": "Перешліть тому, хто веде реєстр отримувачів послуг."},
+    },
+    "hol-access-hospital": {
+        "path": "/cases/transport-accessibility/", "track": 0,
+        "start": [("select", "hospital"), ("wait", 1500), ("scroll", 860), ("wait", 2000)],   # кадр 0: карта ізохрон до лікарні
+        "steps": [
+            {"act": [("wait", 600)], "shots": 2, "gap": 1100,
+             "cap": {"en": ("HOSPITAL  ·  BUS  ·  DAYTIME", "27 settlements, 19,890 residents, are more than 60 min away. Median trip 54 min."),
+                     "uk": ("ЛІКАРНЯ  ·  АВТОБУС  ·  ДЕНЬ", "27 населених пунктів, 19 890 мешканців, далі ніж 60 хв. Медіанна дорога 54 хв.")}},
+            {"act": [("scroll", {"en": "Residents by travel time", "uk": "Мешканці за часом"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("BEYOND THE HOUR", "60 to 90 min: 12,260 residents. Over 90 min or no connection: 7,630."),
+                     "uk": ("ПОЗА ГОДИНОЮ", "Від 60 до 90 хв: 12 260 мешканців. Понад 90 хв або без сполучення: 7 630.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Population coverage", "uk": "Покриття населення"}), ("wait", 2500),
+                     ("select", "hospital"), ("wait", 2000), ("scroll", {"en": "Car: within", "uk": "Авто: у межах"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("CAR, BUS, ON FOOT", "Within an hour: car 100%, bus 55%, on foot 40%. Aged 65+ by bus: 48%."),
+                     "uk": ("АВТО, АВТОБУС, ПІШКИ", "У межах години: авто 100%, автобус 55%, пішки 40%. Люди 65+ автобусом: 48%.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 2500),
+                     ("select", "hospital"), ("wait", 2000), ("click", {"en": "Reopen the Luhove crossing", "uk": "Відновити переправу"}), ("wait", 2500),
+                     ("scroll", {"en": "Within 60 min", "uk": "У межах 60 хв"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("CROSSING AND MORE BUSES", "Reopened crossing, twice as many rural trips: 60% within an hour, +2,090 people."),
+                     "uk": ("ПЕРЕПРАВА І ЧАСТІШІ РЕЙСИ", "Відкрита переправа, удвічі більше сільських рейсів: 60% у межах години, +2 090 осіб.")}},
+            {"act": [("scroll", {"en": "Where the trip became shorter", "uk": "Де дорога стала коротшою"}), ("wait", 1500)], "shots": 2, "gap": 1100, "result": True,
+             "cap": {"en": ("WHERE TRIPS GOT SHORTER", "6,910 residents in 12 settlements gain 10+ min. 24 settlements beyond the hour instead of 27."),
+                     "uk": ("ДЕ ДОРОГА КОРОТША", "6 910 мешканців у 12 населених пунктах швидше на 10+ хв. Поза годиною 24 пункти замість 27.")}},
+        ],
+        "hook": {"en": ("WINTER ROADS  ·  HOSPITAL BY BUS", "19,890", "residents are more than an hour from a hospital by bus. By car, everyone is within an hour."),
+                 "uk": ("ЗИМОВІ ДОРОГИ  ·  ЛІКАРНЯ АВТОБУСОМ", "19 890", "мешканців далі ніж за годину від лікарні автобусом. Авто: усі в межах години.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "end": {"en": "Send this to whoever plans access to healthcare in your community.", "uk": "Перешліть тому, хто відповідає за доступ до лікарні у вашій громаді."},
+    },
     # Ролик тижня 07.12.2026 (IG13: кейс з інфоприводом): у грудні громади й області ухвалюють бюджети на 2027 рік,
     # рейтинги закладів впливають на розподіл коштів; той самий рейтинг лікарень з іншими вагами дає інший порядок.
     "hospital-weights": {
@@ -590,6 +692,18 @@ SCEN = {
 }
 
 
+_GLUE = "\ue000"                                         # тимчасовий нерозривний знак: split() його не ріже
+
+
+def nwrap(text, f, maxw):
+    """Перенос підпису без розриву чисел (08.12.2026): «19 890», «15 700 грн», «UAH 236.5k» лишаються в одному рядку."""
+    import re
+    t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", _GLUE, text)
+    t = re.sub(r"(?<=\d) (?=(грн|хв|км|тис\.|млн|min|km|h)(?![\w]))", _GLUE, t)
+    t = re.sub(r"(?<=UAH) (?=[\d−+])", _GLUE, t)
+    return [ln.replace(_GLUE, " ") for ln in bwrap(t, f, maxw)]
+
+
 def url_of(sc, lang):
     return ("/en" if lang == "en" else "") + SCEN[sc]["path"]
 
@@ -612,8 +726,8 @@ JS_BTN = """(t) => {
   const all = [...document.querySelectorAll('button, [role=button], a')].filter(vis);
   let hits = all.filter(e => [e.innerText, e.getAttribute('aria-label'), e.title].some(x => (x || '').trim().toLowerCase().startsWith(t.toLowerCase())));
   // запасний варіант (04.12.2026): картка-посилання, де текст стоїть не першим рядком (над назвою мітка розділу)
-  // і варіант відповіді-радіокнопка (label)
-  if (!hits.length) hits = [...document.querySelectorAll('button, [role=button], a, label')].filter(vis).filter(e => (e.innerText || '').split('\\n').some(x => x.trim().toLowerCase() === t.toLowerCase()));
+  // і варіант відповіді-радіокнопка (label); рядок таблиці з tabindex, напр. сигнал аномалії (08.12.2026)
+  if (!hits.length) hits = [...document.querySelectorAll('button, [role=button], a, label, tr[tabindex]')].filter(vis).filter(e => (e.innerText || '').split('\\n').some(x => x.trim().toLowerCase() === t.toLowerCase()));
   if (hits.length <= nth) return null;
   const e = hits[nth]; e.scrollIntoView({block: 'nearest'});
   const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
@@ -788,7 +902,7 @@ class Film:
         d.text((100, y0 + 38), f"{i} / {len(self.meta)}  ·  {lab}", font=F("body-semi", 30),
                fill=(*(CHAMPAGNE if st.get("result") else RUBY), int(255 * k)))
         y = y0 + 92
-        for ln in bwrap(txt, F("body-semi", 46), W - 200)[:3]:
+        for ln in nwrap(txt, F("body-semi", 46), W - 200)[:3]:
             d.text((100, y), ln, font=F("body-semi", 46), fill=(*WHITE, int(255 * k)))
             y += 60
         fr.alpha_composite(lay)
@@ -810,7 +924,7 @@ class Film:
         fb = fit("head", 260, big, 980, 120)
         d.text((540, 300), big, font=fb, fill=(*WHITE, int(255 * a)), anchor="ma")
         y = 300 + fb.size + 30
-        for ln in bwrap(sub, F("body-semi", 46), 920)[:3]:
+        for ln in nwrap(sub, F("body-semi", 46), 920)[:3]:
             d.text((540, y), ln, font=F("body-semi", 46), fill=(*SILVER, int(255 * a)), anchor="ma")
             y += 60
         note = self.S["note"][self.lang]
