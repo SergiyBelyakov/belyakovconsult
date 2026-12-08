@@ -53,16 +53,42 @@
 - slug: kpi
   service: management-analytics
   related: [dashboard, measure, data-owner]
+  article: kpi-how-to-define
+  updated: "2026-12-08"
   uk:
     term: "KPI (ключовий показник ефективності)"
     short: "Показник, за яким компанія або підрозділ оцінює, чи досягає своїх цілей."
     why: "KPI корисний, лише коли в нього одне визначення, один власник і відоме джерело. Два способи порахувати той самий KPI дають дві правди на нараді."
     aliases: ["KPI"]
+    name: "KPI"
+    meta: "Що таке KPI (ключовий показник ефективності): визначення, чим KPI відрізняється від метрики, як його сформулювати і типові помилки."
+    uses: "KPI потрібен, щоб керівник і команда однаково бачили, чи рухаються вони до цілі, і вчасно вирішували, що змінити. Добрий KPI має ціль, власника, джерело даних і зрозумілу дію, коли показник виходить за поріг."
+    faq:
+      - q: "Чим KPI відрізняється від звичайного показника?"
+        a: "Показників в організації сотні, а KPI лише ті кілька, що прямо показують рух до стратегічної цілі. Якщо зміна показника не веде ні до якого рішення, це метрика, а не KPI."
+      - q: "Скільки KPI має бути в команди?"
+        a: "Зазвичай від трьох до семи на рівень управління. Коли KPI десятки, жоден не отримує уваги, і вони перетворюються на звітність заради звітності."
+      - q: "Що таке паспорт KPI?"
+        a: "Опис показника в одному місці: визначення, формула, одиниця, джерело даних, власник, частота, база, ціль, пороги і що робити, якщо показник вийшов за межі."
+      - q: "Чому KPI починають «підганяти»?"
+        a: "Коли від показника залежать оцінка чи гроші, люди покращують число, а не роботу (закон Гудгарта). Допомагають пари показників результату й якості та регулярний перегляд KPI."
   en:
     term: "KPI (key performance indicator)"
     short: "A measure a company or team uses to judge whether it is reaching its goals."
     why: "A KPI is useful only with one definition, one owner and a known source. Two ways of calculating the same KPI produce two truths in the meeting."
     aliases: ["KPI"]
+    name: "a KPI"
+    meta: "What is a KPI (key performance indicator)? Definition, how a KPI differs from a metric, how to define one well and common mistakes."
+    uses: "A KPI lets managers and the team see in the same way whether they are moving towards a goal, and decide in time what to change. A good KPI has a target, an owner, a data source and a clear action when it crosses a threshold."
+    faq:
+      - q: "How is a KPI different from an ordinary metric?"
+        a: "An organisation tracks hundreds of metrics, but KPIs are the few that directly show progress towards a strategic goal. If a change in the number leads to no decision, it is a metric, not a KPI."
+      - q: "How many KPIs should a team have?"
+        a: "Usually three to seven per management level. With dozens of KPIs none gets attention, and they turn into reporting for its own sake."
+      - q: "What is a KPI passport?"
+        a: "A one-place description of the indicator: definition, formula, unit, data source, owner, frequency, baseline, target, thresholds and what to do when it goes out of bounds."
+      - q: "Why do people game KPIs?"
+        a: "When appraisal or money depends on a number, people improve the number rather than the work (Goodhart's law). Pairing outcome and quality indicators and reviewing KPIs regularly helps."
   pt:
     term: "KPI (indicador-chave de desempenho)"
     short: "Um indicador que uma empresa ou equipa usa para avaliar se está a atingir os seus objetivos."
@@ -300,16 +326,39 @@
 - slug: power-bi
   service: business-intelligence
   related: [semantic-model, dax, power-query, microsoft-fabric]
+  updated: "2026-12-08"
   uk:
     term: "Power BI"
     short: "BI-платформа Microsoft для моделювання даних, звітів і дашбордів. Зараз входить до Microsoft Fabric."
     why: "Найпоширеніша BI-платформа в екосистемі Microsoft. Її сила в моделі даних, тому якість моделі важить більше за красу візуалізацій."
     aliases: ["Power BI"]
+    meta: "Що таке Power BI: визначення BI-платформи Microsoft, для чого її використовують, з чого складається, як вона пов'язана з Microsoft Fabric, і часті питання."
+    uses: "Power BI використовують, щоб зібрати дані з різних систем в одну семантичну модель і побудувати на ній звіти й дашборди для керівників і команд. Звіти створюють у Power BI Desktop, а публікують і діляться ними в службі Power BI, яка зараз входить до Microsoft Fabric."
+    faq:
+      - q: "З чого складається Power BI?"
+        a: "Power BI Desktop для моделі й звітів, служба Power BI для публікації, доступу й оновлення, мобільні застосунки і Power BI Report Server для розгортання у власній інфраструктурі."
+      - q: "Що таке семантична модель у Power BI?"
+        a: "Таблиці, зв'язки й міри на мові DAX, на яких працюють звіти. Від якості моделі залежать і правильність чисел, і швидкість звітів."
+      - q: "Як Power BI пов'язаний з Microsoft Fabric?"
+        a: "Power BI став одним із навантажень Fabric: звіти можуть читати дані з lakehouse і сховищ Fabric, зокрема в режимі Direct Lake."
+      - q: "Що краще: Power BI чи Tableau?"
+        a: "Power BI зазвичай вигідніший в екосистемі Microsoft і сильний у моделюванні, Tableau у вільному дослідженні й візуалізації. Вирішують задачі, ліцензії й наявна інфраструктура."
   en:
     term: "Power BI"
     short: "Microsoft's BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric."
     why: "The most widespread BI platform in the Microsoft ecosystem. Its strength is the data model, so model quality matters more than pretty visuals."
     aliases: ["Power BI"]
+    meta: "What is Power BI? Definition of Microsoft's BI platform, what it is used for, its components, how it relates to Microsoft Fabric, and FAQ."
+    uses: "Power BI is used to bring data from different systems into one semantic model and build reports and dashboards on it for managers and teams. Reports are built in Power BI Desktop and published and shared in the Power BI service, which is now part of Microsoft Fabric."
+    faq:
+      - q: "What does Power BI consist of?"
+        a: "Power BI Desktop for the model and reports, the Power BI service for publishing, access and refresh, mobile apps, and Power BI Report Server for on-premises deployment."
+      - q: "What is a semantic model in Power BI?"
+        a: "The tables, relationships and DAX measures that reports run on. The model's quality decides both whether the numbers are right and how fast reports are."
+      - q: "How is Power BI related to Microsoft Fabric?"
+        a: "Power BI became one of the Fabric workloads: reports can read data from Fabric lakehouses and warehouses, including in Direct Lake mode."
+      - q: "Which is better: Power BI or Tableau?"
+        a: "Power BI is usually better value in the Microsoft ecosystem and strong in modelling, Tableau in free exploration and visualisation. The task, licences and existing infrastructure decide."
   pt:
     term: "Power BI"
     short: "A plataforma de BI da Microsoft para modelação de dados, relatórios e dashboards, hoje parte do Microsoft Fabric."
@@ -775,16 +824,38 @@
 - slug: fte
   service: data-strategy
   related: [analytics-engineer, data-engineer]
+  article: analytics-team-sizing
+  updated: "2026-12-08"
   uk:
     term: "FTE (повна ставка)"
     short: "Full-time equivalent, одиниця обсягу роботи, що дорівнює одній людині на повний робочий час."
     why: "Рахувати команду в FTE від годин роботи надійніше, ніж від назв посад: видно і пікові потреби, і роль, яка тримається на одній людині."
     aliases: ["re:(?<![\\w-])FTE(?![\\w-])"]
+    name: "FTE"
+    meta: "Що таке FTE (повна ставка, full-time equivalent): визначення, як рахувати FTE з годин роботи, приклади і часті питання."
+    uses: "FTE використовують, щоб порахувати обсяг роботи і потребу в людях незалежно від того, скільки людей і на яких ставках її виконують. Наприклад, двоє людей на пів ставки дають 1 FTE, а 1 900 годин роботи на рік при 1 900 робочих годинах на одну ставку теж 1 FTE."
+    faq:
+      - q: "Як розшифровується FTE?"
+        a: "Full-time equivalent, еквівалент повної зайнятості: обсяг роботи однієї людини на повний робочий час."
+      - q: "Як порахувати FTE?"
+        a: "Поділити години роботи за період на години однієї повної ставки за той самий період. Річну норму годин беруть з виробничого календаря чи внутрішніх правил організації."
+      - q: "Навіщо рахувати команду в FTE, а не в людях?"
+        a: "Люди працюють на різних ставках і поєднують ролі. FTE показує реальний обсяг роботи й ролі, які тримаються на одній людині."
   en:
     term: "FTE (full-time equivalent)"
     short: "A unit of workload equal to one person working full time."
     why: "Sizing a team in FTE from hours of work is more reliable than from job titles: it shows both peak needs and roles that depend on a single person."
     aliases: ["re:(?<![\\w-])FTE(?![\\w-])"]
+    name: "an FTE"
+    meta: "What is an FTE (full-time equivalent)? Definition, how to calculate FTE from hours of work, examples and FAQ."
+    uses: "FTE is used to measure workload and staffing needs regardless of how many people do the work and on what contracts. For example, two people working half time make 1 FTE, and 1,900 hours of work a year at 1,900 standard hours per full-time post is also 1 FTE."
+    faq:
+      - q: "What does FTE stand for?"
+        a: "Full-time equivalent: the workload of one person working full time."
+      - q: "How do you calculate FTE?"
+        a: "Divide the hours of work in a period by the hours of one full-time post in the same period. The annual hours norm comes from the working calendar or the organisation's own rules."
+      - q: "Why size a team in FTE rather than in people?"
+        a: "People work different hours and combine roles. FTE shows the real workload and the roles that depend on a single person."
   pt:
     term: "FTE (equivalente a tempo inteiro)"
     short: "Uma unidade de carga de trabalho igual a uma pessoa a tempo inteiro."
@@ -832,16 +903,40 @@
 - slug: tableau
   service: business-intelligence
   related: [business-intelligence, power-bi, self-service-bi, dashboard]
+  article: tableau-practical-guide
+  updated: "2026-12-08"
   uk:
     term: "Tableau"
     short: "BI-платформа компанії Salesforce для візуального аналізу даних і дашбордів, відома гнучкою роботою з графіками."
     why: "Tableau сильний там, де важлива виразна візуалізація й дослідження даних. Вибір між ним і Power BI часто залежить від наявної екосистеми й ліцензій, а не лише від можливостей."
     aliases: ["Tableau"]
+    meta: "Що таке Tableau: визначення BI-платформи Salesforce, для чого її використовують, продукти Tableau, порівняння з Power BI і часті питання."
+    uses: "Tableau використовують для дослідження даних і дашбордів: аналітик перетягує поля на полотно і одразу бачить графік, а готові книги публікує в Tableau Cloud чи Tableau Server для всієї організації. Найсильніший він там, де треба швидко шукати відповіді в даних, а не лише показувати готові звіти."
+    faq:
+      - q: "Хто володіє Tableau?"
+        a: "Tableau з 2019 року належить Salesforce і розвивається як частина її платформи даних і аналітики."
+      - q: "Які є продукти Tableau?"
+        a: "Основні: Tableau Desktop для створення книг, Tableau Prep для підготовки даних, Tableau Cloud і Tableau Server для публікації та доступу, безкоштовний Tableau Public для відкритих візуалізацій."
+      - q: "Що краще: Tableau чи Power BI?"
+        a: "Залежить від екосистеми і задач. Tableau сильніший у вільному дослідженні й візуалізації, Power BI у моделі даних і інтеграції з Microsoft 365. Часто вирішують ліцензії й наявна інфраструктура."
+      - q: "Що таке екстракт у Tableau?"
+        a: "Знімок даних у форматі Hyper, який Tableau зберігає й оновлює за розкладом. Він швидший за живе підключення, але показує дані на момент останнього оновлення."
   en:
     term: "Tableau"
     short: "A Salesforce BI platform for visual data analysis and dashboards, known for flexible charting."
     why: "Tableau is strong where expressive visualisation and data exploration matter. The choice between it and Power BI often depends on the existing ecosystem and licences, not only on features."
     aliases: ["Tableau"]
+    meta: "What is Tableau? Definition of the Salesforce BI platform, what it is used for, the Tableau products, how it compares with Power BI, and FAQ."
+    uses: "Tableau is used for data exploration and dashboards: an analyst drags fields onto the canvas and sees a chart at once, then publishes workbooks to Tableau Cloud or Tableau Server for the whole organisation. It is strongest where people need to find answers in data quickly, not only display finished reports."
+    faq:
+      - q: "Who owns Tableau?"
+        a: "Tableau has belonged to Salesforce since 2019 and is developed as part of its data and analytics platform."
+      - q: "What Tableau products are there?"
+        a: "The main ones are Tableau Desktop for building workbooks, Tableau Prep for data preparation, Tableau Cloud and Tableau Server for publishing and access, and the free Tableau Public for open visualisations."
+      - q: "Which is better: Tableau or Power BI?"
+        a: "It depends on the ecosystem and the task. Tableau is stronger in free exploration and visualisation, Power BI in the data model and Microsoft 365 integration. Licences and existing infrastructure often decide."
+      - q: "What is a Tableau extract?"
+        a: "A snapshot of data in the Hyper format that Tableau stores and refreshes on a schedule. It is faster than a live connection but shows data as of the last refresh."
   pt:
     term: "Tableau"
     short: "Uma plataforma de BI da Salesforce para análise visual de dados e dashboards, conhecida pela flexibilidade nos gráficos."
@@ -851,16 +946,35 @@
 - slug: qlik
   service: business-intelligence
   related: [business-intelligence, power-bi, tableau]
+  updated: "2026-12-08"
   uk:
     term: "Qlik"
     short: "BI-платформа (Qlik Sense, Qlik Cloud Analytics) з асоціативним рушієм: користувач клацає будь-яке значення і бачить, що з ним пов'язано, а що ні."
     why: "Асоціативний аналіз допомагає знаходити неочевидні зв'язки й прогалини в даних. Водночас для Qlik потрібна окрема експертиза, тож вибір варто зважувати з командою."
     aliases: ["Qlik*"]
+    meta: "Що таке Qlik: визначення BI-платформи з асоціативним рушієм, продукти Qlik Sense і Qlik Cloud Analytics, для чого вона і часті питання."
+    uses: "Qlik використовують для інтерактивних дашбордів і дослідження даних. Його асоціативний рушій тримає дані в пам'яті і після кожного кліку показує не лише пов'язані значення, а й ті, що не пов'язані: так видно прогалини, наприклад клієнтів без продажів."
+    faq:
+      - q: "Що таке асоціативний рушій Qlik?"
+        a: "Механізм, який пов'язує всі завантажені таблиці і після вибору будь-якого значення підсвічує пов'язані дані, а непов'язані показує сірим."
+      - q: "Чим Qlik Sense відрізняється від Qlik Cloud Analytics?"
+        a: "Qlik Cloud Analytics це хмарний сервіс Qlik, а Qlik Sense також доступний у версії, яку організація розгортає у власній інфраструктурі."
+      - q: "Що краще: Qlik чи Power BI?"
+        a: "Qlik сильний в асоціативному дослідженні, Power BI в екосистемі Microsoft і ціні. Важить і те, чи є в команді досвід саме з Qlik."
   en:
     term: "Qlik"
     short: "A BI platform (Qlik Sense, Qlik Cloud Analytics) with an associative engine: click any value and see what is related to it and what is not."
     why: "Associative analysis helps find non-obvious links and gaps in data. Qlik also needs its own expertise, so the choice should be weighed against the team you have."
     aliases: ["Qlik*"]
+    meta: "What is Qlik? Definition of the BI platform with an associative engine, the Qlik Sense and Qlik Cloud Analytics products, what it is used for, and FAQ."
+    uses: "Qlik is used for interactive dashboards and data exploration. Its associative engine keeps data in memory and after every click shows not only related values but also unrelated ones, which reveals gaps such as customers without sales."
+    faq:
+      - q: "What is the Qlik associative engine?"
+        a: "A mechanism that links all loaded tables and, after any value is selected, highlights related data and greys out unrelated data."
+      - q: "How does Qlik Sense differ from Qlik Cloud Analytics?"
+        a: "Qlik Cloud Analytics is Qlik's cloud service, while Qlik Sense is also available in a version that an organisation deploys in its own infrastructure."
+      - q: "Which is better: Qlik or Power BI?"
+        a: "Qlik is strong in associative exploration, Power BI in the Microsoft ecosystem and on price. Whether the team already has Qlik experience matters too."
   pt:
     term: "Qlik"
     short: "Uma plataforma de BI (Qlik Sense, Qlik Cloud Analytics) com um motor associativo: clica num valor e vê o que está relacionado com ele e o que não está."
@@ -870,16 +984,35 @@
 - slug: looker
   service: business-intelligence
   related: [business-intelligence, semantic-model, power-bi]
+  updated: "2026-12-08"
   uk:
     term: "Looker"
     short: "BI-платформа Google Cloud, у якій показники описуються кодом у семантичному шарі LookML, а запити йдуть прямо в сховище даних."
     why: "Опис показників кодом дає одне визначення для всіх звітів і контроль версій. Looker найприродніший для компаній, чиї дані вже живуть у хмарному сховищі."
     aliases: ["re:(?<![\\w-])Looker(?! Studio)(?![\\w-])"]
+    meta: "Що таке Looker: визначення BI-платформи Google Cloud з семантичним шаром LookML, чим Looker відрізняється від Looker Studio, і часті питання."
+    uses: "Looker використовують, щоб описати показники один раз кодом у LookML і дати всім звітам одне визначення. Запити Looker відправляє прямо в хмарне сховище (BigQuery, Snowflake та інші), тож дані не копіюються в окремий BI-рушій."
+    faq:
+      - q: "Чим Looker відрізняється від Looker Studio?"
+        a: "Це різні продукти Google. Looker це корпоративна BI-платформа з семантичним шаром LookML. Looker Studio (колишній Data Studio) це простіший інструмент для звітів і дашбордів, базова версія безкоштовна."
+      - q: "Що таке LookML?"
+        a: "Мова опису моделі даних у Looker: виміри, міри, зв'язки між таблицями. Її зберігають у Git, тож зміни показників мають історію і перевірку."
+      - q: "Кому підходить Looker?"
+        a: "Компаніям, чиї дані вже живуть у хмарному сховищі і які хочуть одне кероване визначення показників для всієї організації."
   en:
     term: "Looker"
     short: "A Google Cloud BI platform where measures are defined as code in the LookML semantic layer and queries run directly against the data warehouse."
     why: "Defining measures as code gives one definition for every report and version control. Looker fits most naturally where data already lives in a cloud warehouse."
     aliases: ["re:(?<![\\w-])Looker(?! Studio)(?![\\w-])"]
+    meta: "What is Looker? Definition of the Google Cloud BI platform with the LookML semantic layer, how Looker differs from Looker Studio, and FAQ."
+    uses: "Looker is used to define measures once as code in LookML and give every report one definition. Looker sends queries straight to the cloud warehouse (BigQuery, Snowflake and others), so data is not copied into a separate BI engine."
+    faq:
+      - q: "How is Looker different from Looker Studio?"
+        a: "They are different Google products. Looker is an enterprise BI platform with the LookML semantic layer. Looker Studio (formerly Data Studio) is a simpler reporting and dashboard tool with a free basic version."
+      - q: "What is LookML?"
+        a: "Looker's language for describing the data model: dimensions, measures and relationships between tables. It is kept in Git, so changes to measures have history and review."
+      - q: "Who is Looker for?"
+        a: "Companies whose data already lives in a cloud warehouse and who want one governed definition of measures across the organisation."
   pt:
     term: "Looker"
     short: "Uma plataforma de BI da Google Cloud em que os indicadores são definidos como código na camada semântica LookML e as consultas correm diretamente no data warehouse."
@@ -889,16 +1022,35 @@
 - slug: sap-analytics-cloud
   service: business-intelligence
   related: [business-intelligence, power-bi]
+  updated: "2026-12-08"
   uk:
     term: "SAP Analytics Cloud"
     short: "Хмарний сервіс SAP, що поєднує BI, планування і прогнозну аналітику в одному інструменті."
     why: "Для компаній на SAP він дає звітність і планування поруч із даними ERP. Поза екосистемою SAP його переваги зазвичай слабші."
     aliases: ["SAP Analytics Cloud"]
+    meta: "Що таке SAP Analytics Cloud: визначення хмарного сервісу SAP для BI, планування і прогнозної аналітики, для чого він і кому підходить."
+    uses: "SAP Analytics Cloud поєднує в одному інструменті звіти й дашборди, бюджетування і планування та прогнозну аналітику. Найприродніше він працює поруч із даними SAP: S/4HANA, BW і SAP Datasphere, а SAP зараз позиціонує його як частину SAP Business Data Cloud."
+    faq:
+      - q: "Для кого SAP Analytics Cloud?"
+        a: "Передусім для компаній, які вже працюють на SAP: звітність і планування стоять поруч із даними ERP без окремого перенесення."
+      - q: "Чим SAP Analytics Cloud відрізняється від Power BI?"
+        a: "Його сильна сторона планування й бюджетування разом зі звітністю та зв'язок з даними SAP. Power BI сильніший як універсальний BI поза екосистемою SAP."
+      - q: "Це хмарний чи локальний продукт?"
+        a: "Хмарний сервіс за підпискою (SaaS). Дані можна підключати і живим зв'язком до систем SAP, і імпортом."
   en:
     term: "SAP Analytics Cloud"
     short: "An SAP cloud service that combines BI, planning and predictive analytics in one tool."
     why: "For companies running SAP it puts reporting and planning next to ERP data. Outside the SAP ecosystem its advantages are usually weaker."
     aliases: ["SAP Analytics Cloud"]
+    meta: "What is SAP Analytics Cloud? Definition of SAP's cloud service for BI, planning and predictive analytics, what it is used for and who it suits."
+    uses: "SAP Analytics Cloud combines reports and dashboards, budgeting and planning, and predictive analytics in one tool. It works most naturally next to SAP data in S/4HANA, BW and SAP Datasphere, and SAP now positions it as part of SAP Business Data Cloud."
+    faq:
+      - q: "Who is SAP Analytics Cloud for?"
+        a: "Mainly companies already running SAP: reporting and planning sit next to ERP data without a separate migration."
+      - q: "How does SAP Analytics Cloud differ from Power BI?"
+        a: "Its strength is planning and budgeting together with reporting, and the connection to SAP data. Power BI is stronger as general-purpose BI outside the SAP ecosystem."
+      - q: "Is it a cloud or on-premises product?"
+        a: "A cloud subscription service (SaaS). Data can be connected live to SAP systems or imported."
   pt:
     term: "SAP Analytics Cloud"
     short: "Um serviço na nuvem da SAP que junta BI, planeamento e análise preditiva numa só ferramenta."
@@ -984,16 +1136,42 @@
 - slug: apache-spark
   service: data-architecture
   related: [lakehouse, delta-lake, microsoft-fabric, data-engineer]
+  article: apache-spark-in-analytics
+  updated: "2026-12-08"
   uk:
     term: "Spark (Apache Spark)"
     short: "Відкритий рушій розподіленої обробки великих обсягів даних. У Microsoft Fabric на ньому працюють блокноти й завдання для lakehouse."
     why: "Spark потрібен, коли даних забагато для одного сервера або перетворення складні. Для невеликих обсягів простіший SQL зазвичай дешевший у підтримці."
     aliases: ["Apache Spark", "re:(?<![\\w-])Spark(?![\\w-])"]
+    name: "Apache Spark"
+    meta: "Що таке Apache Spark: визначення рушія розподіленої обробки даних, для чого він в аналітиці, коли він потрібен, а коли зайвий, і часті питання."
+    uses: "Spark обробляє дані, які не вміщаються в один сервер: ділить роботу на частини і виконує їх паралельно на кластері. В аналітиці на ньому будують конвеєри lakehouse (шари Bronze, Silver, Gold), потокову обробку з Kafka і підготовку даних для машинного навчання. BI-інструменти зазвичай читають уже готовий шар Gold, а не Spark напряму."
+    faq:
+      - q: "Spark це база даних?"
+        a: "Ні. Spark це рушій обчислень: він читає дані з файлів чи сховищ, обробляє їх і записує результат. Зберігають дані окремо, наприклад у таблицях Delta Lake чи Apache Iceberg."
+      - q: "Коли Spark не потрібен?"
+        a: "Коли дані вміщаються в один сервер: десятки гігабайтів зазвичай швидше й дешевше обробити в PostgreSQL, SQL Server чи DuckDB. Spark окупається на великих обсягах і складних перетвореннях."
+      - q: "Де запускають Spark?"
+        a: "На керованих платформах: Databricks, Microsoft Fabric, Azure Synapse, AWS EMR і Glue, Google Dataproc, або на власному кластері."
+      - q: "Якими мовами пишуть для Spark?"
+        a: "Найчастіше Python (PySpark) і SQL (Spark SQL), також Scala і Java."
   en:
     term: "Spark (Apache Spark)"
     short: "An open engine for distributed processing of large data volumes. In Microsoft Fabric it runs notebooks and jobs for the lakehouse."
     why: "Spark is needed when data is too large for one server or transformations are complex. For small volumes plain SQL is usually cheaper to maintain."
     aliases: ["Apache Spark", "re:(?<![\\w-])Spark(?![\\w-])"]
+    name: "Apache Spark"
+    meta: "What is Apache Spark? Definition of the distributed data processing engine, how it is used in analytics, when you need it and when you don't, and FAQ."
+    uses: "Spark processes data that does not fit on one server: it splits the work into parts and runs them in parallel on a cluster. In analytics it powers lakehouse pipelines (Bronze, Silver and Gold layers), streaming from Kafka and data preparation for machine learning. BI tools usually read the finished Gold layer rather than querying Spark directly."
+    faq:
+      - q: "Is Spark a database?"
+        a: "No. Spark is a compute engine: it reads data from files or stores, processes it and writes the result. The data is stored separately, for example in Delta Lake or Apache Iceberg tables."
+      - q: "When is Spark not needed?"
+        a: "When the data fits on one server: tens of gigabytes are usually faster and cheaper to process in PostgreSQL, SQL Server or DuckDB. Spark pays off on large volumes and complex transformations."
+      - q: "Where does Spark run?"
+        a: "On managed platforms such as Databricks, Microsoft Fabric, Azure Synapse, AWS EMR and Glue, Google Dataproc, or on your own cluster."
+      - q: "Which languages are used with Spark?"
+        a: "Most often Python (PySpark) and SQL (Spark SQL), also Scala and Java."
   pt:
     term: "Spark (Apache Spark)"
     short: "Um motor aberto de processamento distribuído de grandes volumes de dados. No Microsoft Fabric executa notebooks e tarefas do lakehouse."
@@ -1060,16 +1238,35 @@
 - slug: data-mesh
   service: data-governance
   related: [data-product, data-owner, data-governance, data-fabric]
+  updated: "2026-12-08"
   uk:
     term: "Data mesh"
     short: "Організаційний підхід, у якому даними володіють бізнес-домени, що їх створюють, і публікують їх як продукти даних на спільній платформі за спільними правилами."
     why: "Data mesh прибирає вузьке місце центральної команди у великих компаніях, але без власників даних, платформи і правил дає лише хаос і дублювання."
     aliases: ["data mesh"]
+    meta: "Що таке data mesh: визначення підходу, де даними володіють бізнес-домени, чотири принципи, коли він доречний і часті питання."
+    uses: "Data mesh застосовують у великих організаціях, де центральна команда даних стала вузьким місцем. Кожен бізнес-домен сам відповідає за свої дані і публікує їх як продукти даних, а спільна платформа і спільні правила (federated governance) не дають усьому розсипатися."
+    faq:
+      - q: "Які принципи data mesh?"
+        a: "Чотири принципи, сформульовані Жамак Дегані: доменне володіння даними, дані як продукт, платформа самообслуговування і федеративне управління даними."
+      - q: "Data mesh це технологія?"
+        a: "Ні, це передусім організаційний підхід. Його реалізують на різних технологіях, а без власників даних і правил жодна платформа data mesh не створить."
+      - q: "Коли data mesh не потрібен?"
+        a: "У невеликих і середніх організаціях з однією командою даних. Там централізоване сховище чи lakehouse з чіткими власниками даних простіші й дешевші."
   en:
     term: "Data mesh"
     short: "An organisational approach where business domains own the data they create and publish it as data products on a shared platform under shared rules."
     why: "Data mesh removes the central team bottleneck in large companies, but without data owners, a platform and rules it only brings chaos and duplication."
     aliases: ["data mesh"]
+    meta: "What is data mesh? Definition of the approach where business domains own their data, its four principles, when it fits, and FAQ."
+    uses: "Data mesh is applied in large organisations where the central data team has become a bottleneck. Each business domain is responsible for its own data and publishes it as data products, while a shared platform and shared rules (federated governance) keep things from falling apart."
+    faq:
+      - q: "What are the principles of data mesh?"
+        a: "The four principles formulated by Zhamak Dehghani: domain ownership of data, data as a product, a self-serve data platform and federated computational governance."
+      - q: "Is data mesh a technology?"
+        a: "No, it is first of all an organisational approach. It can be built on different technologies, and without data owners and rules no platform creates a data mesh."
+      - q: "When is data mesh not needed?"
+        a: "In small and mid-sized organisations with one data team. There a central warehouse or lakehouse with clear data owners is simpler and cheaper."
   pt:
     term: "Data mesh"
     short: "Uma abordagem organizacional em que os domínios de negócio são donos dos dados que criam e os publicam como produtos de dados numa plataforma comum, com regras comuns."

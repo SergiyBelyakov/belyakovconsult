@@ -23,12 +23,28 @@ ROOT = Path(__file__).resolve().parents[1]
 TERMS_FILE = ROOT / "content" / "glossary" / "terms.yml"
 LANGS = ("uk", "en", "pt")
 FIELDS = ("term", "short", "why", "aliases")
+# Необов'язкові поля мови: name (коротка назва для заголовка «Що таке …»), meta (опис для пошуку до 155 знаків),
+# uses (для чого це), faq (список {q, a}). Необов'язкові поля терміна: article (slug статті для помітного посилання),
+# updated (дата останньої зміни для sitemap).
+BASE_UPDATED = "2026-12-08"     # дата останньої зміни шаблону сторінок словника: lastmod для термінів без поля updated
+TITLE_MAX = 62
+SUFFIX = " | Belyakov Consult"
+# Злічувані іменники: в англійському заголовку перед ними артикль («What is a semantic model?»)
+EN_COUNTABLE = set("""model schema table warehouse lake lakehouse architecture dashboard measure pipeline layer catalog catalogue
+dictionary register registry key dimension report metric indicator platform steward owner product contract cube index column
+relationship hierarchy role workspace gateway notebook mart store partition view query scorecard tree map chart matrix policy
+passport twin flow diagram tool record engineer group source forecast extract""".split())
+TITLES = {
+    "uk": ("Що таке {n}: визначення, для чого і приклади", "Що таке {n}: визначення і для чого", "Що таке {n}"),
+    "en": ("What is {n}? Definition, uses and examples", "What is {n}? Definition and uses", "What is {n}?"),
+    "pt": ("O que é {n}? Definição, usos e exemplos", "O que é {n}? Definição e usos", "O que é {n}?"),
+}
 LINK_LIMIT = 12
 SKIP_TAGS = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "code", "pre", "th", "script", "style", "title", "svg"}
 UK_ALPHABET = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"
 
 UI = {
-    "uk": dict(path="/glossary/", label="Словник термінів", kicker="Словник",
+    "uk": dict(uses="Для чого це", faq="Часті питання", article_label="Детальніше в статті", path="/glossary/", label="Словник термінів", kicker="Словник",
                heading="Словник термінів: дані, BI й аналітика простими словами",
                lead="Короткі визначення термінів, які я вживаю в матеріалах: від якості й управління даними до Power BI та Microsoft Fabric. "
                     "Для кожного терміна пояснення, чому він важливий для бізнесу, і де про нього почитати докладніше.",
@@ -36,7 +52,7 @@ UI = {
                description="Що таке семантична модель, Direct Lake, lakehouse, якість даних і інші терміни: визначення простими словами і чому це важливо для бізнесу.",
                term_title="Що таке {term}: визначення простими словами", why="Чому це важливо", related="Пов'язані терміни",
                read="Де про це читати", service="Напрям", all_terms="Усі терміни словника", count="термінів"),
-    "en": dict(path="/glossary/", label="Glossary", kicker="Glossary",
+    "en": dict(uses="What it is used for", faq="Frequently asked questions", article_label="Read the full article", path="/glossary/", label="Glossary", kicker="Glossary",
                heading="Glossary: data, BI and analytics in plain words",
                lead="Short definitions of the terms I use in my articles, from data quality and governance to Power BI and Microsoft Fabric. "
                     "Each term explains why it matters for the business and where to read more.",
@@ -44,7 +60,7 @@ UI = {
                description="What a semantic model, Direct Lake, a lakehouse, data quality and other terms mean: plain-word definitions and why they matter for the business.",
                term_title="{term}: definition and why it matters", why="Why it matters", related="Related terms",
                read="Read more", service="Service", all_terms="All glossary terms", count="terms"),
-    "pt": dict(path="/glossary/", label="Glossário", kicker="Glossário",
+    "pt": dict(uses="Para que serve", faq="Perguntas frequentes", article_label="Leia o artigo completo", path="/glossary/", label="Glossário", kicker="Glossário",
                heading="Glossário: dados, BI e análise em palavras simples",
                lead="Definições curtas dos termos que uso nos artigos, da qualidade e governação de dados ao Power BI e ao Microsoft Fabric. "
                     "Cada termo explica porque importa para o negócio e onde ler mais.",
@@ -78,9 +94,16 @@ def problems(terms: list[dict], services: dict | None = None) -> list[str]:
             for f in FIELDS:
                 if not v.get(f):
                     out.append(f"глосарій {slug}: бракує {lang}.{f}")
-            for f in ("short", "why", "term"):
+            for f in ("short", "why", "term", "name", "meta", "uses"):
                 if v.get(f) and re.search("[–—]", v[f]):
                     out.append(f"глосарій {slug}: тире в {lang}.{f}")
+            if v.get("meta") and len(v["meta"]) > 160:
+                out.append(f"глосарій {slug}: {lang}.meta довший за 160 знаків")
+            for n, qa in enumerate(v.get("faq") or []):
+                if not (isinstance(qa, dict) and qa.get("q") and qa.get("a")):
+                    out.append(f"глосарій {slug}: {lang}.faq[{n}] без q або a")
+                elif re.search("[–—]", qa["q"] + qa["a"]):
+                    out.append(f"глосарій {slug}: тире в {lang}.faq[{n}]")
             for a in v.get("aliases") or []:
                 try:
                     alias_regex(a)
@@ -100,6 +123,71 @@ def alias_regex(alias: str) -> re.Pattern:
     body = r"\w*".join(parts)
     flags = re.IGNORECASE if any(c.islower() for c in alias) else 0
     return re.compile(r"(?<![\w-])" + body + r"(?![\w-])", flags)
+
+
+# Перші слова власних назв, які не пишемо з малої літери посеред речення
+PROPER = {"Tableau", "Fabric", "Power", "Microsoft", "Apache", "SAP", "Delta", "Looker", "Qlik", "Databricks", "OneLake",
+          "Direct", "ISO", "VertiPaq", "Spark", "Kafka", "Excel", "Google", "Azure", "AWS", "Salesforce"}
+
+
+def short_name(v: dict, fallback: dict | None = None) -> str:
+    """Назва для заголовка: поле name або term без пояснення в дужках («KPI (ключовий …)» → «KPI»).
+    Загальні назви посеред речення пишуться з малої літери («Що таке семантична модель», «What is data quality?»),
+    власні назви й абревіатури лишаються як є (Tableau, Power BI, KPI, OLAP)."""
+    if v.get("name"):
+        return v["name"]
+    if fallback and fallback.get("name") and re.fullmatch(r"[A-Za-z0-9 .+-]+", fallback["name"]):
+        return fallback["name"]                     # латинська назва з іншої мови (Apache Spark) підходить і для pt
+    n = re.sub(r"\s*\([^)]*\)\s*$", "", v["term"]).strip() or v["term"]
+    words = n.split()
+    first = words[0] if words else ""
+    if len(first) > 1 and first[0].isupper() and first[1:].replace("-", "").islower() and first not in PROPER:
+        cyr = bool(re.match(r"[А-ЯЇІЄҐ]", n))
+        uk_common = bool(fallback and re.match(r"[А-ЯЇІЄҐа-яїієґ]", fallback.get("term", "")))
+        if cyr or uk_common or (len(words) > 1 and all(w[:1].islower() for w in words[1:])):
+            n = n[0].lower() + n[1:]
+    return n
+
+
+def en_article(n: str) -> str:
+    """Артикль для загальної назви в англійському заголовку: semantic model → a semantic model; Tableau, Power BI, data quality без змін."""
+    words = n.split()
+    if not words or n.lower().startswith(("a ", "an ", "the ")):
+        return n
+    if words[-1] not in EN_COUNTABLE or (len(words) == 1 and not n[0].islower()):
+        return n                                    # власна назва чи абревіатура (Tableau, OLAP cube) без артикля
+    vowel = n[0] in "aeiou" or (n.split()[0].isupper() and n[0] in "AEFHILMNORSX")    # an OLAP cube, an FTE
+    return ("an " if vowel else "a ") + n
+
+
+def seo_title(lang: str, v: dict, fallback: dict | None = None) -> str:
+    """Заголовок під запит «що таке X»: найдовший варіант, що вміщується разом із назвою сайту."""
+    n = short_name(v, fallback)
+    if lang == "en" and not v.get("name"):
+        n = en_article(n)
+    opts = TITLES.get(lang, TITLES["en"])
+    for o in opts:
+        if len(o.format(n=n) + SUFFIX) <= TITLE_MAX:
+            return o.format(n=n) + SUFFIX
+    t = opts[-1].format(n=n)
+    return t + SUFFIX if len(t + SUFFIX) <= 70 else t
+
+
+def seo_description(v: dict) -> str:
+    d = v.get("meta") or v["short"]
+    return d if len(d) <= 155 else d[:152].rsplit(" ", 1)[0] + "…"
+
+
+def pick_article(t: dict, reads: list) -> tuple | None:
+    """Головна стаття терміна: поле article або перша стаття, в адресі якої є slug терміна (напр. /insights/what-is-power-bi/)."""
+    if t.get("article"):
+        for title, href in reads:
+            if f"/{t['article']}/" in href:
+                return title, href
+    for title, href in reads:
+        if t["slug"] in href.rstrip("/").rsplit("/", 1)[-1]:
+            return title, href
+    return None
 
 
 def term_path(cfg: dict, lang: str, slug: str | None = None) -> str:
@@ -227,7 +315,8 @@ def build(cfg, env, shells, out: Path, base: str, terms: list[dict], mentions: d
         d = out / term_path(cfg, lang).strip("/")
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(shells[lang].render(meta=meta, main=main_html, lang_links=switch), encoding="utf-8")
-        sitemap.append((url, "", [x for x in index_alts if x[0] != "x-default"]))
+        sitemap.append((url, max([str(x.get("updated") or BASE_UPDATED) for x in items] + [BASE_UPDATED]), [x for x in index_alts if x[0] != "x-default"]))
+        lastmods = []
 
         for t in items:
             v = t[lang]
@@ -236,9 +325,13 @@ def build(cfg, env, shells, out: Path, base: str, terms: list[dict], mentions: d
                    [("x-default", base + term_path(cfg, "uk" if t.get("uk") else langs[0], t["slug"]))]
             related = [(by_slug[r][lang]["term"], term_path(cfg, lang, r)) for r in t.get("related") or [] if r in by_slug and by_slug[r].get(lang)]
             svc = service_link(cfg, t["service"], lang) if t.get("service") else None
-            reads = mentions.get((lang, t["slug"]), [])[:8]
-            title = U["term_title"].format(term=v["term"])
-            desc = v["short"] if len(v["short"]) <= 160 else v["short"][:157].rsplit(" ", 1)[0] + "…"
+            all_reads = mentions.get((lang, t["slug"]), [])
+            article = pick_article(t, all_reads)
+            reads = [r for r in all_reads if r != article][:8]
+            full_title = seo_title(lang, v, t.get("uk"))
+            title = full_title[: -len(SUFFIX)] if full_title.endswith(SUFFIX) else full_title
+            desc = seo_description(v)
+            faq = [qa for qa in (v.get("faq") or []) if isinstance(qa, dict) and qa.get("q") and qa.get("a")]
             jsonld = {"@context": "https://schema.org", "@graph": [
                 {"@type": "DefinedTerm", "@id": turl + "#term", "name": v["term"], "description": v["short"], "url": turl,
                  "inLanguage": lang, "inDefinedTermSet": {"@id": set_id}},
@@ -248,10 +341,13 @@ def build(cfg, env, shells, out: Path, base: str, terms: list[dict], mentions: d
                     {"@type": "ListItem", "position": 1, "name": site["name"], "item": base + L["prefix"] + "/"},
                     {"@type": "ListItem", "position": 2, "name": U["label"], "item": url},
                     {"@type": "ListItem", "position": 3, "name": v["term"], "item": turl}]}]}
+            if faq:
+                jsonld["@graph"].append({"@type": "FAQPage", "@id": turl + "#faq", "inLanguage": lang, "mainEntity": [
+                    {"@type": "Question", "name": qa["q"], "acceptedAnswer": {"@type": "Answer", "text": qa["a"]}} for qa in faq]})
             main_html = env.get_template("glossary_term.html").render(
                 L=L, U=U, site=site, home=L["prefix"] + "/", glossary_home=term_path(cfg, lang), v=v,
-                related=related, service=svc, reads=reads)
-            meta = meta_block(cfg, lang, title=f"{title} | {site['name']}", description=desc, url=turl, alternates=alts,
+                related=related, service=svc, reads=reads, faq=faq, article=article)
+            meta = meta_block(cfg, lang, title=full_title, description=desc, url=turl, alternates=alts,
                               og_type="article", og_image=og, feed=base + L["prefix"] + site["insights_path"] + "feed.xml", jsonld=jsonld)
             switch = [(l, langs_cfg[l]["label"], term_path(cfg, l, t["slug"]) if t.get(l) else term_path(cfg, l), l == lang)
                       for l in langs_cfg]
@@ -259,5 +355,6 @@ def build(cfg, env, shells, out: Path, base: str, terms: list[dict], mentions: d
             td.mkdir(parents=True, exist_ok=True)
             (td / "index.html").write_text(shells[lang].render(meta=meta, main=main_html, lang_links=switch), encoding="utf-8")
             (td / ".generated").write_text("Створено scripts/glossary.py. Не редагуйте вручну.\n", encoding="utf-8")
-            sitemap.append((turl, "", [x for x in alts if x[0] != "x-default"]))
+            lastmods.append(str(t.get("updated") or BASE_UPDATED))
+            sitemap.append((turl, max(lastmods[-1], BASE_UPDATED), [x for x in alts if x[0] != "x-default"]))
     return sitemap
