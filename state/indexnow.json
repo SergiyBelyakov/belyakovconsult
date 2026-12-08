@@ -1,5 +1,138 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "91ed1bfd0e017c9bc28b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "0165422ded51ca8dd34e",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-warehouse/": [
+   "6ec398578556b0b60ac9",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dbt/": [
+   "c9904145201455cffe71",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/looker/": [
+   "9160e5e35442d5b53aa4",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "0c098f323922e084662d",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/self-service-bi/": [
+   "b2c91a4894ada17adf66",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-layer/": [
+   "dee05efad32caad177ff",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
+   "f5041e76a727f8f2360b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau/": [
+   "effa6391469cbbe2fd5d",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "868f5b35eacadf360167",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/looker-vs-looker-studio/": [
+   "c4db11562c3e7277d82e",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "9dfcc036523c83cee95b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "0595d26c9e494cdfe456",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-warehouse/": [
+   "41b0cba8a9863b7098f6",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dbt/": [
+   "4b992a3b729211b2584a",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/looker/": [
+   "d095b7ce6282658987bc",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "55e183a26d8aab0fa389",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-layer/": [
+   "c8e88ea0ee0d443e13c8",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/star-schema/": [
+   "e76d4112ec366a8a0ffc",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "2c358c63eb812b698c9d",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "fdef1e844d646eadeb20",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/looker-vs-looker-studio/": [
+   "7f7271c15e07cf9e7e14",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "6d4cb865b653bd390fd0",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "399ca41ee733db3d8d3b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": [
+   "189d61d5ca0c57ae6c8b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/looker/": [
+   "ba11cf1960597cc597e6",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "cdeee6f80b4b89120c22",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/self-service-bi/": [
+   "9e77e1cfc1b73f536b64",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-layer/": [
+   "4e7a08dde144abd397cd",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "7655f9ee98ede24e9641",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "23b033ad388d2025606b",
+   "2026-12-08T22:03:18+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/looker-vs-looker-studio/": [
+   "76f0d0b9fb2ab7a7b43f",
+   "2026-12-08T22:03:18+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
