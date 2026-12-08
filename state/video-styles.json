@@ -777,6 +777,15 @@
     "music": "cinematic",
     "wave": "wave-6.jpg"
   },
+  "looker-vs-looker-studio#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-governance.webp",
+    "k": 107,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-7.jpg"
+  },
   "management-statistics#1": {
     "cover": "quote",
     "globe": "globe-3.jpg",
@@ -1176,6 +1185,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-1.jpg"
+  },
+  "power-bi-practical-guide#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-bi.webp",
+    "k": 106,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-4.jpg"
   },
   "premium-budget-baseline#1": {
     "cover": "icon",

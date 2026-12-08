@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>Power BI: what it is, what it is for and how to work with it properly | Belyakov Consult</title>
+<meta content="What Power BI is in plain words: its parts, Pro, PPU and F64 licensing, what it is good for and 8 steps to reports people trust." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Sergiy Belyakov" name="author"/>
+<link href="https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/power-bi-practical-guide/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/power-bi-practical-guide/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/power-bi-practical-guide/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/feed.xml" rel="alternate" title="Belyakov Consult · Articles" type="application/rss+xml"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="Power BI: what it is, what it is for and how to work with it properly | Belyakov Consult" property="og:title"/>
+<meta content="What Power BI is in plain words: its parts, Pro, PPU and F64 licensing, what it is good for and 8 steps to reports people trust." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/power-bi-practical-guide/en/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Power BI: what it is, what it is for and how to work with it properly | Belyakov Consult" name="twitter:title"/>
+<meta content="What Power BI is in plain words: its parts, Pro, PPU and F64 licensing, what it is good for and 8 steps to reports people trust." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/power-bi-practical-guide/en/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/#article", "headline": "Power BI: what it is, what it is for and how to work with it properly", "description": "What Power BI is in plain words: its parts, Pro, PPU and F64 licensing, what it is good for and 8 steps to reports people trust.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "inLanguage": "en", "image": "https://www.belyakovconsult.com/assets/insights/power-bi-practical-guide/en/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/", "wordCount": 3040, "keywords": "Power BI, what is Power BI, BI, semantic model, DAX, Power Query, Microsoft Fabric, Power BI licensing", "author": {"@type": "Person", "name": "Sergiy Belyakov", "url": "https://www.belyakovconsult.com/en/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.belyakovconsult.com/en/insights/"}, {"@type": "ListItem", "position": 3, "name": "Power BI: what it is, what it is for and how to work with it properly", "item": "https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/en/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/en/#services">Services</a><a href="/en/cases/">Data Lab</a><a href="/en/insights/">Articles</a><a href="/en/sergiy-belyakov/">About</a><a href="/en/#contact">Contact</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<div aria-label="Language" class="lang-switch"><a href="/insights/power-bi-practical-guide/" lang="uk">UA</a><a aria-current="page" class="active" href="/en/insights/power-bi-practical-guide/" lang="en">EN</a><a href="/pt/insights/power-bi-practical-guide/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/en/">Belyakov Consult</a><span>/</span><a href="/en/insights/">Articles</a><span>/</span><span>Power BI: what it is, what it is for and how to work with it properly</span></nav>
+<span class="section-kicker">Articles</span>
+<h1>Power BI: what it is, what it is for and how to work with it properly</h1>
+<p>What Power BI is in plain words: its parts, Pro, PPU and F64 licensing, what it is good for and 8 steps to reports people trust.</p>
+<div class="bc-meta"><time datetime="2026-12-08">8 December 2026</time><span>15 min read</span><span>Sergiy Belyakov</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p><a class="bc-term" href="/en/glossary/power-bi/" title="Microsoft&#x27;s BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric.">Power BI</a> is Microsoft's <a class="bc-term" href="/en/glossary/business-intelligence/" title="The processes and tools that turn a company&#x27;s data into reports, dashboards and measures for decision making.">business intelligence</a> platform: it connects to data, brings it into a model with measures, and shows reports and <a class="bc-term" href="/en/glossary/dashboard/" title="An interactive panel that brings key measures and charts together for a quick view of how things stand.">dashboards</a> in the browser, in Teams and on mobile. <a href="/en/glossary/power-bi/">Power BI</a> is now part of <a href="/en/glossary/microsoft-fabric/">Microsoft Fabric</a>, but you can use it without the rest of <a class="bc-term" href="/en/glossary/microsoft-fabric/" title="Microsoft&#x27;s analytics platform that brings data engineering, warehousing, lakehouse, Power BI and other tools together around the shared OneLake storage.">Fabric</a>.</p>
+<p>Power BI is often seen as "a tool for nice charts". That is its least important part. Its strength is the data model under the charts, and so are most of its problems: two different revenue figures, slow reports, a copy of the report for every department. Below: what Power BI is made of, what it is good for, how licensing works and how to build reports people trust.</p>
+<h2>What Power BI is made of</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power BI Desktop</td>
+<td>free Windows app: connecting to data, the model, reports</td>
+</tr>
+<tr>
+<td><a class="bc-term" href="/en/glossary/power-query/" title="The data preparation tool in Power BI and Excel, using the M language: connecting to sources, cleaning, combining tables.">Power Query</a></td>
+<td>data preparation in the M language: connect, clean, combine</td>
+</tr>
+<tr>
+<td><a class="bc-term" href="/en/glossary/semantic-model/" title="The layer between data and reports that defines tables, relationships, measures and access rules. In Power BI it used to be called a dataset.">Semantic model</a></td>
+<td>tables, relationships, <a class="bc-term" href="/en/glossary/measure/" title="A DAX formula that calculates a value at query time, respecting the report&#x27;s filters, such as revenue or margin.">DAX measures</a>, security; one per subject area</td>
+</tr>
+<tr>
+<td><a class="bc-term" href="/en/glossary/dax/" title="Data Analysis Expressions, the formula language of Power BI and Analysis Services for measures and calculations in the model.">DAX</a></td>
+<td>the formula language for measures: revenue, margin, plan vs actual, year over year</td>
+</tr>
+<tr>
+<td>Power BI Service</td>
+<td>the cloud: workspaces, apps, scheduled refresh, sharing</td>
+</tr>
+<tr>
+<td>Power BI Mobile</td>
+<td>viewing reports on a phone</td>
+</tr>
+<tr>
+<td>Power BI Report Server</td>
+<td>reports on your own servers, without the cloud</td>
+</tr>
+<tr>
+<td>Copilot</td>
+<td>AI assistant for questions about data and report drafts</td>
+</tr>
+</tbody>
+</table>
+<p>The most important row is the third. The <a href="/en/glossary/semantic-model/">semantic model</a> (formerly "dataset") is where a measure is defined once. Reports only draw what is in it.</p>
+<figure class="bc-tab"><svg viewBox="0 0 520 616" role="img" aria-label="Data path in Power BI: sources, Power Query, semantic model, reports and publishing to the Power BI Service" style="width:100%;height:auto;max-width:620px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@media (prefers-reduced-motion:no-preference){@keyframes fF{to{stroke-dashoffset:-24}}.ff{animation:fF 1.1s linear infinite}@keyframes pP{0%{transform:translateY(0);opacity:0}6%{opacity:1}90%{opacity:1}100%{transform:translateY(476px);opacity:0}}.pp{animation:pP 4.8s linear infinite}@keyframes pG{0%,100%{stroke-opacity:.6}50%{stroke-opacity:1}}.pg{animation:pG 2.4s ease-in-out infinite}}</style><rect x="110" y="16" width="300" height="70" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="260" y="46" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">Sources</text><text x="260" y="72" fill="#C9CED6" font-size="15.5" font-weight="400" text-anchor="middle">Excel · SQL · SharePoint · API</text><path class="ff" d="M260 86 L260 122" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="110" y="122" width="300" height="70" rx="6" fill="rgba(34,211,238,0.08)" stroke="#22D3EE" stroke-width="2"/><text x="260" y="152" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">Power Query</text><text x="260" y="178" fill="#C9CED6" font-size="15.5" font-weight="400" text-anchor="middle">connect and clean (M)</text><path class="ff" d="M260 192 L260 228" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect class="pg" x="40" y="228" width="440" height="96" rx="6" fill="rgba(226,184,92,0.12)" stroke="#E2B85C" stroke-width="2.6"/><text x="260" y="266" fill="#F4F6F8" font-size="23" font-weight="700" text-anchor="middle">Semantic model</text><text x="260" y="296" fill="#E2B85C" font-size="16.5" font-weight="600" text-anchor="middle">tables · relationships · DAX · RLS</text><path class="ff" d="M260 324 L100 372" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="30" y="372" width="140" height="54" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="100" y="405" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Report</text><path class="ff" d="M100 426 L260 470" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path class="ff" d="M260 324 L260 372" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="190" y="372" width="140" height="54" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="260" y="405" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Report</text><path class="ff" d="M260 426 L260 470" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path class="ff" d="M260 324 L420 372" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="350" y="372" width="140" height="54" rx="6" fill="rgba(255,255,255,0.05)" stroke="#C9CED6" stroke-width="2"/><text x="420" y="405" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Excel</text><path class="ff" d="M420 426 L260 470" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="70" y="470" width="380" height="72" rx="6" fill="rgba(91,141,239,0.10)" stroke="#5B8DEF" stroke-width="2"/><text x="260" y="500" fill="#F4F6F8" font-size="21" font-weight="700" text-anchor="middle">Power BI Service</text><text x="260" y="526" fill="#C9CED6" font-size="16" font-weight="400" text-anchor="middle">workspace → app</text><path class="ff" d="M260 542 L260 576" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><text x="260" y="600" fill="#C9CED6" font-size="17" font-weight="600" text-anchor="middle">Users: browser, Teams, mobile</text><circle class="pp" cx="260" cy="96" r="7" fill="#22D3EE" style="animation-delay:0.0s"/><circle class="pp" cx="260" cy="96" r="7" fill="#22D3EE" style="animation-delay:1.6s"/><circle class="pp" cx="260" cy="96" r="7" fill="#22D3EE" style="animation-delay:3.2s"/></svg><figcaption>How Power BI fits together. The core is in the middle: one semantic model that every report sits on.</figcaption></figure>
+
+<h2>What Power BI is good for</h2>
+<ul>
+<li><strong>Regular management <a class="bc-term" href="/en/glossary/reporting/" title="A regular set of reports with agreed measures, periods and cut-off dates that goes to managers, the board or a regulator.">reporting</a>.</strong> Plan vs actual, sales, finance, HR, programme indicators: refreshed automatically, the same for everyone.</li>
+<li><strong>One version of the numbers.</strong> A shared model with DAX measures that dozens of reports sit on.</li>
+<li><strong>The Microsoft ecosystem.</strong> Excel, Teams, SharePoint, SQL Server, Azure, Entra ID for sign-in and permissions.</li>
+<li><strong><a class="bc-term" href="/en/glossary/self-service-bi/" title="An approach where business users build their own reports and analyses without a development team for every request.">Self-service</a>.</strong> Business analysts build their own reports on a trusted model without waiting for a developer.</li>
+</ul>
+<p>Where Power BI is weaker: complex interactive visual exploration (<a class="bc-term" href="/en/glossary/tableau/" title="A Salesforce BI platform for visual data analysis and dashboards, known for flexible charting.">Tableau</a> is stronger here), very large real-time volumes without a prepared warehouse, and development without Windows. How to choose between platforms: <a href="/en/insights/which-bi-platform-to-choose/">which BI platform to choose</a>; on Tableau separately: <a href="/en/insights/tableau-practical-guide/">how to work with Tableau properly</a>.</p>
+<h2>Licensing: who can publish and who can view</h2>
+<p>This is where purchases most often go wrong. Simplified:</p>
+<ul>
+<li><strong>Free.</strong> Build reports for yourself. No sharing with others.</li>
+<li><strong>Pro.</strong> Publish, share and view content others have published.</li>
+<li><strong>Premium Per User (PPU).</strong> Everything in Pro plus most capacity features: larger models, more frequent refresh, advanced features.</li>
+<li><strong><a class="bc-term" href="/en/glossary/fabric-capacity/" title="A sized pool of Microsoft Fabric compute that workspaces run on. Microsoft no longer sells new Power BI Premium capacities (P SKUs); F SKUs replace them.">Fabric capacity</a> (F SKU) or Power BI Premium (P SKU).</strong> Compute for the organisation's workspaces. Microsoft no longer sells new P capacities; <a href="/en/glossary/fabric-capacity/">F capacities</a> replace them.</li>
+</ul>
+<p>The key rule that drives the bill: users with a free licence can view reports only in workspaces on F64 capacity or larger (or Premium P). On a smaller capacity or in a regular workspace every viewer needs Pro or PPU.</p>
+<figure class="bc-tab"><svg viewBox="0 0 520 640" role="img" aria-label="Who can view reports: in a Pro workspace viewers need Pro, on F64 capacity and above free users can view too" style="width:100%;height:auto;max-width:620px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@media (prefers-reduced-motion:no-preference){@keyframes fF{to{stroke-dashoffset:-24}}.ff{animation:fF 1.1s linear infinite}@keyframes vK{0%,20%{opacity:0}35%,100%{opacity:1}}.vk{animation:vK 4s ease-out infinite}@keyframes vX{0%,30%{opacity:0}40%,60%{opacity:1}70%{opacity:.4}80%,100%{opacity:1}}.vx{animation:vX 4s ease-out infinite}}</style><rect x="10" y="10" width="500" height="300" rx="6" fill="rgba(255,255,255,0.025)" stroke="#C9CED6" stroke-width="1.6"/><text x="260" y="44" fill="#F4F6F8" font-size="19" font-weight="700" text-anchor="middle">Pro workspace</text><rect x="160" y="70" width="200" height="48" rx="6" fill="rgba(34,211,238,0.10)" stroke="#22D3EE" stroke-width="2"/><text x="260" y="101" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Author: Pro</text><path class="ff" d="M260 118 L145 168" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path class="ff" d="M260 118 L375 168" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="40" y="168" width="210" height="92" rx="6" fill="rgba(226,184,92,0.10)" stroke="#E2B85C" stroke-width="2"/><circle cx="70" cy="200" r="11" fill="none" stroke="#C9CED6" stroke-width="2"/><path d="M54 230 q16 -20 32 0" stroke="#C9CED6" stroke-width="2" fill="none"/><text x="165" y="206" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Pro viewer</text><g class="vk"><circle cx="112" cy="234" r="10" fill="#E2B85C"/><path d="M106 234 l4 4 l7 -8" stroke="#14161c" stroke-width="2.4" fill="none"/><text x="180" y="240" fill="#E2B85C" font-size="17" font-weight="700" text-anchor="middle">can view</text></g><rect x="270" y="168" width="210" height="92" rx="6" fill="rgba(217,4,41,0.10)" stroke="#D90429" stroke-width="2"/><circle cx="300" cy="200" r="11" fill="none" stroke="#C9CED6" stroke-width="2"/><path d="M284 230 q16 -20 32 0" stroke="#C9CED6" stroke-width="2" fill="none"/><text x="395" y="206" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Free viewer</text><g class="vx"><circle cx="342" cy="234" r="10" fill="#D90429"/><path d="M337 229 l10 10 M347 229 l-10 10" stroke="#fff" stroke-width="2.4"/><text x="410" y="240" fill="#FF8A9B" font-size="17" font-weight="700" text-anchor="middle">cannot view</text></g><rect x="10" y="330" width="500" height="300" rx="6" fill="rgba(255,255,255,0.025)" stroke="#5B8DEF" stroke-width="1.6"/><text x="260" y="364" fill="#F4F6F8" font-size="19" font-weight="700" text-anchor="middle">Workspace on F64+ capacity (or Premium</text><text x="260" y="388" fill="#F4F6F8" font-size="19" font-weight="700" text-anchor="middle">P)</text><rect x="160" y="414" width="200" height="48" rx="6" fill="rgba(34,211,238,0.10)" stroke="#22D3EE" stroke-width="2"/><text x="260" y="445" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Author: Pro</text><path class="ff" d="M260 462 L145 512" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><path class="ff" d="M260 462 L375 512" stroke="#E2B85C" stroke-width="2.2" stroke-dasharray="6 6" fill="none"/><rect x="40" y="512" width="210" height="92" rx="6" fill="rgba(226,184,92,0.10)" stroke="#E2B85C" stroke-width="2"/><circle cx="70" cy="544" r="11" fill="none" stroke="#C9CED6" stroke-width="2"/><path d="M54 574 q16 -20 32 0" stroke="#C9CED6" stroke-width="2" fill="none"/><text x="165" y="550" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Pro viewer</text><g class="vk"><circle cx="112" cy="578" r="10" fill="#E2B85C"/><path d="M106 578 l4 4 l7 -8" stroke="#14161c" stroke-width="2.4" fill="none"/><text x="180" y="584" fill="#E2B85C" font-size="17" font-weight="700" text-anchor="middle">can view</text></g><rect x="270" y="512" width="210" height="92" rx="6" fill="rgba(226,184,92,0.10)" stroke="#E2B85C" stroke-width="2"/><circle cx="300" cy="544" r="11" fill="none" stroke="#C9CED6" stroke-width="2"/><path d="M284 574 q16 -20 32 0" stroke="#C9CED6" stroke-width="2" fill="none"/><text x="395" y="550" fill="#F4F6F8" font-size="18" font-weight="700" text-anchor="middle">Free viewer</text><g class="vk"><circle cx="342" cy="578" r="10" fill="#E2B85C"/><path d="M336 578 l4 4 l7 -8" stroke="#14161c" stroke-width="2.4" fill="none"/><text x="410" y="584" fill="#E2B85C" font-size="17" font-weight="700" text-anchor="middle">can view</text></g></svg><figcaption>Licensing simplified. Publishing always needs Pro or PPU. Free users see content only in workspaces on Fabric F64 or larger capacity, or Power BI Premium.</figcaption></figure>
+
+<p>Copilot in Power BI also depends on capacity: according to Microsoft's documentation the workspace must be on a paid Fabric capacity (F2 or above) or Premium (P1 or above); trial capacities are not supported. Prices and terms change, so check the current Microsoft page before you buy.</p>
+<h2>Concepts without which reports lie</h2>
+<p><strong>Storage mode.</strong> In <a href="/en/glossary/import-mode/">Import</a> mode data is copied into a compressed in-memory model (<a href="/en/glossary/vertipaq/">VertiPaq</a>): the fastest and most complete default. <a href="/en/glossary/directquery/">DirectQuery</a> queries the source every time. <a href="/en/glossary/direct-lake/">Direct Lake</a> in Fabric reads Delta tables straight from OneLake.</p>
+<p><strong>Star schema.</strong> Fact tables (sales, payments) and dimensions (date, product, customer, region) linked one-to-many in one direction. Power BI is built for exactly this shape: <a href="/en/insights/star-schema/">star schema</a>.</p>
+<p><strong>Measure vs calculated column.</strong> A <a href="/en/glossary/measure/">measure</a> is computed at query time and respects filters. A calculated column is computed at refresh and makes the model bigger. Metrics are written as measures.</p>
+<p><strong>Filter context.</strong> The same "Revenue" measure gives different numbers in a region row, in the total and on a card, because each cell is computed with its own set of filters. Most "wrong totals" come from here.</p>
+<p><strong>Date table.</strong> A separate calendar with no gaps. Without it, year-over-year and running totals become fragile formulas.</p>
+<h2>How to work with Power BI properly: 8 steps</h2>
+<h3>1. The questions and a metric glossary first</h3>
+<p>Write down 3 to 5 questions the report answers and who uses it. For each metric, one definition: formula, source, owner. That is half the success before you open Desktop.</p>
+<h3>2. Data from a prepared source</h3>
+<p>Do heavy cleaning and joining before Power BI: in a warehouse, a data mart or a lakehouse. Keep <a href="/en/glossary/power-query/">Power Query</a> for light steps and make sure the query folds back to the source.</p>
+<h3>3. A star schema, one-direction relationships</h3>
+<p>Facts at one grain, dimensions with unique keys, 1:* relationships filtering in one direction. Bidirectional relationships only where there is no other way. I wrote this up step by step in <a href="/en/insights/semantic-model-step-by-step/">the semantic model step by step</a>.</p>
+<h3>4. Metrics as measures in one shared model</h3>
+<p>One model per subject area, measures with descriptions and formats in a separate measures table. Reports connect to it as <a href="/en/glossary/thin-report/">thin reports</a>. Then margin is the same in every report, and a formula change is made once.</p>
+<h3>5. Mode and refresh to fit the need</h3>
+<p>Import by default. <a href="/en/glossary/incremental-refresh/">Incremental refresh</a> for large tables. DirectQuery only when you need data "right now" or the volume does not fit. Refresh schedules follow the business rhythm, not "every 30 minutes just in case".</p>
+<h3>6. A report that reads</h3>
+<p>The main figure at top left, details below. No more than 6 to 8 visuals per page. The same colours for the same things. Tooltips and drill-through instead of a dozen pages.</p>
+<h3>7. Security and order in the Service</h3>
+<p><a href="/en/insights/row-level-security/">Row-level security</a> instead of a report copy per region. Development, test and production workspaces, a <a href="/en/glossary/deployment-pipeline/">deployment pipeline</a>, the model in Git as <a href="/en/glossary/pbip-tmdl/">PBIP and TMDL</a>. Give users an app, not the workspace.</p>
+<h3>8. Checks before publishing</h3>
+<p>Key numbers reconciled with the source. Viewing as each RLS role. Speed checked in Performance Analyzer and DAX Studio. Best Practice Analyzer with no critical findings.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li>A separate model with the same sales table in every report, and the numbers diverge.</li>
+<li>Heavy Power Query transformations that do not fold, and an hour-long refresh.</li>
+<li>Bidirectional relationships "to make it work" and doubled totals.</li>
+<li>Calculated columns instead of measures and a bloated model.</li>
+<li>No date table, year-over-year built on fragile formulas.</li>
+<li>A report copy for every department instead of RLS.</li>
+<li>Buying Pro for a hundred viewers when capacity would be cheaper, or the other way round.</li>
+<li>"One analyst" work with no Git, no test and no metric descriptions.</li>
+</ul>
+<h2>Checklist</h2>
+<ul>
+<li>The report's questions and users are written down.</li>
+<li>A metric glossary with formula, source and owner.</li>
+<li>Data from a prepared source, Power Query kept light.</li>
+<li>A star schema, 1:* one-direction relationships, a date table.</li>
+<li>Metrics as measures in one shared model, thin reports.</li>
+<li>Storage mode and refresh schedule chosen on purpose.</li>
+<li>RLS tested as each role.</li>
+<li>Development, test and production workspaces, the model in Git.</li>
+<li>Key numbers reconciled with the source.</li>
+<li>Licences counted for the real number of authors and viewers.</li>
+</ul>
+<h2>Where to start</h2>
+<p>If Power BI is already running, open the list of semantic models in the Service and count how many contain the same sales or payments table. Every extra copy is a potential second version of the number.</p>
+<p>What a semantic model is and what kinds there are is covered in a separate article: <a href="/en/insights/semantic-model-guide/">the semantic model</a>. I can help sort out Power BI models and licences or choose a platform: <a href="/en/business-intelligence/">business intelligence</a>, <a href="/en/data-architecture/">data architecture</a>.</p>
+<p>How many Power BI models in your company hold the same sales table?</p>
+<div class="bc-chips"><a class="text-link" href="/en/business-intelligence/">Business Intelligence</a><a class="text-link" href="/en/data-architecture/">Data Architecture</a><a class="text-link" href="/en/data-governance/">Data Governance</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>A similar problem in your team?</h2>
+<p>Describe the situation in a few sentences. I will reply with where I would start and whether I can help.</p>
+<a class="btn btn-primary" href="#contact">Discuss your project</a>
+<p class="bc-channel">Short weekly notes on data in the Telegram channel (in Ukrainian): <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/en/insights/">All articles</a></p>
+<p class="bc-back"><a class="text-link" href="/en/glossary/">Glossary</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Sergiy Belyakov. A focused consultation, a defined analytical project or ongoing support for your team. Get in touch when the problem sits somewhere between data, systems and a decision that has to hold up.</p>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Let’s discuss your project</h3>
+<div class="form-row">
+<label for="name">Your name</label><input autocomplete="name" id="name" name="name" placeholder="Your name" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Work email</label><input autocomplete="email" id="email" name="email" placeholder="Work email" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Your project</label><textarea id="message" name="message" placeholder="Organisation, service area, your challenge, expected deliverables and deadline." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Send enquiry</button>
+<p class="form-note">When you submit this form, your details are sent through Formspree so I can respond to your enquiry. Please do not include confidential information. <a class="text-link" href="/en/privacy/">Privacy policy</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>

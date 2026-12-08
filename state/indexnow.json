@@ -1,5 +1,174 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "79dcff80c429dd1ec60b",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "14566c1022eb685cb5de",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dax/": [
+   "d4463248994b87fcd94a",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/fabric-capacity/": [
+   "160443dad2ae49cf099b",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/measure/": [
+   "efd2bfef16488cc5ab57",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/microsoft-fabric/": [
+   "4daef34af5505db03417",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "e17c4ac3d267a7d0aaf9",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-query/": [
+   "120014a5b4138b3f2d23",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "f6f25b48c7d746ec4cc1",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/self-service-bi/": [
+   "5af09e084895bb705336",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
+   "d4634a6fbfb44046f50e",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau/": [
+   "e9608718c9152bc2bef2",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "d617c640c81eb3b3e52d",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/": [
+   "83d2796f7353d11bf1cd",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "da5ea7b1b3b6615cd953",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "65ab29b9ba920ef880d8",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dax/": [
+   "3fd741598af216b9e3b4",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/fabric-capacity/": [
+   "6de026d1ea7128e95fed",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/measure/": [
+   "43b1f90edf74eb93134d",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/microsoft-fabric/": [
+   "55a13ac194fed4daf9ba",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/onelake/": [
+   "9c8387aafc12411f0279",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "dde76123a0aaf0d06483",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-query/": [
+   "c5c9b8597e3cf5afaa1f",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "45a6299aaafb7a613401",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-model/": [
+   "0a801dce71d6b8dc8ee4",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "cc321e377ee538a7c87e",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "13eacb40fc1e6dde0cc4",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/power-bi-practical-guide/": [
+   "607207d03824df9b904e",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "c2030272e747c9397113",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "20d65beeddaaa9481930",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dax/": [
+   "ab694e52329d94dcebee",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/fabric-capacity/": [
+   "e71f3848b28dceb69b1e",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/measure/": [
+   "77dfdca164de81a44bdd",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/microsoft-fabric/": [
+   "a6602c97475f3c6c1ff7",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/onelake/": [
+   "83ed96cda4abf4181a06",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "ae0af858f6e53789b9cb",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-query/": [
+   "c0afef61bc6fcc4a2691",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/self-service-bi/": [
+   "04ced18a3720126b40d0",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
+   "54cdc06c1712ab62e3a2",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "e06d9837d86c00072e3f",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "7b3413fae0274c50fe8a",
+   "2026-12-08T10:57:04+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/power-bi-practical-guide/": [
+   "29af74b22921d10c6e99",
+   "2026-12-08T10:57:04+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
