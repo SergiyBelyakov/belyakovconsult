@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-08 11:04
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-08 17:35
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в YouTube Shorts: tableau-practical-guide
-https://youtube.com/shorts/bInJWGb2Eug
+✅ Опубліковано в Threads: hospital-weights
+https://www.threads.com/@belyakovconsult/post/DgsVw_dCFKG
 ```
