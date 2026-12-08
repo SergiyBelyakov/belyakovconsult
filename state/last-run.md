@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-08 21:40
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-08 22:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: hospital-weights
-https://www.instagram.com/reel/Dgsxt47uZyi/
+✅ Опубліковано в YouTube Shorts: hospital-weights
+https://youtube.com/shorts/4yLX70ytv_s
 ```
