@@ -402,6 +402,24 @@
     "music": "ambient",
     "wave": "wave-3.jpg"
   },
+  "hol-access-hospital#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 105,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-1.jpg"
+  },
+  "hol-anomaly-explain#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 103,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-2.jpg"
+  },
   "hol-anomaly-spike#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -447,6 +465,15 @@
     "music": "ambient",
     "wave": "wave-3.jpg"
   },
+  "hol-charts-cards#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 101,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-3.jpg"
+  },
   "hol-dq-close#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -490,6 +517,15 @@
     "k": 90,
     "look": "glass",
     "music": "analytic",
+    "wave": "wave-5.jpg"
+  },
+  "hol-graph-clean#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 104,
+    "look": "glass",
+    "music": "ambient",
     "wave": "wave-5.jpg"
   },
   "hol-graph-ties#1": {
@@ -569,6 +605,15 @@
     "globe": "globe-3.jpg",
     "icon": "service-bi.webp",
     "k": 95,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-6.jpg"
+  },
+  "hol-sales-discounts#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 102,
     "look": "glass",
     "music": "analytic",
     "wave": "wave-6.jpg"
