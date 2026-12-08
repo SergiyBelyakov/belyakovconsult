@@ -144,6 +144,15 @@
     "music": "ambient",
     "wave": "wave-3.jpg"
   },
+  "data-mesh-when-you-need-it#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-governance.webp",
+    "k": 109,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-6.jpg"
+  },
   "data-promo#1": {
     "cover": "icon",
     "frozen": true,
@@ -317,6 +326,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-3.jpg"
+  },
+  "fte-full-time-equivalent#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 110,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-2.jpg"
   },
   "governance-shows-in-conflict#1": {
     "cover": "type",
@@ -1225,6 +1243,15 @@
     "music": "ambient",
     "wave": "wave-4.jpg"
   },
+  "qlik-sense-guide#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-bi.webp",
+    "k": 111,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-5.jpg"
+  },
   "report-changed-after-month-end#1": {
     "cover": "icon",
     "frozen": true,
@@ -1264,6 +1291,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-1.jpg"
+  },
+  "sap-analytics-cloud-guide#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-bi.webp",
+    "k": 108,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-3.jpg"
   },
   "scooter-cat-game#1": {
     "cover": "icon",
