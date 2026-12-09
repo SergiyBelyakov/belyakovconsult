@@ -529,6 +529,15 @@
     "music": "ambient",
     "wave": "wave-6.jpg"
   },
+  "hol-forecast-season#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 113,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-4.jpg"
+  },
   "hol-fraud-audit#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -537,6 +546,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-5.jpg"
+  },
+  "hol-fraud-schemes#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 116,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-6.jpg"
   },
   "hol-graph-clean#1": {
     "cover": "icon",
@@ -592,6 +610,15 @@
     "music": "cinematic",
     "wave": "wave-5.jpg"
   },
+  "hol-maturity-levels#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 115,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-3.jpg"
+  },
   "hol-me-reports#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -646,6 +673,15 @@
     "music": "ambient",
     "wave": "wave-2.jpg"
   },
+  "hol-terrain-cards#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 112,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-1.jpg"
+  },
   "hol-terrain-flood#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -672,6 +708,15 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-2.jpg"
+  },
+  "hol-twin-registers#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 114,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-7.jpg"
   },
   "hol-twin-winter#1": {
     "cover": "icon",
