@@ -61,12 +61,12 @@ units:
   - {id: hol-graph-clean, day: 2027-01-04, slot: D, demo: graph-analytics, peg: "прибирання даних на новий рік", angle: "граф зв'язків: дублі й хибні зв'язки спотворюють сигнали", status: built}
   # 05.01, вт
   - {id: hol-access-hospital, day: 2027-01-05, slot: A, demo: transport-accessibility, peg: "зимові дороги", angle: "покриття населення: скільки людей поза 30 хвилинами", status: built}
-  - {id: hol-terrain-cards, day: 2027-01-05, slot: K, demo: community-terrain, peg: "зима", angle: "карусель: рельєф, повінь, сирени, зв'язок", status: plan}
-  - {id: hol-forecast-season, day: 2027-01-05, slot: B, demo: forecast-models, peg: "сезонний спад січня", angle: "сезонність у прогнозі: чесне порівняння моделей", status: plan}
-  - {id: hol-twin-registers, day: 2027-01-05, slot: C, demo: community-twin, peg: "новини дня (запасний)", angle: "скільки насправді жителів: зведення з реєстрів", status: plan}
-  - {id: hol-maturity-levels, day: 2027-01-05, slot: D, demo: data-maturity, peg: "стратегія даних на рік", angle: "рівні зрілості і що робити на кожному", status: plan}
+  - {id: hol-terrain-cards, day: 2027-01-05, slot: K, demo: community-terrain, peg: "зима", angle: "карусель: рельєф, повінь, сирени, зв'язок", status: built}
+  - {id: hol-forecast-season, day: 2027-01-05, slot: B, demo: forecast-models, peg: "сезонний спад січня", angle: "сезонність у прогнозі: чесне порівняння моделей", status: built}
+  - {id: hol-twin-registers, day: 2027-01-05, slot: C, demo: community-twin, peg: "новини дня (запасний)", angle: "скільки насправді жителів: зведення з реєстрів", status: built}
+  - {id: hol-maturity-levels, day: 2027-01-05, slot: D, demo: data-maturity, peg: "стратегія даних на рік", angle: "рівні зрілості і що робити на кожному", status: built}
   # 06.01, ср
-  - {id: hol-fraud-schemes, day: 2027-01-06, slot: A, demo: fraud-analytics, peg: "схеми на спільних рахунках", angle: "мережі шахрайства: 90 зі 107 потрапляють у чергу", status: plan}
+  - {id: hol-fraud-schemes, day: 2027-01-06, slot: A, demo: fraud-analytics, peg: "схеми на спільних рахунках", angle: "мережі шахрайства: 90 зі 107 потрапляють у чергу", status: built}
   - {id: hol-graph-cards, day: 2027-01-06, slot: K, demo: graph-analytics, peg: "зв'язки", angle: "карусель: граф, індекс потреби, сигнали", status: plan}
   - {id: hol-dq-regions, day: 2027-01-06, slot: B, demo: data-quality-dashboard, peg: "звітність регіонів", angle: "якість даних за джерелами й регіонами, PDF-звіт за хвилину", status: plan}
   - {id: hol-bridges-all, day: 2027-01-06, slot: C, demo: kyiv-bridges, peg: "новини дня (запасний)", angle: "відтворіть добу: як змінюються затори на всіх мостах", status: plan}
