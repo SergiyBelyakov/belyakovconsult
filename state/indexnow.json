@@ -1,5 +1,118 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "212fc1505c5e623ac0b7",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "d884224f9e4db92c619d",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/import-mode/": [
+   "f6456951b542a9123b88",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/live-connection/": [
+   "ff2045531e98e1fc2717",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "01cae984d402652b38f7",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/qlik/": [
+   "8f47410b82e7dd27dfc5",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "1130eb04466afb15f373",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/self-service-bi/": [
+   "293d45f173276f745eac",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau/": [
+   "fa6537790ecf7566a72a",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "f03361f9d3905c9596ad",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/sap-analytics-cloud-guide/": [
+   "d2ff6c57540ce1184cda",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "b13a7cb3b3df236c8a87",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "c76647ee722b0ac8c503",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "35b94fd3c9075f60c462",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/qlik/": [
+   "a336c27d335173a3b933",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "34aab649a12d865651c5",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-model/": [
+   "f34a36ac7f3e17dda31e",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "9c271e782e0dd8b7fc70",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "8e67ff51d4bb50e7561f",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/sap-analytics-cloud-guide/": [
+   "c2e57f8dcb5626cff5ae",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "4b864a26452af21cdf44",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "21daec03c479554eebe4",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/qlik/": [
+   "fb96e814ebe2b46e198f",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/reporting/": [
+   "4e28957486ba581c79b9",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/self-service-bi/": [
+   "fe58aa00ec0594477ccf",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "25be534d1d9f60ff25a3",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "f43b3cbb983efa4f0a43",
+   "2026-12-09T22:03:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/sap-analytics-cloud-guide/": [
+   "4046ffc6a8fb462f9a5c",
+   "2026-12-09T22:03:32+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
