@@ -154,7 +154,8 @@ DEMOS = {
             s2=("STEP 2 OF 2", "Explain each signal", "Off-hours, new counterparty, round amount: each flag shows which feature is rare."),
             result=("RESULT", "117 signals", "Out of 5,897 payments, each with a reason to check."),
             take=("Green totals can hide", "red records."),
-            end="Send this to whoever approves payments."),
+            gain="Check 117 payments instead of 5,897, each with its reason.",
+            end="Tell me how many payments your team checks by hand."),
         "uk": dict(
             hook=("ПЛАТЕЖІ ЗА РІК  ·  ЗВІТ ЗЕЛЕНИЙ", "+0,3%", "Витрати проти плану. Всередині 5 897 платежів."),
             q=("Що може ховати зелений звіт?", "Жоден місяць не відхиляється від плану більше ніж на 5%."),
@@ -162,7 +163,8 @@ DEMOS = {
             s2=("КРОК 2 / 2", "Поясніть кожен сигнал", "Неробочий час, новий контрагент, кругла сума: кожна позначка показує рідкісну ознаку."),
             result=("РЕЗУЛЬТАТ", "117 сигналів", "З 5 897 платежів, кожен з причиною для перевірки."),
             take=("Зелений підсумок може ховати", "червоні записи."),
-            end="Перешліть тому, хто затверджує платежі."),
+            gain="Перевіряєте 117 платежів замість 5 897, і кожен з причиною.",
+            end="Напишіть, скільки платежів ваша команда перевіряє вручну."),
     },
 }
 LABELS = {"en": {"demo": "LIVE DEMO  ·  SYNTHETIC DATA", "try": "TRY THE DEMO YOURSELF"},
@@ -391,6 +393,12 @@ class Film:
         d = ImageDraw.Draw(lay)
         k2 = ease((u - 0.45) / 0.5)
         y = 860 + (1 - k2) * 20
+        if self.T.get("gain"):                                # логіка цінності (10.12.2026): що зміниться і скільки часу звільнить
+            y -= 70
+            for ln in bwrap(self.T["gain"], F("body-semi", 44), 920):
+                d.text((540, y), ln, font=F("body-semi", 44), fill=(*CHAMPAGNE, int(255 * k2)), anchor="ma")
+                y += 58
+            y += 28
         for ln in bwrap(self.T["end"], F("body", 46), 900):
             d.text((540, y), ln, font=F("body", 46), fill=(*WHITE, int(255 * k2)), anchor="ma")
             y += 62

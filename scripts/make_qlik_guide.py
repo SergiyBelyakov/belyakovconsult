@@ -53,6 +53,7 @@ TEXT = {
             dict(t="Безпека і звірка", s="Section Access, перевірка", p="Застосунку можна вірити", m="Ніхто не тестував доступ"),
         ],
         note="Умовний приклад",
+        gain="Прогалини в даних видно одразу, а не після рішення.",
         end="Чи бачите ви у своєму дашборді те, чого в даних немає?"),
     "en": dict(
         hook=("QLIK SENSE", "What does grey tell you?", "What is not in your selection at all."),
@@ -70,6 +71,7 @@ TEXT = {
             dict(t="Security and checks", s="Section Access, verification", p="An app you can trust", m="Nobody tested access"),
         ],
         note="Made-up example",
+        gain="Gaps in the data show up at once, not after the decision.",
         end="Does your dashboard show what is missing from the data?"),
 }
 # стани: s обрано, p можливо, a альтернатива, x виключено

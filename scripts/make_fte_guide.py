@@ -51,6 +51,7 @@ TEXT = {
             dict(t="Середній за рік", s="Дати прийому і звільнення", p="Правильна ціна ставки", m="Повна ставка за 3 місяці"),
         ],
         note="Умовний приклад",
+        gain="План рахується від годин, а не від людей, і команда не тоне в перевантаженні.",
         end="Скільки FTE у вашій команді насправді, а не за штатом?"),
     "en": dict(
         hook=("FTE", "5 people = 3.2 FTE?", "Yes. And both numbers are right."),
@@ -69,6 +70,7 @@ TEXT = {
             dict(t="Average for the year", s="Hire and leaving dates", p="The right cost per post", m="A full post for 3 months"),
         ],
         note="Made-up example",
+        gain="Plans are built on hours, not heads, and the team stops drowning in overload.",
         end="How many FTE does your team really have, not on paper?"),
 }
 

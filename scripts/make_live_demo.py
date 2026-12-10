@@ -47,7 +47,8 @@ VW, VH, DPR = 432, 768, 2.5
 
 # Сценарій: path (сторінка демо без /en), track (мелодія make_nightdrive), start (дії до першого кадру),
 # steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
-# hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
+# gain за мовами (необов'язково, 10.12.2026): у фінальній картці над дією, що перестане боліти і скільки часу звільнить,
+# лише з чесних чисел сторінки демо. hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
 # ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
 # <select>, де є такий option (05.12.2026), ("range", (aria-label повзунка, значення)) довести повзунок до значення
 # справжніми подіями миші й клавіш (06.12.2026), ("slider", (aria-label, значення)) те саме для ARIA-повзунка
@@ -1177,6 +1178,13 @@ class Film:
         d = ImageDraw.Draw(lay)
         k2 = ease((u - 0.45) / 0.5)
         y = 900 + (1 - k2) * 20
+        gain = (self.S.get("gain") or {}).get(self.lang)      # логіка цінності (10.12.2026): що зміниться і скільки часу звільнить
+        if gain:
+            y -= 70
+            for ln in bwrap(gain, F("body-semi", 44), 920):
+                d.text((540, y), ln, font=F("body-semi", 44), fill=(*CHAMPAGNE, int(255 * k2)), anchor="ma")
+                y += 58
+            y += 28
         for ln in bwrap(self.S["end"][self.lang], F("body", 46), 900):
             d.text((540, y), ln, font=F("body", 46), fill=(*WHITE, int(255 * k2)), anchor="ma")
             y += 62

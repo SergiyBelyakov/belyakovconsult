@@ -5,8 +5,9 @@ media: motion
 video: en/demo-9x16.mp4
 max_late_hours: 6
 ---
-Spend is 0.3% off plan and the report is green. Inside it: 5,897 payments.
+The report is green. That is when a strange payment slips through to the audit.
 
-Break the total into records and explain each signal. Green totals can hide red records.
+5,897 payments, spend 0.3% off plan. Break it into records: 117 signals, each with a reason. Your team checks 2% of the list instead of all of it.
 <!-- next -->
-The footage is our live demo on synthetic data: {{anomaly}}
+Try it on our live demo with synthetic data: {{anomaly}}
+How many payments does your team check by hand?

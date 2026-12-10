@@ -45,6 +45,7 @@ TEXT = {
             dict(t="Безпека і перевірка", s="Доступ у моделі, рев'ю", p="Дашборду можна вірити", m="Зміни одразу в продакшн"),
         ],
         note="Умовний приклад",
+        gain="Маржа описана один раз, і дашборди більше не сперечаються між собою.",
         end="У скількох звітах маржа рахується власною формулою?"),
     "en": dict(
         hook=("LOOKER", "What is Looker?", "And why it is not Data Studio."),
@@ -64,6 +65,7 @@ TEXT = {
             dict(t="Security and checks", s="Access in the model, review", p="A dashboard you can trust", m="Changes straight to production"),
         ],
         note="Made-up example",
+        gain="Margin is defined once, and dashboards stop arguing with each other.",
         end="In how many reports is margin its own formula?"),
 }
 

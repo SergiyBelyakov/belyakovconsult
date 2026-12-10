@@ -234,6 +234,12 @@ class Film(da.Film):
         d = ImageDraw.Draw(lay)
         k2 = ease((u - 0.45) / 0.5)
         y = 920 + (1 - k2) * 20
+        if self.T.get("gain"):                                # логіка цінності (10.12.2026): що зміниться і скільки часу звільнить
+            y -= 70
+            for ln in bwrap(self.T["gain"], F("body-semi", 44), 920):
+                d.text((540, y), ln, font=F("body-semi", 44), fill=(*nd.CHAMPAGNE, int(255 * k2)), anchor="ma")
+                y += 58
+            y += 28
         for ln in bwrap(self.T["end"], F("body", 46), 900):
             d.text((540, y), ln, font=F("body", 46), fill=(*WHITE, int(255 * k2)), anchor="ma")
             y += 62
