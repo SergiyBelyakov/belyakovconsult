@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-10 18:33
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-10 19:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: power-bi-practical-guide
-https://www.instagram.com/reel/Dgxl--6O9m5/
+✅ Опубліковано в YouTube Shorts: power-bi-practical-guide
+https://youtube.com/shorts/qxVvkoEp4TY
 ```
