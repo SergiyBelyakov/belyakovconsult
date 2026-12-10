@@ -2,7 +2,7 @@
   "_auth_alerts": {
     "instagram": "2026-10-28 07:37",
     "linkedinpage": "2026-11-18 20:17",
-    "threads": "2026-12-06 09:04"
+    "threads": "2026-12-10 20:34"
   },
   "apache-spark-in-analytics/instagram-en": {
     "at": "2026-12-05 21:33",
@@ -3607,6 +3607,13 @@
     "id": 103,
     "status": "published",
     "url": "https://t.me/belyakovconsult/103"
+  },
+  "sap-analytics-cloud-guide/threads-uk": {
+    "at": "2026-12-10 20:34",
+    "auth_error": true,
+    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":\"AGhOiBNwt-qZaAB3xt",
+    "publish_at": "2026-12-10 20:30",
+    "status": "retry"
   },
   "sap-analytics-cloud-guide/youtube-uk": {
     "at": "2026-12-10 13:03",
