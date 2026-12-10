@@ -3287,6 +3287,13 @@
     "status": "published",
     "url": "https://youtube.com/shorts/1g4S-zirG7g"
   },
+  "power-bi-practical-guide/telegram-uk": {
+    "at": "2026-12-10 10:03",
+    "attempts": 1,
+    "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "publish_at": "2026-12-10 10:00",
+    "status": "retry"
+  },
   "power-bi-practical-guide/youtube-uk": {
     "at": "2026-12-10 09:33",
     "id": "rWK01vbFmbw",
