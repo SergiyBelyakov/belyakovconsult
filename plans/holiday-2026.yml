@@ -67,12 +67,12 @@ units:
   - {id: hol-maturity-levels, day: 2027-01-05, slot: D, demo: data-maturity, peg: "стратегія даних на рік", angle: "рівні зрілості і що робити на кожному", status: built}
   # 06.01, ср
   - {id: hol-fraud-schemes, day: 2027-01-06, slot: A, demo: fraud-analytics, peg: "схеми на спільних рахунках", angle: "мережі шахрайства: 90 зі 107 потрапляють у чергу", status: built}
-  - {id: hol-graph-cards, day: 2027-01-06, slot: K, demo: graph-analytics, peg: "зв'язки", angle: "карусель: граф, індекс потреби, сигнали", status: plan}
-  - {id: hol-dq-regions, day: 2027-01-06, slot: B, demo: data-quality-dashboard, peg: "звітність регіонів", angle: "якість даних за джерелами й регіонами, PDF-звіт за хвилину", status: plan}
-  - {id: hol-bridges-all, day: 2027-01-06, slot: C, demo: kyiv-bridges, peg: "новини дня (запасний)", angle: "відтворіть добу: як змінюються затори на всіх мостах", status: plan}
-  - {id: hol-forecast-range, day: 2027-01-06, slot: D, demo: forecast-models, peg: "«цей рік буде кращим»", angle: "діапазон прогнозу замість обіцянки", status: plan}
+  - {id: hol-graph-cards, day: 2027-01-06, slot: K, demo: graph-analytics, peg: "зв'язки", angle: "карусель: граф, індекс потреби, сигнали", status: built}
+  - {id: hol-dq-regions, day: 2027-01-06, slot: B, demo: data-quality-dashboard, peg: "звітність регіонів", angle: "якість даних за джерелами й регіонами, PDF-звіт за хвилину", status: built}
+  - {id: hol-bridges-all, day: 2027-01-06, slot: C, demo: kyiv-bridges, peg: "новини дня (запасний)", angle: "відтворіть добу: як змінюються затори на всіх мостах", status: built}
+  - {id: hol-forecast-range, day: 2027-01-06, slot: D, demo: forecast-models, peg: "«цей рік буде кращим»", angle: "діапазон прогнозу замість обіцянки", status: built}
   # 07.01, чт
-  - {id: hol-me-earned, day: 2027-01-07, slot: A, demo: monitoring-evaluation, peg: "планування програм на рік", angle: "освоєна вартість і прогноз показників", status: plan}
+  - {id: hol-me-earned, day: 2027-01-07, slot: A, demo: monitoring-evaluation, peg: "планування програм на рік", angle: "освоєна вартість і прогноз показників", status: built}
   - {id: hol-anomaly-cards, day: 2027-01-07, slot: K, demo: anomaly-detection, peg: "контроль платежів", angle: "карусель: хмара, методи, поріг, пояснення", status: plan}
   - {id: hol-kpi-passport, day: 2027-01-07, slot: B, demo: kpi-practice, peg: "KPI для команд на рік", angle: "паспорт KPI: формула, джерело, власник", status: plan}
   - {id: hol-route-day, day: 2027-01-07, slot: C, demo: route-planning, peg: "новини дня (запасний)", angle: "інший день, інші замовлення: план за мілісекунди", status: plan}

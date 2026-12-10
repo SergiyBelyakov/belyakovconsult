@@ -50,7 +50,8 @@ VW, VH, DPR = 432, 768, 2.5
 # hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
 # ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
 # <select>, де є такий option (05.12.2026), ("range", (aria-label повзунка, значення)) довести повзунок до значення
-# справжніми подіями миші й клавіш (06.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
+# справжніми подіями миші й клавіш (06.12.2026), ("slider", (aria-label, значення)) те саме для ARIA-повзунка
+# [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
 # (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
     "hol-route-peak": {
@@ -764,6 +765,111 @@ SCEN = {
         "note": {"en": "Demo on synthetic data, fictional region", "uk": "Демо на синтетичних даних, область умовна"},
         "end": {"en": "Send this to whoever runs payment controls.", "uk": "Перешліть тому, хто відповідає за контроль виплат."},
     },
+    "hol-dq-regions": {
+        "path": "/cases/data-quality-dashboard/", "track": 1,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Data quality", "uk": "Якість даних"}), ("wait", 2500),
+                  ("mouse", (420, 6)), ("scroll", {"en": "Quality target", "uk": "Цільовий рівень якості"}), ("wait", 1500)],   # кадр 0: KPI якості
+        "steps": [
+            {"act": [("scroll", {"en": "Quality matrix", "uk": "Матриця якості"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("REGION × DOMAIN", "Below the 97% target: registries in Volyn 96.68%, Kharkiv 96.70%, Odesa 96.87%."),
+                     "uk": ("РЕГІОН × НАПРЯМ", "Нижче цілі 97%: реєстри Волинської 96,68%, Харківської 96,70%, Одеської 96,87%.")}},
+            {"act": [("select", "odesa"), ("wait", 2500), ("scroll", {"en": "Quality target", "uk": "Цільовий рівень якості"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("ODESA OBLAST", "Quality 97.43%, 106.2K invalid records, 17 segments below target (28.3%)."),
+                     "uk": ("ОДЕСЬКА ОБЛАСТЬ", "Якість 97,43%, невалідних 106,2 тис. записів, 17 сегментів нижче цілі (28,3%).")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Data sources", "uk": "Джерела даних"}), ("wait", 2500),
+                     ("mouse", (420, 6)), ("scroll", {"en": "Source catalogue", "uk": "Каталог джерел"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("SOURCES IN ODESA", "Service recipients register: availability 99.51%, latency 156 ms, quality 96.87%."),
+                     "uk": ("ДЖЕРЕЛА ОДЕСЬКОЇ", "Реєстр отримувачів послуг: доступність 99,51%, затримка 156 мс, якість 96,87%.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Reports", "uk": "Звіти"}), ("wait", 2500),
+                     ("mouse", (420, 6)), ("scroll", {"en": "Report contents", "uk": "Склад звіту"}), ("wait", 900),
+                     ("click", {"en": "Download PDF", "uk": "Завантажити PDF"}), ("wait", 2500)], "shots": 1, "result": True,
+             "cap": {"en": ("REPORT FOR THE OBLAST", "A 7-section PDF for Odesa from the current filters, built in the browser in a minute."),
+                     "uk": ("ЗВІТ ПО ОБЛАСТІ", "PDF із 7 розділів для Одеської за поточними фільтрами, у браузері, за хвилину.")}},
+        ],
+        "hook": {"en": ("REGIONAL REPORTING  ·  DATA QUALITY", "94 / 360", "segments of region, domain and month fall below the 97% target. The 97.55% average does not show them."),
+                 "uk": ("ЗВІТНІСТЬ РЕГІОНІВ  ·  ЯКІСТЬ ДАНИХ", "94 / 360", "сегменти «регіон, напрям, місяць» нижче цілі 97%. Середня якість 97,55% їх не показує.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever collects reports from your regions.", "uk": "Перешліть тому, хто збирає звітність регіонів."},
+    },
+    "hol-bridges-all": {
+        "path": "/cases/kyiv-bridges/", "track": 2,
+        "start": [("scroll", 400), ("wait", 1500)],                          # кадр 0: карта мостів о 08:00 на правий берег
+        "steps": [
+            {"act": [("click", {"en": "Play the day", "uk": "Відтворити добу"}), ("wait", 900)], "shots": 4, "gap": 850,
+             "cap": {"en": ("PLAY THE DAY", "Hour by hour the model spreads 600,000 daily trips across 6 bridges. Colour shows the load."),
+                     "uk": ("ВІДТВОРЕННЯ ДОБИ", "Година за годиною модель розподіляє 600 000 поїздок на добу між 6 мостами. Колір показує завантаження.")}},
+            {"act": [("slider", ({"en": "Hour", "uk": "Година"}, 8)), ("wait", 1800), ("scroll", {"en": "Bridge load", "uk": "Завантаження мостів"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("08:00  ·  TO THE RIGHT BANK", "4 of 6 bridges over capacity: Metro 105%, Podilskyi 104%, South 104%, Paton 103%."),
+                     "uk": ("08:00  ·  НА ПРАВИЙ БЕРЕГ", "4 з 6 мостів понад пропускну здатність: Метро 105%, Подільський 104%, Південний 104%, Патона 103%.")}},
+            {"act": [("scroll", 400), ("wait", 500), ("slider", ({"en": "Hour", "uk": "Година"}, 13)), ("wait", 1800),
+                     ("scroll", {"en": "Average trip across the Dnipro\n", "uk": "Середня поїздка через Дніпро\n"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("13:00", "Average trip 31 min instead of 40. 134 cars queuing instead of 1,474. No bridge over capacity."),
+                     "uk": ("13:00", "Середня поїздка 31 хв замість 40. У чергах 134 авто замість 1 474. Жоден міст не понад пропускну.")}},
+            {"act": [("scroll", 400), ("wait", 500), ("click", {"en": "To the left bank", "uk": "На лівий берег"}), ("wait", 1200),
+                     ("slider", ({"en": "Hour", "uk": "Година"}, 18)), ("wait", 2000), ("scroll", 540), ("wait", 1000)], "shots": 2, "gap": 900,
+             "cap": {"en": ("18:00  ·  TO THE LEFT BANK", "The evening peak runs the other way: 4 of 6 bridges over capacity, 1,320 cars queuing."),
+                     "uk": ("18:00  ·  НА ЛІВИЙ БЕРЕГ", "Вечірній пік іде у зворотний бік: 4 з 6 мостів понад пропускну, 1 320 авто в чергах.")}},
+            {"act": [("slider", ({"en": "Hour", "uk": "Година"}, 22)), ("wait", 2000), ("scroll", 540), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("22:00", "25 min across the Dnipro, no queues. The same city, a different hour: plan trips around the peak."),
+                     "uk": ("22:00", "25 хв через Дніпро, черг немає. Те саме місто, інша година: плануйте поїздки в обхід піку.")}},
+        ],
+        "hook": {"en": ("A DAY ON 6 BRIDGES  ·  08:00", "1,474", "cars queuing at the bridges in the morning peak. At 13:00 there are 134. Play the day and see when to cross."),
+                 "uk": ("ДОБА НА 6 МОСТАХ  ·  08:00", "1 474", "авто в чергах на мостах у ранковий пік. О 13:00 їх 134. Відтворіть добу і побачите, коли їхати.")},
+        "note": {"en": "Teaching model on open data, simplified", "uk": "Навчальна модель на відкритих даних, спрощена"},
+        "end": {"en": "Send this to whoever plans your team's office hours.", "uk": "Перешліть тому, хто планує графік роботи вашої команди."},
+    },
+    "hol-forecast-range": {
+        "path": "/cases/forecast-models/", "track": 3,
+        "start": [("click", {"en": "Monte Carlo simulation: How it works", "uk": "Імітація Монте-Карло: Як працює"}), ("wait", 3000),
+                  ("select", "cafe"), ("wait", 3500), ("mouse", (420, 6)),
+                  ("scroll", {"en": "What the model sees in this data", "uk": "Що модель бачить у цих даних"}), ("wait", 1500)],   # кадр 0: віяло траєкторій
+        "steps": [
+            {"act": [("scroll", {"en": "Coffee shop chain revenue", "uk": "Виручка мережі кав’ярень"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("COFFEE CHAIN REVENUE", "Forecast for 12 months with 80% and 95% bands instead of one number."),
+                     "uk": ("ВИРУЧКА МЕРЕЖІ КАВ’ЯРЕНЬ", "Прогноз на 12 місяців з коридорами 80% і 95% замість одного числа.")}},
+            {"act": [("scroll", {"en": "the model did not see the last", "uk": "модель не бачила останні"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("THE CHECK", "On 12 months the model did not see: error 3.1%, actual inside the 80% band 75% of the time."),
+                     "uk": ("ПЕРЕВІРКА", "На 12 місяцях, яких модель не бачила: похибка 3,1%, факт у коридорі 80% у 75% випадків.")}},
+            {"act": [("scroll", {"en": "What the model sees in this data", "uk": "Що модель бачить у цих даних"}), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("1,000 POSSIBLE YEARS", "Revenue over 12 months: probability of exceeding 19,876 thousand UAH is 20%."),
+                     "uk": ("1 000 МОЖЛИВИХ РОКІВ", "Виручка за 12 місяців: імовірність перевищити 19 876 тис. грн становить 20%.")}},
+            {"act": [("range", ("", 0)), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("A MODEST PLAN", "Over 19,125 thousand UAH: probability 98%."),
+                     "uk": ("СКРОМНИЙ ПЛАН", "Понад 19 125 тис. грн: імовірність 98%.")}},
+            {"act": [("range", ("", 99999)), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("AN AMBITIOUS PLAN", "Over 20,221 thousand UAH: only 2%. A plan becomes a risk with a probability, not a promise."),
+                     "uk": ("АМБІТНИЙ ПЛАН", "Понад 20 221 тис. грн: лише 2%. План стає ризиком з імовірністю, а не обіцянкою.")}},
+        ],
+        "hook": {"en": ("“THIS YEAR WILL BE BETTER”  ·  A RANGE", "98% → 2%", "Chance of beating an annual revenue plan of 19.1m vs 20.2m UAH. One forecast, 1,000 possible years."),
+                 "uk": ("«ЦЕЙ РІК БУДЕ КРАЩИМ»  ·  ДІАПАЗОН", "98% → 2%", "Шанс виконати річний план виручки 19,1 млн грн проти 20,2 млн грн. Один прогноз, 1 000 можливих років.")},
+        "note": {"en": "Learning demo on synthetic data", "uk": "Навчальне демо на синтетичних даних"},
+        "end": {"en": "Send this to whoever sets next year's revenue target.", "uk": "Перешліть тому, хто ставить план виручки на рік."},
+    },
+    "hol-me-earned": {
+        "path": "/cases/monitoring-evaluation/", "track": 0,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Budget and cost", "uk": "Бюджет і вартість"}), ("wait", 3000),
+                  ("mouse", (420, 6)), ("scroll", {"en": "Budget (BAC)", "uk": "Бюджет (BAC)"}), ("wait", 1500)],   # кадр 0: KPI партнера B
+        "steps": [
+            {"act": [("scroll", {"en": "Spent against work done", "uk": "Витрачено проти зробленого"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("SPENT VS DONE", "Each dot is a partner. Partner B, facility repairs: 74% of budget spent, 54% of work done."),
+                     "uk": ("ВИТРАЧЕНО ПРОТИ ЗРОБЛЕНОГО", "Кожна точка партнер. Партнер B, ремонт закладів: витрачено 74% бюджету, зроблено 54% робіт.")}},
+            {"act": [("scroll", {"en": "Cumulative spending", "uk": "Витрати наростаючим підсумком"}), ("wait", 600),
+                     ("click", {"en": "Whole programme", "uk": "Уся програма"}), ("wait", 2500), ("scroll", {"en": "Cumulative spending", "uk": "Витрати наростаючим підсумком"}), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("WHOLE PROGRAMME", "CPI 0.96: €0.96 of work per €1 spent. Forecast €12.85m against a €12.00m budget."),
+                     "uk": ("УСЯ ПРОГРАМА", "CPI 0,96: €0,96 роботи на кожен витрачений €1. Прогноз €12,85 млн при бюджеті €12,00 млн.")}},
+            {"act": [("scroll", {"en": "Cost per result", "uk": "Вартість результату"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("COST PER RESULT", "Repaired facility: €49k by estimate, €66k in fact (+35%). Micro-grant: +42%."),
+                     "uk": ("ВАРТІСТЬ РЕЗУЛЬТАТУ", "Відремонтований заклад: €49 тис. за кошторисом, €66 тис. фактично (+35%). Мікрогрант: +42%.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Indicators (IPTT)", "uk": "Показники (IPTT)"}), ("wait", 3000),
+                     ("select", "critical"), ("wait", 2000), ("mouse", (420, 6)), ("scroll", {"en": "4 indicators", "uk": "4 показники"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("FORECAST TO THE END", "4 of 22 off track, each with a forecast to the end: jobs, micro-grants, barrier-free access."),
+                     "uk": ("ПРОГНОЗ ДО КІНЦЯ", "4 з 22 відстають, у кожного прогноз до кінця: робочі місця, мікрогранти, безбар’єрність.")}},
+        ],
+        "hook": {"en": ("2027 PROGRAMME PLANNING  ·  EARNED VALUE", "−€1.42M", "forecast overrun for the repairs partner: 74% of budget spent, 54% of work done."),
+                 "uk": ("ПЛАН ПРОГРАМИ НА 2027  ·  ОСВОЄНИЙ ОБСЯГ", "−€1,42 МЛН", "прогноз перевитрати партнера з ремонтів: витрачено 74% бюджету, зроблено 54% робіт.")},
+        "note": {"en": "Live demo on synthetic data, fictional programme", "uk": "Живе демо на синтетичних даних, програма умовна"},
+        "end": {"en": "Send this to whoever plans your programme budget for 2027.", "uk": "Перешліть тому, хто планує бюджет програми на 2027 рік."},
+    },
     # Ролик тижня 07.12.2026 (IG13: кейс з інфоприводом): у грудні громади й області ухвалюють бюджети на 2027 рік,
     # рейтинги закладів впливають на розподіл коштів; той самий рейтинг лікарень з іншими вагами дає інший порядок.
     "hospital-weights": {
@@ -851,6 +957,13 @@ JS_RANGE = """(l) => {
   const r = s.getBoundingClientRect();
   return [r.left, r.top, r.width, r.height, +s.min, +s.max, +s.value, +(s.step || 1)];
 }"""
+JS_ARIA_SLIDER = """(l) => {
+  const s = [...document.querySelectorAll('[role=slider]')].find(x => (x.getAttribute('aria-label') || '').toLowerCase().startsWith(l.toLowerCase()));
+  if (!s) return null;
+  s.scrollIntoView({block: 'nearest'}); s.focus();
+  const r = s.getBoundingClientRect();
+  return [r.left, r.top, r.width, r.height, +s.getAttribute('aria-valuemin'), +s.getAttribute('aria-valuemax'), +s.getAttribute('aria-valuenow')];
+}"""
 JS_SCROLL = """(t) => {
   if (typeof t === 'number') { scrollTo(0, t); return true; }
   const e = [...document.querySelectorAll('h1,h2,h3,h4,p,span,div,button')].find(x => (x.innerText || '').trim().toLowerCase().startsWith(t.toLowerCase()));
@@ -920,6 +1033,22 @@ def record(sc, langs=("en", "uk")):
                             if abs(cur - v) < step / 2:
                                 break
                             pg.keyboard.press("ArrowRight" if cur < v else "ArrowLeft")
+                        tap = [x * DPR, (y0 + h / 2) * DPR]
+                    elif kind == "slider":                        # ARIA-повзунок [role=slider], напр. година на мостах (10.12.2026)
+                        lab, v = arg
+                        lab = lab[lang] if isinstance(lab, dict) else lab
+                        r = pg.evaluate(JS_ARIA_SLIDER, lab)
+                        if not r:
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено повзунок «{lab}»")
+                        x0, y0, w, h, lo, hi, cur = r
+                        x = x0 + w * (v - lo + 0.5) / (hi - lo + 1)
+                        pg.mouse.click(x, y0 + h / 2)
+                        for _ in range(60):
+                            cur = pg.evaluate(JS_ARIA_SLIDER, lab)[6]
+                            if cur == v:
+                                break
+                            pg.keyboard.press("ArrowRight" if cur < v else "ArrowLeft")
+                            pg.wait_for_timeout(60)
                         tap = [x * DPR, (y0 + h / 2) * DPR]
                 return tap
 
