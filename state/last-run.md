@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-10 21:34
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-10 22:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: sap-analytics-cloud-guide
-https://www.instagram.com/reel/Dgx6yOPSO-v/
+✅ Опубліковано в YouTube Shorts: sap-analytics-cloud-guide
+https://youtube.com/shorts/l511eoOZmQg
 ```
