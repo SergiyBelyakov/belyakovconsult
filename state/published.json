@@ -888,6 +888,13 @@
     "status": "published",
     "url": "https://www.threads.com/@belyakovconsult/post/Dg0HcLXIjKA"
   },
+  "demo-anomaly-detection/youtube-en": {
+    "at": "2026-12-11 22:04",
+    "id": "8WlFhrrlgv8",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/8WlFhrrlgv8"
+  },
   "demo-anomaly-detection/youtube-uk": {
     "at": "2026-12-11 10:03",
     "id": "cU-hNp-pt0w",
@@ -3272,6 +3279,12 @@
     "id": "18103004372431617",
     "status": "published",
     "url": "https://www.threads.com/@belyakovconsult/post/Dg0cEP0GR0C"
+  },
+  "note-2026-12-11/threads-uk": {
+    "at": "2026-12-11 22:04",
+    "id": "18045562601850035",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/Dg0i24CGcNE"
   },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
