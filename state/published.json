@@ -826,6 +826,22 @@
     "status": "published",
     "url": "https://youtube.com/shorts/-wHlvPH35v8"
   },
+  "demo-anomaly-detection/telegram-uk": {
+    "at": "2026-12-11 10:03",
+    "extra_ids": [
+      106
+    ],
+    "id": 105,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/105"
+  },
+  "demo-anomaly-detection/youtube-uk": {
+    "at": "2026-12-11 10:03",
+    "id": "cU-hNp-pt0w",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/cU-hNp-pt0w"
+  },
   "demo-executive-dashboard/instagram-en": {
     "at": "2026-12-09 21:34",
     "id": "17949343575361493",
