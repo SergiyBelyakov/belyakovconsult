@@ -1,5 +1,142 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "8a85859c7d0bf5858d8d",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "963acabc73b5c12a7b47",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-quality/": [
+   "aa1bca2907fe1a40d77a",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/etl/": [
+   "cd5bcae8847527c8ebe2",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/fact-table/": [
+   "40bbd5b06d1d7117141f",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "efb8aa104c6ef0f07961",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/qlik/": [
+   "ca959b544d13d2bc27f9",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
+   "550f1d1355cecdc4df95",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
+   "8c7d43133e3487727f66",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau/": [
+   "7c980559e1fa73177dfe",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "bd76c548f7605b01c4cd",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/qlik-sense-guide/": [
+   "a7d0d12a8a34d81e0a8d",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "9dcb5a55141491f8dbe9",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-quality/": [
+   "df4c46de6ec3ec68e5c2",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/etl/": [
+   "59405bb6ef6ffd535767",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/fact-table/": [
+   "f836946bbbe68b86f372",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "80b08f70d5a63dcfb91b",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/qlik/": [
+   "1998dc7154d0f6a0c251",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "8db7569e9e08e5ca45ff",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semantic-model/": [
+   "05b1d9cd5f8d1736c381",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tableau/": [
+   "d246eecfb9ccd1df8ce0",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "78e4cd2caeb5a905ddaa",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/qlik-sense-guide/": [
+   "3cc599ae7b7b2af86263",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "94fecc162aff83109149",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "794ef98d5c8fd79ffbf8",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-quality/": [
+   "e71710ce9fd891076285",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/etl/": [
+   "75250a10fcd89d489422",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/fact-table/": [
+   "b648bff854f38a809f30",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "525b2b15ffcaa77485d3",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/qlik/": [
+   "9d24a494c0c5b4164150",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
+   "2f628bdc73bbe2e6f3d2",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
+   "cffd91077dfde0cd829c",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "c080b7e6c839e354cb37",
+   "2026-12-11T22:04:57+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/qlik-sense-guide/": [
+   "c74f38350d7c4ba1d455",
+   "2026-12-11T22:04:57+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
