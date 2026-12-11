@@ -79,12 +79,12 @@ units:
   - {id: hol-forecast-range, day: 2027-01-06, slot: D, demo: forecast-models, peg: "«цей рік буде кращим»", angle: "діапазон прогнозу замість обіцянки", status: built}
   # 07.01, чт
   - {id: hol-me-earned, day: 2027-01-07, slot: A, demo: monitoring-evaluation, peg: "планування програм на рік", angle: "освоєна вартість і прогноз показників", status: built}
-  - {id: hol-anomaly-cards, day: 2027-01-07, slot: K, demo: anomaly-detection, peg: "контроль платежів", angle: "карусель: хмара, методи, поріг, пояснення", status: plan}
-  - {id: hol-kpi-passport, day: 2027-01-07, slot: B, demo: kpi-practice, peg: "KPI для команд на рік", angle: "паспорт KPI: формула, джерело, власник", status: plan}
-  - {id: hol-route-day, day: 2027-01-07, slot: C, demo: route-planning, peg: "новини дня (запасний)", angle: "інший день, інші замовлення: план за мілісекунди", status: plan}
-  - {id: hol-terrain-sites, day: 2027-01-07, slot: D, demo: community-terrain, peg: "де будувати укриття чи школу", angle: "вибір ділянки на 3D рельєфі", status: plan}
+  - {id: hol-anomaly-cards, day: 2027-01-07, slot: K, demo: anomaly-detection, peg: "контроль платежів", angle: "карусель: хмара, методи, поріг, пояснення", status: built}
+  - {id: hol-kpi-passport, day: 2027-01-07, slot: B, demo: kpi-practice, peg: "KPI для команд на рік", angle: "паспорт KPI: формула, джерело, власник", status: built}
+  - {id: hol-route-day, day: 2027-01-07, slot: C, demo: route-planning, peg: "новини дня (запасний)", angle: "інший день, інші замовлення: план за мілісекунди", status: built}
+  - {id: hol-terrain-sites, day: 2027-01-07, slot: D, demo: community-terrain, peg: "де будувати укриття чи школу", angle: "вибір ділянки на 3D рельєфі", status: built}
   # 08.01, пт: тиждень завершується
-  - {id: hol-exec-board, day: 2027-01-08, slot: A, demo: executive-dashboard, peg: "перша рада директорів року", angle: "панель, що закінчується рішенням", status: plan}
+  - {id: hol-exec-board, day: 2027-01-08, slot: A, demo: executive-dashboard, peg: "перша рада директорів року", angle: "панель, що закінчується рішенням", status: built}
   - {id: hol-best-cards, day: 2027-01-08, slot: K, demo: "усі демо", peg: "підсумок канікул", angle: "карусель: 8 демо Лабораторії даних і посилання", status: plan}
   - {id: hol-sales-mix, day: 2027-01-08, slot: B, demo: sales-margin, peg: "план продажів на рік", angle: "структура асортименту: нові й втрачені позиції", status: plan}
   - {id: hol-access-centre, day: 2027-01-08, slot: C, demo: transport-accessibility, peg: "новини дня (запасний)", angle: "ЦНАП за 30 хвилин: хто поза зоною", status: plan}
