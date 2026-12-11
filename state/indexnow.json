@@ -1,156 +1,19 @@
 {
- "pending": {
-  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
-   "8a85859c7d0bf5858d8d",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
-   "963acabc73b5c12a7b47",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/data-quality/": [
-   "aa1bca2907fe1a40d77a",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/etl/": [
-   "cd5bcae8847527c8ebe2",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/fact-table/": [
-   "40bbd5b06d1d7117141f",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
-   "efb8aa104c6ef0f07961",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/qlik/": [
-   "ca959b544d13d2bc27f9",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/semantic-model/": [
-   "550f1d1355cecdc4df95",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/star-schema/": [
-   "8c7d43133e3487727f66",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/tableau/": [
-   "7c980559e1fa73177dfe",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/insights/": [
-   "bd76c548f7605b01c4cd",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/insights/qlik-sense-guide/": [
-   "a7d0d12a8a34d81e0a8d",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/dashboard/": [
-   "9dcb5a55141491f8dbe9",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/data-quality/": [
-   "df4c46de6ec3ec68e5c2",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/etl/": [
-   "59405bb6ef6ffd535767",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/fact-table/": [
-   "f836946bbbe68b86f372",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/power-bi/": [
-   "80b08f70d5a63dcfb91b",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/qlik/": [
-   "1998dc7154d0f6a0c251",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/reporting/": [
-   "8db7569e9e08e5ca45ff",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/semantic-model/": [
-   "05b1d9cd5f8d1736c381",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/tableau/": [
-   "d246eecfb9ccd1df8ce0",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/insights/": [
-   "78e4cd2caeb5a905ddaa",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/insights/qlik-sense-guide/": [
-   "3cc599ae7b7b2af86263",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
-   "94fecc162aff83109149",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
-   "794ef98d5c8fd79ffbf8",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/data-quality/": [
-   "e71710ce9fd891076285",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/etl/": [
-   "75250a10fcd89d489422",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/fact-table/": [
-   "b648bff854f38a809f30",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
-   "525b2b15ffcaa77485d3",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/qlik/": [
-   "9d24a494c0c5b4164150",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": [
-   "2f628bdc73bbe2e6f3d2",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/tableau/": [
-   "cffd91077dfde0cd829c",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/insights/": [
-   "c080b7e6c839e354cb37",
-   "2026-12-11T22:04:57+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/insights/qlik-sense-guide/": [
-   "c74f38350d7c4ba1d455",
-   "2026-12-11T22:04:57+00:00"
-  ]
- },
+ "pending": {},
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
   "https://www.belyakovconsult.com/en/glossary/anomaly-detection/": "db3a8c00e44cd3f49fb8",
   "https://www.belyakovconsult.com/en/glossary/apache-spark/": "0eee684e326f424616a5",
   "https://www.belyakovconsult.com/en/glossary/best-practice-analyzer/": "bb21bc98c2af497f502f",
-  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": "212fc1505c5e623ac0b7",
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": "8a85859c7d0bf5858d8d",
   "https://www.belyakovconsult.com/en/glossary/calculation-group/": "89470a43343dcc947e5a",
   "https://www.belyakovconsult.com/en/glossary/cardinality/": "23bc7e211ecc3d455c39",
   "https://www.belyakovconsult.com/en/glossary/cdc/": "89850b8bd9915b6f3ff5",
   "https://www.belyakovconsult.com/en/glossary/completeness/": "70ab6e58607a678e1947",
   "https://www.belyakovconsult.com/en/glossary/composite-index/": "da3f41cb7e853be5fe66",
   "https://www.belyakovconsult.com/en/glossary/composite-model/": "31c51aa8ed47e91bb0eb",
-  "https://www.belyakovconsult.com/en/glossary/dashboard/": "d884224f9e4db92c619d",
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": "963acabc73b5c12a7b47",
   "https://www.belyakovconsult.com/en/glossary/data-architecture/": "1b5e90ef7a905975ef54",
   "https://www.belyakovconsult.com/en/glossary/data-engineer/": "612dbb1802f90e57bfa8",
   "https://www.belyakovconsult.com/en/glossary/data-exchange/": "ff3ddb38887dd4de32e9",
@@ -162,7 +25,7 @@
   "https://www.belyakovconsult.com/en/glossary/data-mesh/": "a3c394d9310b72c1a247",
   "https://www.belyakovconsult.com/en/glossary/data-owner/": "cc4ff3bbb7a674f60ce8",
   "https://www.belyakovconsult.com/en/glossary/data-product/": "947a11d5fbdafe5302d7",
-  "https://www.belyakovconsult.com/en/glossary/data-quality/": "42a7a0ac75f1bfcaf1c5",
+  "https://www.belyakovconsult.com/en/glossary/data-quality/": "aa1bca2907fe1a40d77a",
   "https://www.belyakovconsult.com/en/glossary/data-register/": "0daec91539b8e17c6055",
   "https://www.belyakovconsult.com/en/glossary/data-snapshot/": "87dd0628ae5cf8f47e0e",
   "https://www.belyakovconsult.com/en/glossary/data-steward/": "927219976c8fa599f676",
@@ -181,9 +44,9 @@
   "https://www.belyakovconsult.com/en/glossary/ebitda/": "9a21eb4a80ee07790a3f",
   "https://www.belyakovconsult.com/en/glossary/elt/": "1de1daf22d654b4695ba",
   "https://www.belyakovconsult.com/en/glossary/entity-resolution/": "6764268666f26b97b2cf",
-  "https://www.belyakovconsult.com/en/glossary/etl/": "7a51bbc41b4deff0aa32",
+  "https://www.belyakovconsult.com/en/glossary/etl/": "cd5bcae8847527c8ebe2",
   "https://www.belyakovconsult.com/en/glossary/fabric-capacity/": "160443dad2ae49cf099b",
-  "https://www.belyakovconsult.com/en/glossary/fact-table/": "e51ac9fe590a04bdf03c",
+  "https://www.belyakovconsult.com/en/glossary/fact-table/": "40bbd5b06d1d7117141f",
   "https://www.belyakovconsult.com/en/glossary/fte/": "379b51285f63d9eb432c",
   "https://www.belyakovconsult.com/en/glossary/granularity/": "08b26c0cc7695640e134",
   "https://www.belyakovconsult.com/en/glossary/import-mode/": "f6456951b542a9123b88",
@@ -208,12 +71,12 @@
   "https://www.belyakovconsult.com/en/glossary/onelake/": "6fb93797e553702797be",
   "https://www.belyakovconsult.com/en/glossary/pbip-tmdl/": "ac95334fdcb5fb6a5c44",
   "https://www.belyakovconsult.com/en/glossary/point-to-point-integration/": "6299d90af2f00bafe213",
-  "https://www.belyakovconsult.com/en/glossary/power-bi/": "01cae984d402652b38f7",
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": "efb8aa104c6ef0f07961",
   "https://www.belyakovconsult.com/en/glossary/power-query/": "120014a5b4138b3f2d23",
   "https://www.belyakovconsult.com/en/glossary/precision-recall/": "57207e172aac8e9ced39",
   "https://www.belyakovconsult.com/en/glossary/price-volume-mix/": "15b1ed3b281361ed6e85",
   "https://www.belyakovconsult.com/en/glossary/published-data-source/": "39e86e4f5904fb49d19b",
-  "https://www.belyakovconsult.com/en/glossary/qlik/": "8f47410b82e7dd27dfc5",
+  "https://www.belyakovconsult.com/en/glossary/qlik/": "ca959b544d13d2bc27f9",
   "https://www.belyakovconsult.com/en/glossary/query-folding/": "b025b4e3bf7b2694a723",
   "https://www.belyakovconsult.com/en/glossary/ranking-robustness/": "764ef0963bf801cb787e",
   "https://www.belyakovconsult.com/en/glossary/reporting/": "49fab6dcd7b897b2128d",
@@ -223,19 +86,19 @@
   "https://www.belyakovconsult.com/en/glossary/sap-analytics-cloud/": "ae776dfae466168b1983",
   "https://www.belyakovconsult.com/en/glossary/self-service-bi/": "293d45f173276f745eac",
   "https://www.belyakovconsult.com/en/glossary/semantic-layer/": "dee05efad32caad177ff",
-  "https://www.belyakovconsult.com/en/glossary/semantic-model/": "d4634a6fbfb44046f50e",
+  "https://www.belyakovconsult.com/en/glossary/semantic-model/": "550f1d1355cecdc4df95",
   "https://www.belyakovconsult.com/en/glossary/slowly-changing-dimension/": "1969c216765e6fe9299c",
   "https://www.belyakovconsult.com/en/glossary/snowflake-schema/": "a3a26495bc4a2bfcb4ad",
   "https://www.belyakovconsult.com/en/glossary/spark-shuffle/": "c87edcb4ed1be5971e48",
   "https://www.belyakovconsult.com/en/glossary/ssas/": "9cdb11b15cec0d56133c",
-  "https://www.belyakovconsult.com/en/glossary/star-schema/": "f5041e76a727f8f2360b",
+  "https://www.belyakovconsult.com/en/glossary/star-schema/": "8c7d43133e3487727f66",
   "https://www.belyakovconsult.com/en/glossary/streaming/": "1fc44b558eecc71fd440",
   "https://www.belyakovconsult.com/en/glossary/tableau-bridge/": "e25089e57a293f472936",
   "https://www.belyakovconsult.com/en/glossary/tableau-extract/": "8fa39d9a2c8d41c347cc",
-  "https://www.belyakovconsult.com/en/glossary/tableau/": "fa6537790ecf7566a72a",
+  "https://www.belyakovconsult.com/en/glossary/tableau/": "7c980559e1fa73177dfe",
   "https://www.belyakovconsult.com/en/glossary/thin-report/": "553eda0e7cbf2da33fd6",
   "https://www.belyakovconsult.com/en/glossary/vertipaq/": "4d87558fd00b0151d723",
-  "https://www.belyakovconsult.com/en/insights/": "0c392177f31ec3df966e",
+  "https://www.belyakovconsult.com/en/insights/": "bd76c548f7605b01c4cd",
   "https://www.belyakovconsult.com/en/insights/analytics-team-sizing/": "185d5442a19f43937aff",
   "https://www.belyakovconsult.com/en/insights/apache-spark-in-analytics/": "82932456793cd027db75",
   "https://www.belyakovconsult.com/en/insights/bi-architecture-options/": "b21377941b0952392f06",
@@ -252,6 +115,7 @@
   "https://www.belyakovconsult.com/en/insights/looker-vs-looker-studio/": "c4db11562c3e7277d82e",
   "https://www.belyakovconsult.com/en/insights/olap-cubes/": "ca9155c02f664b42b376",
   "https://www.belyakovconsult.com/en/insights/power-bi-practical-guide/": "83d2796f7353d11bf1cd",
+  "https://www.belyakovconsult.com/en/insights/qlik-sense-guide/": "a7d0d12a8a34d81e0a8d",
   "https://www.belyakovconsult.com/en/insights/report-changed-after-month-end/": "f61178d2cdbadf2c370e",
   "https://www.belyakovconsult.com/en/insights/row-level-security/": "a52ac46d33089ed50ec8",
   "https://www.belyakovconsult.com/en/insights/sap-analytics-cloud-guide/": "d2ff6c57540ce1184cda",
@@ -273,7 +137,7 @@
   "https://www.belyakovconsult.com/glossary/completeness/": "ff7cd39c0a77410f9f32",
   "https://www.belyakovconsult.com/glossary/composite-index/": "d0297fa3fdcd5aa8f818",
   "https://www.belyakovconsult.com/glossary/composite-model/": "23bea0c460980aacc6d2",
-  "https://www.belyakovconsult.com/glossary/dashboard/": "c76647ee722b0ac8c503",
+  "https://www.belyakovconsult.com/glossary/dashboard/": "9dcb5a55141491f8dbe9",
   "https://www.belyakovconsult.com/glossary/data-architecture/": "1bb98cb3e4f141fad1af",
   "https://www.belyakovconsult.com/glossary/data-engineer/": "aab181c01e902451008f",
   "https://www.belyakovconsult.com/glossary/data-exchange/": "5f21e7c6f6f138223662",
@@ -285,7 +149,7 @@
   "https://www.belyakovconsult.com/glossary/data-mesh/": "87eecec9e6986b8182d5",
   "https://www.belyakovconsult.com/glossary/data-owner/": "64b62f2016bb81c60d34",
   "https://www.belyakovconsult.com/glossary/data-product/": "32bdb1f87fbec213d458",
-  "https://www.belyakovconsult.com/glossary/data-quality/": "fa345e87e95a7dae9587",
+  "https://www.belyakovconsult.com/glossary/data-quality/": "df4c46de6ec3ec68e5c2",
   "https://www.belyakovconsult.com/glossary/data-register/": "d45d7551ea5af946254d",
   "https://www.belyakovconsult.com/glossary/data-snapshot/": "8f6c24ac650872ba33a8",
   "https://www.belyakovconsult.com/glossary/data-steward/": "fb3167783341649f901e",
@@ -304,9 +168,9 @@
   "https://www.belyakovconsult.com/glossary/ebitda/": "45d9acdc2cfc5a39ea56",
   "https://www.belyakovconsult.com/glossary/elt/": "a8c77fdeaaa3fdd752bd",
   "https://www.belyakovconsult.com/glossary/entity-resolution/": "19d0957ad035f9de9f94",
-  "https://www.belyakovconsult.com/glossary/etl/": "24f2843843cc56afacd6",
+  "https://www.belyakovconsult.com/glossary/etl/": "59405bb6ef6ffd535767",
   "https://www.belyakovconsult.com/glossary/fabric-capacity/": "6de026d1ea7128e95fed",
-  "https://www.belyakovconsult.com/glossary/fact-table/": "d595c2f4e7182b2c44ba",
+  "https://www.belyakovconsult.com/glossary/fact-table/": "f836946bbbe68b86f372",
   "https://www.belyakovconsult.com/glossary/fte/": "c1c8b7efeeb129d83dbd",
   "https://www.belyakovconsult.com/glossary/granularity/": "cbc345bfea16b8564d10",
   "https://www.belyakovconsult.com/glossary/import-mode/": "ba0a05e2cf467f9e5492",
@@ -331,22 +195,22 @@
   "https://www.belyakovconsult.com/glossary/onelake/": "9c8387aafc12411f0279",
   "https://www.belyakovconsult.com/glossary/pbip-tmdl/": "2a105582e27745762634",
   "https://www.belyakovconsult.com/glossary/point-to-point-integration/": "75d79b4ea4ebca1eec62",
-  "https://www.belyakovconsult.com/glossary/power-bi/": "35b94fd3c9075f60c462",
+  "https://www.belyakovconsult.com/glossary/power-bi/": "80b08f70d5a63dcfb91b",
   "https://www.belyakovconsult.com/glossary/power-query/": "c5c9b8597e3cf5afaa1f",
   "https://www.belyakovconsult.com/glossary/precision-recall/": "fa2149fbdabe1f0e1e76",
   "https://www.belyakovconsult.com/glossary/price-volume-mix/": "f1def88d078f7373acac",
   "https://www.belyakovconsult.com/glossary/published-data-source/": "a3394d379239c02357fc",
-  "https://www.belyakovconsult.com/glossary/qlik/": "a336c27d335173a3b933",
+  "https://www.belyakovconsult.com/glossary/qlik/": "1998dc7154d0f6a0c251",
   "https://www.belyakovconsult.com/glossary/query-folding/": "cd92562c8e1befea2072",
   "https://www.belyakovconsult.com/glossary/ranking-robustness/": "96851100dc3a5aae16f8",
-  "https://www.belyakovconsult.com/glossary/reporting/": "98cd4a00de5fd3473375",
+  "https://www.belyakovconsult.com/glossary/reporting/": "8db7569e9e08e5ca45ff",
   "https://www.belyakovconsult.com/glossary/reproducibility/": "d02d9500cdd4dcbf4d46",
   "https://www.belyakovconsult.com/glossary/row-level-security/": "ef036087be4f561f6993",
   "https://www.belyakovconsult.com/glossary/run-rate/": "de77d6407b1390a43b7b",
   "https://www.belyakovconsult.com/glossary/sap-analytics-cloud/": "330270a42b91002ee35f",
   "https://www.belyakovconsult.com/glossary/self-service-bi/": "b4f5bbbf5b350bb66d73",
   "https://www.belyakovconsult.com/glossary/semantic-layer/": "c8e88ea0ee0d443e13c8",
-  "https://www.belyakovconsult.com/glossary/semantic-model/": "2ea161e452bd9d71e84d",
+  "https://www.belyakovconsult.com/glossary/semantic-model/": "05b1d9cd5f8d1736c381",
   "https://www.belyakovconsult.com/glossary/slowly-changing-dimension/": "912bac0802660d19647e",
   "https://www.belyakovconsult.com/glossary/snowflake-schema/": "3eff2445bf7eff9b5eb0",
   "https://www.belyakovconsult.com/glossary/spark-shuffle/": "31c92e089fd1a79aca77",
@@ -355,10 +219,10 @@
   "https://www.belyakovconsult.com/glossary/streaming/": "51c508cc6d18b8d34bb6",
   "https://www.belyakovconsult.com/glossary/tableau-bridge/": "0a596e833e3b7f1db664",
   "https://www.belyakovconsult.com/glossary/tableau-extract/": "31c8269d6cfa891f90df",
-  "https://www.belyakovconsult.com/glossary/tableau/": "9c271e782e0dd8b7fc70",
+  "https://www.belyakovconsult.com/glossary/tableau/": "d246eecfb9ccd1df8ce0",
   "https://www.belyakovconsult.com/glossary/thin-report/": "83a6cea900a3483ed86a",
   "https://www.belyakovconsult.com/glossary/vertipaq/": "55c1fca798435d87ab78",
-  "https://www.belyakovconsult.com/insights/": "5732bc5b38ec7b2f82ed",
+  "https://www.belyakovconsult.com/insights/": "78e4cd2caeb5a905ddaa",
   "https://www.belyakovconsult.com/insights/analytics-team-sizing/": "fcf0d5d19133f6853621",
   "https://www.belyakovconsult.com/insights/apache-spark-in-analytics/": "1214c89949543299eaf2",
   "https://www.belyakovconsult.com/insights/bi-architecture-options/": "9af710b71e2ebb9a853f",
@@ -375,6 +239,7 @@
   "https://www.belyakovconsult.com/insights/looker-vs-looker-studio/": "7f7271c15e07cf9e7e14",
   "https://www.belyakovconsult.com/insights/olap-cubes/": "8baa09e329dfeec6d279",
   "https://www.belyakovconsult.com/insights/power-bi-practical-guide/": "607207d03824df9b904e",
+  "https://www.belyakovconsult.com/insights/qlik-sense-guide/": "3cc599ae7b7b2af86263",
   "https://www.belyakovconsult.com/insights/report-changed-after-month-end/": "a0b26e76262116a1c680",
   "https://www.belyakovconsult.com/insights/row-level-security/": "536537c880eb79acb93d",
   "https://www.belyakovconsult.com/insights/sap-analytics-cloud-guide/": "c2e57f8dcb5626cff5ae",
@@ -389,14 +254,14 @@
   "https://www.belyakovconsult.com/pt/glossary/anomaly-detection/": "642400fa5bba1a9b5322",
   "https://www.belyakovconsult.com/pt/glossary/apache-spark/": "0ad2b6fadff470d203a7",
   "https://www.belyakovconsult.com/pt/glossary/best-practice-analyzer/": "5d7de0c613a668643169",
-  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": "6d4cb865b653bd390fd0",
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": "94fecc162aff83109149",
   "https://www.belyakovconsult.com/pt/glossary/calculation-group/": "ad044aa2695eb4f93db8",
   "https://www.belyakovconsult.com/pt/glossary/cardinality/": "095a4ff680807d2f758c",
   "https://www.belyakovconsult.com/pt/glossary/cdc/": "eca912f8590bb626e2bf",
   "https://www.belyakovconsult.com/pt/glossary/completeness/": "4c7cdf797bcce44457f7",
   "https://www.belyakovconsult.com/pt/glossary/composite-index/": "055625c2d6ee117cb42b",
   "https://www.belyakovconsult.com/pt/glossary/composite-model/": "9ab6592dc2425a041c43",
-  "https://www.belyakovconsult.com/pt/glossary/dashboard/": "4b864a26452af21cdf44",
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": "794ef98d5c8fd79ffbf8",
   "https://www.belyakovconsult.com/pt/glossary/data-architecture/": "11cc0c8f3ff045e33cc5",
   "https://www.belyakovconsult.com/pt/glossary/data-engineer/": "b469b211aee4e2a80e12",
   "https://www.belyakovconsult.com/pt/glossary/data-exchange/": "4c6aa98bb12ee3d1d2c4",
@@ -408,7 +273,7 @@
   "https://www.belyakovconsult.com/pt/glossary/data-mesh/": "12a1152850165820840d",
   "https://www.belyakovconsult.com/pt/glossary/data-owner/": "a4e9cefb7e0dead4fb03",
   "https://www.belyakovconsult.com/pt/glossary/data-product/": "5a9ecfcffad31c1e321f",
-  "https://www.belyakovconsult.com/pt/glossary/data-quality/": "8a5625042098dd2d126e",
+  "https://www.belyakovconsult.com/pt/glossary/data-quality/": "e71710ce9fd891076285",
   "https://www.belyakovconsult.com/pt/glossary/data-register/": "48c699d8464f52f165de",
   "https://www.belyakovconsult.com/pt/glossary/data-snapshot/": "435c3fd255e92a639be4",
   "https://www.belyakovconsult.com/pt/glossary/data-steward/": "c765d6525ed6294fb3bb",
@@ -427,9 +292,9 @@
   "https://www.belyakovconsult.com/pt/glossary/ebitda/": "14ed90d7b7a4eae792d4",
   "https://www.belyakovconsult.com/pt/glossary/elt/": "7d6b75407732c4b05b8a",
   "https://www.belyakovconsult.com/pt/glossary/entity-resolution/": "94668702f7750fcb2436",
-  "https://www.belyakovconsult.com/pt/glossary/etl/": "69b214aaf26fc097f960",
+  "https://www.belyakovconsult.com/pt/glossary/etl/": "75250a10fcd89d489422",
   "https://www.belyakovconsult.com/pt/glossary/fabric-capacity/": "e71f3848b28dceb69b1e",
-  "https://www.belyakovconsult.com/pt/glossary/fact-table/": "30b7906afc3235213832",
+  "https://www.belyakovconsult.com/pt/glossary/fact-table/": "b648bff854f38a809f30",
   "https://www.belyakovconsult.com/pt/glossary/fte/": "f06962c09964db8a73df",
   "https://www.belyakovconsult.com/pt/glossary/granularity/": "4deb2a86581917ff580b",
   "https://www.belyakovconsult.com/pt/glossary/import-mode/": "27945d0048d3747f156a",
@@ -454,12 +319,12 @@
   "https://www.belyakovconsult.com/pt/glossary/onelake/": "83ed96cda4abf4181a06",
   "https://www.belyakovconsult.com/pt/glossary/pbip-tmdl/": "3c5c80cdd0511a5d8760",
   "https://www.belyakovconsult.com/pt/glossary/point-to-point-integration/": "2118291bd90b5e1770a2",
-  "https://www.belyakovconsult.com/pt/glossary/power-bi/": "21daec03c479554eebe4",
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": "525b2b15ffcaa77485d3",
   "https://www.belyakovconsult.com/pt/glossary/power-query/": "c0afef61bc6fcc4a2691",
   "https://www.belyakovconsult.com/pt/glossary/precision-recall/": "9b9df67d94f558c0375d",
   "https://www.belyakovconsult.com/pt/glossary/price-volume-mix/": "553dc3759675a5fe9cb3",
   "https://www.belyakovconsult.com/pt/glossary/published-data-source/": "a9433cbbc88ba2dbc2ae",
-  "https://www.belyakovconsult.com/pt/glossary/qlik/": "fb96e814ebe2b46e198f",
+  "https://www.belyakovconsult.com/pt/glossary/qlik/": "9d24a494c0c5b4164150",
   "https://www.belyakovconsult.com/pt/glossary/query-folding/": "9b2c24d48ce5d56951a0",
   "https://www.belyakovconsult.com/pt/glossary/ranking-robustness/": "b23f2b0bd8b6913dbdd0",
   "https://www.belyakovconsult.com/pt/glossary/reporting/": "f198c3c6ef3f47d8e3b0",
@@ -469,7 +334,7 @@
   "https://www.belyakovconsult.com/pt/glossary/sap-analytics-cloud/": "ebdcf6b354ad74e71f72",
   "https://www.belyakovconsult.com/pt/glossary/self-service-bi/": "1e150477055563077209",
   "https://www.belyakovconsult.com/pt/glossary/semantic-layer/": "4e7a08dde144abd397cd",
-  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": "54cdc06c1712ab62e3a2",
+  "https://www.belyakovconsult.com/pt/glossary/semantic-model/": "2f628bdc73bbe2e6f3d2",
   "https://www.belyakovconsult.com/pt/glossary/slowly-changing-dimension/": "6e0a5b61fc24bcbe3741",
   "https://www.belyakovconsult.com/pt/glossary/snowflake-schema/": "9d068fd5eb8bee2e6ba2",
   "https://www.belyakovconsult.com/pt/glossary/spark-shuffle/": "abc861b4579d9d57aaca",
@@ -478,10 +343,10 @@
   "https://www.belyakovconsult.com/pt/glossary/streaming/": "e9fd3a64875ad8a87a0b",
   "https://www.belyakovconsult.com/pt/glossary/tableau-bridge/": "b9740d31458e3b5b3537",
   "https://www.belyakovconsult.com/pt/glossary/tableau-extract/": "e07324aa5e20858a2ae0",
-  "https://www.belyakovconsult.com/pt/glossary/tableau/": "25be534d1d9f60ff25a3",
+  "https://www.belyakovconsult.com/pt/glossary/tableau/": "cffd91077dfde0cd829c",
   "https://www.belyakovconsult.com/pt/glossary/thin-report/": "a925f9919cef833f9954",
   "https://www.belyakovconsult.com/pt/glossary/vertipaq/": "dd76708a6fd8ac8a6bb1",
-  "https://www.belyakovconsult.com/pt/insights/": "19b8729c856f0a5d8384",
+  "https://www.belyakovconsult.com/pt/insights/": "c080b7e6c839e354cb37",
   "https://www.belyakovconsult.com/pt/insights/analytics-team-sizing/": "838805ba1479cdb08abd",
   "https://www.belyakovconsult.com/pt/insights/apache-spark-in-analytics/": "7a9f4bf2ab2714036219",
   "https://www.belyakovconsult.com/pt/insights/bi-architecture-options/": "cec9fb385209c3fa89b4",
@@ -498,6 +363,7 @@
   "https://www.belyakovconsult.com/pt/insights/looker-vs-looker-studio/": "76f0d0b9fb2ab7a7b43f",
   "https://www.belyakovconsult.com/pt/insights/olap-cubes/": "6320ff5b01d2fe91691c",
   "https://www.belyakovconsult.com/pt/insights/power-bi-practical-guide/": "29af74b22921d10c6e99",
+  "https://www.belyakovconsult.com/pt/insights/qlik-sense-guide/": "c74f38350d7c4ba1d455",
   "https://www.belyakovconsult.com/pt/insights/report-changed-after-month-end/": "5d82b9aa99aabb4eb578",
   "https://www.belyakovconsult.com/pt/insights/row-level-security/": "da0761b5a2293986e3b5",
   "https://www.belyakovconsult.com/pt/insights/sap-analytics-cloud-guide/": "4046ffc6a8fb462f9a5c",
