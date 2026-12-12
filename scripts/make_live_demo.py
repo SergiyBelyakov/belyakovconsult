@@ -1018,6 +1018,102 @@ SCEN = {
                  "uk": "Правило записане один раз: HR і директор бачать ту саму плинність, і ніхто не звіряє її перед нарадою."},
         "end": {"en": "Which KPI does your team argue about most?", "uk": "Про який KPI у вашій команді сперечаються найчастіше?"},
     },
+    # Святковий період 08.01.2027, слот B: план продажів на рік, структура асортименту (нові й втрачені позиції).
+    "hol-sales-mix": {
+        "path": "/cases/sales-margin/", "track": 0,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Products", "uk": "Товари"}), ("wait", 2500),
+                  ("mouse", (420, 6)), ("scroll", {"en": "Revenue growth against margin change", "uk": "Зростання виручки проти зміни маржі"}), ("wait", 1500)],   # кадр 0: бульбашки товарів
+        "steps": [
+            {"act": [("click", {"en": "Coffee", "uk": "Кава"}), ("wait", 1800), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Revenue growth against margin change", "uk": "Зростання виручки проти зміни маржі"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("COFFEE", "Lost items took −UAH 3.9m of coffee profit, new ones brought +UAH 2.6m."),
+                     "uk": ("КАВА", "Втрачені позиції забрали −3,9 млн грн прибутку кави, нові дали +2,6 млн.")}},
+            {"act": [("click", {"en": "Delisted: Ground coffee", "uk": "Виведено з асортименту: Кава мелена"}), ("wait", 2000), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Gross profit bridge", "uk": "Міст валового прибутку"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("DELISTED", "Ground coffee 500 g: −UAH 2.9m of profit. Biggest loss at Chain A, Dnipro: −UAH 111.1k."),
+                     "uk": ("ВИВЕДЕНО З АСОРТИМЕНТУ", "Кава мелена 500 г: −2,9 млн грн прибутку. Найбільше в Мережі A, Дніпро: −111,1 тис. грн.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Customers", "uk": "Клієнти"}), ("wait", 2500), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Customers by status", "uk": "Клієнти за статусом"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("NEW AND LOST CUSTOMERS", "31 new: UAH 35.1m, margin 19.6%. 7 lost: UAH 6.0m, margin 33.9%."),
+                     "uk": ("НОВІ І ВТРАЧЕНІ КЛІЄНТИ", "31 новий: 35,1 млн грн, маржа 19,6%. 7 втрачених: 6,0 млн грн, маржа 33,9%.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Scenarios", "uk": "Сценарії"}), ("wait", 2500),
+                     ("click", {"en": "Reset", "uk": "Скинути"}), ("wait", 1000),
+                     ("range", ({"en": "Drop items", "uk": "Відмовитися від позицій"}, 0.15)), ("wait", 2000), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Drop items with a margin below", "uk": "Відмовитися від позицій з маржею нижче"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("DROP ALL BELOW 15%", "Margin 26.5%, above 2025. But gross profit −UAH 13.3m and 855 items fewer."),
+                     "uk": ("ПРИБРАТИ ВСЕ НИЖЧЕ 15%", "Маржа 26,5%, вища, ніж у 2025. Але прибуток −13,3 млн грн і на 855 позицій менше.")}},
+            {"act": [("range", ({"en": "Drop items", "uk": "Відмовитися від позицій"}, 0)), ("wait", 2000), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Drop items with a margin below", "uk": "Відмовитися від позицій з маржею нижче"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("ONLY THE LOSS MAKERS", "48 items with a margin below 0%: revenue −UAH 3.4m, and profit does not fall."),
+                     "uk": ("ЛИШЕ ЗБИТКОВІ", "48 позицій з маржею нижче 0%: виручка −3,4 млн грн, а прибуток не падає.")}},
+        ],
+        "hook": {"en": ("SALES PLAN FOR THE YEAR  ·  PRODUCT RANGE", "17.7%", "margin on new customers and items. The lost ones had 29.2%: revenue grows, profit does not."),
+                 "uk": ("ПЛАН ПРОДАЖІВ НА РІК  ·  АСОРТИМЕНТ", "17,7%", "маржа нових клієнтів і позицій. Втрачені мали 29,2%: виручка росте, прибуток ні.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "gain": {"en": "The range is cleaned by profit in hryvnias, not by margin percentage: the trap shows before 855 items go.",
+                 "uk": "Асортимент чистять за прибутком у гривнях, а не за відсотком маржі: пастку видно до того, як прибрати 855 позицій."},
+        "end": {"en": "Which items do you plan to drop this year?", "uk": "Які позиції ви плануєте прибрати цього року?"},
+    },
+    # Святковий період 08.01.2027, слот C (запасний ролик новинного слоту): ЦНАП за 30 хвилин, хто поза зоною.
+    "hol-access-centre": {
+        "path": "/cases/transport-accessibility/", "track": 4,
+        "start": [("select", "cnap"), ("wait", 1500), ("range", ({"en": "Limit", "uk": "Межа"}, 30)), ("wait", 1500),
+                  ("mouse", (420, 6)), ("scroll", 860), ("wait", 2000)],   # кадр 0: карта часу до ЦНАП, штрих поза 30 хв
+        "steps": [
+            {"act": [("wait", 600)], "shots": 2, "gap": 1100,
+             "cap": {"en": ("SERVICE CENTRE  ·  BUS  ·  DAYTIME", "Within 30 min: 45% of residents, 20,200 of 44,670. 31 settlements beyond."),
+                     "uk": ("ЦНАП  ·  АВТОБУС  ·  ДЕНЬ", "У межах 30 хв 45% мешканців: 20 200 з 44 670. Поза зоною 31 населений пункт.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Population coverage", "uk": "Покриття населення"}), ("wait", 2500),
+                     ("select", "cnap"), ("wait", 1500), ("range", ({"en": "Limit", "uk": "Межа"}, 30)), ("wait", 1500), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Car: within", "uk": "Авто: у межах"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("CAR, BUS, ON FOOT", "Within 30 min: car 97%, bus 45%, on foot 35%. Aged 65+ by bus: 40%."),
+                     "uk": ("АВТО, АВТОБУС, ПІШКИ", "У межах 30 хв: авто 97%, автобус 45%, пішки 35%. Люди 65+ автобусом: 40%.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Catchment areas", "uk": "Зони обслуговування"}), ("wait", 2500),
+                     ("select", "cnap"), ("wait", 2000), ("mouse", (420, 6)), ("scroll", 860), ("wait", 1500)], "shots": 2, "gap": 1000,
+             "cap": {"en": ("CATCHMENT AREAS", "Velyka Ruta centre is the nearest for 32,040 residents, 47 min on average."),
+                     "uk": ("ЗОНИ ОБСЛУГОВУВАННЯ", "ЦНАП у Великій Руті найближчий для 32 040 мешканців, у середньому 47 хв.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Accessibility map", "uk": "Карта доступності"}), ("wait", 2500),
+                     ("select", "cnap"), ("wait", 1500), ("range", ({"en": "Limit", "uk": "Межа"}, 30)), ("wait", 1500), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Longest trips", "uk": "Найдовша дорога"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("WHO IS BEYOND", "By name: Lisne 198 min, Pidhiria 180, Stepove 173 by bus. By car: 37, 30, 48 min."),
+                     "uk": ("ХТО ПОЗА ЗОНОЮ", "Поіменно: Лісне 198 хв, Підгір’я 180, Степове 173 автобусом. Авто: 37, 30, 48 хв.")}},
+        ],
+        "hook": {"en": ("SERVICE CENTRE IN 30 MINUTES  ·  BUS", "24,470", "residents are more than 30 min from a service centre by bus. By car, 97% are within 30 min."),
+                 "uk": ("ЦНАП ЗА 30 ХВИЛИН  ·  АВТОБУС", "24 470", "мешканців далі ніж за 30 хв від ЦНАП автобусом. Авто: 97% у межах 30 хв.")},
+        "note": {"en": "Demo on synthetic data, fictional community", "uk": "Демо на синтетичних даних, громада умовна"},
+        "gain": {"en": "A list of villages beyond 30 minutes with resident counts, not a community average: you see who to solve for first.",
+                 "uk": "Список сіл поза 30 хвилинами з кількістю мешканців замість середнього по громаді: видно, для кого шукати рішення першим."},
+        "end": {"en": "How long is the bus trip to your service centre from the farthest village?", "uk": "Скільки їде автобус до вашого ЦНАП із найдальшого села?"},
+    },
+    # Святковий період 08.01.2027, слот D: соціальні служби після свят, інтегральний індекс потреби (кому допомогти першим).
+    "hol-graph-need": {
+        "path": "/cases/graph-analytics/", "track": 1,
+        "start": [("select", "level:high"), ("wait", 1800), ("scroll", 800), ("wait", 2500)],   # кадр 0: мережа, виділено високу й критичну потребу
+        "steps": [
+            {"act": [("wait", 600)], "shots": 2, "gap": 1100,
+             "cap": {"en": ("HIGH AND CRITICAL NEED", "56 people, 23%. 14 of them have no support network. Node colour: need level."),
+                     "uk": ("ВИСОКА І КРИТИЧНА ПОТРЕБА", "56 людей, 23%. З них 14 без мережі підтримки. Колір вузла: рівень потреби.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Composite index", "uk": "Інтегральний індекс"}), ("wait", 2500),
+                     ("mouse", (420, 6)), ("scroll", {"en": "Need and support", "uk": "Потреба і підтримка"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("NEED AND SUPPORT", "Each dot is a person. Bottom right: high need and a weak network, 24 people."),
+                     "uk": ("ПОТРЕБА І ПІДТРИМКА", "Кожна точка людина. Праворуч унизу висока потреба і слабка мережа: 24 людини.")}},
+            {"act": [("scroll", {"en": "Component weights", "uk": "Ваги складових"}), ("wait", 500),
+                     ("click", {"en": "Network and isolation", "uk": "Мережа і ізоляція"}), ("wait", 2000), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Average index", "uk": "Середній індекс"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("ANOTHER POLICY", "Network weight 45% instead of 25%: 71 people with high or critical need, 37 changed level."),
+                     "uk": ("ІНША ПОЛІТИКА", "Вага мережі 45% замість 25%: висока і критична потреба в 71 людини, рівень змінили 37.")}},
+            {"act": [("click", {"en": "Base", "uk": "Базові"}), ("wait", 2000), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Priority list", "uk": "Пріоритетний список"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("PRIORITY LIST", "Top 20 by index, each with the component mix and signals. A social worker decides after talking to the person."),
+                     "uk": ("ПРІОРИТЕТНИЙ СПИСОК", "Перші 20 за індексом, у кожного видно внесок складових і сигнали. Рішення за фахівцем після розмови.")}},
+        ],
+        "hook": {"en": ("AFTER THE HOLIDAYS  ·  SOCIAL SERVICES", "56 OF 242", "people have high or critical need. Who do you help first?"),
+                 "uk": ("ПІСЛЯ СВЯТ  ·  СОЦІАЛЬНІ СЛУЖБИ", "56 З 242", "людей мають високу або критичну потребу. Кому допомогти першим?")},
+        "note": {"en": "Demo on synthetic data, no real personal data", "uk": "Демо на синтетичних даних, без реальних персональних даних"},
+        "gain": {"en": "A queue you can explain: everyone on the list has a reason and the weights are visible, so nobody argues about who goes first.",
+                 "uk": "Черга, яку можна пояснити: у кожного в списку є причина, ваги видно всім, і ніхто не сперечається, кого відвідати першим."},
+        "end": {"en": "How does your service decide today who to visit first?", "uk": "Як ваша служба зараз вирішує, кого відвідати першим?"},
+    },
 }
 
 
@@ -1069,7 +1165,10 @@ JS_SELECT = """(v) => {
   const r = s.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2];
 }"""
 JS_RANGE = """(l) => {
-  const s = [...document.querySelectorAll('input[type=range]')].find(x => (x.getAttribute('aria-label') || '').toLowerCase().startsWith(l.toLowerCase()));
+  const all = [...document.querySelectorAll('input[type=range]')].filter(x => x.offsetParent);
+  const s = all.find(x => (x.getAttribute('aria-label') || '').toLowerCase().startsWith(l.toLowerCase()))
+         || all.find(x => !x.getAttribute('aria-label') && x.closest('label')
+                          && x.closest('label').innerText.trim().toLowerCase().startsWith(l.toLowerCase()));   // повзунок без aria-label: текст його <label> (12.12.2026)
   if (!s) return null;
   s.scrollIntoView({block: 'nearest'}); s.focus();
   const r = s.getBoundingClientRect();

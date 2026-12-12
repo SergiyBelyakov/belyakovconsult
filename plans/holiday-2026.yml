@@ -85,7 +85,7 @@ units:
   - {id: hol-terrain-sites, day: 2027-01-07, slot: D, demo: community-terrain, peg: "де будувати укриття чи школу", angle: "вибір ділянки на 3D рельєфі", status: built}
   # 08.01, пт: тиждень завершується
   - {id: hol-exec-board, day: 2027-01-08, slot: A, demo: executive-dashboard, peg: "перша рада директорів року", angle: "панель, що закінчується рішенням", status: built}
-  - {id: hol-best-cards, day: 2027-01-08, slot: K, demo: "усі демо", peg: "підсумок канікул", angle: "карусель: 8 демо Лабораторії даних і посилання", status: plan}
-  - {id: hol-sales-mix, day: 2027-01-08, slot: B, demo: sales-margin, peg: "план продажів на рік", angle: "структура асортименту: нові й втрачені позиції", status: plan}
-  - {id: hol-access-centre, day: 2027-01-08, slot: C, demo: transport-accessibility, peg: "новини дня (запасний)", angle: "ЦНАП за 30 хвилин: хто поза зоною", status: plan}
-  - {id: hol-graph-need, day: 2027-01-08, slot: D, demo: graph-analytics, peg: "соціальні служби після свят", angle: "індекс потреби: кому допомогти першим", status: plan}
+  - {id: hol-best-cards, day: 2027-01-08, slot: K, demo: "усі демо", peg: "підсумок канікул", angle: "карусель: 8 демо Лабораторії даних і посилання", status: built}
+  - {id: hol-sales-mix, day: 2027-01-08, slot: B, demo: sales-margin, peg: "план продажів на рік", angle: "структура асортименту: нові й втрачені позиції", status: built}
+  - {id: hol-access-centre, day: 2027-01-08, slot: C, demo: transport-accessibility, peg: "новини дня (запасний)", angle: "ЦНАП за 30 хвилин: хто поза зоною", status: built}
+  - {id: hol-graph-need, day: 2027-01-08, slot: D, demo: graph-analytics, peg: "соціальні служби після свят", angle: "індекс потреби: кому допомогти першим", status: built}
