@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-12 18:33
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-12 19:04
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: looker-vs-looker-studio
-https://www.instagram.com/reel/Dg2vkkfAQqD/
+✅ Опубліковано в YouTube Shorts: looker-vs-looker-studio
+https://youtube.com/shorts/4fiW78daZCo
 ```
