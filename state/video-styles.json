@@ -414,6 +414,15 @@
     "music": "pulse",
     "wave": "wave-3.jpg"
   },
+  "hol-access-centre#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 129,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-3.jpg"
+  },
   "hol-access-holiday#1": {
     "cover": "icon",
     "globe": "globe-3.jpg",
@@ -458,6 +467,15 @@
     "look": "glass",
     "music": "cinematic",
     "wave": "wave-2.jpg"
+  },
+  "hol-best-cards#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-data-analysis.webp",
+    "k": 127,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-4.jpg"
   },
   "hol-bridges-all#1": {
     "cover": "icon",
@@ -621,6 +639,15 @@
     "music": "ambient",
     "wave": "wave-5.jpg"
   },
+  "hol-graph-need#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 130,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-6.jpg"
+  },
   "hol-graph-ties#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -755,6 +782,15 @@
     "look": "glass",
     "music": "ambient",
     "wave": "wave-2.jpg"
+  },
+  "hol-sales-mix#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 128,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-7.jpg"
   },
   "hol-terrain-cards#1": {
     "cover": "icon",
