@@ -1,89 +1,12 @@
 {
- "pending": {
-  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
-   "80ffbd00d34554c919d4",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/data-engineer/": [
-   "7b5d781d0423df444db1",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/fte/": [
-   "8420c5e659c6e780174f",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/kpi/": [
-   "9b79bc3216a9c67e3550",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/reporting/": [
-   "b956848ab5fda24b9e90",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/insights/": [
-   "db9dca4fb0c031fea3e5",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/insights/fte-full-time-equivalent/": [
-   "b94001254efb8346d9e4",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/data-engineer/": [
-   "15cbbfdaaf9085f11c79",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/fte/": [
-   "8f98fea8d8535b403cfb",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/kpi/": [
-   "797dd7fad2fc3d9bd1c5",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/reporting/": [
-   "392ff4ae7982b2c6582e",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/insights/": [
-   "68b61ab5792fee5c002f",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/insights/fte-full-time-equivalent/": [
-   "28be406569666fdbcc3b",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
-   "ae4290e1939e627c346e",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/data-engineer/": [
-   "ebf00492326a072200bb",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/fte/": [
-   "f53309ca7cc38dd2912b",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/kpi/": [
-   "34e500192a92703a3f6b",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/insights/": [
-   "4b5749e0fd34ef46a33b",
-   "2026-12-12T22:04:06+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/insights/fte-full-time-equivalent/": [
-   "97a97ad04d54393c45a4",
-   "2026-12-12T22:04:06+00:00"
-  ]
- },
+ "pending": {},
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
   "https://www.belyakovconsult.com/en/glossary/anomaly-detection/": "db3a8c00e44cd3f49fb8",
   "https://www.belyakovconsult.com/en/glossary/apache-spark/": "0eee684e326f424616a5",
   "https://www.belyakovconsult.com/en/glossary/best-practice-analyzer/": "bb21bc98c2af497f502f",
-  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": "8a85859c7d0bf5858d8d",
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": "80ffbd00d34554c919d4",
   "https://www.belyakovconsult.com/en/glossary/calculation-group/": "89470a43343dcc947e5a",
   "https://www.belyakovconsult.com/en/glossary/cardinality/": "23bc7e211ecc3d455c39",
   "https://www.belyakovconsult.com/en/glossary/cdc/": "89850b8bd9915b6f3ff5",
@@ -92,7 +15,7 @@
   "https://www.belyakovconsult.com/en/glossary/composite-model/": "31c51aa8ed47e91bb0eb",
   "https://www.belyakovconsult.com/en/glossary/dashboard/": "963acabc73b5c12a7b47",
   "https://www.belyakovconsult.com/en/glossary/data-architecture/": "1b5e90ef7a905975ef54",
-  "https://www.belyakovconsult.com/en/glossary/data-engineer/": "612dbb1802f90e57bfa8",
+  "https://www.belyakovconsult.com/en/glossary/data-engineer/": "7b5d781d0423df444db1",
   "https://www.belyakovconsult.com/en/glossary/data-exchange/": "ff3ddb38887dd4de32e9",
   "https://www.belyakovconsult.com/en/glossary/data-fabric/": "1cf3a556220cb4c00196",
   "https://www.belyakovconsult.com/en/glossary/data-freshness/": "f33b0f49cecafe522910",
@@ -124,12 +47,12 @@
   "https://www.belyakovconsult.com/en/glossary/etl/": "cd5bcae8847527c8ebe2",
   "https://www.belyakovconsult.com/en/glossary/fabric-capacity/": "160443dad2ae49cf099b",
   "https://www.belyakovconsult.com/en/glossary/fact-table/": "40bbd5b06d1d7117141f",
-  "https://www.belyakovconsult.com/en/glossary/fte/": "379b51285f63d9eb432c",
+  "https://www.belyakovconsult.com/en/glossary/fte/": "8420c5e659c6e780174f",
   "https://www.belyakovconsult.com/en/glossary/granularity/": "08b26c0cc7695640e134",
   "https://www.belyakovconsult.com/en/glossary/import-mode/": "f6456951b542a9123b88",
   "https://www.belyakovconsult.com/en/glossary/incremental-refresh/": "629002e4ba0e418c95d8",
   "https://www.belyakovconsult.com/en/glossary/iso-8000/": "4eaa0f006e04ae01ad76",
-  "https://www.belyakovconsult.com/en/glossary/kpi/": "9ae4e234db77f43f3a2f",
+  "https://www.belyakovconsult.com/en/glossary/kpi/": "9b79bc3216a9c67e3550",
   "https://www.belyakovconsult.com/en/glossary/lakehouse/": "f3555e5ebd4b0ff69eb7",
   "https://www.belyakovconsult.com/en/glossary/live-connection/": "ff2045531e98e1fc2717",
   "https://www.belyakovconsult.com/en/glossary/logistic-regression/": "70dd39696c053cd016e5",
@@ -156,7 +79,7 @@
   "https://www.belyakovconsult.com/en/glossary/qlik/": "ca959b544d13d2bc27f9",
   "https://www.belyakovconsult.com/en/glossary/query-folding/": "b025b4e3bf7b2694a723",
   "https://www.belyakovconsult.com/en/glossary/ranking-robustness/": "764ef0963bf801cb787e",
-  "https://www.belyakovconsult.com/en/glossary/reporting/": "49fab6dcd7b897b2128d",
+  "https://www.belyakovconsult.com/en/glossary/reporting/": "b956848ab5fda24b9e90",
   "https://www.belyakovconsult.com/en/glossary/reproducibility/": "e2d62b7a59fa1a47e035",
   "https://www.belyakovconsult.com/en/glossary/row-level-security/": "0a622379dce7967a5188",
   "https://www.belyakovconsult.com/en/glossary/run-rate/": "325219a8f36dcc7cff30",
@@ -175,7 +98,7 @@
   "https://www.belyakovconsult.com/en/glossary/tableau/": "7c980559e1fa73177dfe",
   "https://www.belyakovconsult.com/en/glossary/thin-report/": "553eda0e7cbf2da33fd6",
   "https://www.belyakovconsult.com/en/glossary/vertipaq/": "4d87558fd00b0151d723",
-  "https://www.belyakovconsult.com/en/insights/": "bd76c548f7605b01c4cd",
+  "https://www.belyakovconsult.com/en/insights/": "db9dca4fb0c031fea3e5",
   "https://www.belyakovconsult.com/en/insights/analytics-team-sizing/": "185d5442a19f43937aff",
   "https://www.belyakovconsult.com/en/insights/apache-spark-in-analytics/": "82932456793cd027db75",
   "https://www.belyakovconsult.com/en/insights/bi-architecture-options/": "b21377941b0952392f06",
@@ -186,6 +109,7 @@
   "https://www.belyakovconsult.com/en/insights/data-quality-dashboard-demo/": "d7879891faad84d3d9cf",
   "https://www.belyakovconsult.com/en/insights/document-type-matters/": "db69630fd15369af8450",
   "https://www.belyakovconsult.com/en/insights/duplicates-in-registers/": "b88137d3ae56d35ace8f",
+  "https://www.belyakovconsult.com/en/insights/fte-full-time-equivalent/": "b94001254efb8346d9e4",
   "https://www.belyakovconsult.com/en/insights/governance-shows-in-conflict/": "70024c51c5010b1deed5",
   "https://www.belyakovconsult.com/en/insights/iso-8000-8-quality-in-registers/": "d4bb43d5e0402b899a47",
   "https://www.belyakovconsult.com/en/insights/kpi-how-to-define/": "6df85647b0b20cda8a50",
@@ -216,7 +140,7 @@
   "https://www.belyakovconsult.com/glossary/composite-model/": "23bea0c460980aacc6d2",
   "https://www.belyakovconsult.com/glossary/dashboard/": "9dcb5a55141491f8dbe9",
   "https://www.belyakovconsult.com/glossary/data-architecture/": "1bb98cb3e4f141fad1af",
-  "https://www.belyakovconsult.com/glossary/data-engineer/": "aab181c01e902451008f",
+  "https://www.belyakovconsult.com/glossary/data-engineer/": "15cbbfdaaf9085f11c79",
   "https://www.belyakovconsult.com/glossary/data-exchange/": "5f21e7c6f6f138223662",
   "https://www.belyakovconsult.com/glossary/data-fabric/": "a33e447ef1a7539355b8",
   "https://www.belyakovconsult.com/glossary/data-freshness/": "12ef5dbe4774ec0c0c8c",
@@ -248,12 +172,12 @@
   "https://www.belyakovconsult.com/glossary/etl/": "59405bb6ef6ffd535767",
   "https://www.belyakovconsult.com/glossary/fabric-capacity/": "6de026d1ea7128e95fed",
   "https://www.belyakovconsult.com/glossary/fact-table/": "f836946bbbe68b86f372",
-  "https://www.belyakovconsult.com/glossary/fte/": "c1c8b7efeeb129d83dbd",
+  "https://www.belyakovconsult.com/glossary/fte/": "8f98fea8d8535b403cfb",
   "https://www.belyakovconsult.com/glossary/granularity/": "cbc345bfea16b8564d10",
   "https://www.belyakovconsult.com/glossary/import-mode/": "ba0a05e2cf467f9e5492",
   "https://www.belyakovconsult.com/glossary/incremental-refresh/": "ba7673f73e3db0726412",
   "https://www.belyakovconsult.com/glossary/iso-8000/": "c140e7d421770cad887d",
-  "https://www.belyakovconsult.com/glossary/kpi/": "81110de838818f94109c",
+  "https://www.belyakovconsult.com/glossary/kpi/": "797dd7fad2fc3d9bd1c5",
   "https://www.belyakovconsult.com/glossary/lakehouse/": "d1cea8ec33accb5c4e0c",
   "https://www.belyakovconsult.com/glossary/live-connection/": "4434dc03d99d0aad5fc1",
   "https://www.belyakovconsult.com/glossary/logistic-regression/": "c9ba75b6332b6fe1ce09",
@@ -280,7 +204,7 @@
   "https://www.belyakovconsult.com/glossary/qlik/": "1998dc7154d0f6a0c251",
   "https://www.belyakovconsult.com/glossary/query-folding/": "cd92562c8e1befea2072",
   "https://www.belyakovconsult.com/glossary/ranking-robustness/": "96851100dc3a5aae16f8",
-  "https://www.belyakovconsult.com/glossary/reporting/": "8db7569e9e08e5ca45ff",
+  "https://www.belyakovconsult.com/glossary/reporting/": "392ff4ae7982b2c6582e",
   "https://www.belyakovconsult.com/glossary/reproducibility/": "d02d9500cdd4dcbf4d46",
   "https://www.belyakovconsult.com/glossary/row-level-security/": "ef036087be4f561f6993",
   "https://www.belyakovconsult.com/glossary/run-rate/": "de77d6407b1390a43b7b",
@@ -299,7 +223,7 @@
   "https://www.belyakovconsult.com/glossary/tableau/": "d246eecfb9ccd1df8ce0",
   "https://www.belyakovconsult.com/glossary/thin-report/": "83a6cea900a3483ed86a",
   "https://www.belyakovconsult.com/glossary/vertipaq/": "55c1fca798435d87ab78",
-  "https://www.belyakovconsult.com/insights/": "78e4cd2caeb5a905ddaa",
+  "https://www.belyakovconsult.com/insights/": "68b61ab5792fee5c002f",
   "https://www.belyakovconsult.com/insights/analytics-team-sizing/": "fcf0d5d19133f6853621",
   "https://www.belyakovconsult.com/insights/apache-spark-in-analytics/": "1214c89949543299eaf2",
   "https://www.belyakovconsult.com/insights/bi-architecture-options/": "9af710b71e2ebb9a853f",
@@ -310,6 +234,7 @@
   "https://www.belyakovconsult.com/insights/data-quality-dashboard-demo/": "21326cc99a0b42f562da",
   "https://www.belyakovconsult.com/insights/document-type-matters/": "5e23f4665ec0cdacee8c",
   "https://www.belyakovconsult.com/insights/duplicates-in-registers/": "f9bb37526485fa5e5df1",
+  "https://www.belyakovconsult.com/insights/fte-full-time-equivalent/": "28be406569666fdbcc3b",
   "https://www.belyakovconsult.com/insights/governance-shows-in-conflict/": "01246670c305f91d0902",
   "https://www.belyakovconsult.com/insights/iso-8000-8-quality-in-registers/": "47757083a2184d3b8158",
   "https://www.belyakovconsult.com/insights/kpi-how-to-define/": "9334d26a00fe82231088",
@@ -331,7 +256,7 @@
   "https://www.belyakovconsult.com/pt/glossary/anomaly-detection/": "642400fa5bba1a9b5322",
   "https://www.belyakovconsult.com/pt/glossary/apache-spark/": "0ad2b6fadff470d203a7",
   "https://www.belyakovconsult.com/pt/glossary/best-practice-analyzer/": "5d7de0c613a668643169",
-  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": "94fecc162aff83109149",
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": "ae4290e1939e627c346e",
   "https://www.belyakovconsult.com/pt/glossary/calculation-group/": "ad044aa2695eb4f93db8",
   "https://www.belyakovconsult.com/pt/glossary/cardinality/": "095a4ff680807d2f758c",
   "https://www.belyakovconsult.com/pt/glossary/cdc/": "eca912f8590bb626e2bf",
@@ -340,7 +265,7 @@
   "https://www.belyakovconsult.com/pt/glossary/composite-model/": "9ab6592dc2425a041c43",
   "https://www.belyakovconsult.com/pt/glossary/dashboard/": "794ef98d5c8fd79ffbf8",
   "https://www.belyakovconsult.com/pt/glossary/data-architecture/": "11cc0c8f3ff045e33cc5",
-  "https://www.belyakovconsult.com/pt/glossary/data-engineer/": "b469b211aee4e2a80e12",
+  "https://www.belyakovconsult.com/pt/glossary/data-engineer/": "ebf00492326a072200bb",
   "https://www.belyakovconsult.com/pt/glossary/data-exchange/": "4c6aa98bb12ee3d1d2c4",
   "https://www.belyakovconsult.com/pt/glossary/data-fabric/": "91b593e564c7141f4f99",
   "https://www.belyakovconsult.com/pt/glossary/data-freshness/": "9d087ed4a2c3a4b16ebc",
@@ -372,12 +297,12 @@
   "https://www.belyakovconsult.com/pt/glossary/etl/": "75250a10fcd89d489422",
   "https://www.belyakovconsult.com/pt/glossary/fabric-capacity/": "e71f3848b28dceb69b1e",
   "https://www.belyakovconsult.com/pt/glossary/fact-table/": "b648bff854f38a809f30",
-  "https://www.belyakovconsult.com/pt/glossary/fte/": "f06962c09964db8a73df",
+  "https://www.belyakovconsult.com/pt/glossary/fte/": "f53309ca7cc38dd2912b",
   "https://www.belyakovconsult.com/pt/glossary/granularity/": "4deb2a86581917ff580b",
   "https://www.belyakovconsult.com/pt/glossary/import-mode/": "27945d0048d3747f156a",
   "https://www.belyakovconsult.com/pt/glossary/incremental-refresh/": "3d9d6e361901c3f7cb40",
   "https://www.belyakovconsult.com/pt/glossary/iso-8000/": "00237566c657402e125b",
-  "https://www.belyakovconsult.com/pt/glossary/kpi/": "501438a06ea395e4eeb8",
+  "https://www.belyakovconsult.com/pt/glossary/kpi/": "34e500192a92703a3f6b",
   "https://www.belyakovconsult.com/pt/glossary/lakehouse/": "35706429e3bd0098dece",
   "https://www.belyakovconsult.com/pt/glossary/live-connection/": "2e60ad0d78d757810580",
   "https://www.belyakovconsult.com/pt/glossary/logistic-regression/": "c0cdd17bad2db5ce9abe",
@@ -423,7 +348,7 @@
   "https://www.belyakovconsult.com/pt/glossary/tableau/": "cffd91077dfde0cd829c",
   "https://www.belyakovconsult.com/pt/glossary/thin-report/": "a925f9919cef833f9954",
   "https://www.belyakovconsult.com/pt/glossary/vertipaq/": "dd76708a6fd8ac8a6bb1",
-  "https://www.belyakovconsult.com/pt/insights/": "c080b7e6c839e354cb37",
+  "https://www.belyakovconsult.com/pt/insights/": "4b5749e0fd34ef46a33b",
   "https://www.belyakovconsult.com/pt/insights/analytics-team-sizing/": "838805ba1479cdb08abd",
   "https://www.belyakovconsult.com/pt/insights/apache-spark-in-analytics/": "7a9f4bf2ab2714036219",
   "https://www.belyakovconsult.com/pt/insights/bi-architecture-options/": "cec9fb385209c3fa89b4",
@@ -434,6 +359,7 @@
   "https://www.belyakovconsult.com/pt/insights/data-quality-dashboard-demo/": "db281743e1b4cba0793a",
   "https://www.belyakovconsult.com/pt/insights/document-type-matters/": "b6d7e15547c39366f328",
   "https://www.belyakovconsult.com/pt/insights/duplicates-in-registers/": "49c292488ea0024ad09c",
+  "https://www.belyakovconsult.com/pt/insights/fte-full-time-equivalent/": "97a97ad04d54393c45a4",
   "https://www.belyakovconsult.com/pt/insights/governance-shows-in-conflict/": "9f62954c41d5ef0c233a",
   "https://www.belyakovconsult.com/pt/insights/iso-8000-8-quality-in-registers/": "1199b0493e1fbb5e025b",
   "https://www.belyakovconsult.com/pt/insights/kpi-how-to-define/": "b45fb1691d4b8675897a",
