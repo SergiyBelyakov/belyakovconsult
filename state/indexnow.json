@@ -1,5 +1,82 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "80ffbd00d34554c919d4",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-engineer/": [
+   "7b5d781d0423df444db1",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/fte/": [
+   "8420c5e659c6e780174f",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/kpi/": [
+   "9b79bc3216a9c67e3550",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "b956848ab5fda24b9e90",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "db9dca4fb0c031fea3e5",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/fte-full-time-equivalent/": [
+   "b94001254efb8346d9e4",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-engineer/": [
+   "15cbbfdaaf9085f11c79",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/fte/": [
+   "8f98fea8d8535b403cfb",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/kpi/": [
+   "797dd7fad2fc3d9bd1c5",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "392ff4ae7982b2c6582e",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "68b61ab5792fee5c002f",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/fte-full-time-equivalent/": [
+   "28be406569666fdbcc3b",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "ae4290e1939e627c346e",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-engineer/": [
+   "ebf00492326a072200bb",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/fte/": [
+   "f53309ca7cc38dd2912b",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/kpi/": [
+   "34e500192a92703a3f6b",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "4b5749e0fd34ef46a33b",
+   "2026-12-12T22:04:06+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/fte-full-time-equivalent/": [
+   "97a97ad04d54393c45a4",
+   "2026-12-12T22:04:06+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "fd501089f912d1c12806",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
