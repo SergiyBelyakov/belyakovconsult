@@ -1383,11 +1383,10 @@
     "url": "https://youtube.com/shorts/OYrr4wqxU1A"
   },
   "fte-full-time-equivalent/threads-uk": {
-    "at": "2026-12-13 09:04",
-    "auth_error": true,
-    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":\"ADNPsIO397CXzqzVtm",
-    "publish_at": "2026-12-13 09:00",
-    "status": "retry"
+    "at": "2026-12-13 09:18",
+    "id": "18088292921735403",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/Dg4U2JRsgiw"
   },
   "governance-shows-in-conflict/instagram-en": {
     "at": "2026-10-26 13:38",
