@@ -2,7 +2,7 @@
   "_auth_alerts": {
     "instagram": "2026-10-28 07:37",
     "linkedinpage": "2026-11-18 20:17",
-    "threads": "2026-12-10 20:34"
+    "threads": "2026-12-13 09:04"
   },
   "apache-spark-in-analytics/instagram-en": {
     "at": "2026-12-05 21:33",
@@ -1381,6 +1381,13 @@
     "privacy": "public",
     "status": "published",
     "url": "https://youtube.com/shorts/OYrr4wqxU1A"
+  },
+  "fte-full-time-equivalent/threads-uk": {
+    "at": "2026-12-13 09:04",
+    "auth_error": true,
+    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"Fatal\",\"code\":-1,\"type\":\"OAuthException\",\"error_subcode\":4279047,\"is_transient\":false,\"error_user_msg\":\"The post you're trying to publish has an invalid link attachment.\",\"error_user_title\":\"Invalid Link Attachment\",\"fbtrace_id\":\"ADNPsIO397CXzqzVtm",
+    "publish_at": "2026-12-13 09:00",
+    "status": "retry"
   },
   "governance-shows-in-conflict/instagram-en": {
     "at": "2026-10-26 13:38",
