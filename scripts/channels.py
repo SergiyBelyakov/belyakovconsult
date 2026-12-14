@@ -102,12 +102,19 @@ def telegram_video(chat_id: str, video_url: str, caption: str | None = None, rep
 TG_CAPTION_LIMIT = 1024
 
 
+def tg_visible_len(text: str) -> int:
+    """Довжина підпису так, як її рахує Telegram: видимий текст після розбору розмітки, у UTF-16 (14.12.2026).
+    Раніше порівнювалась довжина HTML разом з адресами посилань, і майже всі дописи з відео йшли двома повідомленнями (TG3)."""
+    visible = html.unescape(re.sub(r"<[^>]+>", "", md_to_telegram_html(text)))
+    return len(visible.encode("utf-16-le")) // 2
+
+
 def publish_telegram(parts: list[str], video_url: str | None = None, local_path: Path | None = None) -> dict:
     chat = os.environ["TELEGRAM_CHANNEL_ID"]
     text = "\n\n".join(parts)
     if not video_url:
         return telegram_send(chat, text)
-    if len(md_to_telegram_html(text)) <= TG_CAPTION_LIMIT:
+    if tg_visible_len(text) <= TG_CAPTION_LIMIT:
         return telegram_video(chat, video_url, caption=text, local_path=local_path)
     # Текст довший за підпис до відео: спершу текст, відео відповіддю на нього
     first = telegram_send(chat, text, preview=False)

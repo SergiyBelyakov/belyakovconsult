@@ -126,8 +126,9 @@ def main() -> int:
                 errors.append(f"{where}: {total} симв., ліміт {p.channel} {limit}")
             if len(parts) > 1:
                 warns.append(f"{where}: розділювач частин має сенс лише для Threads, тут частини буде склеєно")
-        has_motion = p.kind == "article" and bool((idx.get((p.slug, "uk")) or a) and (idx.get((p.slug, "uk")) or a).carousel)
-        if p.channel == "telegram" and media_kind(p, cfg) == "motion" and has_motion and len("\n\n".join(parts)) > 1000:
+        has_motion = (p.kind == "article" and bool((idx.get((p.slug, "uk")) or a) and (idx.get((p.slug, "uk")) or a).carousel)) or bool(getattr(p, "video", None))
+        visible = len(re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", "\n\n".join(parts)))   # як рахує Telegram: без адрес посилань (14.12.2026)
+        if p.channel == "telegram" and media_kind(p, cfg) == "motion" and has_motion and visible > 1000 and p.publish_at > datetime.now(tz(cfg)):
             warns.append(f"{where}: текст довший за підпис до відео (~1000 симв.), відео піде окремим повідомленням-відповіддю")
         if p.kind == "note":
             if p.channel not in ("threads", "instagram"):

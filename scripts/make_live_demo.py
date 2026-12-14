@@ -901,6 +901,35 @@ SCEN = {
         "note": {"en": "Live demo on synthetic data, fictional region", "uk": "Живе демо на синтетичних даних, область умовна"},
         "end": {"en": "Send this to whoever splits the hospital budget for 2027.", "uk": "Перешліть тому, хто ділить бюджет лікарень на 2027 рік."},
     },
+    # Ролик тижня 14.12.2026 (IG13 і IG15): річні бонуси продажам, база бонусу виручка чи прибуток. Демо «Продажі та маржа»,
+    # вкладка «Менеджери з продажу»: рейтинг за виручкою проти прибутку, симулятор бонусу (фонд 2% валового прибутку), знижки.
+    "sales-bonus-base": {
+        "path": "/cases/sales-margin/", "track": 4,
+        "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Sales managers", "uk": "Менеджери"}), ("wait", 2500),
+                  ("mouse", (420, 6)), ("scroll", {"en": "Ranking by revenue against", "uk": "Рейтинг за виручкою проти"}), ("wait", 1500)],   # кадр 0: лінії двох рейтингів
+        "steps": [
+            {"act": [("mouse", (420, 6)), ("scroll", {"en": "By revenue growth", "uk": "За зростанням виручки"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("TWO RANKINGS", "Andrii M.: #3 by revenue growth (+29%), #7 by profit growth (−3%). January to October."),
+                     "uk": ("ДВА РЕЙТИНГИ", "Андрій М.: 3-й за зростанням виручки (+29%), 7-й за зростанням прибутку (−3%). Січень-жовтень.")}},
+            {"act": [("scroll", {"en": "Bonus simulator", "uk": "Симулятор бонусу"}), ("wait", 1200), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("BONUS ON REVENUE", "Fund UAH 3.4m, 2% of gross profit. Andrii M. UAH 822.9k, Yuliia B. UAH 300.5k."),
+                     "uk": ("БОНУС ЗА ВИРУЧКУ", "Фонд 3,4 млн грн, 2% валового прибутку. Андрій М. 822,9 тис. грн, Юлія Б. 300,5 тис. грн.")}},
+            {"act": [("scroll", {"en": "Discounts off list: 2025", "uk": "Знижки від прайсу: 2025"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("WHERE THE REVENUE CAME FROM", "Andrii M. gives 24.9% off list, +5.6 pp in a year: the biggest rise on the team."),
+                     "uk": ("ЗВІДКИ ВИРУЧКА", "Знижки Андрія М. 24,9% від прайсу, +5,6 п.п. за рік: найбільший ріст у команді.")}},
+            {"act": [("scroll", {"en": "Bonus simulator", "uk": "Симулятор бонусу"}), ("wait", 900),
+                     ("range", ({"en": "Bonus base", "uk": "База бонусу"}, 0)), ("wait", 2200), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Bonus simulator", "uk": "Симулятор бонусу"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("BONUS ON PROFIT", "Same UAH 3.4m: Andrii M. UAH 586.4k (−236.5k), Yuliia B. UAH 429.8k (+129.3k)."),
+                     "uk": ("БОНУС ЗА ПРИБУТОК", "Ті самі 3,4 млн: Андрій М. 586,4 тис. грн (−236,5 тис.), Юлія Б. 429,8 тис. грн (+129,3 тис.).")}},
+        ],
+        "hook": {"en": ("YEAR-END BONUSES  ·  SALES TEAM", "−3%", "profit growth of the manager with the biggest bonus: UAH 822.9k for revenue +29%."),
+                 "uk": ("РІЧНІ БОНУСИ  ·  ВІДДІЛ ПРОДАЖІВ", "−3%", "прибутку в менеджера з найбільшим бонусом: 822,9 тис. грн за виручку +29%.")},
+        "note": {"en": "Live demo on synthetic data", "uk": "Живе демо на синтетичних даних"},
+        "gain": {"en": "The same fund pays for profit, not for discounts. One slider shows who gains and who loses before the bonus order is signed.",
+                 "uk": "Той самий фонд платить за прибуток, а не за знижки. Один повзунок показує, хто виграє і хто втрачає, до підпису наказу про бонуси."},
+        "end": {"en": "What does your sales bonus pay for: revenue or profit?", "uk": "За що у вас платять бонус продажам: за виручку чи за прибуток?"},
+    },
     # Святковий період 08.01.2027, слот A (логіка цінності 10.12.2026: біль, полегшення, gain, легке питання).
     "hol-exec-board": {
         "path": "/cases/executive-dashboard/", "track": 2,

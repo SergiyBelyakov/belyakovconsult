@@ -2033,3 +2033,174 @@
     short: "Até que ponto as posições num ranking se mantêm quando mudam os pesos ou o método de cálculo. Verifica-se com centenas de recálculos sob outros pressupostos."
     why: "As decisões de orçamento devem assentar apenas em diferenças que se mantêm: se um hospital salta do 1.º para o 8.º lugar quando os pesos mudam, a posição reflete os pesos e não o trabalho."
     aliases: ["robustez do ranking", "análise* de sensibilidade"]
+
+- slug: gross-profit
+  service: financial-analytics
+  related: [gross-margin, price-volume-mix, list-price-discount]
+  uk:
+    term: "Валовий прибуток"
+    short: "Виручка мінус собівартість проданих товарів чи послуг. Показує, скільки грошей лишається на покриття інших витрат і прибуток."
+    why: "Виручка може рости, а валовий прибуток стояти, якщо зростання купили знижками чи дешевшим асортиментом. Бонуси й плани, прив'язані лише до виручки, цього не бачать."
+    aliases: ["валов* прибут*"]
+  en:
+    term: "Gross profit"
+    short: "Revenue minus the cost of the goods or services sold. It shows how much money is left to cover other costs and profit."
+    why: "Revenue can grow while gross profit stands still, if the growth was bought with discounts or a cheaper product mix. Bonuses and plans tied only to revenue do not see this."
+    aliases: ["gross profit"]
+  pt:
+    term: "Lucro bruto"
+    short: "Receita menos o custo dos bens ou serviços vendidos. Mostra quanto dinheiro sobra para cobrir os restantes custos e o lucro."
+    why: "A receita pode crescer enquanto o lucro bruto fica parado, se o crescimento foi comprado com descontos ou um mix mais barato. Bónus e planos ligados só à receita não o veem."
+    aliases: ["lucro bruto", "lucros brutos"]
+
+- slug: gross-margin
+  service: financial-analytics
+  related: [gross-profit, price-volume-mix, list-price-discount]
+  uk:
+    term: "Валова маржа"
+    short: "Частка валового прибутку у виручці, у відсотках: валовий прибуток, поділений на виручку."
+    why: "Маржа показує якість зростання: якщо виручка +15%, а маржа впала, кожна нова гривня приносить менше прибутку. Порівнювати варто і маржу, і прибуток у гривнях, бо висока маржа на малому обсязі дає мало грошей."
+    aliases: ["валов* марж*"]
+  en:
+    term: "Gross margin"
+    short: "Gross profit as a percentage of revenue: gross profit divided by revenue."
+    why: "Margin shows the quality of growth: if revenue is up 15% and margin is down, every new unit of revenue brings less profit. Compare both margin and profit in money, because a high margin on a small volume brings little cash."
+    aliases: ["gross margin", "gross margins"]
+  pt:
+    term: "Margem bruta"
+    short: "Lucro bruto em percentagem da receita: o lucro bruto dividido pela receita."
+    why: "A margem mostra a qualidade do crescimento: se a receita sobe 15% e a margem desce, cada nova unidade de receita traz menos lucro. Compare a margem e o lucro em dinheiro, porque uma margem alta num volume pequeno traz pouco dinheiro."
+    aliases: ["margem bruta", "margens brutas"]
+
+- slug: list-price-discount
+  service: financial-analytics
+  related: [gross-margin, gross-profit, price-volume-mix]
+  uk:
+    term: "Знижка від прайсу"
+    short: "Різниця між ціною прайс-листа і фактичною ціною продажу, у відсотках від прайсу. Включає ручні знижки менеджерів, промо й ретробонуси клієнтам."
+    why: "Знижки часто ростуть непомітно, бо кожну окремо погоджують. Їхня сума за рік пояснює, чому виручка росте, а прибуток ні, і показує, чий результат куплено ціною."
+    aliases: ["знижк* від прайс*"]
+  en:
+    term: "Discount off list price"
+    short: "The difference between the list price and the actual selling price, as a percentage of list. It includes managers' discounts, promotions and retro bonuses to customers."
+    why: "Discounts often grow unnoticed, because each one is approved separately. Their total for the year explains why revenue grows and profit does not, and shows whose result was bought with price."
+    aliases: ["discounts off list", "discount off list", "off-list discount*"]
+  pt:
+    term: "Desconto sobre a tabela"
+    short: "A diferença entre o preço de tabela e o preço real de venda, em percentagem da tabela. Inclui descontos dos gestores, promoções e bónus retroativos aos clientes."
+    why: "Os descontos crescem muitas vezes sem se notar, porque cada um é aprovado em separado. O total do ano explica porque a receita cresce e o lucro não, e mostra que resultado foi comprado com preço."
+    aliases: ["desconto sobre a tabela", "descontos sobre a tabela"]
+
+- slug: kpi-passport
+  service: management-analytics
+  related: [kpi, data-owner, reproducibility]
+  uk:
+    term: "Паспорт показника"
+    short: "Опис показника в одному місці: питання, на яке він відповідає, правило відбору даних, період, формула, джерело, власник, частота і пороги."
+    why: "Без паспорта той самий KPI рахують по-різному у фінансах, продажах і HR, і нарада йде про цифри, а не про рішення. Паспорт пишуть один раз, і звіряти перед кожною нарадою більше не треба."
+    aliases: ["паспорт* показник*", "паспорт* KPI"]
+  en:
+    term: "KPI passport"
+    short: "A one-place description of an indicator: the question it answers, the data selection rule, period, formula, source, owner, frequency and thresholds."
+    why: "Without a passport the same KPI is calculated differently in finance, sales and HR, and the meeting is about numbers rather than decisions. A passport is written once, and the figures no longer need reconciling before every meeting."
+    aliases: ["KPI passport*", "indicator passport*"]
+  pt:
+    term: "Passaporte do indicador"
+    short: "Descrição de um indicador num só lugar: a pergunta a que responde, a regra de seleção dos dados, período, fórmula, fonte, responsável, frequência e limiares."
+    why: "Sem passaporte, o mesmo KPI é calculado de forma diferente em finanças, vendas e RH, e a reunião discute números em vez de decisões. O passaporte escreve-se uma vez e deixa de ser preciso conciliar os números antes de cada reunião."
+    aliases: ["passaporte do indicador", "passaporte de KPI", "passaportes de KPI"]
+
+- slug: lod-expression
+  service: business-intelligence
+  related: [tableau, granularity, measure]
+  uk:
+    term: "LOD-вирази в Tableau"
+    short: "Обчислення в Tableau на заданому рівні деталізації, незалежно від полів на візуалізації: FIXED, INCLUDE і EXCLUDE."
+    why: "LOD-вирази рахують, наприклад, частку регіону в загальній сумі чи першу покупку клієнта. FIXED обчислюється раніше за звичайні фільтри вимірів, тож без фільтра контексту число може здаватися «неправильним»."
+    aliases: ["LOD-вираз*", "LOD"]
+  en:
+    term: "LOD expressions in Tableau"
+    short: "Tableau calculations at a set level of detail, independent of the fields in the view: FIXED, INCLUDE and EXCLUDE."
+    why: "LOD expressions calculate, for example, a region's share of the total or a customer's first purchase. FIXED is computed before ordinary dimension filters, so without a context filter the number can look \"wrong\"."
+    aliases: ["LOD expression*", "LOD calculation*"]
+  pt:
+    term: "Expressões LOD no Tableau"
+    short: "Cálculos do Tableau num nível de detalhe definido, independentes dos campos da visualização: FIXED, INCLUDE e EXCLUDE."
+    why: "As expressões LOD calculam, por exemplo, a quota de uma região no total ou a primeira compra de um cliente. FIXED é calculado antes dos filtros de dimensão comuns, por isso sem filtro de contexto o número pode parecer \"errado\"."
+    aliases: ["expressões LOD", "expressão LOD"]
+
+- slug: lookml
+  service: business-intelligence
+  related: [looker, semantic-layer, measure]
+  uk:
+    term: "LookML"
+    short: "Мова моделювання в Looker: у файлах описують таблиці, виміри, міри і зв'язки, а Looker будує з них SQL-запити."
+    why: "Визначення метрики пишуть один раз у коді, і всі звіти беруть його звідти. Файли LookML зберігаються в Git, тож видно, хто і коли змінив формулу."
+    aliases: ["LookML"]
+  en:
+    term: "LookML"
+    short: "Looker's modelling language: files describe tables, dimensions, measures and joins, and Looker builds the SQL queries from them."
+    why: "A metric is defined once in code and every report takes it from there. LookML files live in Git, so you can see who changed a formula and when."
+    aliases: ["LookML"]
+  pt:
+    term: "LookML"
+    short: "A linguagem de modelação do Looker: os ficheiros descrevem tabelas, dimensões, medidas e junções, e o Looker gera a partir deles as consultas SQL."
+    why: "Uma métrica define-se uma vez em código e todos os relatórios a usam a partir daí. Os ficheiros LookML ficam no Git, por isso vê-se quem mudou uma fórmula e quando."
+    aliases: ["LookML"]
+
+- slug: looker-studio
+  service: business-intelligence
+  related: [looker, dashboard, self-service-bi]
+  uk:
+    term: "Looker Studio"
+    short: "Безкоштовний інструмент Google для звітів і дашбордів, раніше Google Data Studio. Окремий продукт, не те саме, що Looker."
+    why: "Через схожу назву Looker Studio часто плутають з Looker. Looker Studio зручний для швидких звітів, але спільних визначень метрик на кшталт моделі LookML у ньому немає, тож кожен звіт може рахувати по-своєму."
+    aliases: ["Looker Studio", "Data Studio"]
+  en:
+    term: "Looker Studio"
+    short: "Google's free tool for reports and dashboards, formerly Google Data Studio. A separate product, not the same as Looker."
+    why: "Because of the similar name, Looker Studio is often confused with Looker. It is handy for quick reports, but it has no shared metric definitions like a LookML model, so each report can calculate in its own way."
+    aliases: ["Looker Studio", "Data Studio"]
+  pt:
+    term: "Looker Studio"
+    short: "A ferramenta gratuita da Google para relatórios e dashboards, antes chamada Google Data Studio. Um produto separado, não é o mesmo que o Looker."
+    why: "Pelo nome parecido, o Looker Studio é muitas vezes confundido com o Looker. É prático para relatórios rápidos, mas não tem definições de métricas partilhadas como um modelo LookML, por isso cada relatório pode calcular à sua maneira."
+    aliases: ["Looker Studio", "Data Studio"]
+
+- slug: qvd
+  service: business-intelligence
+  related: [qlik, etl, incremental-refresh]
+  uk:
+    term: "QVD (файл даних Qlik)"
+    short: "Власний формат Qlik для збереження таблиці, завантаженої скриптом. Qlik читає QVD значно швидше, ніж джерело чи CSV."
+    why: "Шар QVD відділяє вивантаження з систем від моделей застосунків: дані беруть із джерела один раз, а кілька застосунків читають готові файли. Так з'являється інкрементне завантаження і менше навантаження на облікові системи."
+    aliases: ["QVD"]
+  en:
+    term: "QVD (Qlik data file)"
+    short: "Qlik's own format for storing a table loaded by a script. Qlik reads a QVD much faster than the source or a CSV."
+    why: "A QVD layer separates extraction from source systems and the app models: data is taken from the source once, and several apps read the prepared files. This enables incremental loads and lowers the load on operational systems."
+    aliases: ["QVD"]
+  pt:
+    term: "QVD (ficheiro de dados Qlik)"
+    short: "O formato próprio do Qlik para guardar uma tabela carregada por script. O Qlik lê um QVD muito mais depressa do que a fonte ou um CSV."
+    why: "Uma camada de QVD separa a extração dos sistemas de origem dos modelos das aplicações: os dados saem da fonte uma vez e várias aplicações leem os ficheiros preparados. Isto permite cargas incrementais e menos carga nos sistemas operacionais."
+    aliases: ["QVD"]
+
+- slug: associative-model
+  service: business-intelligence
+  related: [qlik, semantic-model, star-schema]
+  uk:
+    term: "Асоціативна модель Qlik"
+    short: "Спосіб роботи рушія Qlik: таблиці зв'язуються за однаковими назвами полів, а кожен вибір показує пов'язані значення, обрані й виключені (сірі)."
+    why: "Сірі значення показують, чого в даних немає: клієнтів без замовлень, товарів без продажів. Але зв'язок за назвою поля спрацьовує й там, де його не хотіли, тому поля в скрипті треба перейменовувати свідомо."
+    aliases: ["асоціативн* модел*", "асоціативн* руші*"]
+  en:
+    term: "Qlik associative model"
+    short: "How the Qlik engine works: tables link on identical field names, and each selection shows associated, selected and excluded (grey) values."
+    why: "Grey values show what is missing in the data: customers without orders, products without sales. But linking on field names also fires where no link was intended, so fields in the load script must be renamed on purpose."
+    aliases: ["associative model", "associative engine"]
+  pt:
+    term: "Modelo associativo do Qlik"
+    short: "A forma como o motor do Qlik funciona: as tabelas ligam-se por nomes de campos iguais, e cada seleção mostra valores associados, selecionados e excluídos (cinzentos)."
+    why: "Os valores cinzentos mostram o que falta nos dados: clientes sem encomendas, produtos sem vendas. Mas a ligação pelo nome do campo também acontece onde não se queria, por isso os campos do script devem ser renomeados de propósito."
+    aliases: ["modelo associativo", "motor associativo"]
