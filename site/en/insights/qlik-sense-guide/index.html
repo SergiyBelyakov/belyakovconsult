@@ -78,7 +78,7 @@
 </table>
 <p>If you run QlikView, this is not an emergency, but you should have a migration plan: Qlik publishes the end of support date for each version in advance.</p>
 <h2>The associative model: green, white, grey</h2>
-<p>The heart of Qlik is the associative engine. It keeps data in memory and knows every link between values. When you select a value, every list on the sheet shows one of four states:</p>
+<p>The heart of Qlik is the <a class="bc-term" href="/en/glossary/associative-model/" title="How the Qlik engine works: tables link on identical field names, and each selection shows associated, selected and excluded (grey) values.">associative engine</a>. It keeps data in memory and knows every link between values. When you select a value, every list on the sheet shows one of four states:</p>
 <ul>
 <li><strong>green</strong>: the selected value;</li>
 <li><strong>white</strong>: possible, related to the selection;</li>
@@ -90,7 +90,7 @@
 <p>For an analyst this is a way to find gaps: customers without orders, products with no sales in a region, invoices without a contract. An ordinary filter does not show this, because empty simply disappears.</p>
 <h2>The load script and QVD</h2>
 <p>In Qlik, data gets into an app through the <strong>load script</strong>. It is a sequence of commands: connect, select, rename, join, store. A script can be simple, or it can do the work of a whole <a class="bc-term" href="/en/glossary/etl/" title="Extract, Transform, Load. Data is extracted from sources, transformed and only then loaded into the warehouse.">ETL</a> process.</p>
-<p>The <strong>QVD</strong> format plays an important role: Qlik's own file that tables load from very quickly. Good practice is to keep several layers:</p>
+<p>The <strong><a class="bc-term" href="/en/glossary/qvd/" title="Qlik&#x27;s own format for storing a table loaded by a script. Qlik reads a QVD much faster than the source or a CSV.">QVD</a></strong> format plays an important role: Qlik's own file that tables load from very quickly. Good practice is to keep several layers:</p>
 <ol>
 <li>a script extracts raw data from sources into QVD as is;</li>
 <li>a second script cleans it: keys, types, lookups, history of changes;</li>

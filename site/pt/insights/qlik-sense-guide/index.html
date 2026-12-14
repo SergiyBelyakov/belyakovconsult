@@ -78,7 +78,7 @@
 </table>
 <p>Se usa QlikView, não é uma emergência, mas convém ter um plano de migração: o Qlik publica com antecedência a data de fim de suporte de cada versão.</p>
 <h2>O modelo associativo: verde, branco, cinzento</h2>
-<p>O coração do Qlik é o motor associativo. Mantém os dados em memória e conhece todas as ligações entre valores. Quando seleciona um valor, cada lista da folha mostra um de quatro estados:</p>
+<p>O coração do Qlik é o <a class="bc-term" href="/pt/glossary/associative-model/" title="A forma como o motor do Qlik funciona: as tabelas ligam-se por nomes de campos iguais, e cada seleção mostra valores associados, selecionados e excluídos (cinzentos).">motor associativo</a>. Mantém os dados em memória e conhece todas as ligações entre valores. Quando seleciona um valor, cada lista da folha mostra um de quatro estados:</p>
 <ul>
 <li><strong>verde</strong>: o valor selecionado;</li>
 <li><strong>branco</strong>: possível, relacionado com a seleção;</li>
@@ -90,7 +90,7 @@
 <p>Para um analista, é uma forma de encontrar lacunas: clientes sem encomendas, produtos sem vendas numa região, faturas sem contrato. Um filtro comum não mostra isto, porque o vazio simplesmente desaparece.</p>
 <h2>O script de carga e o QVD</h2>
 <p>No Qlik, os dados chegam à aplicação através do <strong>script de carga</strong>. É uma sequência de comandos: ligar, selecionar, renomear, juntar, guardar. Um script pode ser simples ou fazer o trabalho de todo um processo de <a class="bc-term" href="/pt/glossary/etl/" title="Extract, Transform, Load. Os dados são extraídos das fontes, transformados e só depois carregados no data warehouse.">ETL</a>.</p>
-<p>O formato <strong>QVD</strong> tem um papel importante: o ficheiro próprio do Qlik, a partir do qual as tabelas carregam muito depressa. Uma boa prática é manter várias camadas:</p>
+<p>O formato <strong><a class="bc-term" href="/pt/glossary/qvd/" title="O formato próprio do Qlik para guardar uma tabela carregada por script. O Qlik lê um QVD muito mais depressa do que a fonte ou um CSV.">QVD</a></strong> tem um papel importante: o ficheiro próprio do Qlik, a partir do qual as tabelas carregam muito depressa. Uma boa prática é manter várias camadas:</p>
 <ol>
 <li>um script extrai os dados em bruto das fontes para QVD tal como estão;</li>
 <li>um segundo script limpa-os: chaves, tipos, tabelas de referência, histórico de alterações;</li>
