@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-14 14:33
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-14 15:04
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в YouTube Shorts: qlik-sense-guide
-https://youtube.com/shorts/lQLiHu0b5u0
+✅ Опубліковано в Instagram: qlik-sense-guide
+https://www.instagram.com/reel/Dg7hKm9RPaj/
 ```
