@@ -294,6 +294,7 @@ post_links:
   sales: /cases/sales-margin/
   bridges: /cases/kyiv-bridges/
   hospital: /cases/hospital-index/
+  sql: /cases/sql-trainer/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

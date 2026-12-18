@@ -34,6 +34,17 @@ export async function buildDemo(demo) {
 
   rmSync(ASSETS, { recursive: true, force: true });
   mkdirSync(ASSETS, { recursive: true });
+  // Окремі Web Worker-и демо (необов'язково): demo.build.workers = [[вхід, ім'я.js], ...].
+  // import.meta.url усередині воркера вказує на сам файл воркера, щоб він знаходив свої ресурси (наприклад, .wasm).
+  let workersV = '';
+  for (const [entry, name] of demo.build.workers || []) {
+    await build({
+      entryPoints: [join(ROOT, entry)], bundle: true, minify: true, format: 'iife', target: ['es2020'],
+      define: { 'import.meta.url': 'self.location.href' }, nodePaths, outfile: join(ASSETS, name),
+      legalComments: 'none', logLevel: 'warning', ...(demo.build.charset ? { charset: demo.build.charset } : {}),
+    });
+    workersV += createHash('sha1').update(readFileSync(join(ASSETS, name))).digest('hex').slice(0, 10);
+  }
   await build({
     entryPoints: [join(ROOT, demo.build.entry)],
     bundle: true,
@@ -42,7 +53,7 @@ export async function buildDemo(demo) {
     target: ['es2020'],
     jsx: 'automatic',
     loader: { '.js': 'jsx' },
-    define: { 'process.env.NODE_ENV': '"production"' },
+    define: { 'process.env.NODE_ENV': '"production"', __WORKERS_V__: JSON.stringify(workersV) },
     nodePaths,
     outfile: join(ASSETS, 'app.js'),
     external: ['img/*'],

@@ -2204,3 +2204,22 @@
     short: "A forma como o motor do Qlik funciona: as tabelas ligam-se por nomes de campos iguais, e cada seleção mostra valores associados, selecionados e excluídos (cinzentos)."
     why: "Os valores cinzentos mostram o que falta nos dados: clientes sem encomendas, produtos sem vendas. Mas a ligação pelo nome do campo também acontece onde não se queria, por isso os campos do script devem ser renomeados de propósito."
     aliases: ["modelo associativo", "motor associativo"]
+
+- slug: join-fan-out
+  service: data-analysis
+  related: [granularity, fact-table, duplicate-record]
+  uk:
+    term: "Множення рядків при з’єднанні (fan-out)"
+    short: "Ефект JOIN, коли рядок однієї таблиці повторюється стільки разів, скільки в нього пов’язаних рядків в іншій. Суми й кількості після цього завищуються."
+    why: "Це найчастіша причина, чому цифра у звіті більша, ніж в обліковій системі. Запобігає їй правило: спершу звести дочірню таблицю до потрібної гранулярності, потім з’єднувати."
+    aliases: ["множенн* рядків", "fan-out"]
+  en:
+    term: "Join fan-out"
+    short: "A JOIN effect where a row of one table repeats as many times as it has related rows in another. Totals and counts become inflated."
+    why: "It is the most common reason a report shows a bigger figure than the source system. The rule that prevents it: bring the child table to the needed granularity first, then join."
+    aliases: ["fan-out", "row multiplication"]
+  pt:
+    term: "Multiplicação de linhas na junção (fan-out)"
+    short: "Efeito de um JOIN em que uma linha de uma tabela se repete tantas vezes quantas as linhas relacionadas noutra. Somas e contagens ficam inflacionadas."
+    why: "É a causa mais comum de um relatório mostrar um número maior do que o sistema de origem. A regra que a evita: levar primeiro a tabela filha à granularidade necessária e só depois juntar."
+    aliases: ["multiplicação de linhas", "fan-out"]

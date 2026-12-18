@@ -984,6 +984,68 @@
       ]
     },
     {
+      "slug": "sql-trainer",
+      "dir": "sql-lab",
+      "attr": "data-sql-trainer",
+      "anchor": "sql-trainer",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "data-analysis",
+        "business-intelligence",
+        "data-architecture"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "sql-lab/src/main.jsx",
+        "charset": "utf8",
+        "workers": [
+          [
+            "sql-lab/src/engine/worker.js",
+            "sql-worker.js"
+          ]
+        ],
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "sql-lab/vendor/sqlite-wasm/sqlite3.wasm",
+            "sqlite3.wasm"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Тренажер SQL: 23 уроки й 4 бази даних у браузері | Belyakov Consult",
+          "description": "Тренажер SQL, що працює прямо в браузері: 23 уроки на п’яти рівнях складності, 39 завдань з автоматичною перевіркою, довідник і пісочниця на чотирьох навчальних базах за напрямами лабораторії: продажі, громада, публічні закупівлі й програма гуманітарної допомоги. Запити виконує SQLite у вашому браузері, а захист у кілька шарів не пропускає небезпечні скрипти.",
+          "name": "Тренажер SQL",
+          "noscript": "Увімкніть JavaScript, щоб запускати SQL на чотирьох навчальних базах, проходити 23 уроки з перевіркою завдань і користуватися довідником.",
+          "kind": "Навчання · SQL",
+          "teaser": "23 уроки від SELECT до віконних функцій, 39 завдань з перевіркою і пісочниця на чотирьох базах за напрямами лабораторії. Усе виконується у вашому браузері."
+        },
+        "en": {
+          "title": "SQL trainer: 23 lessons and 4 databases in your browser | Belyakov Consult",
+          "description": "An SQL trainer that runs right in the browser: 23 lessons on five difficulty levels, 39 auto-checked exercises, a reference and a sandbox on four practice databases that follow the lab’s directions: retail sales, a community, public procurement and a humanitarian aid programme. SQLite runs the queries in your browser, and several layers of protection stop harmful scripts.",
+          "name": "SQL trainer",
+          "noscript": "Enable JavaScript to run SQL on four practice databases, work through 23 lessons with checked exercises and use the reference.",
+          "kind": "Learning · SQL",
+          "teaser": "23 lessons from SELECT to window functions, 39 checked exercises and a sandbox on four databases that follow the lab’s directions. Everything runs in your browser."
+        }
+      },
+      "audiences": [
+        "learning"
+      ]
+    },
+    {
       "slug": "forecast-models",
       "dir": "forecast-demo",
       "attr": "data-forecast-demo",
