@@ -1,32 +1,7 @@
 {
- "pending": {
-  "https://www.belyakovconsult.com/en/glossary/": [
-   "50ba5e21bb88b9aeae64",
-   "2026-12-18T21:28:28+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/join-fan-out/": [
-   "3c7c197235d9e346db7c",
-   "2026-12-18T21:28:28+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/": [
-   "871e2681bec9e22eedfb",
-   "2026-12-18T21:28:28+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/join-fan-out/": [
-   "9b2419b7c7ca3429a243",
-   "2026-12-18T21:28:28+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/": [
-   "d4dca87b98675433d763",
-   "2026-12-18T21:28:28+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/join-fan-out/": [
-   "7a0e6f5e6bd88640c92c",
-   "2026-12-18T21:28:28+00:00"
-  ]
- },
+ "pending": {},
  "sent": {
-  "https://www.belyakovconsult.com/en/glossary/": "6223e76a8b3f9197a3ac",
+  "https://www.belyakovconsult.com/en/glossary/": "50ba5e21bb88b9aeae64",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
   "https://www.belyakovconsult.com/en/glossary/anomaly-detection/": "db3a8c00e44cd3f49fb8",
   "https://www.belyakovconsult.com/en/glossary/apache-spark/": "0eee684e326f424616a5",
@@ -80,6 +55,7 @@
   "https://www.belyakovconsult.com/en/glossary/import-mode/": "1d7852cedc8a609619a5",
   "https://www.belyakovconsult.com/en/glossary/incremental-refresh/": "629002e4ba0e418c95d8",
   "https://www.belyakovconsult.com/en/glossary/iso-8000/": "4eaa0f006e04ae01ad76",
+  "https://www.belyakovconsult.com/en/glossary/join-fan-out/": "3c7c197235d9e346db7c",
   "https://www.belyakovconsult.com/en/glossary/kpi-passport/": "191ea4bc59cdb0b056f0",
   "https://www.belyakovconsult.com/en/glossary/kpi/": "9b79bc3216a9c67e3550",
   "https://www.belyakovconsult.com/en/glossary/lakehouse/": "f3555e5ebd4b0ff69eb7",
@@ -160,7 +136,7 @@
   "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/": "7e11455a41022c700667",
   "https://www.belyakovconsult.com/en/insights/tableau-practical-guide/": "95637c6b62b828e43fed",
   "https://www.belyakovconsult.com/en/insights/which-bi-platform-to-choose/": "d4a749c19943f6454793",
-  "https://www.belyakovconsult.com/glossary/": "22df3dbedeed5887ffa2",
+  "https://www.belyakovconsult.com/glossary/": "871e2681bec9e22eedfb",
   "https://www.belyakovconsult.com/glossary/analytics-engineer/": "b324d2da580be4d5527e",
   "https://www.belyakovconsult.com/glossary/anomaly-detection/": "68f1d1facc27e3ea261e",
   "https://www.belyakovconsult.com/glossary/apache-spark/": "b6500b211f687bacbde0",
@@ -214,6 +190,7 @@
   "https://www.belyakovconsult.com/glossary/import-mode/": "ba0a05e2cf467f9e5492",
   "https://www.belyakovconsult.com/glossary/incremental-refresh/": "ba7673f73e3db0726412",
   "https://www.belyakovconsult.com/glossary/iso-8000/": "c140e7d421770cad887d",
+  "https://www.belyakovconsult.com/glossary/join-fan-out/": "9b2419b7c7ca3429a243",
   "https://www.belyakovconsult.com/glossary/kpi-passport/": "95660d93348e06c6c888",
   "https://www.belyakovconsult.com/glossary/kpi/": "797dd7fad2fc3d9bd1c5",
   "https://www.belyakovconsult.com/glossary/lakehouse/": "d1cea8ec33accb5c4e0c",
@@ -294,7 +271,7 @@
   "https://www.belyakovconsult.com/insights/tableau-bi-architecture/": "ab93693b7e5c21fde6f5",
   "https://www.belyakovconsult.com/insights/tableau-practical-guide/": "5ad3e54d7c95ad46d8e6",
   "https://www.belyakovconsult.com/insights/which-bi-platform-to-choose/": "392fb4dcad23fb9b3bdc",
-  "https://www.belyakovconsult.com/pt/glossary/": "766bff48ecba304424f2",
+  "https://www.belyakovconsult.com/pt/glossary/": "d4dca87b98675433d763",
   "https://www.belyakovconsult.com/pt/glossary/analytics-engineer/": "4509fd545fad64e8c4d2",
   "https://www.belyakovconsult.com/pt/glossary/anomaly-detection/": "642400fa5bba1a9b5322",
   "https://www.belyakovconsult.com/pt/glossary/apache-spark/": "0ad2b6fadff470d203a7",
@@ -348,6 +325,7 @@
   "https://www.belyakovconsult.com/pt/glossary/import-mode/": "27945d0048d3747f156a",
   "https://www.belyakovconsult.com/pt/glossary/incremental-refresh/": "3d9d6e361901c3f7cb40",
   "https://www.belyakovconsult.com/pt/glossary/iso-8000/": "00237566c657402e125b",
+  "https://www.belyakovconsult.com/pt/glossary/join-fan-out/": "7a0e6f5e6bd88640c92c",
   "https://www.belyakovconsult.com/pt/glossary/kpi-passport/": "d6c5e425ee21c9ee3ed4",
   "https://www.belyakovconsult.com/pt/glossary/kpi/": "34e500192a92703a3f6b",
   "https://www.belyakovconsult.com/pt/glossary/lakehouse/": "35706429e3bd0098dece",
