@@ -2,11 +2,15 @@
 // Прив'язка бази в налаштуваннях проєкту Pages: змінна SCOOTER_DB. Таблиці створюються самі під час першого звернення.
 // Без прив'язки функція відповідає { ok: false, error: 'storage' }, а гра тримає результати в браузері й надішле їх пізніше.
 //
-// GET  /api/scooter/leaderboard?scope=all|d1|d2|d3|d4&char=cat|capy|head&pid=…&limit=20  → таблиця
+// GET  /api/scooter/leaderboard?scope=all|d1|d2|d3|d4 (у базі s2:all, s2:d1…)&char=cat|capy|head&pid=…&limit=20  → таблиця
 // POST /api/scooter/leaderboard  { key, nick, char, lang, entries: [{ scope, times: { рівень: с }, stars, calm }] }
 // Гравця визначає таємний ключ із браузера; публічний pid це хеш ключа, тож чужий результат за посиланням не переписати.
 // Модерація: у консолі D1 «UPDATE scooter_scores SET hidden = 1 WHERE nick = '…'» ховає запис із рейтингу.
-import { CHAR_IDS, SCOPE_IDS, SCOPES, FLOOR, CEIL, cleanNick } from '../src/catalog.js';
+import { CHAR_IDS, SCOPE_IDS, SCOPES, FLOOR, CEIL, SEASON, cleanNick } from '../src/catalog.js';
+
+// Сезон рейтингу: група в базі зберігається з номером сезону (s2:d1), тож результати на старих, легших трасах
+// лишаються в базі, але в нових таблицях їх не видно й вони не заважають новим
+const DBS = scope => `s${SEASON}:${scope}`;
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS scooter_scores (
@@ -40,7 +44,7 @@ const r2 = v => Math.round(v * 100) / 100;
 
 // фільтр таблиці: група, за потреби герой, без прихованих записів
 function filter(scope, char) {
-  return char ? { sql: 'scope = ? AND char = ? AND hidden = 0', args: [scope, char] } : { sql: 'scope = ? AND hidden = 0', args: [scope] };
+  return char ? { sql: 'scope = ? AND char = ? AND hidden = 0', args: [DBS(scope), char] } : { sql: 'scope = ? AND hidden = 0', args: [DBS(scope)] };
 }
 async function placeOf(db, scope, char, total) {
   const f = filter(scope, char);
@@ -129,13 +133,13 @@ export async function submitScore(request, env) {
           stars = MAX(scooter_scores.stars, excluded.stars),
           calm = CASE WHEN excluded.total < scooter_scores.total THEN excluded.calm ELSE scooter_scores.calm END,
           times = CASE WHEN excluded.total < scooter_scores.total THEN excluded.times ELSE scooter_scores.times END,
-          total = MIN(scooter_scores.total, excluded.total)`).bind(pid, e.scope, char, nick.nick, e.total, e.stars, e.calm, e.times, lang, now, now));
+          total = MIN(scooter_scores.total, excluded.total)`).bind(pid, DBS(e.scope), char, nick.nick, e.total, e.stars, e.calm, e.times, lang, now, now));
     }
     ops.push(db.prepare('UPDATE scooter_scores SET nick = ? WHERE pid = ?').bind(nick.nick, pid));   // один нік на всі записи гравця
     await db.batch(ops);
     const results = [];
     for (const e of entries) {
-      const row = await db.prepare('SELECT total, hidden FROM scooter_scores WHERE pid = ? AND scope = ? AND char = ?').bind(pid, e.scope, char).first();
+      const row = await db.prepare('SELECT total, hidden FROM scooter_scores WHERE pid = ? AND scope = ? AND char = ?').bind(pid, DBS(e.scope), char).first();
       const mine = await placeOf(db, e.scope, char, row.total), all = await placeOf(db, e.scope, null, row.total);
       results.push({ scope: e.scope, total: r2(row.total), best: e.total <= row.total, hidden: !!row.hidden, rank: mine.rank, count: mine.count, rankAll: all.rank, countAll: all.count });
     }
@@ -147,8 +151,8 @@ export async function submitScore(request, env) {
 
 // ——— посилання на рейтинг із карткою: заголовок і опис прев'ю з місцем гравця ———
 const NAMES = {
-  uk: { scope: { d1: 'легкі траси', d2: 'середні траси', d3: 'складні траси', d4: 'адіще', all: 'усі 12 трас' }, char: { cat: 'котик на самокаті', capy: 'капібара на скейті', head: 'голова аналітика на моноколесі' } },
-  en: { scope: { d1: 'easy tracks', d2: 'medium tracks', d3: 'hard tracks', d4: 'hell tracks', all: 'all 12 tracks' }, char: { cat: 'Scooter Cat', capy: 'Skateboard Capybara', head: 'Head of Analytics on a unicycle' } },
+  uk: { scope: { d1: 'легкі траси', d2: 'середні траси', d3: 'складні траси', d4: 'адіще', all: 'усі 21 основна траса' }, char: { cat: 'котик на самокаті', capy: 'капібара на скейті', head: 'голова аналітика на моноколесі' } },
+  en: { scope: { d1: 'easy tracks', d2: 'medium tracks', d3: 'hard tracks', d4: 'hell tracks', all: 'all 21 main tracks' }, char: { cat: 'Scooter Cat', capy: 'Skateboard Capybara', head: 'Head of Analytics on a unicycle' } },
 };
 export function fmtTime(s, lang) {
   const m = Math.floor(s / 60), r = s - m * 60, d = r.toFixed(1);

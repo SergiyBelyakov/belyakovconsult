@@ -1,15 +1,18 @@
 // Перелік рівнів, героїв і груп рейтингу: спільний для гри в браузері й для функції рейтингу на Cloudflare
 // (тут лише дані й прості перевірки, без фізики й малювання, щоб функція не тягнула за собою всю гру).
 
-// Рівні йдуть від легких до складних: чотири легкі траси, чотири середні, чотири складні,
-// а після них чотири траси «Адіще» з правилами ігор 90-х (без контрольних точок і поблажок)
-export const MAIN_IDS = ['trend', 'hist', 'season', 'pareto', 'outliers', 'axis', 'stacked', 'waterfall', 'log', 'control', 'multiples', 'forecast'];
-export const HELL_IDS = ['candles', 'gantt', 'tunnel', 'saw'];
+// Рівні йдуть від легких до складних: сім легких трас, сім середніх, сім складних,
+// а після них сім трас «Адіще». Легкі їдуть зі звичайними правилами (контрольні точки, спокійний режим),
+// середні, складні й Адіще з правилами ігор 90-х (одне життя, баг убиває, жорстке приземлення, ліміт часу)
+export const MAIN_IDS = ['trend', 'hist', 'season', 'pareto', 'plan', 'weekday', 'cohorts',
+  'outliers', 'axis', 'stacked', 'waterfall', 'drawdown', 'abtest', 'drift',
+  'log', 'control', 'multiples', 'forecast', 'cash', 'sprint', 'lag'];
+export const HELL_IDS = ['candles', 'gantt', 'tunnel', 'saw', 'crypto', 'sla', 'minute'];
 export const LEVEL_IDS = [...MAIN_IDS, ...HELL_IDS];
-export const DIFF = { trend: 1, hist: 1, season: 1, pareto: 1, outliers: 2, axis: 2, stacked: 2, waterfall: 2, log: 3, control: 3, multiples: 3, forecast: 3, candles: 4, gantt: 4, tunnel: 4, saw: 4 };
+export const DIFF = Object.fromEntries(LEVEL_IDS.map((id, k) => [id, Math.floor(k / 7) + 1]));
 export const CHAR_IDS = ['cat', 'capy', 'head'];
 
-// Групи рейтингу: кожна група складності окремо, «Адіще» окремо і всі 12 основних рівнів разом
+// Групи рейтингу: кожна група складності окремо, «Адіще» окремо і всі 21 основний рівень разом
 export const SCOPE_IDS = ['d1', 'd2', 'd3', 'd4', 'all'];
 export const SCOPES = {
   d1: LEVEL_IDS.filter(id => DIFF[id] === 1),
@@ -18,16 +21,31 @@ export const SCOPES = {
   d4: HELL_IDS,
   all: MAIN_IDS,
 };
+// Сезон рейтингу: після зміни трас і складності (грудень 2026) старі результати не порівнюються з новими
+export const SEASON = 2;
 export const scopesOf = id => SCOPE_IDS.filter(sc => SCOPES[sc].includes(id));
 
-// Найкоротший правдоподібний час рівня, с: 75% часу автопілота на граничній швидкості (котик, 13,5 м/с),
-// а в Адіщі близько 65% найшвидшого проходу без падіння (на граничній швидкості там розбиваються).
+// Правила груп. strict: одне життя без контрольних точок, баг убиває з першого дотику, ліміт часу, без спокійного режиму;
+// land: удар колеса об трасу швидше за land м/с розбиває героя; cool: лазер перегрівається на cool с між пострілами.
+// Складність груп підібрано ботом-«людиною» (сценарій перевірки в scooter-cat/check): середня кількість спроб до чистого заїзду
+// у середніх трас як у колишнього Адіща, у складних на 25% більше, в Адіщі вдвічі більше
+export const RULES = {
+  1: { strict: false, land: Infinity, cool: 0.28 },
+  2: { strict: true, land: 7, cool: 0.8 },
+  3: { strict: true, land: 6.5, cool: 0.9 },
+  4: { strict: true, land: 6, cool: 1 },
+};
+export const rulesOf = id => RULES[DIFF[id]];
+
+// Найкоротший правдоподібний час рівня, с: у легких 75% часу автопілота на граничній швидкості (котик, 13,5 м/с),
+// у трасах з правилами 90-х близько 65% найшвидшого проходу автопілота без падіння.
 // Швидший результат у рейтинг не приймається: так виглядає підправлений у консолі час, а не заїзд.
-export const FLOOR = { trend: 18, hist: 11, season: 16, pareto: 10, outliers: 16, axis: 12, stacked: 13, waterfall: 9, log: 20, control: 12, multiples: 14, forecast: 19, candles: 12, gantt: 9, tunnel: 11, saw: 14 };
+// Значення пише сценарій калібрування (scooter-cat/check/calibrate.mjs).
+export const FLOOR = /*FLOOR*/{ trend: 18, hist: 11, season: 16, pareto: 11, plan: 10, weekday: 19, cohorts: 12, outliers: 15, axis: 11, stacked: 14, waterfall: 8, drawdown: 16, abtest: 10, drift: 11, log: 19, control: 13, multiples: 11, forecast: 21, cash: 11, sprint: 8, lag: 19, candles: 13, gantt: 9, tunnel: 12, saw: 13, crypto: 14, sla: 12, minute: 20 }/*/FLOOR*/;
 export const CEIL = 3600;
 
-// Адіще: ліміт часу траси, с (не встиг, і траса спочатку)
-export const LIMIT = { candles: 33, gantt: 25, tunnel: 25, saw: 31 };
+// Ліміт часу трас із правилами 90-х, с (не встиг, і траса спочатку)
+export const LIMIT = /*LIMIT*/{ outliers: 39, axis: 29, stacked: 37, waterfall: 23, drawdown: 41, abtest: 27, drift: 30, log: 46, control: 31, multiples: 27, forecast: 49, cash: 26, sprint: 19, lag: 46, candles: 31, gantt: 22, tunnel: 27, saw: 29, crypto: 33, sla: 27, minute: 55 }/*/LIMIT*/;
 
 // Нік: від 2 до 20 символів, літери будь-якої абетки, цифри, пробіл і _ - . ' ; без посилань і лайки
 // (корені підібрано так, щоб не чіпати звичайні слова: «команда», «Себастьян», «педикюр», «сукупність»)

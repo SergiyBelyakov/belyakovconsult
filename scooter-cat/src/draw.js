@@ -66,6 +66,8 @@ function fmtVal(G, v) {
   const L = G.L;
   if (L.unit === 'users') return G.T.fmt.users(v);
   if (L.unit === 'pct') return G.T.fmt.pct0(v / 100);
+  if (L.unit === 'pctd') return (v < 0 ? '−' : '') + G.T.fmt.dec(Math.abs(v)) + '%';
+  if (L.unit === 'kusd') return G.T.fmt.dec(v);
   return G.T.fmt.num(v);
 }
 
@@ -175,7 +177,7 @@ function gantt(ctx, G, V) {
 // коридор: межі норми, стеля (максимум) і небезпечна зона над нею
 function tunnel(ctx, G, V) {
   const L = G.L, Cl = L.ceil, [c0, c1] = L.ceilRange;
-  const norm = [[8, COL.coral, [6, 5]], [2, COL.coral, [6, 5]]];
+  const norm = (L.norm || [8, 2]).map(v => [v, COL.coral, [6, 5]]);
   for (const [v, c, dash] of norm) {
     const y = Math.round(V.Y(L.yOf(v))) + 0.5;
     if (y < 30 || y > G.H - 20) continue;
@@ -379,7 +381,8 @@ function band(ctx, G, V) {
   ctx.setLineDash([7, 6]); ctx.strokeStyle = rgba(L.color, 0.9); ctx.lineWidth = 1.8;
   ctx.beginPath(); rows.forEach((r, k) => (k ? ctx.lineTo(V.X(r.x), V.Y(f(r.mid))) : ctx.moveTo(V.X(r.x), V.Y(f(r.mid))))); ctx.stroke();
   ctx.setLineDash([]);
-  // «Сьогодні»
+  // «Сьогодні» (лише в прогнозі, де дорога попереду схована)
+  if (!L.reveal) return;
   const x = V.X(L.reveal.x0);
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
   ctx.beginPath(); ctx.moveTo(x + 0.5, 34); ctx.lineTo(x + 0.5, G.H - 20); ctx.stroke(); ctx.setLineDash([]);
@@ -668,8 +671,8 @@ function hud(ctx, G, V) {
   const clock = t => { const mm = Math.floor(t / 60), ss = t - mm * 60; return `${mm}:${ss < 10 ? '0' : ''}${ss.toFixed(1)}`; };
   const mmss = t => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, '0')}`;
   // у пеклі великий годинник рахує назад до ліміту
-  const left = L.hell ? Math.max(0, L.limit - G.time) : 0, time = L.hell ? clock(left) : clock(G.time);
-  const stats = L.hell
+  const left = L.strict ? Math.max(0, L.limit - G.time) : 0, time = L.strict ? clock(left) : clock(G.time);
+  const stats = L.strict
     ? `${T.hud.tries} ${G.tries} · ${T.hud.limit} ${mmss(L.limit)} · ${T.hud.par} ${mmss(G.par)} · ${T.hud.points} ${G.got.size}/${L.samples.length} · ${T.hud.bugs} ${G.zapped}/${L.bugs.length}`
     : `${T.hud.par} ${mmss(G.par)} · ${T.hud.points} ${G.got.size}/${L.samples.length} · ${T.hud.bugs} ${G.zapped}/${L.bugs.length} · ${T.hud.crashes} ${G.crashes}`;
   ctx.textBaseline = 'alphabetic';
@@ -677,7 +680,7 @@ function hud(ctx, G, V) {
   ctx.font = `600 ${narrow ? 12 : 13}px ${FONT}`; ctx.fillStyle = COL.ink;
   ctx.fillText(T.chart[L.id], 12, 24, W - (narrow ? 96 : 140));
   ctx.textAlign = 'right'; ctx.font = `700 ${narrow ? 16 : 18}px ${MONO}`;
-  ctx.fillStyle = L.hell ? (left < 5 && G.started ? (G.t % 0.5 < 0.25 ? COL.rubyL : COL.ink) : left < 10 && G.started ? COL.amber : COL.ink)
+  ctx.fillStyle = L.strict ? (left < 5 && G.started ? (G.t % 0.5 < 0.25 ? COL.rubyL : COL.ink) : left < 10 && G.started ? COL.amber : COL.ink)
     : G.time > G.par && G.started ? COL.amber : COL.ink;
   ctx.fillText(time, W - 12, 25);
   ctx.font = `500 11.5px ${FONT}`; ctx.fillStyle = COL.muted;
@@ -710,8 +713,8 @@ function hud(ctx, G, V) {
   }
   if (G.state === 'crash') {
     ctx.textAlign = 'center'; ctx.font = `800 26px ${FONT}`; ctx.fillStyle = COL.rubyL;
-    ctx.fillText(L.hell ? T.hell.why[G.lastWhy] || T.hud.meow : T.hud.meow, W / 2, G.H * 0.3);
-    ctx.font = `500 13px ${FONT}`; ctx.fillStyle = COL.muted; ctx.fillText(L.hell ? T.hud.again(G.tries + 1) : T.hud.back(G.cp.n), W / 2, G.H * 0.3 + 24);
+    ctx.fillText(L.strict ? T.hell.why[G.lastWhy] || T.hud.meow : T.hud.meow, W / 2, G.H * 0.3);
+    ctx.font = `500 13px ${FONT}`; ctx.fillStyle = COL.muted; ctx.fillText(L.strict ? T.hud.again(G.tries + 1) : T.hud.back(G.cp.n), W / 2, G.H * 0.3 + 24);
     ctx.textAlign = 'left';
   }
 }

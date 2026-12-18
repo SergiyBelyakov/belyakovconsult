@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Game, LEVEL_IDS, PAR, CHAR_IDS } from './game.js';
 import { DIFF } from './levels.js';
-import { MAIN_IDS, HELL_IDS, LIMIT } from './catalog.js';
+import { MAIN_IDS, HELL_IDS, LIMIT, RULES } from './catalog.js';
 import { loadProgress, recordFinish, scopeStatus, scopesOf, loadPlayer, boardUrl } from './board.js';
 import Leaderboard, { BoardSubmit, ShareButton } from './Leaderboard.jsx';
 import { LANGS } from './i18n.js';
@@ -23,7 +23,9 @@ export function Diff({ d }) {
   return <i className={'sc-bars d' + d} aria-hidden="true">{[1, 2, 3].map(k => <b key={k} className={k <= d ? 'on' : ''} />)}</i>;
 }
 const isHell = id => HELL_IDS.includes(id);
-const attractId = id => (isHell(id) ? MAIN_IDS[0] : id);   // заставка їде лише основними трасами
+const isStrict = id => DIFF[id] >= 2;   // правила 90-х: середні, складні траси й Адіще
+const EASY = MAIN_IDS.filter(id => DIFF[id] === 1);
+const attractId = id => (EASY.includes(id) ? id : EASY[0]);   // заставка їде лише легкими трасами (у них звичайні правила)
 
 function Stars({ n, size }) { return <span className={'sc-stars' + (size ? ' ' + size : '')} aria-label={n + '/3'}>{[0, 1, 2].map(k => <i key={k} className={k < n ? 'on' : ''}>★</i>)}</span>; }
 
@@ -83,7 +85,7 @@ export default function GameView({ T, lang, onLead, track }) {
       else if (e.type === 'crash' && e.hell) {
         // Адіще: причина, сила удару і без співчуття
         const H = T.hell, why = H.why[e.why] ? e.why : 'head', wt = H.whyText[why];
-        setMsg({ tone: 'bad', title: H.why[why], text: (typeof wt === 'function' ? wt(e.v || 0) : wt) + ' ' + H.taunts[tauntRef.current++ % H.taunts.length], k: Date.now() });
+        setMsg({ tone: 'bad', title: H.why[why], text: (typeof wt === 'function' ? wt(e.v || 0, g.rule.land) : wt) + ' ' + H.taunts[tauntRef.current++ % H.taunts.length], k: Date.now() });
       }
       else if (e.type === 'crash') {
         const tips = T.msg.tips;
@@ -130,7 +132,7 @@ export default function GameView({ T, lang, onLead, track }) {
       else if (['title', 'menu', 'final', 'hellFinal'].includes(p) || (p === 'board' && ['title', 'menu', 'final', 'hellFinal'].includes(boardBack.current))) {
         g.autopilot(8);
         g.update(reduced ? 0 : dt);
-        if (g.state === 'finish' && g.finishT > 2) { g.load(MAIN_IDS[(MAIN_IDS.indexOf(g.id) + 1) % MAIN_IDS.length]); g.start(); }
+        if (g.state === 'finish' && g.finishT > 2) { g.load(EASY[(EASY.indexOf(g.id) + 1) % EASY.length]); g.start(); }
       }
       g.draw(ctx);
       raf = requestAnimationFrame(loop);
@@ -229,7 +231,7 @@ export default function GameView({ T, lang, onLead, track }) {
     track && track('level_start', { level: LEVEL_IDS[lv], char, mode });
   };
   const toMenu = p => { const g = G.current; g.setKeys(NOKEYS); g.quiet = true; if (p !== 'paused') { g.load(attractId(g.id), char); g.start(); setTheme('main'); } setPhase(p); };
-  // після 12-го рівня фінал основної гри (з дверима в Адіще), після останньої пекельної траси фінал Адіща
+  // після останнього основного рівня фінал основної гри (з дверима в Адіще), після останньої пекельної траси фінал Адіща
   const lastMain = lv === MAIN_IDS.length - 1, lastHell = lv >= LEVEL_IDS.length - 1;
   const next = () => { if (lastMain) toMenu('final'); else if (lastHell) toMenu('hellFinal'); else brief(lv + 1); };
   const rec = prog.chars[char] || {};   // рекорди вибраного героя
@@ -243,7 +245,7 @@ export default function GameView({ T, lang, onLead, track }) {
   const toCp = () => { const g = G.current; if (phase === 'play' && (g.state === 'play' || g.state === 'crash')) g.respawn(); };
   const starsOf = ids => ids.reduce((s, id) => s + ((rec[id] && rec[id].stars) || 0), 0);
   const totalStars = starsOf(LEVEL_IDS), mainStars = starsOf(MAIN_IDS), hellStars = starsOf(HELL_IDS);
-  const hellNow = phase === 'play' && isHell(LEVEL_IDS[lv]);
+  const hellNow = phase === 'play' && isStrict(LEVEL_IDS[lv]);
   const hellSt = scopeStatus(prog, char, 'd4');
   // рейтинг: з гри стає на паузу, після закриття повертає туди, звідки відкрито
   const openBoard = (scope = 'all', ch = null) => {
@@ -305,7 +307,7 @@ export default function GameView({ T, lang, onLead, track }) {
             {[1, 2, 3, 4].map(d => (
               <section key={d} className={'sc-league' + (d === 4 ? ' sc-league-hell' : '')}>
                 <h4 className={'sc-league-h d' + d}><Diff d={d} />{U.league[d]}</h4>
-                {d === 4 && <p className="sc-league-note">{T.hell.enterText}</p>}
+                {d > 1 && <p className="sc-league-note">{d === 4 ? T.hell.enterText : T.hell.leagueNote[d]}</p>}
                 <div className="sc-menu">
                   {LEVEL_IDS.map((id, k) => (DIFF[id] !== d ? null : (
                     <button type="button" key={id} className="sc-lv" onClick={() => brief(k)} autoFocus={k === 0}>
@@ -326,10 +328,10 @@ export default function GameView({ T, lang, onLead, track }) {
             <span className="sc-level">{U.brief(lv + 1)} · <span className={'sc-diff d' + DIFF[LEVEL_IDS[lv]]}><Diff d={DIFF[LEVEL_IDS[lv]]} />{U.diff[DIFF[LEVEL_IDS[lv]]]}</span> · {T.chart[LEVEL_IDS[lv]]}</span>
             <h3>{L[LEVEL_IDS[lv]].title}</h3>
             <p>{L[LEVEL_IDS[lv]].brief}</p>
-            {isHell(LEVEL_IDS[lv]) && (
+            {isStrict(LEVEL_IDS[lv]) && (
               <div className="sc-hell-rules">
-                <strong><Icon name="flame" size={16} />{T.hell.rulesTitle}</strong>
-                <ul>{T.hell.rules(LIMIT[LEVEL_IDS[lv]]).map((r, k) => <li key={k}>{r}</li>)}</ul>
+                <strong><Icon name="flame" size={16} />{T.hell.rulesTitle[DIFF[LEVEL_IDS[lv]]]}</strong>
+                <ul>{T.hell.rules(LIMIT[LEVEL_IDS[lv]], RULES[DIFF[LEVEL_IDS[lv]]]).map((r, k) => <li key={k}>{r}</li>)}</ul>
                 {mode === 'calm' && <p className="muted">{T.hell.calmOff}</p>}
               </div>
             )}
@@ -339,7 +341,7 @@ export default function GameView({ T, lang, onLead, track }) {
               <button type="button" className="btn btn-ghost" onClick={() => setPhase('menu')}>{U.menu}</button>
               <button type="button" className="btn btn-ghost" onClick={() => setPhase('title')}>{U.chooseChar}</button>
             </div>
-            <p className="sc-keys">{isHell(LEVEL_IDS[lv]) ? U.controlsHell : U.controls}</p>
+            <p className="sc-keys">{isStrict(LEVEL_IDS[lv]) ? U.controlsHell : U.controls}</p>
             <p className="sc-keys touch">{U.touch}</p>
           </div>
         )}

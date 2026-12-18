@@ -1,10 +1,11 @@
 // Рейтинг у браузері: рекорди кожного героя за рівнями, гравець (таємний ключ, нік, надіслані результати),
 // стан груп рівнів і звернення до функції рейтингу (/api/scooter/leaderboard). Якщо функція недоступна,
 // результати лишаються тут із позначкою «чекає» і йдуть у рейтинг під час наступної спроби.
-import { LEVEL_IDS, CHAR_IDS, SCOPE_IDS, SCOPES, scopesOf } from './catalog.js';
+import { LEVEL_IDS, CHAR_IDS, SCOPE_IDS, SCOPES, SEASON, scopesOf } from './catalog.js';
 export { scopesOf };
 
-const PROG = 'bc-scooter-cat-v2', OLD = 'bc-scooter-cat-v1', PLAYER = 'bc-scooter-cat-player';
+// v3: сезон 2 (грудень 2026), траси й складність інші, тож рекорди першого сезону не переносяться
+const PROG = 'bc-scooter-cat-v3', OLD = 'bc-scooter-cat-v1-none', PLAYER = 'bc-scooter-cat-player';
 export const API = '/api/scooter/leaderboard';
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* приватне вікно */ } };
@@ -55,6 +56,8 @@ function newKey() {
 export function loadPlayer() {
   let pl = read(PLAYER, null);
   if (!pl || typeof pl.key !== 'string' || pl.key.length < 16) { pl = { key: newKey(), pid: null, nick: '', subs: {} }; write(PLAYER, pl); }
+  // новий сезон рейтингу: нік і ключ лишаються, а надіслані результати минулого сезону забуваємо
+  if (pl.season !== SEASON) { pl.subs = {}; pl.season = SEASON; write(PLAYER, pl); }
   pl.subs = pl.subs || {};
   return pl;
 }

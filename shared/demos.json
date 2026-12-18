@@ -668,19 +668,19 @@
       "lang": {
         "uk": {
           "title": "Котик на самокаті: гра про читання графіків | Belyakov Consult",
-          "description": "Гра в стилі Gravity Defied: котик, капібара чи голова аналітика їдуть графіками й лазерами з очей прибирають баги. 12 трас і ще 4 пекельні в Адіщі.",
+          "description": "Гра в стилі Gravity Defied: котик, капібара чи голова аналітика їдуть графіками й лазерами з очей прибирають баги. 21 траса і ще 7 пекельних в Адіщі.",
           "name": "Котик на самокаті: проїдь графік",
-          "noscript": "Гра працює з увімкненим JavaScript. Увімкніть його, щоб проїхати дванадцять трас-графіків: тренд, гістограму, Парето, водоспад, контрольну карту, прогноз та інші, а потім чотири траси Адіща.",
+          "noscript": "Гра працює з увімкненим JavaScript. Увімкніть його, щоб проїхати двадцять одну трасу-графік: тренд, гістограму, когорти, водоспад, A/B-тест, контрольну карту, прогноз, касу та інші, а потім сім трас Адіща.",
           "kind": "Гра · графіки й аналіз",
-          "teaser": "Гра в стилі Gravity Defied: три герої з лазерними очима їдуть графіками. Дванадцять трас від легких до складних, розбір після кожної, рейтинг гравців і чотири траси Адіща з правилами ігор 90-х."
+          "teaser": "Гра в стилі Gravity Defied: три герої з лазерними очима їдуть графіками. Двадцять одна траса від легких до складних (середні й складні вже з правилами ігор 90-х), розбір після кожної, рейтинг гравців і сім трас Адіща."
         },
         "en": {
           "title": "Scooter Cat: a game about reading charts | Belyakov Consult",
-          "description": "A Gravity Defied-style game: a cat, a capybara or the Head of Analytics ride charts and zap data bugs with eye lasers. 12 tracks and 4 more in Hell mode.",
+          "description": "A Gravity Defied-style game: a cat, a capybara or the Head of Analytics ride charts and zap data bugs with eye lasers. 21 tracks and 7 more in Hell mode.",
           "name": "Scooter Cat: Ride the Chart",
-          "noscript": "The game needs JavaScript. Turn it on to ride twelve chart tracks: trend, histogram, Pareto, waterfall, control chart, forecast and more, and then four Hell tracks.",
+          "noscript": "The game needs JavaScript. Turn it on to ride twenty-one chart tracks: trend, histogram, cohorts, waterfall, A/B test, control chart, forecast, cash and more, and then seven Hell tracks.",
           "kind": "Game · charts and analysis",
-          "teaser": "A Gravity Defied-style game: three riders with laser eyes ride charts. Twelve tracks from easy to hard, a debrief after each, a leaderboard and four Hell tracks with 90s game rules."
+          "teaser": "A Gravity Defied-style game: three riders with laser eyes ride charts. Twenty-one tracks from easy to hard (medium and hard already play by 90s game rules), a debrief after each, a leaderboard and seven Hell tracks."
         }
       },
       "audiences": [

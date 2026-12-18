@@ -6,14 +6,14 @@ import { drawGame } from './draw.js';
 import { sfx, engine } from './audio.js';
 
 const DT = 1 / 600;
-// ціль за часом, с: час автопілота котика на 10 м/с плюс 15%
-// у пеклі: найшвидший прохід автопілота (будь-який герой, будь-яка швидкість без падіння) плюс 10%
-export const PAR = { trend: 31, hist: 19, season: 30, pareto: 19, outliers: 29, axis: 22, stacked: 23, waterfall: 17, log: 33, control: 21, multiples: 25, forecast: 33,
-  candles: 22, gantt: 16, tunnel: 20, saw: 24 };
+// ціль за часом, с: у легких час автопілота котика на 10 м/с плюс 15%,
+// у трасах з правилами 90-х найшвидший прохід автопілота (будь-який герой, будь-яка швидкість без падіння) плюс 10%.
+// Значення пише сценарій калібрування (scooter-cat/check/calibrate.mjs)
+export const PAR = /*PAR*/{ trend: 31, hist: 21, season: 30, pareto: 21, plan: 19, weekday: 31, cohorts: 22, outliers: 27, axis: 20, stacked: 26, waterfall: 16, drawdown: 29, abtest: 19, drift: 21, log: 34, control: 23, multiples: 20, forecast: 36, cash: 19, sprint: 14, lag: 34, candles: 23, gantt: 17, tunnel: 22, saw: 23, crypto: 24, sla: 22, minute: 35 }/*/PAR*/;
 export const CHAR_IDS = ['cat', 'capy', 'head'];
 const LASER = { cool: 0.28, range: 10, cone: Math.cos((40 * Math.PI) / 180), life: 0.16 };
-// «Адіще»: жорстке приземлення (нормальна швидкість колеса при дотику, м/с) розбиває героя, після падіння рівень спочатку
-export const HELL = { land: 7, restart: 1.1, cool: 0.8 };   // cool: лазер перегрівається, без кулемета
+// Правила 90-х (середні, складні траси й Адіще): після падіння рівень спочатку; поріг удару й перегрів лазера в RULES (catalog.js)
+export const HELL = { restart: 1.1 };
 
 export class Game {
   constructor({ T, lang, emit, reduced = false }) {
@@ -30,10 +30,10 @@ export class Game {
   // пікселів на метр: на великому повному екрані герой більший, а видно приблизно стільки ж траси, як на сторінці
   layout(W, H) { this.W = W; this.H = H; this.baseScale = Math.max(38, Math.min(110, Math.min(W / (W < 620 ? 9.5 : 11.5), H / 8.5))); }
 
-  load(id, char = this.char) {
+  load(id, char = this.char, opts) {
     this.char = char;
-    this.L = buildLevel(id);
-    this.id = id; this.par = PAR[id];
+    this.opts = opts; this.L = buildLevel(id, opts);
+    this.id = id; this.par = PAR[id] || 999;
     this.sc = new Scooter(CHARACTERS[char]);
     this.sc.place(this.L.terrain, this.L.spawnX);
     this.cp = { x: this.L.spawnX, n: 0 };
@@ -41,7 +41,7 @@ export class Game {
     this.crashT = 0; this.rider = null; this.revealX = this.L.reveal ? this.L.reveal.x0 : Infinity;
     this.finished = false; this.finishT = 0; this.stuckT = 0; this.hint = null; this.tipT = 0;
     this.fx = []; this.beams = []; this.cam = null; this.acc = 0; this.cool = 0; this.eyeT = 0;
-    this.zapped = 0; this.bitten = 0; this.hell = !!this.L.hell; this.tries = 1; this.why = null; this.whyV = null; this.safeT = 0;
+    this.zapped = 0; this.bitten = 0; this.hell = !!this.L.strict; this.rule = this.L.rules; this.tries = 1; this.why = null; this.whyV = null; this.safeT = 0;
     this.L.gates.forEach(g => { g.started = false; g.morph.t = 0; });
     this.L.terrain.applyMorphs();
     this.state = 'ready';
@@ -86,7 +86,7 @@ export class Game {
   // «Адіще»: рівень з самого початку, лічильник спроб іде далі
   restartHell() {
     const tries = this.tries + 1;
-    this.load(this.id, this.char);
+    this.load(this.id, this.char, this.opts);
     this.tries = tries; this.start();
     this.emit({ type: 'restart', tries });
   }
@@ -120,7 +120,7 @@ export class Game {
 
   fire() {
     if (this.state !== 'play' || this.cool > 0) return false;
-    this.cool = this.hell ? HELL.cool : LASER.cool; this.eyeT = 0.18;
+    this.cool = this.rule.cool; this.eyeT = 0.18;
     const sc = this.sc, eyes = sc.eyesWorld(), { b: best, hx, hy, aim } = this.target();
     let tx, ty;
     if (best) { [tx, ty] = this.bugPos(best); best.alive = false; best.dead = 0; this.zapped++; if (!this.hell) this.pops.push({ x: tx, y: ty, t: 0, k: 'zap' }); }
@@ -164,7 +164,7 @@ export class Game {
         if (this.rider) this.stepRider(DT);
         this.acc -= DT;
       }
-      if (this.state === 'play' && this.hell && sc.land > HELL.land && !sc.crashed) { sc.crashed = true; this.why = Math.abs(sc.landNy) < 0.6 ? 'wall' : 'land'; this.whyV = sc.land; }
+      if (this.state === 'play' && this.hell && sc.land > this.rule.land && !sc.crashed) { sc.crashed = true; this.why = Math.abs(sc.landNy) < 0.6 ? 'wall' : 'land'; this.whyV = sc.land; }
       if (this.safeT > 0) { this.safeT -= dt; sc.crashed = false; this.why = null; }
       this.effects(dt);
       if (this.state === 'play') this.rules(dt);
