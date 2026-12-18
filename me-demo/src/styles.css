@@ -482,3 +482,6 @@
 .panel-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 12px; }
 .perf-sig .why-cell { min-width: 280px; white-space: normal; color: var(--muted); line-height: 1.45; }
 .perf-sig td { vertical-align: top; }
+.me-kpis > .kpi:first-child { grid-column: span 2; grid-row: span 2; align-content: center; }
+.me-kpis > .kpi:first-child .kpi-value { font-size: 64px; }
+@media (max-width: 900px) { .me-kpis > .kpi:first-child { grid-column: 1 / -1; grid-row: auto; } }

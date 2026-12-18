@@ -24,14 +24,14 @@ export function Status({ level, T }) {
 }
 
 // KPI: велике число домінує, дельта зі стрілкою і знаком (не лише кольором).
-export function Kpi({ icon, label, value, unit, delta, deltaText, goodWhenUp = true, context, spark, onClick, accent }) {
+export function Kpi({ icon, label, value, unit, delta, deltaText, goodWhenUp = true, context, spark, onClick, accent, period }) {
   const dir = delta > 0.05 ? 'up' : delta < -0.05 ? 'down' : 'flat';
   const good = dir === 'flat' ? 'neutral' : (dir === 'up') === goodWhenUp ? 'good' : 'bad';
   return (
     <button type="button" className={'kpi glass' + (accent ? ' kpi-accent' : '')} onClick={onClick}>
       <span className="kpi-top">
         <span className="kpi-icon"><Icon name={icon} size={18} /></span>
-        <span className="kpi-label">{label}</span>
+        <span className="kpi-label">{label}</span>{period && <span className="kpi-period">{period}</span>}
       </span>
       <span className="kpi-value">{value}{unit && <small>{unit}</small>}</span>
       <span className="kpi-bottom">

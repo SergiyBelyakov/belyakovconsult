@@ -215,7 +215,7 @@
 .mt-bar-name svg { flex: 0 0 auto; color: var(--faint); }
 .mt-bar-track { position: relative; height: 10px; border-radius: 2px; background: var(--fill-2); }
 .mt-bar-grid { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(5, 7, 10, .65); z-index: 1; }
-.mt-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: linear-gradient(90deg, rgba(59, 130, 246, .7), var(--cob)); }
+.mt-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--cob); }
 .mt-bar-target { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; z-index: 2; box-shadow: 0 0 0 1px rgba(5, 7, 10, .6); }
 .mt-bar-val { font: 600 14px var(--heading); text-align: right; font-variant-numeric: tabular-nums; }
 .mt-bar-row .status { justify-self: start; }

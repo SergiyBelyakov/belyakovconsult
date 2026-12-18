@@ -422,3 +422,19 @@ p { margin: 0; }
 @media (forced-colors: active) {
   .status, .reason, .btn, .glass { border: 1px solid CanvasText; }
 }
+
+/* ——— Без ознак «згенерованого» дашборда (2026-12-18) ———
+   один однотонний акцент без градієнтів; числа замість іконок на плашках;
+   ієрархія KPI; скруглення 8 для дрібних і 16 для великих; тінь лише в того, що над сторінкою */
+:root { --r: 16px; --r-ctl: 8px; }
+.glass { background: rgba(12, 16, 23, var(--glass-a)); box-shadow: none; }
+.btn-primary:hover:not(:disabled) { box-shadow: none; }
+.kpi:hover { box-shadow: none; transform: none; }
+.kpi-icon, .signal-icon { width: auto; height: auto; border: 0; background: none; color: var(--faint); }
+.kpi-icon svg { width: 15px; height: 15px; }
+.kpi-grid > .kpi:first-child { grid-column: span 2; }
+.kpi-grid > .kpi:first-child .kpi-value { font-size: 44px; }
+.kpi-grid > .kpi:not(:first-child) .kpi-value { font-size: 24px; }
+.kpi-period { font-size: 11.5px; color: var(--muted); letter-spacing: .02em; }
+.panel, .att, .signal, .sig-card, .dac-card, .rf-col, .flow li { box-shadow: none; }
+@media (max-width: 700px) { .kpi-grid > .kpi:first-child { grid-column: 1 / -1; } }

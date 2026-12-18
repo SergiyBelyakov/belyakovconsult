@@ -28,7 +28,7 @@ export default function Overview({ ctx }) {
   return (
     <>
       <div className="kpi-grid me-kpis">
-        <Kpi icon="users" label={T.kpi.reach} value={f.int(R.unique)} delta={R.ratio - 1} deltaText={T.kpi.reachOf(f.pct(R.ratio * 100))} context={T.kpi.reachSub(f.int(R.gross), f.int(R.verified))} spark={sp.reach} onClick={() => go('quality')} />
+        <Kpi icon="users" period={f.q(k)} label={T.kpi.reach} value={f.int(R.unique)} delta={R.ratio - 1} deltaText={T.kpi.reachOf(f.pct(R.ratio * 100))} context={T.kpi.reachSub(f.int(R.gross), f.int(R.verified))} spark={sp.reach} onClick={() => go('quality')} />
         <Kpi icon="target" label={T.kpi.onTrack} value={T.kpi.onTrackVal(S.counts.healthy, n)} delta={0} deltaText={null} context={T.kpi.onTrackCtx(S.counts.critical, S.counts.warning)} spark={sp.on} onClick={() => go('indicators')} />
         <Kpi icon="coins" label={T.kpi.spent} value={f.pct(F.tot.spent * 100)} delta={0} deltaText={T.kpi.spentCtx(f.pct(F.tot.time * 100))} context={T.kpi.spentSub(f.eur(F.tot.ac), f.eur(F.tot.bac))} spark={sp.spent} onClick={() => go('finance')} />
         <Kpi icon="scale" label={T.kpi.cpi} value={f.dec2(F.tot.cpi)} delta={F.tot.cpi - 1} deltaText={T.kpi.cpiCtx(f.dec2(F.tot.cpi))} context={T.kpi.cpiSub(f.eur(F.tot.eac))} spark={sp.cpi} onClick={() => go('finance', { partner: 'all' })} />
