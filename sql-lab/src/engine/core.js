@@ -26,6 +26,8 @@ export function createEngine(sqlite3, { now = () => Date.now() } = {}) {
     A.SQLITE_DROP_INDEX, A.SQLITE_DROP_TEMP_INDEX, A.SQLITE_DROP_TRIGGER, A.SQLITE_DROP_TEMP_TRIGGER, A.SQLITE_ALTER_TABLE,
     A.SQLITE_REINDEX, A.SQLITE_ANALYZE]);
   const ALWAYS = new Set([A.SQLITE_SELECT, A.SQLITE_READ, A.SQLITE_RECURSIVE]);
+  const DML = new Set([A.SQLITE_INSERT, A.SQLITE_UPDATE, A.SQLITE_DELETE]);
+  const CATALOG = /^sqlite_(master|temp_master|schema|temp_schema|sequence|stat\d)$/i;
   const NAMES = {};
   for (const k of Object.keys(A)) if (/^SQLITE_(INSERT|UPDATE|DELETE|CREATE_\w+|DROP_\w+|ALTER_TABLE|REINDEX|ANALYZE|ATTACH|DETACH|PRAGMA|TRANSACTION|SAVEPOINT)$/.test(k)) NAMES[A[k]] = k.slice(7);
 
@@ -53,9 +55,21 @@ export function createEngine(sqlite3, { now = () => Date.now() } = {}) {
     }
     if (WRITE_ACTIONS.has(code)) {
       if (g.mode === 'write' || g.mode === 'check') {
-        // службові таблиці SQLite (sqlite_schema та інші) змінювати не можна навіть у пісочниці
-        if (/^sqlite_/i.test(s0 || '')) { g.denied = { code: 'system', word: s0 }; return A.SQLITE_DENY; }
         if (g.mode === 'check' && !g.allowWrite) { g.denied = { code: 'readOnly', word: NAMES[code] }; return A.SQLITE_DENY; }
+        // службові таблиці SQLite (sqlite_schema та інші) змінювати не можна навіть у пісочниці.
+        // Виняток: запис у каталог, який сам SQLite робить для CREATE, DROP чи ALTER. SQLite питає про нього
+        // то до, то після самої дії CREATE/DROP, тому тут лише запам'ятовуємо, а рішення ухвалює run() після підготовки:
+        // запис у каталог без CREATE, DROP чи ALTER у тій самій інструкції відхиляється.
+        const sys = (x) => /^sqlite_/i.test(x || '');
+        if (!DML.has(code)) {
+          // sqlite_sequence (AUTOINCREMENT) і sqlite_stat1 (ANALYZE) SQLite створює сам; вручну такі імена він не дозволяє
+          const internal = code === A.SQLITE_CREATE_TABLE && /^sqlite_(sequence|stat\d)$/i.test(s0 || '');
+          if ((sys(s0) && !internal) || sys(s1)) { g.denied = { code: 'system', word: sys(s0) ? s0 : s1 }; return A.SQLITE_DENY; }
+          g.ddl = true;
+        } else if (sys(s0)) {
+          if (!CATALOG.test(s0)) { g.denied = { code: 'system', word: s0 }; return A.SQLITE_DENY; }
+          g.catalog = s0;
+        }
         return A.SQLITE_OK;
       }
       // Записи в службову таблицю sqlite_master під час підготовки схеми не приходять: guard тоді null
@@ -161,7 +175,7 @@ export function createEngine(sqlite3, { now = () => Date.now() } = {}) {
     const p = db.pointer;
     const t0 = now();
     deadline = t0 + LIMITS.timeMs; interrupted = false;
-    guard = { mode, allowWrite, denied: null };
+    guard = { mode, allowWrite, denied: null, ddl: false, catalog: null };
     const stack = wasm.scopedAllocPush();
     let pStmt = 0, index = 0;
     try {
@@ -177,9 +191,11 @@ export function createEngine(sqlite3, { now = () => Date.now() } = {}) {
       while (pSql && wasm.peek8(pSql)) {
         wasm.pokePtr([ppStmt, pzTail], 0);
         const from = offsetToChar(pSql);
+        guard.ddl = false; guard.catalog = null;
         const rc = capi.sqlite3_prepare_v3(p, pSql, len, 0, ppStmt, pzTail);
         if (rc !== 0) return fail(rc, from, null);
         pStmt = wasm.peekPtr(ppStmt);
+        if (guard.catalog && !guard.ddl) { guard.denied = { code: 'system', word: guard.catalog }; return fail(A.SQLITE_AUTH, from, null); }
         pSql = wasm.peekPtr(pzTail);
         len = Number(wasm.ptr.add(pEnd, -pSql));
         if (!pStmt) continue;

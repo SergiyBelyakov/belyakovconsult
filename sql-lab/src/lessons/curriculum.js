@@ -483,9 +483,9 @@ export const LESSONS = [
     ]),
     syntax: "-- небезпечно / unsafe\n\"SELECT * FROM customers WHERE full_name = '\" + input + \"'\"\n-- безпечно / safe\nSELECT * FROM customers WHERE full_name = ?;",
     examples: [
-      { title: t('Видалення в режимі читання заблоковано', 'Deleting in read mode is blocked'), sql: '-- Режим читання: змінювати дані заборонено\nDELETE FROM orders WHERE 1 = 1;' },
-      { title: t('Так виглядає ін’єкція: дві команди замість однієї', 'What an injection looks like: two commands instead of one'), sql: "SELECT * FROM customers WHERE full_name = '';\nDROP TABLE customers; --'" },
-      { title: t('Нескінченна рекурсія зупиняється за 3 секунди', 'Endless recursion stops after 3 seconds'), sql: 'WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n)\nSELECT count(*) FROM n;' },
+      { title: t('Видалення в режимі читання заблоковано', 'Deleting in read mode is blocked'), blocked: true, sql: '-- Режим читання: змінювати дані заборонено\nDELETE FROM orders WHERE 1 = 1;' },
+      { title: t('Так виглядає ін’єкція: дві команди замість однієї', 'What an injection looks like: two commands instead of one'), blocked: true, sql: "SELECT * FROM customers WHERE full_name = '';\nDROP TABLE customers; --'" },
+      { title: t('Нескінченна рекурсія зупиняється за 3 секунди', 'Endless recursion stops after 3 seconds'), blocked: true, sql: 'WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n)\nSELECT count(*) FROM n;' },
     ],
     tasks: [],
   },

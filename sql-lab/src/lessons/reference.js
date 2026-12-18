@@ -47,7 +47,7 @@ export const REFERENCE = [
     id: 'sub', title: t('Підзапити й множини', 'Subqueries and sets'),
     items: [
       { name: t('Скалярний підзапит', 'Scalar subquery'), syntax: 'WHERE x > (SELECT avg(x) FROM t)', about: t('Повертає одне значення і стоїть замість числа.', 'Returns one value and stands in place of a number.'), schema: 'procurement', example: 'SELECT count(*) FROM contracts WHERE amount > (SELECT avg(amount) FROM contracts);' },
-      { name: 'IN, EXISTS', syntax: 'WHERE id IN (SELECT …)\nWHERE EXISTS (SELECT 1 FROM … WHERE …)', about: t('Належність до списку і наявність хоча б одного рядка.', 'Membership in a list and the existence of at least one row.'), schema: 'procurement', example: 'SELECT name FROM buyers b WHERE NOT EXISTS (SELECT 1 FROM tenders t WHERE t.buyer_id = b.buyer_id AND t.method LIKE \'%{пряма|direct}%\');' },
+      { name: 'IN, EXISTS', syntax: 'WHERE id IN (SELECT …)\nWHERE EXISTS (SELECT 1 FROM … WHERE …)', about: t('Належність до списку і наявність хоча б одного рядка.', 'Membership in a list and the existence of at least one row.'), schema: 'procurement', example: '-- {учасники, які не виграли жодного договору|bidders that never won a contract}\nSELECT name FROM suppliers s\nWHERE NOT EXISTS (SELECT 1 FROM contracts c WHERE c.supplier_id = s.supplier_id);' },
       { name: 'UNION, INTERSECT, EXCEPT', syntax: 'SELECT … UNION [ALL] SELECT …', about: t('Об’єднання, перетин і різниця результатів з однаковою кількістю стовпців.', 'Union, intersection and difference of results with the same number of columns.'), schema: 'community', example: 'SELECT settlement_id FROM settlements EXCEPT SELECT settlement_id FROM service_points;' },
     ],
   },
