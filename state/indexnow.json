@@ -1,5 +1,30 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "50ba5e21bb88b9aeae64",
+   "2026-12-18T21:28:28+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/join-fan-out/": [
+   "3c7c197235d9e346db7c",
+   "2026-12-18T21:28:28+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "871e2681bec9e22eedfb",
+   "2026-12-18T21:28:28+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/join-fan-out/": [
+   "9b2419b7c7ca3429a243",
+   "2026-12-18T21:28:28+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "d4dca87b98675433d763",
+   "2026-12-18T21:28:28+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/join-fan-out/": [
+   "7a0e6f5e6bd88640c92c",
+   "2026-12-18T21:28:28+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "6223e76a8b3f9197a3ac",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
