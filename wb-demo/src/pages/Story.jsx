@@ -4,6 +4,7 @@ import { Icon } from '../../../dashboard/src/icons.jsx';
 import { Panel } from '../../../dashboard/src/ui.jsx';
 import { Num, reduced } from '../../../sales-demo/src/charts.jsx';
 import { BubbleChart, yearAt } from '../charts.jsx';
+import { WorldPanel } from '../worldmap.jsx';
 import { D, N, REG_COL, UKR, MAIN, REG, cName, buzz } from '../common.jsx';
 
 export default function Story({ ctx }) {
@@ -86,6 +87,8 @@ export default function Story({ ctx }) {
         </div>
         <p className="wb-note">{T.bubNote}</p>
       </Panel>
+
+      <WorldPanel ctx={ctx} />
 
       <div className="wb-findings">
         {findings.map((f, j) => (

@@ -77,6 +77,20 @@ const uk = {
     famine: 'Наслідки голоду другої половини 1990-х',
   },
 
+  // карта світу
+  mapWorldTitle: 'Карта світу',
+  mapWorldSub: 'Колір показує обраний показник. Натисніть країну, щоб виділити її на всіх сторінках; двічі клацніть або натисніть «+», щоб наблизити.',
+  mapMode: 'Що показати на карті',
+  mapCluster: 'Кластер (5 груп)',
+  mapResid: 'Відхилення від моделі',
+  mapRegion: 'Регіон Світового банку',
+  mapPct: 'Місце серед країн',
+  mapOpenProfile: 'Відкрити профіль країни',
+  mapNote: 'Колір за процентилем серед 177 країн: ціановий краще, кораловий гірше, фіолетовий для показників без оцінки «краще чи гірше». Темні країни без даних, найтемніші поза вибіркою. Контури Natural Earth; Україна в міжнародно визнаних кордонах, разом з Автономною Республікою Крим і Севастополем.',
+  zoomIn: 'Наблизити',
+  zoomOut: 'Віддалити',
+  zoomReset: 'Уся карта',
+
   // огляд
   k1: 'Розрив у тривалості життя',
   k1s: (a, av, b, bv) => `${a}: ${av}, ${b}: ${bv} (2024)`,
@@ -428,6 +442,19 @@ const en = {
     war: 'Civil war',
     famine: 'Aftermath of the late 1990s famine',
   },
+
+  mapWorldTitle: 'World map',
+  mapWorldSub: 'Colour shows the chosen indicator. Click a country to highlight it on every page; double-click or press “+” to zoom in.',
+  mapMode: 'What to show on the map',
+  mapCluster: 'Cluster (5 groups)',
+  mapResid: 'Deviation from the model',
+  mapRegion: 'World Bank region',
+  mapPct: 'Rank among countries',
+  mapOpenProfile: 'Open the country profile',
+  mapNote: 'Colour by percentile among 177 countries: cyan is better, coral worse, violet for indicators with no better or worse. Dark countries have no data, the darkest are outside the sample. Outlines from Natural Earth; Ukraine within its internationally recognised borders, including the Autonomous Republic of Crimea and Sevastopol.',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  zoomReset: 'Whole map',
 
   k1: 'Life expectancy gap',
   k1s: (a, av, b, bv) => `${a}: ${av}, ${b}: ${bv} (2024)`,
