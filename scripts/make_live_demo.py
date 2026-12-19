@@ -55,6 +55,37 @@ VW, VH, DPR = 432, 768, 2.5
 # [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
 # (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
+    # Запуск демо «Дослідження на відкритих даних Світового банку» 19.12.2026: новина з розділу «Лабораторія».
+    # Реальні дані WDI (177 країн): анімація 1990-2024, карта світу з кластерами, розклад R² і залишки моделі.
+    "wb-life-gap": {
+        "path": "/cases/world-bank-research/", "track": 3,
+        "start": [("wait", 900), ("scroll", {"en": "Income and life expectancy", "uk": "Дохід і тривалість життя"}), ("wait", 600),
+                  ("click", {"en": "1990", "uk": "1990"}), ("wait", 900), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("click", {"en": "Play", "uk": "Відтворити"}), ("mouse", (420, 6)), ("wait", 1400)], "shots": 3, "gap": 1500,
+             "cap": {"en": ("1990 → 2024", "Each bubble is a country, its size the population. Almost all moved up and to the right."),
+                     "uk": ("1990 → 2024", "Кожна бульбашка це країна, розмір це населення. Майже всі зсунулися вгору й праворуч.")}},
+            {"act": [("scroll", {"en": "World map", "uk": "Карта світу"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("WORLD MAP", "Life expectancy by country: cyan longer, coral shorter. Click any country."),
+                     "uk": ("КАРТА СВІТУ", "Тривалість життя за країнами: ціановий довше, кораловий коротше. Натисніть будь-яку країну.")}},
+            {"act": [("select", "cluster"), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("FIVE PROFILES", "K-means on 13 indicators: from agrarian economies to wealthy ageing societies."),
+                     "uk": ("П'ЯТЬ ПРОФІЛІВ", "K-середніх на 13 показниках: від аграрних економік до заможних суспільств, що старіють.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Multiple regression", "uk": "Множинна регресія"}), ("wait", 2500),
+                     ("scroll", {"en": "Who explains how much", "uk": "Хто скільки пояснює"}), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("WHAT EXPLAINS IT", "Income 35.5 points, sanitation 29.8, immunisation 10.6, health spending 5.6. Together 81.5%."),
+                     "uk": ("ЩО ПОЯСНЮЄ МОДЕЛЬ", "Дохід 35,5 пункта, санітарія 29,8, щеплення 10,6, охорона здоров'я 5,6. Разом 81,5%.")}},
+            {"act": [("scroll", {"en": "Largest deviations", "uk": "Найбільші відхилення"}), ("wait", 1200)], "shots": 1, "result": True,
+             "cap": {"en": ("SHORTER THAN RESOURCES ALLOW", "Nigeria −12.3 years below the model. Ukraine −1.4: 74.7 against 76.1."),
+                     "uk": ("КОРОТШЕ, НІЖ ДОЗВОЛЯЮТЬ РЕСУРСИ", "Нігерія −12,3 року від прогнозу. Україна −1,4: 74,7 проти 76,1.")}},
+        ],
+        "hook": {"en": ("WORLD BANK OPEN DATA  ·  177 COUNTRIES", "30.8 yrs", "life expectancy gap between Hong Kong and Nigeria. What besides income explains it?"),
+                 "uk": ("ВІДКРИТІ ДАНІ СВІТОВОГО БАНКУ  ·  177 КРАЇН", "30,8 року", "різниці в тривалості життя між Гонконгом і Нігерією. Що, крім доходу, її пояснює?")},
+        "note": {"en": "Live demo on real World Bank data (WDI, CC BY 4.0)", "uk": "Живе демо на реальних даних Світового банку (WDI, CC BY 4.0)"},
+        "gain": {"en": "One page separates what is really linked to the result from what only moves alongside it. Data and code download in one click.",
+                 "uk": "Одна сторінка відділяє те, що справді пов'язане з результатом, від того, що лише рухається поруч. Дані й код завантажуються одним кліком."},
+        "end": {"en": "What besides the obvious drives your results?", "uk": "Що, крім очевидного, впливає на ваші результати?"},
+    },
     "hol-route-peak": {
         "path": "/cases/route-planning/", "track": 3,
         "start": [("scroll", 200), ("wait", 1500)],
