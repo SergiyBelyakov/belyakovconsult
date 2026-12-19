@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-19 21:30   # launch news for the World Bank open data research demo, live demo make_live_demo.py; time next_slot.py
+publish_at: 2026-12-19 18:40   # launch news for the World Bank open data research demo, live demo make_live_demo.py; 18:40 at the owner's request
 link: false
 media: motion
 video: en/wb-life-gap.mp4

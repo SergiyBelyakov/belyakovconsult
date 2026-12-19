@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-19 20:00   # новина про запуск демо, лише для Shorts UA (Instagram публікує тільки EN); час next_slot.py
+publish_at: 2026-12-19 18:40   # новина про запуск демо, лише для Shorts UA (Instagram публікує тільки EN); 18:40 на прохання власника
 link: false
 media: motion
 video: uk/wb-life-gap.mp4
