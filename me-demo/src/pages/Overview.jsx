@@ -34,6 +34,7 @@ export default function Overview({ ctx }) {
         <Kpi icon="scale" label={T.kpi.cpi} value={f.dec2(F.tot.cpi)} delta={F.tot.cpi - 1} deltaText={T.kpi.cpiCtx(f.dec2(F.tot.cpi))} context={T.kpi.cpiSub(f.eur(F.tot.eac))} spark={sp.cpi} onClick={() => go('finance', { partner: 'all' })} />
         <Kpi icon="shield" label={T.kpi.dq} value={f.int(Q.index)} unit=" / 100" delta={(Q.worst.score - 85) / 20} deltaText={T.kpi.dqCtx(Q.worst.p, f.int(Q.worst.score))} context={T.dq.index} spark={sp.dq} onClick={() => go('quality')} />
         <Kpi icon="pulse" label={T.kpi.effect} value={E ? f.pp(E.did.est) : '·'} delta={E ? E.did.est / 10 : 0} deltaText={E ? T.kpi.effectCtx(f.signed(E.did.lo), f.signed(E.did.hi)) : T.kpi.effectWait} context={T.ev.methods.did.n} onClick={() => go('evaluation')} />
+        <Kpi icon="mail" label={T.ind.p43.s} value={f.pct(statusOf(IND_BY.p43, k).v, 1)} delta={(statusOf(IND_BY.p43, k).ratio || 1) - 1} deltaText={T.kpi.fbCtx(f.pct(IND_BY.p43.target))} context={T.kpi.fbSub} spark={QS.slice(0, k + 1).map(q => IND_BY.p43.actual[q.i])} onClick={() => openInd('p43')} />
       </div>
 
       <section className="attention">
