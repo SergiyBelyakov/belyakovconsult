@@ -1279,6 +1279,60 @@
       "featured": [
         "management-analytics"
       ]
+    },
+    {
+      "slug": "world-bank-research",
+      "dir": "wb-demo",
+      "attr": "data-wb-demo",
+      "anchor": "world-bank-research",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "data-analysis",
+        "data-strategy",
+        "business-intelligence"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "wb-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Дослідження на відкритих даних Світового банку: тривалість життя 177 країн | Belyakov Consult",
+          "description": "Інтерактивне дослідження на реальних даних World Development Indicators: 177 країн, 17 індикаторів, 1980-2024. Описова статистика, кореляції Пірсона і Спірмена, кластеризація k-середніх з головними компонентами, множинна регресія зі стійкими похибками і розкладом R², крива Престона, нерівність між країнами і профіль кожної країни.",
+          "name": "Дослідження на даних Світового банку",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо досліджує, чому тривалість життя між країнами різниться на 30 років: описова статистика, кореляції, кластеризація, множинна регресія і динаміка 1980-2024 на відкритих даних Світового банку.",
+          "kind": "Відкриті дані · Статистичне дослідження",
+          "teaser": "Чому в одних країнах живуть на 30 років довше, ніж в інших? Анімована діаграма 1990-2024, кореляції, кластери країн і регресія на реальних даних Світового банку."
+        },
+        "en": {
+          "title": "World Bank open data research: life expectancy in 177 countries | Belyakov Consult",
+          "description": "An interactive study on real World Development Indicators data: 177 countries, 17 indicators, 1980-2024. Descriptive statistics, Pearson and Spearman correlations, k-means clustering with principal components, multiple regression with robust errors and R² decomposition, the Preston curve, between-country inequality and a profile of every country.",
+          "name": "World Bank open data research",
+          "noscript": "The demo needs JavaScript. It explores why life expectancy differs by 30 years between countries: descriptive statistics, correlations, clustering, multiple regression and trends from 1980 to 2024 on World Bank open data.",
+          "kind": "Open data · Statistical study",
+          "teaser": "Why do people in some countries live 30 years longer than in others? An animated chart for 1990-2024, correlations, country clusters and regression on real World Bank data."
+        }
+      },
+      "audiences": [
+        "public",
+        "donors",
+        "learning"
+      ]
     }
   ],
   "exhibits": [

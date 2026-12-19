@@ -295,6 +295,7 @@ post_links:
   bridges: /cases/kyiv-bridges/
   hospital: /cases/hospital-index/
   sql: /cases/sql-trainer/
+  worldbank: /cases/world-bank-research/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:
