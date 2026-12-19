@@ -49,7 +49,7 @@ VW, VH, DPR = 432, 768, 2.5
 # steps: [{act: [дії], shots: кількість знімків через gap мс, cap: {en: (мітка, текст), uk: (...)}, result: bool}],
 # gain за мовами (необов'язково, 10.12.2026): у фінальній картці над дією, що перестане боліти і скільки часу звільнить,
 # лише з чесних чисел сторінки демо. hook і end за мовами. Дії: ("click", {"en": текст, "uk": текст}), ("scroll", текст-орієнтир або число px),
-# ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("select", значення option) обрати пункт у списку
+# ("wait", мс), ("mouse", (x, y)) перемістити курсор без натискання, ("hover", {"en": підпис, "uk": підпис, "in": ".css"}) навести на підпис у SVG, ("select", значення option) обрати пункт у списку
 # <select>, де є такий option (05.12.2026), ("range", (aria-label повзунка, значення)) довести повзунок до значення
 # справжніми подіями миші й клавіш (06.12.2026), ("slider", (aria-label, значення)) те саме для ARIA-повзунка
 # [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
@@ -93,9 +93,10 @@ SCEN = {
             {"act": [("wait", 600)], "shots": 1,
              "cap": {"en": ("r = 0.79", "The more CO₂ per person, the longer the life. 172 countries, the line explains 62%."),
                      "uk": ("r = 0,79", "Що більше CO₂ на особу, то довше живуть. 172 країни, лінія пояснює 62%.")}},
-            {"act": [("scroll", {"en": "Correlation matrix", "uk": "Матриця кореляцій"}), ("wait", 1000)], "shots": 1,
-             "cap": {"en": ("17 INDICATORS", "Income, sanitation, internet, CO₂: almost everything correlates with almost everything."),
-                     "uk": ("17 ПОКАЗНИКІВ", "Дохід, санітарія, інтернет, CO₂: майже все корелює майже з усім.")}},
+            {"act": [("scroll", {"en": "Network of strong links", "uk": "Мережа сильних зв’язків"}), ("wait", 1000),
+                     ("hover", {"en": "GDP", "uk": "ВВП", "in": ".wb-net"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("NETWORK OF LINKS", "GDP per capita pulls almost everything: cyan rise together, coral move apart. CO₂ too."),
+                     "uk": ("МЕРЕЖА ЗВ'ЯЗКІВ", "ВВП на особу тягне за собою майже все: ціанові ростуть разом, коралові навпаки. І CO₂ теж.")}},
             {"act": [("scroll", {"en": "Correlation is not causation", "uk": "Кореляція не означає причинності"}), ("wait", 1000)], "shots": 1,
              "cap": {"en": ("A HIDDEN THIRD", "Smokestacks do not lengthen lives: CO₂ and life expectancy both rise with income."),
                      "uk": ("ПРИХОВАНИЙ ТРЕТІЙ", "Димарі не подовжують життя: і CO₂, і тривалість життя ростуть разом із доходом.")}},
@@ -1377,6 +1378,14 @@ def record(sc, langs=("en", "uk")):
                         xy = pg.evaluate(JS_BTN, t)
                         pg.mouse.click(*xy)
                         tap = [xy[0] * DPR, xy[1] * DPR]
+                    elif kind == "hover":                         # навести курсор на підпис у SVG (вузол мережі тощо), без натискання (19.12.2026)
+                        t = arg[lang]
+                        xy = pg.evaluate("""([t, sel]) => { for (const e of document.querySelectorAll(sel + ' text')) {
+                            if (e.textContent.trim() !== t) continue; const b = e.getBoundingClientRect();
+                            if (b.width && b.top >= 0 && b.bottom <= innerHeight) return [b.left + b.width / 2, b.top + b.height / 2]; } return null; }""", [t, arg.get("in", "svg")])
+                        if not xy:
+                            raise RuntimeError(f"{sc}/{lang}: не знайдено підпис «{t}»")
+                        pg.mouse.move(*xy)
                     elif kind == "select":
                         v = arg[lang] if isinstance(arg, dict) else arg
                         xy = pg.evaluate(JS_SELECT, v)
