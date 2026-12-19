@@ -1589,5 +1589,14 @@
     "look": "glass",
     "music": "ambient",
     "wave": "wave-4.jpg"
+  },
+  "wb-life-gap#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 132,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-5.jpg"
   }
 }
