@@ -55,6 +55,93 @@ VW, VH, DPR = 432, 768, 2.5
 # [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
 # (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
+    # Тиждень 21-25.12.2026: три ролики до демо «Дослідження на даних Світового банку» (пн, ср, пт), логіка цінності.
+    # Пн 21.12: Україна серед 177 країн, профіль і «що, якби» (витрати на охорону здоров'я 8,2% → 10% ВВП: 74,7 → 75,2 за моделлю).
+    "wb-ukraine-profile": {
+        "path": "/cases/world-bank-research/#country", "track": 2,
+        "start": [("wait", 1200), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("UKRAINE AMONG 177", "Life expectancy 74.7: rank 83 of 177. The model expects 76.1 for its resources."),
+                     "uk": ("УКРАЇНА СЕРЕД 177", "Тривалість життя 74,7: 83-є місце з 177. Модель очікує 76,1 з її ресурсами.")}},
+            {"act": [("scroll", {"en": "Fertility rate", "uk": "Сумарна народжуваність"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("WHERE IT STANDS", "Fertility 0.99: lower than in 97% of countries. Aged 65+: 19%, higher than in 81%."),
+                     "uk": ("ДЕ МИ СТОЇМО", "Народжуваність 0,99: нижча, ніж у 97% країн. Населення 65+: 19%, більше, ніж у 81%.")}},
+            {"act": [("scroll", {"en": "Most similar profiles", "uk": "Найближчі за профілем"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("COMPARE WITH PEERS", "Closest by 13 indicators: Armenia, Thailand, Georgia, North Macedonia, Bulgaria."),
+                     "uk": ("ПОРІВНЯТИ З РІВНИМИ", "Найближчі за 13 показниками: Вірменія, Таїланд, Грузія, Північна Македонія, Болгарія.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Multiple regression", "uk": "Множинна регресія"}), ("wait", 2500),
+                     ("scroll", {"en": "What if", "uk": "Що, якби"}), ("wait", 1000), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("WHAT IF", "Ukraine now: health spending 8.2% of GDP, sanitation 98%, immunisation 91%."),
+                     "uk": ("ЩО, ЯКБИ", "Україна зараз: на охорону здоров'я 8,2% ВВП, санітарія 98%, щеплення 91%.")}},
+            {"act": [("range", ({"en": "Health spending", "uk": "Витрати на охорону здоров’я"}, 10)), ("wait", 1800), ("mouse", (420, 6))], "shots": 1, "result": True,
+             "cap": {"en": ("10% OF GDP ON HEALTH", "The model gives 75.2 instead of 74.7: +0.5 years. A comparison between countries, not a forecast."),
+                     "uk": ("10% ВВП НА ЗДОРОВ'Я", "Модель дає 75,2 замість 74,7: +0,5 року. Це порівняння між країнами, а не прогноз.")}},
+        ],
+        "hook": {"en": ("UKRAINE  ·  177 COUNTRIES", "−1.4", "years: Ukraine lives shorter than its income, sanitation and immunisation suggest. 74.7 against 76.1."),
+                 "uk": ("УКРАЇНА  ·  177 КРАЇН", "−1,4", "року: Україна живе менше, ніж очікується з її доходом, санітарією і щепленнями. 74,7 проти 76,1.")},
+        "note": {"en": "Live demo on real World Bank data (WDI, CC BY 4.0)", "uk": "Живе демо на реальних даних Світового банку (WDI, CC BY 4.0)"},
+        "gain": {"en": "Comparing with countries of the same resources shows where the gap is real before a programme is planned. Five minutes instead of a week of tables.",
+                 "uk": "Порівняння з країнами того самого рівня ресурсів показує, де розрив справжній, ще до планування програми. П'ять хвилин замість тижня таблиць."},
+        "end": {"en": "Who do you compare your region or programme with?", "uk": "З ким ви порівнюєте свою громаду чи програму?"},
+    },
+    # Ср 23.12: кореляція не означає причинності (CO₂ і тривалість життя r = 0,79; модель без CO₂ пояснює 81,5%).
+    "wb-co2-causation": {
+        "path": "/cases/world-bank-research/#corr&a=CO2&b=LE", "track": 4,
+        "start": [("wait", 1200), ("scroll", {"en": "CO₂ per capita ×", "uk": "Викиди CO₂ на особу ×"}), ("wait", 900), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("r = 0.79", "The more CO₂ per person, the longer the life. 172 countries, the line explains 62%."),
+                     "uk": ("r = 0,79", "Що більше CO₂ на особу, то довше живуть. 172 країни, лінія пояснює 62%.")}},
+            {"act": [("scroll", {"en": "Correlation matrix", "uk": "Матриця кореляцій"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("17 INDICATORS", "Income, sanitation, internet, CO₂: almost everything correlates with almost everything."),
+                     "uk": ("17 ПОКАЗНИКІВ", "Дохід, санітарія, інтернет, CO₂: майже все корелює майже з усім.")}},
+            {"act": [("scroll", {"en": "Correlation is not causation", "uk": "Кореляція не означає причинності"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("A HIDDEN THIRD", "Smokestacks do not lengthen lives: CO₂ and life expectancy both rise with income."),
+                     "uk": ("ПРИХОВАНИЙ ТРЕТІЙ", "Димарі не подовжують життя: і CO₂, і тривалість життя ростуть разом із доходом.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Multiple regression", "uk": "Множинна регресія"}), ("wait", 2500),
+                     ("scroll", {"en": "From a simple model", "uk": "Від простої моделі"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("INCOME FIRST", "Income alone explains 74.9% of the gap in life expectancy between countries."),
+                     "uk": ("СПЕРШУ ДОХІД", "Сам дохід пояснює 74,9% різниці в тривалості життя між країнами.")}},
+            {"act": [("scroll", {"en": "Who explains how much", "uk": "Хто скільки пояснює"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("NO SMOKESTACKS NEEDED", "Income, sanitation, health spending and immunisation: 81.5%, without CO₂ in the model."),
+                     "uk": ("БЕЗ ДИМАРІВ", "Дохід, санітарія, охорона здоров'я і щеплення: 81,5%, без CO₂ у моделі.")}},
+        ],
+        "hook": {"en": ("CORRELATION  ·  177 COUNTRIES", "r = 0.79", "between CO₂ per person and life expectancy. Do smokestacks lengthen lives?"),
+                 "uk": ("КОРЕЛЯЦІЯ  ·  177 КРАЇН", "r = 0,79", "між викидами CO₂ на особу і тривалістю життя. Димарі подовжують життя?")},
+        "note": {"en": "Live demo on real World Bank data (WDI, CC BY 4.0)", "uk": "Живе демо на реальних даних Світового банку (WDI, CC BY 4.0)"},
+        "gain": {"en": "Before funding whatever correlates, one regression shows what remains once income is held constant. No budget spent on a false cause.",
+                 "uk": "Перш ніж фінансувати те, що корелює, одна регресія показує, що лишається, коли дохід утримати сталим. Жодної гривні на хибну причину."},
+        "end": {"en": "Which correlation in your reports has already been taken for a cause?", "uk": "Яку кореляцію у ваших звітах уже прийняли за причину?"},
+    },
+    # Пт 25.12 (Різдво): добра новина з довгих рядів: крива Престона 65,5 → 71,4 при 10 тис. $, розкид 28 → 19, Джині 0,61 → 0,46.
+    "wb-world-closer": {
+        "path": "/cases/world-bank-research/#trends", "track": 1,
+        "start": [("wait", 1200), ("scroll", {"en": "Distribution of life expectancy", "uk": "Розподіл тривалості життя"}), ("wait", 900), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("1980 → 2024", "The gap between the 10% shortest and 10% longest lives shrank from 28 to 19 years."),
+                     "uk": ("1980 → 2024", "Розрив між 10% найкоротших і 10% найдовших життів скоротився з 28 до 19 років.")}},
+            {"act": [("scroll", {"en": "The Preston curve", "uk": "Крива Престона"}), ("wait", 600), ("click", {"en": "1990", "uk": "1990"}), ("wait", 1500), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("1990", "A country with GDP of $10k per person: life expectancy about 65.5 years."),
+                     "uk": ("1990", "Країна з ВВП 10 тис. $ на особу: очікувана тривалість життя близько 65,5 року.")}},
+            {"act": [("click", {"en": "2024", "uk": "2024"}), ("wait", 1500), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("2024", "The same income: 71.4 years. Medicine and knowledge spread faster than money."),
+                     "uk": ("2024", "Той самий дохід: 71,4 року. Знання й медицина поширюються швидше за гроші.")}},
+            {"act": [("scroll", {"en": "Income inequality between", "uk": "Нерівність доходу між"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("A MORE EQUAL WORLD", "Gini of income between countries: 0.61 in 1990, 0.46 in 2024."),
+                     "uk": ("РІВНІШИЙ СВІТ", "Джині доходу між країнами: 0,61 у 1990 році, 0,46 у 2024.")}},
+            {"act": [("scroll", {"en": "Biggest and smallest", "uk": "Хто додав найбільше"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("WHO GAINED MOST", "Since 1990: South Sudan +29.1 years, Liberia +24.7, Malawi +24.0."),
+                     "uk": ("ХТО ДОДАВ НАЙБІЛЬШЕ", "З 1990 року: Південний Судан +29,1 року, Ліберія +24,7, Малаві +24,0.")}},
+        ],
+        "hook": {"en": ("GOOD NEWS FROM THE DATA  ·  1990 → 2024", "+5.9", "years of life at the same income of $10k per person. 177 countries, World Bank data."),
+                 "uk": ("ДОБРА НОВИНА З ДАНИХ  ·  1990 → 2024", "+5,9", "року життя за того самого доходу 10 тис. $ на особу. 177 країн, дані Світового банку.")},
+        "note": {"en": "Live demo on real World Bank data (WDI, CC BY 4.0)", "uk": "Живе демо на реальних даних Світового банку (WDI, CC BY 4.0)"},
+        "gain": {"en": "Long open data series show the trend instead of one year's noise: you see what worked even when progress is slow.",
+                 "uk": "Довгі ряди відкритих даних показують тренд, а не шум одного року: видно, що спрацювало, навіть коли прогрес повільний."},
+        "end": {"en": "What good news is hiding in your long data series?", "uk": "Яку добру новину ховають ваші довгі ряди даних?"},
+    },
     # Запуск демо «Дослідження на відкритих даних Світового банку» 19.12.2026: новина з розділу «Лабораторія».
     # Реальні дані WDI (177 країн): анімація 1990-2024, карта світу з кластерами, розклад R² і залишки моделі.
     "wb-life-gap": {
@@ -1466,7 +1553,7 @@ class Film:
             y += 62
         k3 = ease((u - 0.75) / 0.5)
         d.line([540 - 60 * k3, y + 22, 540 + 60 * k3, y + 22], fill=(*RUBY, int(255 * k3)), width=3)
-        site = "belyakovconsult.com" + url_of(self._sc, self.lang).rstrip("/")
+        site = "belyakovconsult.com" + url_of(self._sc, self.lang).split("#")[0].rstrip("/")
         d.text((540, y + 44), site, font=fit("body-semi", 32, site, 960, 22), fill=(*SILVER, int(255 * k3)), anchor="ma")
         k4 = ease((u - 1.0) / 0.5)
         tracked(d, pa.TAGLINE[self.lang], F("body-semi", 26), 540, y + 110, (*pa.CHAMPAGNE, int(235 * k4)), 5)
