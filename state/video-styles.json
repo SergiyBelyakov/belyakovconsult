@@ -1590,6 +1590,15 @@
     "music": "ambient",
     "wave": "wave-4.jpg"
   },
+  "wb-co2-causation#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 134,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-4.jpg"
+  },
   "wb-life-gap#1": {
     "cover": "icon",
     "frozen": true,
@@ -1599,5 +1608,23 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-5.jpg"
+  },
+  "wb-ukraine-profile#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 133,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-1.jpg"
+  },
+  "wb-world-closer#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-quality.webp",
+    "k": 135,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-7.jpg"
   }
 }
