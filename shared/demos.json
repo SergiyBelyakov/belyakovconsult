@@ -1375,7 +1375,7 @@
           "alt": "3D-сцена «Шлях даних»: від джерел через перевірку й аналітику до управлінських рішень",
           "links": [
             [
-              "/#services",
+              "/services/",
               "Усі напрями співпраці"
             ]
           ]
@@ -1391,7 +1391,7 @@
           "alt": "The data journey 3D scene: from sources through checks and analytics to management decisions",
           "links": [
             [
-              "/en/#services",
+              "/en/services/",
               "All services"
             ]
           ]
@@ -1407,7 +1407,7 @@
           "alt": "Cena 3D do percurso dos dados: das fontes, passando pela verificação e análise, até às decisões de gestão",
           "links": [
             [
-              "/pt/#services",
+              "/pt/services/",
               "Todas as áreas"
             ]
           ]

@@ -70,7 +70,7 @@ def block(lang: str) -> str:
             f'<span class="js-kicker">{t["kicker"]}</span><h2 id="journey-static-title">{t["title"]}</h2><p class="js-lead">{t["lead"]}</p>'
             f'<ol class="js-list">{"".join(items)}</ol>'
             f'<div class="js-cta"><span class="js-kicker">{t["cta_k"]}</span><h2>{t["cta_t"]}</h2><p>{t["cta_p"]}</p>'
-            f'<div class="js-cta-actions"><a class="js-btn" href="{p}/#contact">{t["cta_main"]}</a><a class="js-btn js-btn-ghost" href="{p}/cases/">{t["cta_lab"]}</a></div></div>'
+            f'<div class="js-cta-actions"><a class="js-btn" href="{p}/contact/">{t["cta_main"]}</a><a class="js-btn js-btn-ghost" href="{p}/cases/">{t["cta_lab"]}</a></div></div>'
             f'</div></section>'
             # коли блок етапів на екрані, ховаємо фіксовані елементи сцени (рейка, кнопки етапів, сцена на телефоні)
             '<script>(()=>{const s=document.querySelector(".journey-static");if(!s||!("IntersectionObserver"in window))return;'

@@ -1,4 +1,4 @@
-"""Блок «Пропозиції» на головній (UA, EN, PT): вкладки для громад, державного сектору, бізнесу,
+"""Блок «Пропозиції» на сторінці /services/ (колишня головна) (UA, EN, PT): вкладки для громад, державного сектору, бізнесу,
 навчання й лабораторії, ігор, програм і донорів.
 
 У кожній вкладці: що пропоную, типові задачі, напрями, кнопка «Обговорити задачу» (передає тему у форму)
@@ -103,7 +103,7 @@ def main() -> None:
     cfg = json.loads((ROOT / "shared" / "offers.json").read_text(encoding="utf-8"))
     demos = [d for d in json.loads((ROOT / "shared" / "demos.json").read_text(encoding="utf-8"))["demos"] if d.get("status") == "live"]
     for lang, p in PREFIX.items():
-        f = SITE / p.strip("/") / "index.html"
+        f = SITE / p.strip("/") / "services" / "index.html"  # колишня головна, з 21.12.2026 на /services/
         s = f.read_text(encoding="utf-8")
         new = block(cfg, demos, lang)
         if START in s:
