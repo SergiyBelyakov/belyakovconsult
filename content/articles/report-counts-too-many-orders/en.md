@@ -99,4 +99,4 @@ Now each row of the result is one order, and any order-level amounts are counted
 
 The Data Lab [SQL trainer](/en/cases/sql-trainer/) has a row multiplication lesson on the same sales database: an example with both counts, an exercise with an automatic check and a sandbox where you can join any tables and watch the figures change. The queries run in your browser, so there is nothing to install.
 
-If the figures in your reports disagree with the source systems, [get in touch](/en/#contact): we will start with control figures and the granularity of every report.
+If the figures in your reports disagree with the source systems, [get in touch](/en/contact/): we will start with control figures and the granularity of every report.

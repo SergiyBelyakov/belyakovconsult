@@ -1,2 +1,5 @@
 # Cloudflare Pages: переадресації
 /index_belyakovconsult_updated.html / 301
+/galaxy/ / 301
+/en/galaxy/ /en/ 301
+/pt/galaxy/ /pt/ 301

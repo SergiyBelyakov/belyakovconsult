@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
 
 const SITE = fileURLToPath(new URL('../site/', import.meta.url));
 const LANGS = ['', '/en', '/pt'];
-const PAGES = ['/', '/cases/', '/sergiy-belyakov/', '/insights/', '/data-strategy/', '/financial-analytics/'];
+const PAGES = ['/', '/services/', '/contact/', '/cases/', '/sergiy-belyakov/', '/insights/', '/data-strategy/', '/financial-analytics/'];
 // демо беруться з маніфесту Лабораторії даних; кожне перевіряється мовами, які в нього є
 const MANIFEST = JSON.parse(readFileSync(fileURLToPath(new URL('../shared/demos.json', import.meta.url)), 'utf8'));
 const DEMO_URLS = MANIFEST.demos.filter(d => d.status === 'live').flatMap(d => d.langs.map(l => ({ uk: '', en: '/en', pt: '/pt' })[l] + `/cases/${d.slug}/`));
