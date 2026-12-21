@@ -2223,3 +2223,289 @@
     short: "Efeito de um JOIN em que uma linha de uma tabela se repete tantas vezes quantas as linhas relacionadas noutra. Somas e contagens ficam inflacionadas."
     why: "É a causa mais comum de um relatório mostrar um número maior do que o sistema de origem. A regra que a evita: levar primeiro a tabela filha à granularidade necessária e só depois juntar."
     aliases: ["multiplicação de linhas", "fan-out"]
+
+# 21.12.2026, тижневий цикл: терміни з роликів і дописів 19..31.12 (демо Світового банку, тренажер SQL, святкові демо 30..31.12).
+- slug: correlation
+  service: data-analysis
+  related: [r-squared, confounding-variable, multiple-regression]
+  uk:
+    term: "Кореляція"
+    short: "Міра того, наскільки узгоджено змінюються два показники. Коефіцієнт Пірсона r лежить від мінус 1 до 1: що ближче до краю, то тісніший лінійний зв’язок."
+    why: "Кореляція показує, що показники рухаються разом, але не каже, що один спричиняє інший. Рішення, ухвалене лише на кореляції, легко фінансує хибну причину."
+    aliases: ["кореляці*", "корелю*"]
+  en:
+    term: "Correlation"
+    short: "A measure of how closely two indicators move together. Pearson's r runs from minus 1 to 1: the closer to either end, the tighter the linear link."
+    why: "Correlation shows that indicators move together, not that one causes the other. A decision based on correlation alone can easily fund the wrong cause."
+    aliases: ["correlation*", "correlate*"]
+  pt:
+    term: "Correlação"
+    short: "Medida de quão alinhadas variam duas variáveis. O r de Pearson vai de menos 1 a 1: quanto mais perto de um dos extremos, mais forte a relação linear."
+    why: "A correlação mostra que os indicadores variam juntos, não que um causa o outro. Uma decisão baseada só na correlação pode financiar a causa errada."
+    aliases: ["correlaç*", "correlacion*"]
+
+- slug: confounding-variable
+  service: data-analysis
+  related: [correlation, multiple-regression]
+  uk:
+    term: "Прихований чинник (конфаундер)"
+    short: "Третій показник, який впливає і на причину, і на наслідок, тож між ними виникає зв’язок, якого насправді немає. Наприклад, і викиди CO₂, і тривалість життя ростуть разом із доходом."
+    why: "Без перевірки прихованих чинників звіт приписує успіх не тому, що його дав. Множинна регресія або порівняння схожих груп відділяють справжній ефект від спільного тла."
+    aliases: ["конфаундер*", "прихован* чинник*", "прихован* третій"]
+  en:
+    term: "Confounding variable"
+    short: "A third factor that drives both the supposed cause and the outcome, creating a link that is not real. For example, both CO₂ emissions and life expectancy rise with income."
+    why: "Without checking for confounders, a report credits success to the wrong thing. Multiple regression or a comparison of similar groups separates the real effect from the shared background."
+    aliases: ["confounder*", "confounding variable*", "hidden third factor"]
+  pt:
+    term: "Variável de confusão"
+    short: "Um terceiro fator que influencia tanto a suposta causa como o resultado e cria uma relação que não é real. Por exemplo, as emissões de CO₂ e a esperança de vida sobem ambas com o rendimento."
+    why: "Sem verificar variáveis de confusão, um relatório atribui o sucesso à coisa errada. A regressão múltipla ou a comparação de grupos semelhantes separa o efeito real do contexto comum."
+    aliases: ["variável de confusão", "variáveis de confusão", "fator de confusão"]
+
+- slug: multiple-regression
+  service: data-analysis
+  related: [r-squared, correlation, confounding-variable, logistic-regression, what-if-analysis]
+  uk:
+    term: "Множинна регресія"
+    short: "Модель, що пояснює один показник кількома чинниками одночасно й оцінює внесок кожного за інших рівних умов."
+    why: "Вона показує, що лишається від зв’язку, коли решту чинників утримано сталими. Це основа чесних сценаріїв «що, якби», але не доказ причинності."
+    aliases: ["множинн* регресі*"]
+  en:
+    term: "Multiple regression"
+    short: "A model that explains one indicator with several factors at once and estimates the contribution of each with the others held constant."
+    why: "It shows what is left of a link once the other factors are held fixed. It is the basis of honest what-if scenarios, but not proof of causation."
+    aliases: ["multiple regression*"]
+  pt:
+    term: "Regressão múltipla"
+    short: "Modelo que explica um indicador com vários fatores ao mesmo tempo e estima o contributo de cada um mantendo os outros constantes."
+    why: "Mostra o que resta de uma relação quando os outros fatores ficam fixos. É a base de cenários what-if honestos, mas não prova causalidade."
+    aliases: ["regressão múltipla", "regressões múltiplas"]
+
+- slug: r-squared
+  service: data-analysis
+  related: [multiple-regression, correlation]
+  uk:
+    term: "Коефіцієнт детермінації (R²)"
+    short: "Частка розкиду показника, яку пояснює модель, від 0 до 1. Для простої лінійної залежності R² дорівнює квадрату кореляції: r = 0,79 дає приблизно 0,62."
+    why: "R² каже, скільки різниці модель пояснює, а скільки лишається поза нею. Високий R² не означає, що чинники в моделі є причинами."
+    aliases: ["коефіцієнт* детермінації", "R²"]
+  en:
+    term: "R-squared (coefficient of determination)"
+    short: "The share of an indicator's variation that a model explains, from 0 to 1. For a simple linear relationship R² equals the correlation squared: r = 0.79 gives about 0.62."
+    why: "R² tells you how much of the difference the model explains and how much is left outside it. A high R² does not mean the factors in the model are causes."
+    aliases: ["coefficient of determination", "R-squared", "R²"]
+  pt:
+    term: "Coeficiente de determinação (R²)"
+    short: "A parte da variação de um indicador que o modelo explica, de 0 a 1. Numa relação linear simples, o R² é o quadrado da correlação: r = 0,79 dá cerca de 0,62."
+    why: "O R² diz quanto da diferença o modelo explica e quanto fica de fora. Um R² alto não significa que os fatores do modelo sejam causas."
+    aliases: ["coeficiente de determinação", "R²"]
+
+- slug: open-data
+  service: data-governance
+  related: [data-register, data-exchange, reproducibility]
+  uk:
+    term: "Відкриті дані"
+    short: "Дані, які будь-хто може вільно завантажити, використати й поширити за відкритою ліцензією, наприклад CC BY 4.0, у машиночитаному форматі."
+    why: "Відкриті дані дають незалежну базу для порівняння: свою громаду чи компанію можна поставити поруч з іншими без запиту й договору. Умова ліцензії зазвичай одна: вказати джерело."
+    aliases: ["відкриті дані", "відкритих даних", "відкритими даними", "відкритим даним"]
+  en:
+    term: "Open data"
+    short: "Data that anyone can freely download, use and share under an open licence, such as CC BY 4.0, in a machine-readable format."
+    why: "Open data gives an independent baseline for comparison: you can set your region or company next to others without a request or a contract. The usual licence condition is to credit the source."
+    aliases: ["open data"]
+  pt:
+    term: "Dados abertos"
+    short: "Dados que qualquer pessoa pode descarregar, usar e partilhar livremente com uma licença aberta, como a CC BY 4.0, num formato legível por máquina."
+    why: "Os dados abertos dão uma base independente de comparação: pode colocar a sua região ou empresa ao lado de outras sem pedidos nem contratos. A condição habitual da licença é citar a fonte."
+    aliases: ["dados abertos"]
+
+- slug: gini-coefficient
+  service: data-analysis
+  related: [open-data, correlation]
+  uk:
+    term: "Коефіцієнт Джині"
+    short: "Міра нерівності розподілу від 0 до 1: 0 означає, що всі мають однаково, 1 означає, що все має один."
+    why: "Одне число показує, чи стає розподіл доходу, ресурсів чи навантаження рівнішим з роками. Його варто читати разом із середнім, бо однаковий Джині буває за дуже різних рівнів."
+    aliases: ["коефіцієнт* Джині", "Джині"]
+  en:
+    term: "Gini coefficient"
+    short: "A measure of inequality in a distribution from 0 to 1: 0 means everyone has the same, 1 means one holds everything."
+    why: "One number shows whether income, resources or workload are spread more evenly over the years. Read it together with the average, because the same Gini can sit at very different levels."
+    aliases: ["Gini coefficient*", "Gini index", "Gini"]
+  pt:
+    term: "Coeficiente de Gini"
+    short: "Medida de desigualdade de uma distribuição de 0 a 1: 0 significa que todos têm o mesmo, 1 que um só tem tudo."
+    why: "Um número mostra se o rendimento, os recursos ou a carga se distribuem de forma mais igual ao longo dos anos. Deve ler-se com a média, porque o mesmo Gini pode existir em níveis muito diferentes."
+    aliases: ["coeficiente de Gini", "índice de Gini", "Gini"]
+
+- slug: what-if-analysis
+  service: management-analytics
+  related: [multiple-regression, monte-carlo-simulation, prediction-interval]
+  uk:
+    term: "Аналіз «що, якби»"
+    short: "Перевірка, як зміниться результат моделі, якщо змінити одне чи кілька вхідних значень: ціну, бюджет, ваги чи витрати."
+    why: "Він показує наслідки рішення до того, як його ухвалено. Результат залежить від моделі, тож це сценарій для порівняння варіантів, а не прогноз."
+    aliases: ["аналіз* «що, якби»", "симулятор* «що, якби»", "«що, якби»"]
+  en:
+    term: "What-if analysis"
+    short: "Checking how a model's result changes when one or more inputs change: price, budget, weights or spending."
+    why: "It shows the consequences of a decision before it is made. The result depends on the model, so it is a scenario for comparing options, not a forecast."
+    aliases: ["what-if analys*", "what-if"]
+  pt:
+    term: "Análise what-if"
+    short: "Verificar como muda o resultado de um modelo quando se alteram um ou mais valores de entrada: preço, orçamento, pesos ou despesa."
+    why: "Mostra as consequências de uma decisão antes de ser tomada. O resultado depende do modelo, por isso é um cenário para comparar opções, não uma previsão."
+    aliases: ["análise what-if", "análises what-if", "what-if"]
+
+- slug: route-optimization
+  service: geospatial-analysis
+  related: [isochrone]
+  uk:
+    term: "Оптимізація маршрутів"
+    short: "Розподіл замовлень між машинами й порядок об’їзду, за яких день коштує найменше з урахуванням місткості, вікон доставки й робочого часу. Класична задача VRP."
+    why: "Ручний план за зонами здається логічним, але залишає на дорозі зайві кілометри. Оптимізатор на тих самих замовленнях і машинах показує, скільки коштує звичка."
+    aliases: ["оптимізаці* маршрут*", "оптимізатор* маршрут*", "VRP"]
+  en:
+    term: "Route optimisation"
+    short: "Assigning orders to vehicles and choosing the visiting order so that the day costs least, given capacity, delivery windows and working hours. The classic vehicle routing problem (VRP)."
+    why: "A manual plan by zones looks logical but leaves extra kilometres on the road. An optimiser on the same orders and vehicles shows what the habit costs."
+    aliases: ["route optimi*", "vehicle routing problem", "VRP"]
+  pt:
+    term: "Otimização de rotas"
+    short: "Distribuir encomendas pelos veículos e escolher a ordem de visita para que o dia custe o mínimo, respeitando capacidade, janelas de entrega e horário de trabalho. O problema clássico VRP."
+    why: "Um plano manual por zonas parece lógico, mas deixa quilómetros a mais na estrada. Um otimizador com as mesmas encomendas e veículos mostra quanto custa o hábito."
+    aliases: ["otimização de rotas", "VRP"]
+
+- slug: monte-carlo-simulation
+  service: data-analysis
+  related: [prediction-interval, what-if-analysis, naive-forecast]
+  uk:
+    term: "Метод Монте-Карло"
+    short: "Моделювання тисяч випадкових сценаріїв за відомими розподілами вхідних даних, щоб отримати не одне число, а розподіл можливих результатів."
+    why: "Він перетворює план з одного числа на діапазон з імовірностями. Керівник бачить не лише базовий варіант, а й наскільки ймовірний поганий."
+    aliases: ["Монте-Карло"]
+  en:
+    term: "Monte Carlo simulation"
+    short: "Running thousands of random scenarios from known input distributions to get not one number but a distribution of possible outcomes."
+    why: "It turns a single-number plan into a range with probabilities. Leaders see not only the base case but how likely a bad one is."
+    aliases: ["Monte Carlo"]
+  pt:
+    term: "Método de Monte Carlo"
+    short: "Simulação de milhares de cenários aleatórios a partir de distribuições conhecidas dos dados de entrada, para obter não um número, mas uma distribuição de resultados possíveis."
+    why: "Transforma um plano de um só número num intervalo com probabilidades. A gestão vê não só o cenário base, mas quão provável é um mau cenário."
+    aliases: ["Monte Carlo"]
+
+- slug: prediction-interval
+  service: data-analysis
+  related: [monte-carlo-simulation, naive-forecast, mase]
+  uk:
+    term: "Інтервал прогнозу"
+    short: "Діапазон, у який майбутнє значення потрапить із заданою ймовірністю, наприклад 80%. Не плутати з довірчим інтервалом, що описує точність оцінки середнього."
+    why: "План з інтервалом чесно показує невизначеність і дає межі для резерву. Один прогноз без діапазону створює ілюзію точності."
+    aliases: ["інтервал* прогнозу", "коридор* прогнозу"]
+  en:
+    term: "Prediction interval"
+    short: "The range a future value will fall into with a given probability, for example 80%. Not to be confused with a confidence interval, which describes how precise an estimate of the mean is."
+    why: "A plan with an interval shows uncertainty honestly and sets limits for reserves. A forecast without a range creates an illusion of precision."
+    aliases: ["prediction interval*", "forecast interval*"]
+  pt:
+    term: "Intervalo de previsão"
+    short: "O intervalo em que um valor futuro cairá com uma dada probabilidade, por exemplo 80%. Não confundir com o intervalo de confiança, que descreve a precisão da estimativa da média."
+    why: "Um plano com intervalo mostra a incerteza com honestidade e define limites para reservas. Uma previsão sem intervalo cria uma ilusão de precisão."
+    aliases: ["intervalo de previsão", "intervalos de previsão"]
+
+- slug: sla
+  service: data-governance
+  related: [data-freshness, data-quality, data-owner]
+  uk:
+    term: "SLA (угода про рівень обслуговування)"
+    short: "Домовленість про вимірювані рівні сервісу: доступність джерела, час оновлення даних, час реакції на інцидент, і що буде, якщо їх не дотримано."
+    why: "Без SLA «дані запізнились» лишається суперечкою. З ним видно, яке джерело не дотягує, наприклад 96,4% доступності проти обіцяних 99%."
+    aliases: ["SLA", "угод* про рівень обслуговування"]
+  en:
+    term: "SLA (service level agreement)"
+    short: "An agreement on measurable service levels: source availability, data refresh time, incident response time, and what happens if they are missed."
+    why: "Without an SLA, \"the data was late\" stays an argument. With one, you can see which source falls short, for example 96.4% availability against a promised 99%."
+    aliases: ["SLA", "service level agreement*"]
+  pt:
+    term: "SLA (acordo de nível de serviço)"
+    short: "Acordo sobre níveis de serviço mensuráveis: disponibilidade da fonte, tempo de atualização dos dados, tempo de resposta a incidentes e o que acontece se não forem cumpridos."
+    why: "Sem SLA, \"os dados chegaram tarde\" continua a ser uma discussão. Com ele vê-se que fonte não cumpre, por exemplo 96,4% de disponibilidade contra 99% prometidos."
+    aliases: ["SLA", "acordo de nível de serviço", "acordos de nível de serviço"]
+
+- slug: isochrone
+  service: geospatial-analysis
+  related: [route-optimization]
+  uk:
+    term: "Ізохрона"
+    short: "Межа території, до якої з певної точки можна дістатися за однаковий час, наприклад за 30 хвилин дорогою."
+    why: "Ізохрони показують доступність послуг реалістичніше, ніж кола відстані: річка, міст чи погана дорога змінюють, хто встигає до лікарні чи школи."
+    aliases: ["ізохрон*"]
+  en:
+    term: "Isochrone"
+    short: "The boundary of the area reachable from a point within the same travel time, for example 30 minutes by road."
+    why: "Isochrones show access to services more realistically than distance circles: a river, a bridge or a poor road changes who can reach a hospital or a school in time."
+    aliases: ["isochrone*"]
+  pt:
+    term: "Isócrona"
+    short: "O limite da área que se alcança a partir de um ponto no mesmo tempo de viagem, por exemplo 30 minutos de estrada."
+    why: "As isócronas mostram o acesso a serviços de forma mais realista do que círculos de distância: um rio, uma ponte ou uma estrada má mudam quem chega a tempo ao hospital ou à escola."
+    aliases: ["isócrona*"]
+
+- slug: sql
+  service: data-analysis
+  related: [join-fan-out, orphan-record, data-warehouse]
+  uk:
+    term: "SQL"
+    short: "Мова запитів до реляційних баз даних: вибрати, відфільтрувати, з’єднати й підсумувати дані таблиць."
+    why: "Майже кожна цифра у звіті колись була результатом SQL-запиту. Хто вміє прочитати запит, той може перевірити, звідки взялося число, а не лише повірити йому."
+    aliases: ["SQL"]
+  en:
+    term: "SQL"
+    short: "The query language of relational databases: select, filter, join and total the data in tables."
+    why: "Almost every number in a report was once the result of an SQL query. Whoever can read the query can check where the number came from instead of simply trusting it."
+    aliases: ["SQL"]
+  pt:
+    term: "SQL"
+    short: "A linguagem de consulta das bases de dados relacionais: selecionar, filtrar, juntar e totalizar os dados das tabelas."
+    why: "Quase todos os números de um relatório foram um dia o resultado de uma consulta SQL. Quem sabe ler a consulta pode verificar de onde veio o número em vez de simplesmente confiar nele."
+    aliases: ["SQL"]
+
+- slug: orphan-record
+  service: data-quality
+  related: [join-fan-out, sql, completeness]
+  uk:
+    term: "Сиротський запис"
+    short: "Запис дочірньої таблиці, що посилається на батьківський запис, якого немає, наприклад замовлення з кодом неіснуючого магазину."
+    why: "Звичайний JOIN мовчки викидає такі записи, і сума у звіті менша, ніж в обліку. LEFT JOIN з перевіркою на порожнє значення знаходить їх до того, як цифра піде далі."
+    aliases: ["сиротськ* запис*"]
+  en:
+    term: "Orphan record"
+    short: "A row in a child table that points to a parent row that does not exist, such as an order with the code of a store that is not in the store list."
+    why: "A plain JOIN silently drops such rows, and the report total is lower than in the books. A LEFT JOIN with a check for empty values finds them before the number goes further."
+    aliases: ["orphan record*", "orphan row*"]
+  pt:
+    term: "Registo órfão"
+    short: "Uma linha de uma tabela filha que aponta para um registo pai inexistente, como uma encomenda com o código de uma loja que não está na lista de lojas."
+    why: "Um JOIN normal descarta estas linhas em silêncio e o total do relatório fica abaixo do da contabilidade. Um LEFT JOIN com verificação de valores vazios encontra-as antes de o número seguir."
+    aliases: ["registo órfão", "registos órfãos", "registro órfão", "registros órfãos"]
+
+- slug: cluster-analysis
+  service: data-analysis
+  related: [anomaly-detection, correlation]
+  uk:
+    term: "Кластерний аналіз"
+    short: "Групування об’єктів за схожістю кількох показників без заздалегідь заданих категорій, наприклад країн за доходом, здоров’ям і демографією."
+    why: "Кластери показують, з ким чесно порівнювати: громаду чи компанію варто ставити поруч із подібними, а не з найбільшими чи найближчими на карті."
+    aliases: ["кластерн* аналіз*", "кластеризаці*"]
+  en:
+    term: "Cluster analysis"
+    short: "Grouping objects by similarity across several indicators without predefined categories, such as countries by income, health and demographics."
+    why: "Clusters show who you can fairly compare with: a region or a company belongs next to similar ones, not next to the biggest or the nearest on the map."
+    aliases: ["cluster analys*", "clustering"]
+  pt:
+    term: "Análise de clusters"
+    short: "Agrupar objetos por semelhança em vários indicadores sem categorias definidas à partida, como países por rendimento, saúde e demografia."
+    why: "Os clusters mostram com quem é justo comparar: uma região ou empresa deve ficar ao lado de semelhantes, não das maiores nem das mais próximas no mapa."
+    aliases: ["análise de clusters", "clusterização"]

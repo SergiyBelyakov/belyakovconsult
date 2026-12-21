@@ -55,6 +55,37 @@ VW, VH, DPR = 432, 768, 2.5
 # [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
 # (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
+    # Ролик тижня 21.12.2026 (вихід пн 28.12): річні звіти збирають цього тижня; перше відео демо «Тренажер SQL» (тест YT10, IG15:
+    # особистий біль того, хто підписує звіт). Урок 12 «Пастка множення рядків»: після JOIN order_items count() дає 7 946, а
+    # замовлень 3 123 (×2,5); урок 11 «LEFT JOIN і сиротські записи»: магазин без продажів (Нова Дарниця, 0) зникає зі звичайного JOIN.
+    "sql-join-trap": {
+        "path": "/cases/sql-trainer/", "track": 0,
+        "start": [("click", {"en": "The row multiplication trap", "uk": "Пастка множення рядків"}), ("wait", 1800), ("mouse", (420, 6)),
+                  ("scroll", {"en": "Wrong and right count", "uk": "Неправильний і правильний"}), ("wait", 1200)],   # кадр 0: запит з JOIN
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("ONE JOIN", "Orders joined to their lines. An order with three lines now stands in the result three times."),
+                     "uk": ("ОДИН JOIN", "Замовлення з'єднали з їхніми рядками. Замовлення з трьома рядками тепер стоїть у результаті тричі.")}},
+            {"act": [("click", {"en": "Run example", "uk": "Запустити приклад"}), ("wait", 2000), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("ROWS, NOT ORDERS", "count() gives 7,946. count(DISTINCT) gives 3,123: the real number of orders."),
+                     "uk": ("РЯДКИ, А НЕ ЗАМОВЛЕННЯ", "count() дає 7 946. count(DISTINCT) дає 3 123: справжня кількість замовлень.")}},
+            {"act": [("click", {"en": "LEFT JOIN and orphan records", "uk": "LEFT JOIN і сиротські записи"}), ("wait", 1800), ("mouse", (420, 6)),
+                     ("scroll", {"en": "Orders per store", "uk": "Замовлення в кожному магазині"}), ("wait", 800),
+                     ("click", {"en": "Run example", "uk": "Запустити приклад"}), ("wait", 2000), ("mouse", (420, 6))], "shots": 1,
+             "cap": {"en": ("THE OPPOSITE TRAP", "A plain JOIN drops a store with no sales. LEFT JOIN keeps it: Nova Darnytsia, 0 orders."),
+                     "uk": ("ЗВОРОТНА ПАСТКА", "Звичайний JOIN викидає магазин без продажів. LEFT JOIN його лишає: Нова Дарниця, 0 замовлень.")}},
+            {"act": [("click", {"en": "The row multiplication trap", "uk": "Пастка множення рядків"}), ("wait", 1800), ("mouse", (420, 6)),
+                     ("scroll", {"en": "That inflates", "uk": "Звідси завищені"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("THE FIX", "Count the key with DISTINCT, or total the lines first and join after. Two counts side by side."),
+                     "uk": ("РІШЕННЯ", "Рахуйте ключ через DISTINCT або спершу підсумуйте рядки й лише потім з'єднуйте. Два підрахунки поруч.")}},
+        ],
+        "hook": {"en": ("YEAR-END REPORT  ·  ORDERS", "×2.5", "One JOIN in the query, and 3,123 orders become 7,946 in the report."),
+                 "uk": ("РІЧНИЙ ЗВІТ  ·  ЗАМОВЛЕННЯ", "×2,5", "Один JOIN у запиті, і 3 123 замовлення стають 7 946 у звіті.")},
+        "note": {"en": "Live demo on synthetic data, SQLite in your browser", "uk": "Живе демо на синтетичних даних, SQLite у браузері"},
+        "gain": {"en": "Two counts side by side catch an inflated total before the board sees it, not after the annual report is signed.",
+                 "uk": "Два підрахунки поруч ловлять завищену цифру до того, як її побачить рада, а не після підпису річного звіту."},
+        "end": {"en": "Does your report count orders or order lines?", "uk": "Ваш звіт рахує замовлення чи рядки замовлень?"},
+    },
     # Тиждень 21-25.12.2026: три ролики до демо «Дослідження на даних Світового банку» (пн, ср, пт), логіка цінності.
     # Пн 21.12: Україна серед 177 країн, профіль і «що, якби» (витрати на охорону здоров'я 8,2% → 10% ВВП: 74,7 → 75,2 за моделлю).
     "wb-ukraine-profile": {
