@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-22 21:30   # new homepage presentation (3D data galaxy), live demo make_live_demo.py galaxy-home
+publish_at: 2026-12-21 21:30   # new homepage presentation (3D data galaxy), live demo make_live_demo.py galaxy-home
 link: false
 media: motion
 video: en/galaxy-home.mp4

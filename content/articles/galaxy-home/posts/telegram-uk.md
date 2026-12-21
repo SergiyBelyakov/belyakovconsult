@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-22 10:00   # презентація оновленої головної (3D-галактика), жива демонстрація make_live_demo.py galaxy-home
+publish_at: 2026-12-21 14:30   # презентація оновленої головної (3D-галактика), жива демонстрація make_live_demo.py galaxy-home
 link: false
 media: motion
 video: uk/galaxy-home.mp4

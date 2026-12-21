@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-22 09:30   # презентація оновленої головної, лише для Shorts UA (Instagram публікує тільки EN)
+publish_at: 2026-12-21 14:30   # презентація оновленої головної, лише для Shorts UA (Instagram публікує тільки EN)
 link: false
 media: motion
 video: uk/galaxy-home.mp4

@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-22 19:00   # new homepage presentation (3D data galaxy); Tuesday Threads peak
+publish_at: 2026-12-21 14:30   # new homepage presentation (3D data galaxy)
 link: false
 media: motion
 video: en/galaxy-home.mp4
