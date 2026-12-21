@@ -340,6 +340,15 @@
     "music": "ambient",
     "wave": "wave-2.jpg"
   },
+  "galaxy-home#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 137,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-6.jpg"
+  },
   "governance-shows-in-conflict#1": {
     "cover": "type",
     "globe": "globe-2.jpg",
