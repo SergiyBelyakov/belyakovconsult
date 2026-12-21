@@ -176,6 +176,34 @@ SCEN = {
     },
     # Запуск демо «Дослідження на відкритих даних Світового банку» 19.12.2026: новина з розділу «Лабораторія».
     # Реальні дані WDI (177 країн): анімація 1990-2024, карта світу з кластерами, розклад R² і залишки моделі.
+    "galaxy-home": {
+        # Головна сторінка (3D-галактика) у режимі ?still: кадри рахуються кроками сцени, а не реальним часом.
+        "path": "/?still=1&debug=1", "track": 3, "music_file": ("site/assets/audio/where-stars-sleep.mp3", 18),
+        "start": [("wait", 1500), ("js", "__bc.step(90)"), ("wait", 900)],
+        "steps": [
+            {"act": [("js", "__bc.intro(); __bc.step(170)"), ("wait", 700)], "shots": 1,
+             "cap": {"en": ("THE GALAXY ASSEMBLES", "The homepage is now a 3D galaxy: 11 data practice areas and 55 topics."),
+                     "uk": ("ГАЛАКТИКА ЗБИРАЄТЬСЯ", "Головна сторінка тепер 3D-галактика: 11 напрямів роботи з даними і 55 тем.")}},
+            {"act": [("js", "__bc.step(320); __bc.focus('strategy'); __bc.step(330)"), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("NEW AREA", "Data strategy: roadmap, maturity, initiative portfolio, operating model, data culture."),
+                     "uk": ("НОВИЙ НАПРЯМ", "Стратегія даних: дорожня карта, зрілість, портфель ініціатив, операційна модель, культура даних.")}},
+            {"act": [("js", "__bc.focus('financial'); __bc.step(330)"), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("GARGANTUA BLACK HOLE", "Financial analysis: reporting, cash flow, budget vs actual, forecasting, investments."),
+                     "uk": ("ЧОРНА ДІРА ГАРГАНТЮА", "Фінансовий аналіз: звітність, грошовий потік, бюджет і факт, прогнозування, інвестиції.")}},
+            {"act": [("js", "__bc.focus('management-1'); __bc.step(330)"), ("wait", 1200)], "shots": 1,
+             "cap": {"en": ("TOPIC AND DEMO", "Every topic shows what you get and leads to a live demo, here «One KPI, three figures»."),
+                     "uk": ("ТЕМА І ДЕМО", "Кожна тема показує результат і веде на живе демо, тут «Один KPI, три цифри».")}},
+            {"act": [("click", {"en": "Discuss your project", "uk": "Обговорити задачу"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("ONE TAP TO TALK", "Request form, email, phone, Telegram, WhatsApp and LinkedIn in one menu."),
+                     "uk": ("ЗВ'ЯЗОК В ОДИН ДОТИК", "Форма заявки, пошта, телефон, Telegram, WhatsApp і LinkedIn в одному меню.")}},
+        ],
+        "hook": {"en": ("NEW HOMEPAGE  ·  BELYAKOVCONSULT.COM", "11", "data practice areas in one galaxy. Where do you fly first?"),
+                 "uk": ("ОНОВЛЕНА ГОЛОВНА  ·  BELYAKOVCONSULT.COM", "11", "напрямів роботи з даними в одній галактиці. Куди полетите першим?")},
+        "note": {"en": "Live website page, recorded in the browser", "uk": "Жива сторінка сайту, записана в браузері"},
+        "gain": {"en": "From the big picture to a concrete task in three taps: area, topic, demo.",
+                 "uk": "Від загальної картини до конкретної задачі за три дотики: напрям, тема, демо."},
+        "end": {"en": "Which area will you open first?", "uk": "Який напрям відкриєте першим?"},
+    },
     "wb-life-gap": {
         "path": "/cases/world-bank-research/", "track": 3,
         "start": [("wait", 900), ("scroll", {"en": "Income and life expectancy", "uk": "Дохід і тривалість життя"}), ("wait", 600),
@@ -1390,6 +1418,8 @@ def record(sc, langs=("en", "uk")):
                 for kind, arg in acts:
                     if kind == "wait":
                         pg.wait_for_timeout(arg)
+                    elif kind == "js":                            # виконати код сторінки, напр. крок 3D-сцени в режимі ?still (21.12.2026)
+                        pg.evaluate(arg[lang] if isinstance(arg, dict) else arg)
                     elif kind == "mouse":                         # прибрати курсор, щоб не лишалось підсвічування під ним
                         pg.mouse.move(*arg)
                     elif kind == "scroll":
@@ -1593,7 +1623,7 @@ class Film:
             y += 62
         k3 = ease((u - 0.75) / 0.5)
         d.line([540 - 60 * k3, y + 22, 540 + 60 * k3, y + 22], fill=(*RUBY, int(255 * k3)), width=3)
-        site = "belyakovconsult.com" + url_of(self._sc, self.lang).split("#")[0].rstrip("/")
+        site = "belyakovconsult.com" + url_of(self._sc, self.lang).split("#")[0].split("?")[0].rstrip("/")
         d.text((540, y + 44), site, font=fit("body-semi", 32, site, 960, 22), fill=(*SILVER, int(255 * k3)), anchor="ma")
         k4 = ease((u - 1.0) / 0.5)
         tracked(d, pa.TAGLINE[self.lang], F("body-semi", 26), 540, y + 110, (*pa.CHAMPAGNE, int(235 * k4)), 5)
@@ -1646,7 +1676,12 @@ def render(sc, lang, out: Path):
     film = Film(sc, lang)
     film._sc = sc
     wav = out.with_suffix(".wav")
-    nd.soundtrack(wav, sfx_for(film), 0, SCEN[sc]["track"])
+    mf = SCEN[sc].get("music_file")                       # власний трек сторінки замість мелодії (21.12.2026): (файл, початок, с)
+    if mf:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(mf[1]), "-t", str(TOTAL + 0.5), "-i", str(ROOT / mf[0]),
+                        "-af", f"afade=t=in:d=0.6,afade=t=out:st={TOTAL - 2.0}:d=2.0", "-ar", "48000", "-ac", "2", str(wav)], check=True)
+    else:
+        nd.soundtrack(wav, sfx_for(film), 0, SCEN[sc]["track"])
     Image.fromarray(film.frame(0.0)).save(out.with_name(out.stem + "-cover.jpg"), "JPEG", quality=92)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
