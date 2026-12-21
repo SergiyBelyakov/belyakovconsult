@@ -163,6 +163,9 @@ svg { display: block; }
 .signal { display: inline-block; flex: none; width: 56px; height: 3px; background: var(--ruby); margin-right: 14px; }
 .signal.sm { width: 24px; height: 2px; margin-right: 10px; }
 
+/* ---------------- film mode (debug, for videos) ---------------- */
+.film .panel, .film .dock, .film .hero, .film .hud, .film .hint, .film .trail, .film .scrim, .film .peek { display: none !important; }
+
 /* ---------------- intro reveal ---------------- */
 .top, .dock { transition: opacity 1.4s var(--ease); }
 .boot .top, .boot .dock { opacity: 0; }
@@ -3050,6 +3053,7 @@ function updateCamera(dt) {
   let dest;
   if (isSmallScreen()) dest = S.selected ? [0, 0.34] : [0, -0.24];
   else dest = S.selected ? [-0.2, 0.0] : [0.27, 0.015];
+  if (VIEW.forceCenter) dest = VIEW.forceCenter;
   const kc = S.reduced ? 1 : 1 - Math.exp(-dt * 3.6);
   VIEW.center = [mix(VIEW.center[0], dest[0], kc), mix(VIEW.center[1], dest[1], kc)];
 }
@@ -4517,6 +4521,8 @@ function boot() {
       step(n = 1, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt, i === n - 1); return { form: S.form, flight: !!flight, dist: +cam.dist.x.toFixed(2), sel: S.selected && S.selected.id, sys: S.system && S.system.id }; },
       focus(id) { const r = id ? findNode(id) : { d: null, s: null }; focus(r ? r.d : null, r ? r.s : null); return !!r; },
       setForm(v) { S.form = v; S.formFrom = v; },
+      // Режим зйомки ролика: лише сцена й підписи, кадр у центрі (без панелі, доку й героя).
+      film(on = true, cy = 0.1) { app.classList.toggle('film', on); VIEW.forceCenter = on ? [0, cy] : null; UIS.heroRect = on ? null : UIS.heroRect; if (!on) measureHero(); return on; },
       intro() { S.introDone = false; S.formedClass = false; app.classList.remove('formed'); startIntro(true, true); return true; },
       lang(l) { setLang(l, false); },
       quality(q) { R.q = QUALITY[q]; resize(); },

@@ -179,9 +179,10 @@ SCEN = {
     "galaxy-home": {
         # Головна сторінка (3D-галактика) у режимі ?still: кадри рахуються кроками сцени, а не реальним часом.
         "path": "/?still=1&debug=1", "track": 3, "music_file": ("site/assets/audio/where-stars-sleep.mp3", 18),
-        "start": [("wait", 1500), ("js", "__bc.step(90)"), ("wait", 900)],
+        # film(): лише сцена й підписи над нею, кадр у центрі, щоб підпис ролика не перекривав візуал (21.12.2026)
+        "start": [("wait", 1500), ("js", "__bc.film(true, -0.34); __bc.step(150)"), ("wait", 900)],      # під хуком галактика нижче
         "steps": [
-            {"act": [("js", "__bc.intro(); __bc.step(170)"), ("wait", 700)], "shots": 1,
+            {"act": [("js", "__bc.film(true, 0.12); __bc.intro(); __bc.step(190)"), ("wait", 700)], "shots": 1,
              "cap": {"en": ("THE GALAXY ASSEMBLES", "The homepage is now a 3D galaxy: 11 data practice areas and 55 topics."),
                      "uk": ("ГАЛАКТИКА ЗБИРАЄТЬСЯ", "Головна сторінка тепер 3D-галактика: 11 напрямів роботи з даними і 55 тем.")}},
             {"act": [("js", "__bc.step(320); __bc.focus('strategy'); __bc.step(330)"), ("wait", 1200)], "shots": 1,
@@ -193,7 +194,7 @@ SCEN = {
             {"act": [("js", "__bc.focus('management-1'); __bc.step(330)"), ("wait", 1200)], "shots": 1,
              "cap": {"en": ("TOPIC AND DEMO", "Every topic shows what you get and leads to a live demo, here «One KPI, three figures»."),
                      "uk": ("ТЕМА І ДЕМО", "Кожна тема показує результат і веде на живе демо, тут «Один KPI, три цифри».")}},
-            {"act": [("click", {"en": "Discuss your project", "uk": "Обговорити задачу"}), ("wait", 900)], "shots": 1, "result": True,
+            {"act": [("js", "__bc.step(60); document.getElementById('ctaTop').click()"), ("wait", 900)], "shots": 1, "result": True,
              "cap": {"en": ("ONE TAP TO TALK", "Request form, email, phone, Telegram, WhatsApp and LinkedIn in one menu."),
                      "uk": ("ЗВ'ЯЗОК В ОДИН ДОТИК", "Форма заявки, пошта, телефон, Telegram, WhatsApp і LinkedIn в одному меню.")}},
         ],
