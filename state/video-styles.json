@@ -1530,6 +1530,15 @@
     "music": "analytic",
     "wave": "wave-5.jpg"
   },
+  "sql-join-trap#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-data-analysis.webp",
+    "k": 136,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-3.jpg"
+  },
   "tableau-practical-guide#1": {
     "cover": "icon",
     "frozen": true,

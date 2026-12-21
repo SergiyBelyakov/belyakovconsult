@@ -52,7 +52,7 @@
 <p><a href="/en/glossary/apache-spark/">Apache Spark</a> is an open engine for distributed data processing. It splits a large job into pieces and runs them in parallel on several machines. The current line is Spark 4.x.</p>
 <p>A few words you cannot do without:</p>
 <ul>
-<li><strong>Driver</strong> receives your code (SQL, Python, Scala), builds an execution plan and hands out tasks.</li>
+<li><strong>Driver</strong> receives your code (<a class="bc-term" href="/en/glossary/sql/" title="The query language of relational databases: select, filter, join and total the data in tables.">SQL</a>, Python, Scala), builds an execution plan and hands out tasks.</li>
 <li><strong>Executors</strong> are processes on the cluster machines that process the data.</li>
 <li><strong>Partitions</strong>: data is split into chunks, and each task processes its own chunk.</li>
 <li><strong>Laziness and the plan (DAG)</strong>: transformations do not run straight away. Spark collects the chain of steps and runs it only when a result is needed (a write, a count, a display).</li>
@@ -99,7 +99,7 @@
 <tr>
 <td><a class="bc-term" href="/en/glossary/microsoft-fabric/" title="Microsoft&#x27;s analytics platform that brings data engineering, warehousing, lakehouse, Power BI and other tools together around the shared OneLake storage.">Microsoft Fabric</a></td>
 <td>notebooks and Spark jobs for a Delta lakehouse</td>
-<td>when <a class="bc-term" href="/en/glossary/reporting/" title="A regular set of reports with agreed measures, periods and cut-off dates that goes to managers, the board or a regulator.">reporting</a> is on <a class="bc-term" href="/en/glossary/power-bi/" title="Microsoft&#x27;s BI platform for data modelling, reports and dashboards, now part of Microsoft Fabric.">Power BI</a> and the stack is Microsoft</td>
+<td>when <a class="bc-term" href="/en/glossary/reporting/" title="A regular set of reports with agreed measures, periods and cut-off dates that goes to managers, the board or a regulator.">reporting</a> is on Power BI and the stack is Microsoft</td>
 </tr>
 <tr>
 <td>Azure Synapse Analytics</td>

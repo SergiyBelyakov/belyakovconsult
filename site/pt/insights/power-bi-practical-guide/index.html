@@ -98,7 +98,7 @@
 <ul>
 <li><strong>Relatórios de gestão regulares.</strong> Plano vs real, vendas, finanças, recursos humanos, indicadores de programas.</li>
 <li><strong>Uma só versão dos números.</strong> Um modelo partilhado com medidas DAX, usado por dezenas de relatórios.</li>
-<li><strong>O ecossistema Microsoft.</strong> Excel, Teams, SharePoint, SQL Server, Azure, Entra ID.</li>
+<li><strong>O ecossistema Microsoft.</strong> Excel, Teams, SharePoint, <a class="bc-term" href="/pt/glossary/sql/" title="A linguagem de consulta das bases de dados relacionais: selecionar, filtrar, juntar e totalizar os dados das tabelas.">SQL</a> Server, Azure, Entra ID.</li>
 <li><strong><a class="bc-term" href="/pt/glossary/self-service-bi/" title="Uma abordagem em que os utilizadores do negócio criam os seus próprios relatórios e análises, sem uma equipa de desenvolvimento para cada pedido.">Self-service</a>.</strong> Analistas de negócio criam os seus relatórios sobre um modelo de confiança.</li>
 </ul>
 <p>Onde o Power BI é mais fraco: exploração visual interativa complexa (o <a class="bc-term" href="/pt/glossary/tableau/" title="Uma plataforma de BI da Salesforce para análise visual de dados e dashboards, conhecida pela flexibilidade nos gráficos.">Tableau</a> é mais forte), volumes muito grandes em tempo real sem um armazém preparado, e desenvolvimento sem Windows. Como escolher: <a href="/pt/insights/which-bi-platform-to-choose/">que plataforma de BI escolher</a>.</p>
@@ -114,7 +114,7 @@
 
 <p>O Copilot no Power BI também depende da capacidade: segundo a documentação da Microsoft, a área de trabalho tem de estar numa capacidade Fabric paga (F2 ou superior) ou Premium (P1 ou superior). Preços e condições mudam; confirme na página atual da Microsoft antes de comprar.</p>
 <h2>Conceitos essenciais</h2>
-<p><strong>Modo de armazenamento.</strong> Em <a href="/pt/glossary/import-mode/">Import</a> os dados são copiados para um modelo comprimido em memória: a opção mais rápida e completa. <a href="/pt/glossary/directquery/">DirectQuery</a> consulta a fonte a cada interação. <a href="/pt/glossary/direct-lake/">Direct Lake</a> no Fabric lê tabelas Delta diretamente do <a class="bc-term" href="/pt/glossary/onelake/" title="O armazenamento de dados lógico único do Microsoft Fabric para toda a organização, onde as tabelas ficam no formato aberto Delta.">OneLake</a>.</p>
+<p><strong>Modo de armazenamento.</strong> Em <a href="/pt/glossary/import-mode/">Import</a> os dados são copiados para um modelo comprimido em memória: a opção mais rápida e completa. <a href="/pt/glossary/directquery/">DirectQuery</a> consulta a fonte a cada interação. <a href="/pt/glossary/direct-lake/">Direct Lake</a> no Fabric lê tabelas Delta diretamente do OneLake.</p>
 <p><strong>Esquema em estrela.</strong> Tabelas de factos e dimensões ligadas de um para muitos, numa só direção: <a href="/pt/insights/star-schema/">esquema em estrela</a>.</p>
 <p><strong>Medida vs coluna calculada.</strong> Uma <a href="/pt/glossary/measure/">medida</a> é calculada no momento da consulta e respeita os filtros. Os indicadores escrevem-se como medidas.</p>
 <p><strong>Contexto de filtro.</strong> A mesma medida dá números diferentes numa linha, no total e num cartão, porque cada célula tem os seus filtros.</p>

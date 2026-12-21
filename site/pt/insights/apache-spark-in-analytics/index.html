@@ -52,7 +52,7 @@
 <p>O <a href="/pt/glossary/apache-spark/">Apache Spark</a> é um motor aberto de processamento distribuído de dados. Divide um trabalho grande em partes e executa-as em paralelo em várias máquinas. A linha atual é o Spark 4.x.</p>
 <p>Algumas palavras sem as quais não dá para avançar:</p>
 <ul>
-<li><strong>Driver</strong> recebe o seu código (SQL, Python, Scala), cria o plano de execução e distribui tarefas.</li>
+<li><strong>Driver</strong> recebe o seu código (<a class="bc-term" href="/pt/glossary/sql/" title="A linguagem de consulta das bases de dados relacionais: selecionar, filtrar, juntar e totalizar os dados das tabelas.">SQL</a>, Python, Scala), cria o plano de execução e distribui tarefas.</li>
 <li><strong>Executores</strong> são processos nas máquinas do cluster que processam os dados.</li>
 <li><strong>Partições</strong>: os dados estão divididos em blocos e cada tarefa processa o seu.</li>
 <li><strong>Avaliação preguiçosa e plano (DAG)</strong>: as transformações não correm de imediato. O Spark junta a cadeia de passos e executa-a só quando é preciso um resultado (escrita, contagem, visualização).</li>
@@ -120,7 +120,7 @@
 </table>
 <p>A plataforma é decidida mais pela cloud e pela ferramenta de <a class="bc-term" href="/pt/glossary/business-intelligence/" title="Processos e ferramentas que transformam os dados de uma empresa em relatórios, dashboards e indicadores para a tomada de decisão.">BI</a> que já tem do que pelo próprio Spark: o código PySpark passa de uma para outra com relativa facilidade, as configurações de acessos, rede e custos não.</p>
 <h2>Como o BI lê o resultado</h2>
-<p>O Power BI ou o Tableau não devem ir ao cluster Spark a cada clique do utilizador. O relatório lê a camada Gold já pronta: <a class="bc-term" href="/pt/glossary/fact-table/" title="Uma tabela de eventos ou transações e dos seus valores numéricos: vendas, pagamentos, expedições. Cada linha é um evento.">tabelas de factos</a> e dimensões num <a href="/pt/insights/star-schema/">esquema em estrela</a>. Os caminhos variam: importação para um modelo semântico, o endpoint SQL do lakehouse ou do warehouse (no Databricks, um SQL warehouse) e, no Fabric, também o modo Direct Lake, em que o modelo Power BI lê tabelas Delta diretamente, sem importação separada.</p>
+<p>O Power BI ou o Tableau não devem ir ao cluster Spark a cada clique do utilizador. O relatório lê a camada Gold já pronta: tabelas de factos e dimensões num <a href="/pt/insights/star-schema/">esquema em estrela</a>. Os caminhos variam: importação para um modelo semântico, o endpoint SQL do lakehouse ou do warehouse (no Databricks, um SQL warehouse) e, no Fabric, também o modo Direct Lake, em que o modelo Power BI lê tabelas Delta diretamente, sem importação separada.</p>
 <p>O princípio é o mesmo: o Spark prepara os dados segundo um calendário e o relatório trabalha com o resultado. Como construir a própria camada de modelo está no artigo sobre o <a href="/pt/insights/semantic-model-guide/">modelo semântico</a>.</p>
 <h2>Erros que custam mais</h2>
 <ol>
