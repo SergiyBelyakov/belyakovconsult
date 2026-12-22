@@ -79,6 +79,15 @@
     "music": "ambient",
     "wave": "wave-1.jpg"
   },
+  "bridges-xmas-morning#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 138,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-2.jpg"
+  },
   "channel-intro#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
