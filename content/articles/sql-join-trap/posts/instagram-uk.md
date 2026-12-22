@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-28 09:00   # ролик тижня 21.12 (вихід пн 28.12): річні звіти, пастка множення рядків, тренажер SQL, жива демонстрація make_live_demo.py, слот з next_slot; лише для Shorts UA (Instagram публікує тільки EN)
+publish_at: 2026-12-22 15:00   # ролик тижня 21.12, за рішенням власника 22.12 виходить одразу (не 28.12): річні звіти, пастка множення рядків, тренажер SQL, жива демонстрація make_live_demo.py, слот з next_slot; лише для Shorts UA (Instagram публікує тільки EN)
 link: false
 media: motion
 video: uk/sql-join-trap.mp4

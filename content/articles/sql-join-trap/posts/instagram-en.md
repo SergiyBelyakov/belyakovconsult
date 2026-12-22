@@ -1,12 +1,12 @@
 ---
-publish_at: 2026-12-28 15:00   # ролик тижня 21.12 (вихід пн 28.12): річні звіти, пастка множення рядків, тренажер SQL, жива демонстрація make_live_demo.py, слот з next_slot
+publish_at: 2026-12-22 21:30   # ролик тижня 21.12, за рішенням власника 22.12 виходить одразу (не 28.12): річні звіти, пастка множення рядків, тренажер SQL, жива демонстрація make_live_demo.py, слот з next_slot
 link: false
 media: motion
 video: en/sql-join-trap.mp4
 ---
 3,123 orders became 7,946 in the report. Nobody sold anything extra: one JOIN did it.
 
-Year-end reports are being assembled this week. Live demo, SQL trainer, lesson 12: orders joined to their lines. An order with three lines appears three times, so count() returns 7,946 rows while count(DISTINCT) returns 3,123 orders.
+Year-end reports are being assembled right now. Live demo, SQL trainer, lesson 12: orders joined to their lines. An order with three lines appears three times, so count() returns 7,946 rows while count(DISTINCT) returns 3,123 orders.
 
 The opposite trap sits one lesson earlier: a plain JOIN drops a store with no sales. LEFT JOIN keeps it: Nova Darnytsia, 0 orders.
 
