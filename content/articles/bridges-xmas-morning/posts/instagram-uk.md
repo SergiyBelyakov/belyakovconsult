@@ -1,5 +1,5 @@
 ---
-publish_at: 2026-12-24 08:00   # для YouTube Shorts UA (Instagram бере лише EN)
+publish_at: 2026-12-23 11:47   # для YouTube Shorts UA (Instagram бере лише EN)
 link: false
 media: motion
 video: uk/bridges-morning.mp4
