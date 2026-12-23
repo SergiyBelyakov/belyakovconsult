@@ -349,18 +349,16 @@
     "url": "https://youtube.com/shorts/cqduTClw6DE"
   },
   "bridges-north-closed/telegram-uk": {
-    "at": "2026-12-23 14:26",
-    "attempts": 1,
-    "error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "publish_at": "2026-12-23 14:17",
-    "status": "retry"
+    "at": "2026-12-23 14:34",
+    "id": 122,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/122"
   },
   "bridges-north-closed/threads-uk": {
-    "at": "2026-12-23 14:26",
-    "auth_error": true,
-    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17918333538486999 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"AN0ZJk3",
-    "publish_at": "2026-12-23 14:17",
-    "status": "retry"
+    "at": "2026-12-23 14:34",
+    "id": "18154865554561515",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhSo3YZEWpD"
   },
   "bridges-xmas-morning/instagram-en": {
     "at": "2026-12-23 11:55",
