@@ -1,11 +1,18 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-23 12:04
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2026-12-23 12:21
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Threads: wb-co2-causation
-https://www.threads.com/@belyakovconsult/post/DhSXuk9sJDH
+✅ Опубліковано в YouTube Shorts: bridges-xmas-morning
+https://youtube.com/shorts/hI6ICftfXJY
+```
+
+## 2
+
+```
+✅ Опубліковано в YouTube Shorts: bridges-xmas-morning
+https://youtube.com/shorts/VD2O58pRdfs
 ```
