@@ -300,6 +300,30 @@ SCEN = {
         "note": {"en": "Teaching model on open data, simplified", "uk": "Навчальна модель на відкритих даних, спрощена"},
         "end": {"en": "Send this to a colleague who crosses the Dnipro every evening.", "uk": "Перешліть колезі, який щовечора їде через Дніпро."},
     },
+    # 23.12.2026, на прохання власника: актуальна ситуація з мостами в день атаки. calm: без «якоря болю» і ударних звуків.
+    # Обмеження: Патрульна поліція Києва, станом на 14:25. Цифри зі сторінки демо: 18:00, на лівий берег, закрито три мости.
+    "bridges-north-closed": {
+        "path": "/cases/kyiv-bridges/#map&h=18&d=1", "track": 2, "calm": True,
+        "start": [("scroll", 380), ("wait", 1500)],
+        "steps": [
+            {"act": [("scroll", 540), ("wait", 700)], "shots": 1,
+             "cap": {"en": ("MODEL  ·  18:00, TO THE LEFT BANK", "With all six bridges open, an average trip across the Dnipro takes 41 min."),
+                     "uk": ("МОДЕЛЬ  ·  18:00, НА ЛІВИЙ БЕРЕГ", "Коли відкриті всі шість мостів, середня поїздка через Дніпро триває 41 хв.")}},
+            {"act": [("js", "setTimeout(() => { location.hash = '#map&c=north,podil,south&h=18&d=1'; location.reload(); }, 50)"), ("wait", 6000), ("scroll", 540), ("wait", 1200)], "shots": 2, "gap": 900,
+             "cap": {"en": ("23 DEC, 14:25  ·  PATROL POLICE", "No way to the left bank via North, Podilskyi or South Bridge."),
+                     "uk": ("23 ГРУДНЯ, 14:25  ·  ПАТРУЛЬНА ПОЛІЦІЯ", "На лівий берег не проїхати Північним, Подільським і Південним.")}},
+            {"act": [("scroll", {"en": "Bridge load", "uk": "Завантаження мостів"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("THREE BRIDGES LEFT", "Metro, Paton (this way until midnight) and Darnytskyi. No trucks on Metro and Paton."),
+                     "uk": ("ЛИШАЮТЬСЯ ТРИ МОСТИ", "Метро, Патона (до півночі в цей бік) і Дарницький. Вантажівкам не можна на Метро і Патона.")}},
+            {"act": [("scroll", {"en": "Average trip across the Dnipro\n", "uk": "Середня поїздка через Дніпро\n"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("IN THE MODEL, NOT A FORECAST", "Average trip 41 min → 1 h 30 min. Take public transport if you can."),
+                     "uk": ("У МОДЕЛІ, НЕ ПРОГНОЗ", "Середня поїздка 41 хв → 1 год 30 хв. За можливості їдьте громадським транспортом.")}},
+        ],
+        "hook": {"en": ("KYIV  ·  23 DECEMBER, 14:25", "3 OF 6", "bridges are open to the left bank after today's attack. This can change at any moment."),
+                 "uk": ("КИЇВ  ·  23 ГРУДНЯ, 14:25", "3 З 6", "мостів відкрито на лівий берег після сьогоднішньої атаки. Це може змінитися будь-коли.")},
+        "note": {"en": "Teaching model on open data, simplified", "uk": "Навчальна модель на відкритих даних, спрощена"},
+        "end": {"en": "During an air alert, stay in a shelter. Check patrol police updates before you drive.", "uk": "Під час тривоги будьте в укритті. Перед виїздом перевірте повідомлення Патрульної поліції."},
+    },
     "bridges-xmas-morning": {
         "path": "/cases/kyiv-bridges/", "track": 2,
         "start": [("scroll", 400), ("wait", 1500)],
@@ -1607,7 +1631,7 @@ class Film:
             return
         fr.alpha_composite(self.top if a >= 1 else Image.fromarray(
             (np.asarray(self.top) * np.array([1, 1, 1, a], np.float32)).astype(np.uint8), "RGBA"), (0, 0))
-        if t < 0.8:
+        if t < 0.8 and not self.S.get("calm"):
             pa.pain_rings(fr, 540, 470, t / 0.8, 1.0)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
@@ -1669,6 +1693,9 @@ class Film:
 
 def sfx_for(film):
     def sfx(dry, send):
+        if film.S.get("calm"):                            # спокійний ролик: лише музика і звуковий логотип
+            send.put(pa.logo(), T_END + 0.45, 0.38)
+            return
         dry.put(pa.pain(), 0.0, 0.5)
         for i, t0 in enumerate(film.t0[:-1]):
             dry.put(nd.scan_sfx(), t0 - 0.3, 0.1, pan=0.2)
