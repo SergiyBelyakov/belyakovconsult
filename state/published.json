@@ -2,7 +2,7 @@
   "_auth_alerts": {
     "instagram": "2026-10-28 07:37",
     "linkedinpage": "2026-11-18 20:17",
-    "threads": "2026-12-23 14:26"
+    "threads": "2026-12-24 22:34"
   },
   "apache-spark-in-analytics/instagram-en": {
     "at": "2026-12-05 21:33",
@@ -3611,6 +3611,13 @@
     "id": "18147895663612991",
     "status": "published",
     "url": "https://www.threads.com/@belyakovconsult/post/DhTci9Rgd7Q"
+  },
+  "note-2026-12-24/threads-en": {
+    "at": "2026-12-24 22:34",
+    "auth_error": true,
+    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17918480418486999 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"AQ2E-kD",
+    "publish_at": "2026-12-24 22:30",
+    "status": "retry"
   },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
