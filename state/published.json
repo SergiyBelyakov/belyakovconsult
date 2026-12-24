@@ -3613,11 +3613,10 @@
     "url": "https://www.threads.com/@belyakovconsult/post/DhTci9Rgd7Q"
   },
   "note-2026-12-24/threads-en": {
-    "at": "2026-12-24 22:34",
-    "auth_error": true,
-    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17918480418486999 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"AQ2E-kD",
-    "publish_at": "2026-12-24 22:30",
-    "status": "retry"
+    "at": "2026-12-24 22:47",
+    "id": "18081900452764957",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhWGIrXo4dx"
   },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
