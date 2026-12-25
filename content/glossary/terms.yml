@@ -2509,3 +2509,104 @@
     short: "Agrupar objetos por semelhança em vários indicadores sem categorias definidas à partida, como países por rendimento, saúde e demografia."
     why: "Os clusters mostram com quem é justo comparar: uma região ou empresa deve ficar ao lado de semelhantes, não das maiores nem das mais próximas no mapa."
     aliases: ["análise de clusters", "clusterização"]
+
+- slug: tax-wedge
+  service: financial-analytics
+  related: [purchasing-power-parity, multiple-regression]
+  uk:
+    term: "Податковий клин"
+    short: "Частка витрат роботодавця на працівника, яку забирають прибутковий податок і соціальні внески обох сторін, за вирахуванням допомоги."
+    why: "Брутто-зарплати між країнами порівнювати мало сенсу: однакові витрати роботодавця дають дуже різний дохід на руки. Клин показує повну вартість праці і те, що з неї доходить до людини."
+    aliases: ["податков* клин*"]
+  en:
+    term: "Tax wedge"
+    short: "The share of an employer’s spending on an employee taken by income tax and both sides’ social contributions, minus benefits."
+    why: "Gross wages compare poorly across countries: the same employer cost yields very different take-home pay. The wedge shows the full cost of labour and how much of it reaches the person."
+    aliases: ["tax wedge*"]
+  pt:
+    term: "Carga fiscal sobre o trabalho"
+    short: "Parte da despesa do empregador com um trabalhador absorvida pelo imposto sobre o rendimento e pelas contribuições sociais de ambas as partes, menos os apoios."
+    why: "Comparar salários brutos entre países diz pouco: o mesmo custo para o empregador gera rendimentos líquidos muito diferentes. A carga mostra o custo total do trabalho e o que chega à pessoa."
+    aliases: ["carga fiscal sobre o trabalho", "cunha fiscal"]
+
+- slug: purchasing-power-parity
+  service: data-analysis
+  related: [tax-wedge, open-data]
+  uk:
+    term: "Паритет купівельної спроможності (ПКС)"
+    name: "Паритет купівельної спроможності"
+    short: "Курс перерахунку, який зрівнює ціни однакового кошика товарів і послуг між країнами, щоб порівнювати доходи за тим, що на них можна купити."
+    why: "За ринковим курсом зарплата в країні з дешевими цінами виглядає меншою, ніж є насправді. ПКС прибирає цю різницю, тож порівнюються реальні можливості, а не валюти."
+    aliases: ["паритет* купівельн* спроможн*"]
+  en:
+    term: "Purchasing power parity (PPP)"
+    name: "Purchasing power parity"
+    short: "A conversion rate that equalises the price of the same basket of goods and services across countries, so incomes are compared by what they buy."
+    why: "At market exchange rates a wage in a low-price country looks smaller than it is. PPP removes that gap, so real living standards are compared, not currencies."
+    aliases: ["purchasing power parit*"]
+  pt:
+    term: "Paridade do poder de compra (PPC)"
+    name: "Paridade do poder de compra"
+    short: "Taxa de conversão que iguala o preço do mesmo cabaz de bens e serviços entre países, para comparar rendimentos pelo que permitem comprar."
+    why: "À taxa de câmbio de mercado, um salário num país de preços baixos parece menor do que é. A PPC elimina essa diferença e compara níveis de vida reais, não moedas."
+    aliases: ["paridade do poder de compra", "paridades do poder de compra"]
+
+- slug: backtesting
+  service: data-analysis
+  related: [mase, naive-forecast, prediction-interval]
+  uk:
+    term: "Бектест прогнозу"
+    name: "Бектест"
+    short: "Перевірка моделі прогнозу на минулому: модель вчиться лише на даних до певної дати, прогнозує наступні періоди, а прогноз порівнюють із фактом."
+    why: "Модель, що добре описує історію, не обов’язково добре прогнозує. Бектест з кількома початками показує реальну похибку на тих горизонтах, які потрібні бізнесу, і допомагає чесно обрати модель."
+    aliases: ["бектест*"]
+  en:
+    term: "Forecast backtesting"
+    name: "Backtesting"
+    short: "Testing a forecasting model on the past: the model learns only from data up to a date, forecasts the following periods, and the forecast is compared with reality."
+    why: "A model that fits history well does not necessarily forecast well. A backtest with several origins shows the real error at the horizons the business needs and helps pick a model honestly."
+    aliases: ["backtest*"]
+  pt:
+    term: "Backtesting de previsões"
+    name: "Backtesting"
+    short: "Teste de um modelo de previsão no passado: o modelo aprende só com dados até uma data, prevê os períodos seguintes e a previsão é comparada com a realidade."
+    why: "Um modelo que descreve bem a história não prevê necessariamente bem. Um backtest com várias origens mostra o erro real nos horizontes de que o negócio precisa e ajuda a escolher o modelo com honestidade."
+    aliases: ["backtest*"]
+
+- slug: decision-tree
+  service: data-analysis
+  related: [random-forest, multiple-regression, logistic-regression]
+  uk:
+    term: "Дерево рішень"
+    short: "Модель, яка послідовно ділить дані простими питаннями на кшталт «продуктивність нижча за 55 $ на годину?» і в кожному листку дає прогноз."
+    why: "Дерево легко пояснити людям без статистичної освіти: видно, які питання модель ставить першими і де опиняється конкретний об’єкт. Воно ловить нелінійні зв’язки, але схильне до перенавчання, тому його перевіряють на нових даних."
+    aliases: ["дерев* рішень"]
+  en:
+    term: "Decision tree"
+    short: "A model that splits data step by step with simple questions such as “is productivity below $55 an hour?” and gives a prediction in each leaf."
+    why: "A tree is easy to explain to people without a statistics background: you see which questions the model asks first and where a particular case ends up. It catches non-linear links but tends to overfit, so it is tested on new data."
+    aliases: ["decision tree*"]
+  pt:
+    term: "Árvore de decisão"
+    short: "Modelo que divide os dados passo a passo com perguntas simples, como «a produtividade é inferior a 55 $ por hora?», e dá uma previsão em cada folha."
+    why: "Uma árvore explica-se facilmente a quem não tem formação em estatística: vê-se que perguntas o modelo faz primeiro e onde fica cada caso. Capta relações não lineares, mas tende a sobreajustar, por isso é testada em dados novos."
+    aliases: ["árvore de decisão", "árvores de decisão"]
+
+- slug: random-forest
+  service: data-analysis
+  related: [decision-tree, multiple-regression]
+  uk:
+    term: "Випадковий ліс"
+    short: "Ансамбль із сотень дерев рішень, кожне з яких вчиться на випадковій вибірці даних і ознак; прогноз лісу дорівнює середньому їхніх прогнозів."
+    why: "Ліс точніший і стабільніший за одне дерево і показує важливість ознак: наскільки гіршає прогноз без кожної з них. Це зручна перевірка висновків регресії моделлю, якій не потрібні лінійні зв’язки."
+    aliases: ["випадков* ліс*"]
+  en:
+    term: "Random forest"
+    short: "An ensemble of hundreds of decision trees, each trained on a random sample of data and features; the forest’s prediction is the average of theirs."
+    why: "A forest is more accurate and stable than a single tree and shows feature importance: how much worse the forecast gets without each feature. It is a handy check of regression findings with a model that needs no linear links."
+    aliases: ["random forest*"]
+  pt:
+    term: "Floresta aleatória"
+    short: "Conjunto de centenas de árvores de decisão, cada uma treinada numa amostra aleatória de dados e variáveis; a previsão da floresta é a média das previsões delas."
+    why: "Uma floresta é mais precisa e estável do que uma única árvore e mostra a importância das variáveis: quanto piora a previsão sem cada uma. É uma boa forma de verificar as conclusões de uma regressão com um modelo que dispensa relações lineares."
+    aliases: ["floresta aleatória", "florestas aleatórias"]

@@ -299,6 +299,7 @@ post_links:
   hospital: /cases/hospital-index/
   sql: /cases/sql-trainer/
   worldbank: /cases/world-bank-research/
+  oecd: /cases/oecd-research/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

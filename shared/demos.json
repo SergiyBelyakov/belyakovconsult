@@ -1333,6 +1333,61 @@
         "donors",
         "learning"
       ]
+    },
+    {
+      "slug": "oecd-research",
+      "dir": "oecd-demo",
+      "attr": "data-oe-demo",
+      "anchor": "oecd-research",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "data-analysis",
+        "management-analytics",
+        "financial-analytics",
+        "business-intelligence"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "oecd-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Дані ОЕСР: 9 питань про зарплати в Європі та їжу світу | Belyakov Consult",
+          "description": "Інтерактивне дослідження на відкритих даних ОЕСР і OECD-FAO Agricultural Outlook 2026-2035: податковий клин, реальні зарплати з прогнозом до 2030 року, години і продуктивність, житло, гендерний розрив, Україна на світовому ринку зерна, втрати війни, ціни і імпортери до 2035 року. Часові ряди з бектестом, множинна регресія, дерева рішень, випадковий ліс, кластери.",
+          "name": "Дані ОЕСР: 9 питань про працю і їжу",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо відповідає на 9 питань за відкритими даними ОЕСР: скільки з зарплати лишається на руки, де зарплата купує найбільше і що буде до 2030 року, чи більше годин означає більше грошей, де житло найменш доступне, наскільки менше заробляють жінки, скільки світу годує Україна, що забрала війна в українського зерна, що рухає ціни на зерно і хто нагодує світ у 2035 році.",
+          "kind": "Відкриті дані · Дослідження з моделями",
+          "teaser": "Скільки з зарплати лишається на руки, чи окупаються понаднормові і скільки світу годує Україна: 9 питань до даних ОЕСР з відповіддю-числом, прогнозами, регресіями і деревами рішень."
+        },
+        "en": {
+          "title": "OECD data: 9 questions about wages in Europe and the world’s food | Belyakov Consult",
+          "description": "An interactive study on OECD open data and the OECD-FAO Agricultural Outlook 2026-2035: the tax wedge, real wages with a forecast to 2030, hours and productivity, housing, the gender pay gap, Ukraine in the world grain market, losses of the war, prices and importers to 2035. Backtested time series, multiple regression, decision trees, random forests, clusters.",
+          "name": "OECD data: 9 questions about work and food",
+          "noscript": "The demo needs JavaScript. It answers 9 questions with OECD open data: how much of a salary you take home, where wages buy the most and what comes by 2030, whether more hours mean more money, where housing is least affordable, how much less women earn, how much of the world Ukraine feeds, what the war took from Ukrainian grain, what drives grain prices and who will feed the world in 2035.",
+          "kind": "Open data · Study with models",
+          "teaser": "How much of a salary you take home, whether overtime pays and how much of the world Ukraine feeds: 9 questions for OECD data, each with a number for an answer, forecasts, regressions and decision trees."
+        }
+      },
+      "audiences": [
+        "business",
+        "public",
+        "learning"
+      ]
     }
   ],
   "exhibits": [
