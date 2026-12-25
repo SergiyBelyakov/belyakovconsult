@@ -1,0 +1,4472 @@
+{
+"CL_AREA_ORG": {
+"codes": {
+"1UN0": {
+"name": "United Nations",
+"parent": "ALLM"
+},
+"1UN001": {
+"name": "Central Emergency Response Fund [CERF]",
+"parent": "1UN0"
+},
+"1UN002": {
+"name": "COVID-19 Response and Recovery Multi-Partner Trust Fund [UN COVID-19 MPTF]",
+"parent": "1UN0"
+},
+"1UN003": {
+"name": "Food and Agriculture Organisation [FAO]",
+"parent": "1UN0"
+},
+"1UN004": {
+"name": "IFAD",
+"parent": "1UN0"
+},
+"1UN005": {
+"name": "International Atomic Energy Agency [IAEA]",
+"parent": "1UN0"
+},
+"1UN006": {
+"name": "International Labour Organisation [ILO]",
+"parent": "1UN0"
+},
+"1UN007": {
+"name": "Joint Sustainable Development Goals Fund [Joint SDG Fund]",
+"parent": "1UN0"
+},
+"1UN008": {
+"name": "UN Capital Development Fund [UNCDF]",
+"parent": "1UN0"
+},
+"1UN009": {
+"name": "UN Fund For Congo",
+"parent": "ALLMR"
+},
+"1UN010": {
+"name": "UN Institute for Disarmament Research [UNIDIR]",
+"parent": "1UN0"
+},
+"1UN011": {
+"name": "UN Peacebuilding Fund [UNPBF]",
+"parent": "1UN0"
+},
+"1UN012": {
+"name": "UN Women",
+"parent": "1UN0"
+},
+"1UN013": {
+"name": "UNAIDS",
+"parent": "1UN0"
+},
+"1UN014": {
+"name": "UNDP",
+"parent": "1UN0"
+},
+"1UN015": {
+"name": "UNECE",
+"parent": "1UN0"
+},
+"1UN016": {
+"name": "UNEP",
+"parent": "1UN0"
+},
+"1UN017": {
+"name": "UNFPA",
+"parent": "1UN0"
+},
+"1UN018": {
+"name": "UNHCR",
+"parent": "1UN0"
+},
+"1UN019": {
+"name": "UNICEF",
+"parent": "1UN0"
+},
+"1UN020": {
+"name": "United Nations Conference on Trade and Development [UNCTAD]",
+"parent": "1UN0"
+},
+"1UN021": {
+"name": "United Nations Industrial Development Organization [UNIDO]",
+"parent": "1UN0"
+},
+"1UN022": {
+"name": "UNRWA",
+"parent": "1UN0"
+},
+"1UN023": {
+"name": "UNTA",
+"parent": "1UN0"
+},
+"1UN024": {
+"name": "WFP",
+"parent": "1UN0"
+},
+"1UN025": {
+"name": "WHO-Strategic Preparedness and Response Plan [SPRP]",
+"parent": "1UN0"
+},
+"1UN026": {
+"name": "World Health Organisation [WHO]",
+"parent": "1UN0"
+},
+"1UN027": {
+"name": "World Tourism Organisation [UNWTO]",
+"parent": "1UN0"
+},
+"1UN028": {
+"name": "World Trade Organisation",
+"parent": "1UN0"
+},
+"1UN029": {
+"name": "WTO - International Trade Centre [ITC]",
+"parent": "1UN0"
+},
+"1UN030": {
+"name": "UN Development Coordination Office",
+"parent": "1UN0"
+},
+"1UN031": {
+"name": "UN Economic and Social Commission for Western Asia",
+"parent": "1UN0"
+},
+"1UN032": {
+"name": "UN Office on Drugs and Crime",
+"parent": "1UN0"
+},
+"1UN999": {
+"name": "Other UN",
+"parent": "ALLMR"
+},
+"4EU001": {
+"name": "EU Institutions",
+"parent": "ALLM"
+},
+"4EU002": {
+"name": "European Commission [EC]",
+"parent": "ALLMR"
+},
+"4EU003": {
+"name": "European Development Fund [EDF]",
+"parent": "ALLMR"
+},
+"4EU004": {
+"name": "European Investment Bank [EIB]",
+"parent": "ALLMR"
+},
+"4EU999": {
+"name": "Other EU institutions",
+"parent": "ALLMR"
+},
+"5AFDB0": {
+"name": "African Development Bank",
+"parent": "5RDB0"
+},
+"5AFDB001": {
+"name": "African Development Bank [AfDB]",
+"parent": "5AFDB0"
+},
+"5AFDB002": {
+"name": "African Development Fund [AfDF]",
+"parent": "5AFDB0"
+},
+"5ASDB0": {
+"name": "Asian Development Bank",
+"parent": "5RDB0"
+},
+"5ASDB01": {
+"name": "Asian Development Bank [AsDB]",
+"parent": "5ASDB0"
+},
+"5ASDB02": {
+"name": "AsDB Special Funds",
+"parent": "5ASDB0"
+},
+"5IDB0": {
+"name": "Inter-American Development Bank",
+"parent": "5RDB0"
+},
+"5IDB001": {
+"name": "Inter-American Development Bank [IDB]",
+"parent": "5IDB0"
+},
+"5IDB002": {
+"name": "IDB Special Oper. Fund",
+"parent": "5IDB0"
+},
+"5IDB003": {
+"name": "IDB Invest",
+"parent": "5IDB0"
+},
+"5IMF0": {
+"name": "International Monetary Fund",
+"parent": "ALLM"
+},
+"5IMF01": {
+"name": "International Monetary Fund [IMF]",
+"parent": "5IMF0"
+},
+"5IMF02": {
+"name": "IMF Concessional Trust Funds",
+"parent": "5IMF0"
+},
+"5IMF03": {
+"name": "IMF Resilience and Sustainability Trust",
+"parent": "5IMF0"
+},
+"5RDB0": {
+"name": "Regional Development Banks",
+"parent": "ALLM"
+},
+"5RDB001": {
+"name": "Asian Infrastructure Investment Bank [AIIB]",
+"parent": "5RDB0"
+},
+"5RDB002": {
+"name": "Black Sea Trade & Development Bank [BSTDB]",
+"parent": "5RDB0"
+},
+"5RDB003": {
+"name": "Central American Bank for Economic Integration [CABEI]",
+"parent": "5RDB0"
+},
+"5RDB004": {
+"name": "Caribbean Development Bank [CarDB]",
+"parent": "5RDB0"
+},
+"5RDB005": {
+"name": "Council of Europe Development Bank [CEB]",
+"parent": "5RDB0"
+},
+"5RDB006": {
+"name": "Development Bank of Latin America [CAF]",
+"parent": "5RDB0"
+},
+"5RDB007": {
+"name": "European Bank for Reconstruction and Development [EBRD]",
+"parent": "5RDB0"
+},
+"5RDB008": {
+"name": "International Investment Bank [IIB]",
+"parent": "5RDB0"
+},
+"5RDB009": {
+"name": "Islamic Development Bank [IsDB]",
+"parent": "5RDB0"
+},
+"5RDB010": {
+"name": "New Development Bank [NDB]",
+"parent": "5RDB0"
+},
+"5RDB011": {
+"name": "North American Development Bank [NADB]",
+"parent": "5RDB0"
+},
+"5RDB999": {
+"name": "Other Regional Banks",
+"parent": "5RDB0"
+},
+"5WB0": {
+"name": "World Bank",
+"parent": "5WBG0"
+},
+"5WB001": {
+"name": "International Bank for Reconstruction and Development [IBRD]",
+"parent": "5WB0"
+},
+"5WB002": {
+"name": "International Development Association [IDA]",
+"parent": "5WB0"
+},
+"5WB003": {
+"name": "IDA-MDRI",
+"parent": "5WB0"
+},
+"5WB004": {
+"name": "Multilateral Investment Guarantee Agency [MIGA]",
+"parent": "5WB0"
+},
+"5WBG0": {
+"name": "World Bank Group",
+"parent": "ALLM"
+},
+"5WBG002": {
+"name": "International Finance Corporation [IFC]",
+"parent": "5WBG0"
+},
+"5WBG003": {
+"name": "Other World Bank (AMCs)",
+"parent": "5WBG0"
+},
+"9OTH0": {
+"name": "Other multilateral organisations",
+"parent": "ALLM"
+},
+"9OTH001": {
+"name": "Adaptation Fund",
+"parent": "9OTH0"
+},
+"9OTH002": {
+"name": "Arab Bank for Economic Development in Africa [BADEA]",
+"parent": "5RDB0"
+},
+"9OTH003": {
+"name": "Arab Fund (AFESD)",
+"parent": "9OTH0"
+},
+"9OTH004": {
+"name": "Asian Forest Cooperation Organisation [AFoCO]",
+"parent": "9OTH0"
+},
+"9OTH005": {
+"name": "Center of Excellence in Finance [CEF]",
+"parent": "9OTH0"
+},
+"9OTH006": {
+"name": "Climate Investment Funds [CIF]",
+"parent": "9OTH0"
+},
+"9OTH007": {
+"name": "Credit Guarantee and Investment Facility",
+"parent": "9OTH0"
+},
+"9OTH008": {
+"name": "Eurasian Fund for Stabilization and Development [EFSD]",
+"parent": "9OTH0"
+},
+"9OTH009": {
+"name": "Global Alliance for Vaccines and Immunization [GAVI]",
+"parent": "9OTH0"
+},
+"9OTH010": {
+"name": "Global Energy Efficiency and Renewable Energy Fund",
+"parent": "9OTH0"
+},
+"9OTH011": {
+"name": "Global Environment Facility [GEF]",
+"parent": "9OTH0"
+},
+"9OTH012": {
+"name": "Global Fund",
+"parent": "9OTH0"
+},
+"9OTH013": {
+"name": "Global Green Growth Institute [GGGI]",
+"parent": "9OTH0"
+},
+"9OTH014": {
+"name": "Global Partnership for Education [GPE]",
+"parent": "9OTH0"
+},
+"9OTH015": {
+"name": "Green Climate Fund [GCF]",
+"parent": "9OTH0"
+},
+"9OTH016": {
+"name": "International Centre for Genetic Engineering and Biotechnology [ICGEB]",
+"parent": "9OTH0"
+},
+"9OTH017": {
+"name": "International Commission on Missing Persons [ICMP]",
+"parent": "9OTH0"
+},
+"9OTH018": {
+"name": "Montreal Protocol",
+"parent": "9OTH0"
+},
+"9OTH019": {
+"name": "Nordic Development Fund [NDF]",
+"parent": "9OTH0"
+},
+"9OTH020": {
+"name": "OPEC Fund for International Development [OPEC Fund]",
+"parent": "9OTH0"
+},
+"9OTH021": {
+"name": "OSCE",
+"parent": "9OTH0"
+},
+"9OTH022": {
+"name": "Private Infrastructure Development Group",
+"parent": "9OTH0"
+},
+"9OTH023": {
+"name": "World Organisation for Animal Health [WOAH]",
+"parent": "9OTH0"
+},
+"9OTH024": {
+"name": "CGIAR",
+"parent": "9OTH0"
+},
+"9OTH998": {
+"name": "Other Multilateral",
+"parent": "ALLMR"
+},
+"9OTH999": {
+"name": "Other Multilaterals",
+"parent": "9OTH0"
+},
+"9PLG0": {
+"name": "Postcode Lottery Group",
+"parent": "9PRIV0"
+},
+"9PLG0_DE": {
+"name": "German Postcode Lottery",
+"parent": "9PLG0"
+},
+"9PLG0_GB": {
+"name": "People's Postcode Lottery",
+"parent": "9PLG0"
+},
+"9PLG0_NL": {
+"name": "Dutch Postcode Lottery",
+"parent": "9PLG0"
+},
+"9PLG0_NO": {
+"name": "Norwegian Postcode Lottery",
+"parent": "9PLG0"
+},
+"9PLG0_SE": {
+"name": "Swedish Postcode Lottery",
+"parent": "9PLG0"
+},
+"9PRIV0": {
+"name": "Private Donors"
+},
+"9PRIV1601": {
+"name": "Gates Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1605": {
+"name": "MetLife Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1606": {
+"name": "Mastercard Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1608": {
+"name": "IKEA Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1609": {
+"name": "Van Leer Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1610": {
+"name": "MAVA Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1611": {
+"name": "Oak Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1612": {
+"name": "H&M Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1613": {
+"name": "Laudes Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1614": {
+"name": "Charity Projects Ltd (Comic Relief)",
+"parent": "9PRIV0"
+},
+"9PRIV1615": {
+"name": "Children's Investment Fund Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1616": {
+"name": "Gatsby Charitable Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1617": {
+"name": "Conrad N. Hilton Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1618": {
+"name": "David and Lucile Packard Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1619": {
+"name": "John D. and Catherine T. MacArthur Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1620": {
+"name": "Carnegie Corporation of New York",
+"parent": "9PRIV0"
+},
+"9PRIV1621": {
+"name": "Michael & Susan Dell Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1622": {
+"name": "Omidyar Network Fund, Inc.",
+"parent": "9PRIV0"
+},
+"9PRIV1623": {
+"name": "Rockefeller Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1624": {
+"name": "William and Flora Hewlett Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1625": {
+"name": "Arcus Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1626": {
+"name": "Gordon and Betty Moore Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1627": {
+"name": "Ford Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1628": {
+"name": "Wellcome Trust",
+"parent": "9PRIV0"
+},
+"9PRIV1629": {
+"name": "UBS Optimus Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1630": {
+"name": "World Diabetes Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1631": {
+"name": "McKnight Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1632": {
+"name": "Citi Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1633": {
+"name": "LEGO Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1636": {
+"name": "Jacobs Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1637": {
+"name": "Arcadia",
+"parent": "9PRIV0"
+},
+"9PRIV1638": {
+"name": "Margaret A. Cargill Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1639": {
+"name": "La Caixa Banking Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1640": {
+"name": "Bloomberg Family Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1641": {
+"name": "Susan T. Buffett Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1642": {
+"name": "Howard G. Buffett Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1643": {
+"name": "Open Society Foundations",
+"parent": "9PRIV0"
+},
+"9PRIV1644": {
+"name": "Fondation Botnar",
+"parent": "9PRIV0"
+},
+"9PRIV1645": {
+"name": "CHANEL Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1646": {
+"name": "Bezos Earth Fund",
+"parent": "9PRIV0"
+},
+"9PRIV1648": {
+"name": "Leona M. and Harry B. Helmsley Charitable Trust",
+"parent": "9PRIV0"
+},
+"9PRIV1649": {
+"name": "Novo Nordisk Foundation",
+"parent": "9PRIV0"
+},
+"9PRIV1650": {
+"name": "Good Ventures Foundation",
+"parent": "9PRIV0"
+},
+"A": {
+"name": "America"
+},
+"A2": {
+"name": "Northern America"
+},
+"A2XOECD": {
+"name": "Non-OECD Northern America"
+},
+"A2_A3_X": {
+"name": "Northern and Central America unspecified"
+},
+"A2_X": {
+"name": "Northern America unspecified"
+},
+"A3": {
+"name": "Central America"
+},
+"A3_X": {
+"name": "Central America unspecified"
+},
+"A4": {
+"name": "Caribbean"
+},
+"A4_X": {
+"name": "Caribbean unspecified"
+},
+"A5": {
+"name": "Central America and the Caribbean"
+},
+"A5M": {
+"name": "Major five Asia economies"
+},
+"A5XOECD": {
+"name": "Non-OECD Central America and Caribbean"
+},
+"A5_A7": {
+"name": "South and Central America"
+},
+"A5_X": {
+"name": "Central America and the Caribbean unspecified"
+},
+"A7": {
+"name": "South America"
+},
+"A7XOECD": {
+"name": "Non-OECD South America"
+},
+"A7_X": {
+"name": "South America unspecified"
+},
+"A8": {
+"name": "Latin America"
+},
+"A8_M": {
+"name": "Main Latin American countries"
+},
+"A9": {
+"name": "Latin America and the Caribbean"
+},
+"A9_X": {
+"name": "Latin America and the Caribbean unspecified"
+},
+"ABW": {
+"name": "Aruba",
+"parent": "WXOECD"
+},
+"ACP": {
+"name": "ACP"
+},
+"AES": {
+"name": "Advanced economies"
+},
+"AFG": {
+"name": "Afghanistan",
+"parent": "WXOECD"
+},
+"AGO": {
+"name": "Angola",
+"parent": "WXOECD"
+},
+"AIA": {
+"name": "Anguilla",
+"parent": "WXOECD"
+},
+"ALA": {
+"name": "Åland",
+"parent": "WXOECD"
+},
+"ALB": {
+"name": "Albania",
+"parent": "WXOECD"
+},
+"ALLD": {
+"name": "Official donors"
+},
+"ALLM": {
+"name": "Multilaterals organisations"
+},
+"ALLMR": {
+"name": "All multilateral recipients"
+},
+"ALLR": {
+"name": "All recipients"
+},
+"AND": {
+"name": "Andorra",
+"parent": "WXOECD"
+},
+"ANNEX1": {
+"name": "Annex I of the United Nations Framework Convention on Climate Change Parties"
+},
+"ANNEX2": {
+"name": "Annex II of the United Nations Framework Convention on Climate Change Parties"
+},
+"ANNEX2A2": {
+"name": "Annex II of the United Nations Framework Convention on Climate Change North America Parties"
+},
+"ANNEX2E": {
+"name": "Annex II of the United Nations Framework Convention on Climate Change Europe Parties"
+},
+"ANNEX2OS": {
+"name": "Annex II of the United Nations Framework Convention on Climate Change Asia Oceania Parties"
+},
+"ANT_F": {
+"name": "Former Netherlands Antilles"
+},
+"ANT_F_ABW": {
+"name": "Former Netherlands Antilles and Aruba"
+},
+"APEC": {
+"name": "APEC"
+},
+"ARE": {
+"name": "United Arab Emirates",
+"parent": "WXOECD"
+},
+"ARG": {
+"name": "Argentina",
+"parent": "WXOECD"
+},
+"ARM": {
+"name": "Armenia",
+"parent": "WXOECD"
+},
+"ASEAN": {
+"name": "ASEAN"
+},
+"ASM": {
+"name": "American Samoa",
+"parent": "WXOECD"
+},
+"ATA": {
+"name": "Antarctica",
+"parent": "WXOECD"
+},
+"ATF": {
+"name": "French Southern and Antarctic Lands",
+"parent": "WXOECD"
+},
+"ATG": {
+"name": "Antigua and Barbuda",
+"parent": "WXOECD"
+},
+"AU": {
+"name": "African Union"
+},
+"AUS": {
+"name": "Australia"
+},
+"AUT": {
+"name": "Austria"
+},
+"AXOECD": {
+"name": "Non-OECD America"
+},
+"AXOECD_O": {
+"name": "Other non-OECD America"
+},
+"AZE": {
+"name": "Azerbaijan",
+"parent": "WXOECD"
+},
+"A_O": {
+"name": "Other America"
+},
+"A_X": {
+"name": "America unspecified"
+},
+"BDI": {
+"name": "Burundi",
+"parent": "WXOECD"
+},
+"BEL": {
+"name": "Belgium"
+},
+"BEL_LUX": {
+"name": "Belgo-Luxembourg Economic Union"
+},
+"BEN": {
+"name": "Benin",
+"parent": "WXOECD"
+},
+"BES": {
+"name": "Bonaire, Saba, Saint Eustatius",
+"parent": "WXOECD"
+},
+"BFA": {
+"name": "Burkina Faso",
+"parent": "WXOECD"
+},
+"BGD": {
+"name": "Bangladesh",
+"parent": "WXOECD"
+},
+"BGR": {
+"name": "Bulgaria",
+"parent": "WXOECD"
+},
+"BHR": {
+"name": "Bahrain",
+"parent": "WXOECD"
+},
+"BHS": {
+"name": "Bahamas",
+"parent": "WXOECD"
+},
+"BIH": {
+"name": "Bosnia and Herzegovina",
+"parent": "WXOECD"
+},
+"BLM": {
+"name": "Saint Barthélemy",
+"parent": "WXOECD"
+},
+"BLR": {
+"name": "Belarus",
+"parent": "WXOECD"
+},
+"BLZ": {
+"name": "Belize",
+"parent": "WXOECD"
+},
+"BMU": {
+"name": "Bermuda",
+"parent": "WXOECD"
+},
+"BOL": {
+"name": "Bolivia",
+"parent": "WXOECD"
+},
+"BRA": {
+"name": "Brazil",
+"parent": "WXOECD"
+},
+"BRB": {
+"name": "Barbados",
+"parent": "WXOECD"
+},
+"BRN": {
+"name": "Brunei Darussalam",
+"parent": "WXOECD"
+},
+"BTN": {
+"name": "Bhutan",
+"parent": "WXOECD"
+},
+"BVT": {
+"name": "Bouvet Island",
+"parent": "WXOECD"
+},
+"BWA": {
+"name": "Botswana",
+"parent": "WXOECD"
+},
+"CAF": {
+"name": "Central African Republic",
+"parent": "WXOECD"
+},
+"CAN": {
+"name": "Canada"
+},
+"CCK": {
+"name": "Cocos (Keeling) Islands",
+"parent": "WXOECD"
+},
+"CEEC": {
+"name": "CEEC"
+},
+"CHE": {
+"name": "Switzerland"
+},
+"CHL": {
+"name": "Chile"
+},
+"CHN": {
+"name": "China (People’s Republic of)",
+"parent": "WXOECD"
+},
+"CIS": {
+"name": "CIS"
+},
+"CIV": {
+"name": "Côte d’Ivoire",
+"parent": "WXOECD"
+},
+"CMR": {
+"name": "Cameroon",
+"parent": "WXOECD"
+},
+"COD": {
+"name": "Democratic Republic of the Congo",
+"parent": "WXOECD"
+},
+"COG": {
+"name": "Congo",
+"parent": "WXOECD"
+},
+"COK": {
+"name": "Cook Islands",
+"parent": "WXOECD"
+},
+"COL": {
+"name": "Colombia"
+},
+"COM": {
+"name": "Comoros",
+"parent": "WXOECD"
+},
+"CPT": {
+"name": "Clipperton Island",
+"parent": "WXOECD"
+},
+"CPV": {
+"name": "Cabo Verde",
+"parent": "WXOECD"
+},
+"CRI": {
+"name": "Costa Rica"
+},
+"CSK_F": {
+"name": "Former Czechoslovakia"
+},
+"CUB": {
+"name": "Cuba",
+"parent": "WXOECD"
+},
+"CUW": {
+"name": "Curaçao",
+"parent": "WXOECD"
+},
+"CXR": {
+"name": "Christmas Island",
+"parent": "WXOECD"
+},
+"CYM": {
+"name": "Cayman Islands",
+"parent": "WXOECD"
+},
+"CYP": {
+"name": "Cyprus",
+"parent": "WXOECD"
+},
+"CZE": {
+"name": "Czechia"
+},
+"D": {
+"name": "Domestic (home or reference area)"
+},
+"DAC": {
+"name": "DAC countries"
+},
+"DACEU": {
+"name": "DAC EU countries"
+},
+"DACEU_EC": {
+"name": "DAC EU countries and EU Institutions"
+},
+"DAC_EC": {
+"name": "DAC Members"
+},
+"DAE": {
+"name": "Dynamic Asian economies"
+},
+"DAE_IND_IDN": {
+"name": "Main industrialised Asia"
+},
+"DDR_F": {
+"name": "Former Democratic Republic of Germany"
+},
+"DEU": {
+"name": "Germany"
+},
+"DEU_F": {
+"name": "Former Federal Republic of Germany"
+},
+"DJI": {
+"name": "Djibouti",
+"parent": "WXOECD"
+},
+"DMA": {
+"name": "Dominica",
+"parent": "WXOECD"
+},
+"DNK": {
+"name": "Denmark"
+},
+"DOM": {
+"name": "Dominican Republic",
+"parent": "WXOECD"
+},
+"DPDC": {
+"name": "Developed countries"
+},
+"DPGC": {
+"name": "Developing countries"
+},
+"DPGC_X": {
+"name": "Developing countries unspecified"
+},
+"DZA": {
+"name": "Algeria",
+"parent": "WXOECD"
+},
+"E": {
+"name": "Europe"
+},
+"E2": {
+"name": "Eastern Europe"
+},
+"E3": {
+"name": "Northern Europe"
+},
+"E4": {
+"name": "Southern Europe"
+},
+"E4M": {
+"name": "Major four euro area countries"
+},
+"E5": {
+"name": "Western Europe"
+},
+"EA": {
+"name": "Euro area"
+},
+"EA00": {
+"name": "Euro area (evolving composition)"
+},
+"EA00_X": {
+"name": "Euro area (evolving composition) unspecified"
+},
+"EA11": {
+"name": "Euro area (11 countries)"
+},
+"EA12": {
+"name": "Euro area (12 countries)"
+},
+"EA13": {
+"name": "Euro area (13 countries)"
+},
+"EA15": {
+"name": "Euro area (15 countries)"
+},
+"EA16": {
+"name": "Euro area (16 countries)"
+},
+"EA17": {
+"name": "Euro area (17 countries)"
+},
+"EA18": {
+"name": "Euro area (18 countries)"
+},
+"EA19": {
+"name": "Euro area (19 countries)"
+},
+"EA20": {
+"name": "Euro area (20 countries)"
+},
+"EAC": {
+"name": "East African Community"
+},
+"EA_X": {
+"name": "Euro area unspecified"
+},
+"ECU": {
+"name": "Ecuador",
+"parent": "WXOECD"
+},
+"EEA": {
+"name": "EEA"
+},
+"EGY": {
+"name": "Egypt",
+"parent": "WXOECD"
+},
+"EMES": {
+"name": "Emerging market economies"
+},
+"ERI": {
+"name": "Eritrea",
+"parent": "WXOECD"
+},
+"ESH": {
+"name": "Western Sahara",
+"parent": "WXOECD"
+},
+"ESP": {
+"name": "Spain"
+},
+"EST": {
+"name": "Estonia"
+},
+"ETH": {
+"name": "Ethiopia",
+"parent": "WXOECD"
+},
+"ETH_F": {
+"name": "Former Ethiopia"
+},
+"EU": {
+"name": "European Union"
+},
+"EU00": {
+"name": "European Union (evolving composition)"
+},
+"EU00_X": {
+"name": "European Union (evolving composition) unspecified"
+},
+"EU13OECD": {
+"name": "European Union (13 countries) in OECD"
+},
+"EU14OECD": {
+"name": "European Union (14 countries) in OECD"
+},
+"EU15": {
+"name": "European Union (15 countries)"
+},
+"EU19OECD": {
+"name": "European Union (19 countries) in OECD"
+},
+"EU20OECD": {
+"name": "European Union (20 countries) in OECD"
+},
+"EU21OECD": {
+"name": "European Union (21 countries) in OECD"
+},
+"EU22OECD": {
+"name": "European Union (22 countries) in OECD"
+},
+"EU22OECD_2020": {
+"name": "European Union (22 countries) in OECD (from 01/02/2020)"
+},
+"EU23OECD": {
+"name": "European Union (23 countries) in OECD"
+},
+"EU25": {
+"name": "European Union (25 countries)"
+},
+"EU25_REP": {
+"name": "European Union (25 countries) average country"
+},
+"EU27": {
+"name": "European Union (27 countries)"
+},
+"EU27_2020": {
+"name": "European Union (27 countries from 01/02/2020)"
+},
+"EU28": {
+"name": "European Union (28 countries)"
+},
+"EU28XEU15": {
+"name": "European Union 28 excluding European Union 15 countries"
+},
+"EUOECD": {
+"name": "European Union countries in OECD"
+},
+"EU_X": {
+"name": "European Union unspecified"
+},
+"EXOECD": {
+"name": "Non-OECD Europe"
+},
+"E_O": {
+"name": "Other Europe"
+},
+"E_X": {
+"name": "Europe unspecified"
+},
+"F": {
+"name": "Africa"
+},
+"F3": {
+"name": "Eastern Africa"
+},
+"F3_X": {
+"name": "Eastern Africa unspecified"
+},
+"F4": {
+"name": "Northern Africa"
+},
+"F4_X": {
+"name": "Northern Africa unspecified"
+},
+"F5": {
+"name": "Middle Africa"
+},
+"F5_X": {
+"name": "Middle Africa unspecified"
+},
+"F6": {
+"name": "Sub-Saharan Africa"
+},
+"F6_X": {
+"name": "Sub-Saharan Africa unspecified"
+},
+"F7": {
+"name": "Southern Africa"
+},
+"F7_X": {
+"name": "Southern Africa unspecified"
+},
+"F8": {
+"name": "Western Africa"
+},
+"F8_X": {
+"name": "Western Africa unspecified"
+},
+"F97": {
+"name": "Middle East"
+},
+"F97_X": {
+"name": "Middle East unspecified"
+},
+"F98": {
+"name": "Middle East and North Africa"
+},
+"FIN": {
+"name": "Finland"
+},
+"FJI": {
+"name": "Fiji",
+"parent": "WXOECD"
+},
+"FLK": {
+"name": "Falkland Islands (Malvinas)",
+"parent": "WXOECD"
+},
+"FRA": {
+"name": "France"
+},
+"FRO": {
+"name": "Faroe Islands",
+"parent": "WXOECD"
+},
+"FSCAC": {
+"name": "Contexts in high and extreme fragility"
+},
+"FSM": {
+"name": "Micronesia",
+"parent": "WXOECD"
+},
+"FZ": {
+"name": "Free zones"
+},
+"FZ_D": {
+"name": "Divided zones"
+},
+"F_O": {
+"name": "Other Africa"
+},
+"F_X": {
+"name": "Africa unspecified"
+},
+"G20": {
+"name": "G20"
+},
+"G20OECD": {
+"name": "G20 OECD countries"
+},
+"G20XEU": {
+"name": "G20 excl. European Union"
+},
+"G20XOECD": {
+"name": "G20 non-OECD economies"
+},
+"G20_A": {
+"name": "G20 advanced economies"
+},
+"G20_E": {
+"name": "G20 emerging economies"
+},
+"G4E": {
+"name": "Major four European countries"
+},
+"G7": {
+"name": "G7"
+},
+"GAB": {
+"name": "Gabon",
+"parent": "WXOECD"
+},
+"GBR": {
+"name": "United Kingdom"
+},
+"GEO": {
+"name": "Georgia",
+"parent": "WXOECD"
+},
+"GGY": {
+"name": "Bailiwick of Guernsey",
+"parent": "WXOECD"
+},
+"GHA": {
+"name": "Ghana",
+"parent": "WXOECD"
+},
+"GIB": {
+"name": "Gibraltar",
+"parent": "WXOECD"
+},
+"GIN": {
+"name": "Guinea",
+"parent": "WXOECD"
+},
+"GLP": {
+"name": "Guadeloupe",
+"parent": "WXOECD"
+},
+"GMB": {
+"name": "Gambia",
+"parent": "WXOECD"
+},
+"GNB": {
+"name": "Guinea-Bissau",
+"parent": "WXOECD"
+},
+"GNQ": {
+"name": "Equatorial Guinea",
+"parent": "WXOECD"
+},
+"GRC": {
+"name": "Greece"
+},
+"GRD": {
+"name": "Grenada",
+"parent": "WXOECD"
+},
+"GRL": {
+"name": "Greenland",
+"parent": "WXOECD"
+},
+"GTM": {
+"name": "Guatemala",
+"parent": "WXOECD"
+},
+"GUF": {
+"name": "French Guiana",
+"parent": "WXOECD"
+},
+"GULF": {
+"name": "Gulf Arabian countries"
+},
+"GUM": {
+"name": "Guam",
+"parent": "WXOECD"
+},
+"GUY": {
+"name": "Guyana",
+"parent": "WXOECD"
+},
+"HICS": {
+"name": "High income countries"
+},
+"HICSWB": {
+"name": "High income countries (World Bank)"
+},
+"HIGH_SEAS": {
+"name": "High seas"
+},
+"HIPC": {
+"name": "Heavily-indebted poor countries"
+},
+"HKG": {
+"name": "Hong Kong (China)",
+"parent": "WXOECD"
+},
+"HMD": {
+"name": "Heard Island and McDonald Islands",
+"parent": "WXOECD"
+},
+"HND": {
+"name": "Honduras",
+"parent": "WXOECD"
+},
+"HRV": {
+"name": "Croatia",
+"parent": "WXOECD"
+},
+"HTI": {
+"name": "Haiti",
+"parent": "WXOECD"
+},
+"HUN": {
+"name": "Hungary"
+},
+"IDN": {
+"name": "Indonesia",
+"parent": "WXOECD"
+},
+"IEA": {
+"name": "IEA Total"
+},
+"IEAA": {
+"name": "IEA Americas"
+},
+"IEAE": {
+"name": "IEA Europe"
+},
+"IEAOS": {
+"name": "IEA Asia Oceania"
+},
+"IEAXMEX": {
+"name": "IEA Total (excl. Mexico)"
+},
+"IEA_ACC": {
+"name": "IEA and Accession/Association countries"
+},
+"IMN": {
+"name": "Isle of Man",
+"parent": "WXOECD"
+},
+"INCWB_X": {
+"name": "Countries not classified by the World Bank"
+},
+"INC_X": {
+"name": "Countries unallocated by income"
+},
+"IND": {
+"name": "India",
+"parent": "WXOECD"
+},
+"INDUS": {
+"name": "Indus Basin"
+},
+"IO": {
+"name": "International organisations"
+},
+"IOT": {
+"name": "British Indian Ocean Territory",
+"parent": "WXOECD"
+},
+"IPAC": {
+"name": "International Programme for Action on Climate Parties"
+},
+"IRL": {
+"name": "Ireland"
+},
+"IRN": {
+"name": "Iran",
+"parent": "WXOECD"
+},
+"IRQ": {
+"name": "Iraq",
+"parent": "WXOECD"
+},
+"ISL": {
+"name": "Iceland"
+},
+"ISR": {
+"name": "Israel"
+},
+"ITA": {
+"name": "Italy"
+},
+"JAM": {
+"name": "Jamaica",
+"parent": "WXOECD"
+},
+"JEY": {
+"name": "Jersey",
+"parent": "WXOECD"
+},
+"JOR": {
+"name": "Jordan",
+"parent": "WXOECD"
+},
+"JPN": {
+"name": "Japan"
+},
+"KAZ": {
+"name": "Kazakhstan",
+"parent": "WXOECD"
+},
+"KEN": {
+"name": "Kenya",
+"parent": "WXOECD"
+},
+"KGZ": {
+"name": "Kyrgyzstan",
+"parent": "WXOECD"
+},
+"KHM": {
+"name": "Cambodia",
+"parent": "WXOECD"
+},
+"KIR": {
+"name": "Kiribati",
+"parent": "WXOECD"
+},
+"KNA": {
+"name": "Saint Kitts and Nevis",
+"parent": "WXOECD"
+},
+"KOR": {
+"name": "Korea"
+},
+"KWT": {
+"name": "Kuwait",
+"parent": "WXOECD"
+},
+"LAO": {
+"name": "Lao People’s Democratic Republic",
+"parent": "WXOECD"
+},
+"LBN": {
+"name": "Lebanon",
+"parent": "WXOECD"
+},
+"LBR": {
+"name": "Liberia",
+"parent": "WXOECD"
+},
+"LBY": {
+"name": "Libya",
+"parent": "WXOECD"
+},
+"LCA": {
+"name": "Saint Lucia",
+"parent": "WXOECD"
+},
+"LDC": {
+"name": "Least developed countries"
+},
+"LIE": {
+"name": "Liechtenstein",
+"parent": "WXOECD"
+},
+"LKA": {
+"name": "Sri Lanka",
+"parent": "WXOECD"
+},
+"LLDC": {
+"name": "Land locked developing countries"
+},
+"LMIC": {
+"name": "Lower-middle income countries"
+},
+"LMICWB": {
+"name": "Lower-middle income countries (World Bank)"
+},
+"LSO": {
+"name": "Lesotho",
+"parent": "WXOECD"
+},
+"LTU": {
+"name": "Lithuania"
+},
+"LUX": {
+"name": "Luxembourg"
+},
+"LVA": {
+"name": "Latvia"
+},
+"MAC": {
+"name": "Macau (China)",
+"parent": "WXOECD"
+},
+"MADCT": {
+"name": "More advanced developed countries and territories"
+},
+"MADCT_X": {
+"name": "More advanced developed countries and territories unspecified"
+},
+"MAF": {
+"name": "Saint Martin",
+"parent": "WXOECD"
+},
+"MAR": {
+"name": "Morocco",
+"parent": "WXOECD"
+},
+"MCO": {
+"name": "Monaco",
+"parent": "WXOECD"
+},
+"MDA": {
+"name": "Moldova",
+"parent": "WXOECD"
+},
+"MDG": {
+"name": "Madagascar",
+"parent": "WXOECD"
+},
+"MDV": {
+"name": "Maldives",
+"parent": "WXOECD"
+},
+"MERCOSUR": {
+"name": "MERCOSUR"
+},
+"MEX": {
+"name": "Mexico"
+},
+"MHL": {
+"name": "Marshall Islands",
+"parent": "WXOECD"
+},
+"MKD": {
+"name": "North Macedonia",
+"parent": "WXOECD"
+},
+"MKNG": {
+"name": "Mekong Delta"
+},
+"MLI": {
+"name": "Mali",
+"parent": "WXOECD"
+},
+"MLT": {
+"name": "Malta",
+"parent": "WXOECD"
+},
+"MMR": {
+"name": "Myanmar",
+"parent": "WXOECD"
+},
+"MNE": {
+"name": "Montenegro",
+"parent": "WXOECD"
+},
+"MNG": {
+"name": "Mongolia",
+"parent": "WXOECD"
+},
+"MNP": {
+"name": "Northern Mariana Islands",
+"parent": "WXOECD"
+},
+"MOZ": {
+"name": "Mozambique",
+"parent": "WXOECD"
+},
+"MRT": {
+"name": "Mauritania",
+"parent": "WXOECD"
+},
+"MSR": {
+"name": "Montserrat",
+"parent": "WXOECD"
+},
+"MTQ": {
+"name": "Martinique",
+"parent": "WXOECD"
+},
+"MUS": {
+"name": "Mauritius",
+"parent": "WXOECD"
+},
+"MWI": {
+"name": "Malawi",
+"parent": "WXOECD"
+},
+"MYS": {
+"name": "Malaysia",
+"parent": "WXOECD"
+},
+"MYT": {
+"name": "Mayotte",
+"parent": "WXOECD"
+},
+"NAFTA": {
+"name": "NAFTA"
+},
+"NAM": {
+"name": "Namibia",
+"parent": "WXOECD"
+},
+"NCL": {
+"name": "New Caledonia",
+"parent": "WXOECD"
+},
+"NER": {
+"name": "Niger",
+"parent": "WXOECD"
+},
+"NFK": {
+"name": "Norfolk Island",
+"parent": "WXOECD"
+},
+"NGA": {
+"name": "Nigeria",
+"parent": "WXOECD"
+},
+"NIC": {
+"name": "Nicaragua",
+"parent": "WXOECD"
+},
+"NIU": {
+"name": "Niue",
+"parent": "WXOECD"
+},
+"NLD": {
+"name": "Netherlands"
+},
+"NOR": {
+"name": "Norway"
+},
+"NPL": {
+"name": "Nepal",
+"parent": "WXOECD"
+},
+"NRU": {
+"name": "Nauru",
+"parent": "WXOECD"
+},
+"NZL": {
+"name": "New Zealand"
+},
+"O": {
+"name": "Oceania"
+},
+"O6": {
+"name": "Australia and New Zealand"
+},
+"O7": {
+"name": "Melanesia"
+},
+"O7_X": {
+"name": "Melanesia unspecified"
+},
+"O8": {
+"name": "Micronesia"
+},
+"O8_X": {
+"name": "Micronesia unspecified"
+},
+"O9": {
+"name": "Polynesia"
+},
+"O9_X": {
+"name": "Polynesia unspecified"
+},
+"ODA": {
+"name": "ODA recipient countries"
+},
+"ODAA": {
+"name": "ODA recipient countries - America"
+},
+"ODAE": {
+"name": "ODA recipient countries - Europe"
+},
+"ODAF": {
+"name": "ODA recipient countries - Africa"
+},
+"ODAO": {
+"name": "ODA recipient countries - Oceania"
+},
+"ODAS": {
+"name": "ODA recipients countries - Asia"
+},
+"OECD": {
+"name": "OECD"
+},
+"OECD00": {
+"name": "OECD (evolving composition)"
+},
+"OECD00_X": {
+"name": "OECD (evolving composition) unspecified"
+},
+"OECD26": {
+"name": "OECD (26 countries)"
+},
+"OECD30": {
+"name": "OECD (30 countries)"
+},
+"OECD31": {
+"name": "OECD (31 countries)"
+},
+"OECD34": {
+"name": "OECD (34 countries)"
+},
+"OECD35": {
+"name": "OECD (35 countries)"
+},
+"OECD36": {
+"name": "OECD (36 countries)"
+},
+"OECD37": {
+"name": "OECD (37 countries)"
+},
+"OECD38": {
+"name": "OECD (38 countries)"
+},
+"OECDA": {
+"name": "OECD America"
+},
+"OECDE": {
+"name": "OECD Europe"
+},
+"OECDS": {
+"name": "OECD Asia"
+},
+"OECDSO": {
+"name": "OECD Asia Oceania"
+},
+"OECDXEA": {
+"name": "OECD excluding the euro area"
+},
+"OECDXG7": {
+"name": "OECD smaller countries"
+},
+"OECDXUSAJPNEA17": {
+"name": "OECD countries except USA, JPN and euro area"
+},
+"OECD_KEY_PART": {
+"name": "OECD Key Partners"
+},
+"OECD_REP": {
+"name": "OECD average country"
+},
+"OECD_X": {
+"name": "OECD unspecified"
+},
+"OIL_O": {
+"name": "Other major oil producers"
+},
+"OIL_SAU_O": {
+"name": "Other oil producers"
+},
+"OLIC": {
+"name": "Other low income countries"
+},
+"OLICWB": {
+"name": "Low income countries (World Bank)"
+},
+"OMN": {
+"name": "Oman",
+"parent": "WXOECD"
+},
+"OPEC": {
+"name": "OPEC"
+},
+"OXOECD": {
+"name": "Non-OECD Oceania"
+},
+"O_O": {
+"name": "Other Oceania"
+},
+"O_X": {
+"name": "Oceania unspecified"
+},
+"PAK": {
+"name": "Pakistan",
+"parent": "WXOECD"
+},
+"PAN": {
+"name": "Panama",
+"parent": "WXOECD"
+},
+"PCI_F": {
+"name": "Former Pacific Islands (Trust Territory)"
+},
+"PCN": {
+"name": "Pitcairn",
+"parent": "WXOECD"
+},
+"PCZ_F": {
+"name": "Former Panama Canal Zone"
+},
+"PER": {
+"name": "Peru",
+"parent": "WXOECD"
+},
+"PHL": {
+"name": "Philippines",
+"parent": "WXOECD"
+},
+"PLW": {
+"name": "Palau",
+"parent": "WXOECD"
+},
+"PNG": {
+"name": "Papua New Guinea",
+"parent": "WXOECD"
+},
+"POL": {
+"name": "Poland"
+},
+"PRI": {
+"name": "Puerto Rico",
+"parent": "WXOECD"
+},
+"PRK": {
+"name": "Democratic People’s Republic of Korea",
+"parent": "WXOECD"
+},
+"PRT": {
+"name": "Portugal"
+},
+"PRY": {
+"name": "Paraguay",
+"parent": "WXOECD"
+},
+"PSE": {
+"name": "Palestinian Authority or West Bank and Gaza Strip",
+"parent": "WXOECD"
+},
+"PYF": {
+"name": "French Polynesia",
+"parent": "WXOECD"
+},
+"QAT": {
+"name": "Qatar",
+"parent": "WXOECD"
+},
+"REU": {
+"name": "Réunion",
+"parent": "WXOECD"
+},
+"RNY_F": {
+"name": "Former Rhodesia Nyas"
+},
+"ROU": {
+"name": "Romania",
+"parent": "WXOECD"
+},
+"RUS": {
+"name": "Russia",
+"parent": "WXOECD"
+},
+"RWA": {
+"name": "Rwanda",
+"parent": "WXOECD"
+},
+"S": {
+"name": "Asia"
+},
+"S2": {
+"name": "Eastern Asia"
+},
+"S2_S8": {
+"name": "Eastern and South-eastern Asia"
+},
+"S3": {
+"name": "Western Asia / Near and Middle East countries"
+},
+"S3_O": {
+"name": "Other Western Asia / Near and Middle East countries"
+},
+"S3_OXOECD": {
+"name": "Non-OECD other Western Asia / Near and Middle East countries"
+},
+"S3_X": {
+"name": "Western Asia unspecified"
+},
+"S4": {
+"name": "Central Asia"
+},
+"S4_S7": {
+"name": "Southern and Central Asia"
+},
+"S4_S7_X": {
+"name": "Southern and Central Asia unspecified"
+},
+"S4_X": {
+"name": "Central Asia unspecified"
+},
+"S7": {
+"name": "Southern Asia"
+},
+"S7_X": {
+"name": "Southern Asia unspecified"
+},
+"S8": {
+"name": "South-eastern Asia"
+},
+"S97": {
+"name": "Far East Asia"
+},
+"S97_X": {
+"name": "Far East Asia unspecified"
+},
+"SAARC": {
+"name": "SAARC"
+},
+"SAU": {
+"name": "Saudi Arabia",
+"parent": "WXOECD"
+},
+"SCG_F": {
+"name": "Former Serbia and Montenegro"
+},
+"SDN": {
+"name": "Sudan",
+"parent": "WXOECD"
+},
+"SDR": {
+"name": "SDR"
+},
+"SEN": {
+"name": "Senegal",
+"parent": "WXOECD"
+},
+"SFRY_X": {
+"name": "States ex-Yugoslavia unspecified"
+},
+"SGP": {
+"name": "Singapore",
+"parent": "WXOECD"
+},
+"SGS": {
+"name": "South Georgia and the South Sandwich Islands",
+"parent": "WXOECD"
+},
+"SHN": {
+"name": "Saint Helena",
+"parent": "WXOECD"
+},
+"SIDS": {
+"name": "Small island developing states"
+},
+"SJM": {
+"name": "Svalbard and Jan Mayen",
+"parent": "WXOECD"
+},
+"SLB": {
+"name": "Solomon Islands",
+"parent": "WXOECD"
+},
+"SLE": {
+"name": "Sierra Leone",
+"parent": "WXOECD"
+},
+"SLV": {
+"name": "El Salvador",
+"parent": "WXOECD"
+},
+"SMR": {
+"name": "San Marino",
+"parent": "WXOECD"
+},
+"SOM": {
+"name": "Somalia",
+"parent": "WXOECD"
+},
+"SPM": {
+"name": "Saint Pierre and Miquelon",
+"parent": "WXOECD"
+},
+"SRB": {
+"name": "Serbia",
+"parent": "WXOECD"
+},
+"SSD": {
+"name": "South Sudan",
+"parent": "WXOECD"
+},
+"STP": {
+"name": "Sao Tome and Principe",
+"parent": "WXOECD"
+},
+"SUN_F": {
+"name": "Former USSR"
+},
+"SUR": {
+"name": "Suriname",
+"parent": "WXOECD"
+},
+"SVK": {
+"name": "Slovak Republic"
+},
+"SVN": {
+"name": "Slovenia"
+},
+"SWE": {
+"name": "Sweden"
+},
+"SWZ": {
+"name": "Eswatini",
+"parent": "WXOECD"
+},
+"SXM": {
+"name": "Sint Maarten",
+"parent": "WXOECD"
+},
+"SXOECD": {
+"name": "Non-OECD Asia"
+},
+"SYC": {
+"name": "Seychelles",
+"parent": "WXOECD"
+},
+"SYR": {
+"name": "Syrian Arab Republic",
+"parent": "WXOECD"
+},
+"S_O": {
+"name": "Other Asia"
+},
+"S_OXOECD": {
+"name": "Non-OECD other Asia"
+},
+"S_X": {
+"name": "Asia unspecified"
+},
+"TCA": {
+"name": "Turks and Caicos Islands",
+"parent": "WXOECD"
+},
+"TCD": {
+"name": "Chad",
+"parent": "WXOECD"
+},
+"TGO": {
+"name": "Togo",
+"parent": "WXOECD"
+},
+"THA": {
+"name": "Thailand",
+"parent": "WXOECD"
+},
+"TJK": {
+"name": "Tajikistan",
+"parent": "WXOECD"
+},
+"TKL": {
+"name": "Tokelau",
+"parent": "WXOECD"
+},
+"TKM": {
+"name": "Turkmenistan",
+"parent": "WXOECD"
+},
+"TLS": {
+"name": "Timor-Leste",
+"parent": "WXOECD"
+},
+"TON": {
+"name": "Tonga",
+"parent": "WXOECD"
+},
+"TTO": {
+"name": "Trinidad and Tobago",
+"parent": "WXOECD"
+},
+"TUN": {
+"name": "Tunisia",
+"parent": "WXOECD"
+},
+"TUR": {
+"name": "Türkiye"
+},
+"TUV": {
+"name": "Tuvalu",
+"parent": "WXOECD"
+},
+"TWN": {
+"name": "Chinese Taipei",
+"parent": "WXOECD"
+},
+"TZA": {
+"name": "Tanzania",
+"parent": "WXOECD"
+},
+"TZA_F": {
+"name": "Former Tanganyika"
+},
+"UGA": {
+"name": "Uganda",
+"parent": "WXOECD"
+},
+"UKR": {
+"name": "Ukraine",
+"parent": "WXOECD"
+},
+"UMI": {
+"name": "United States Minor Outlying Islands",
+"parent": "WXOECD"
+},
+"UMIC": {
+"name": "Upper-middle income countries"
+},
+"UMICWB": {
+"name": "Upper-middle income countries (World Bank)"
+},
+"URY": {
+"name": "Uruguay",
+"parent": "WXOECD"
+},
+"USA": {
+"name": "United States"
+},
+"UZB": {
+"name": "Uzbekistan",
+"parent": "WXOECD"
+},
+"VAT": {
+"name": "Holy See",
+"parent": "WXOECD"
+},
+"VCT": {
+"name": "Saint Vincent and the Grenadines",
+"parent": "WXOECD"
+},
+"VDR_F": {
+"name": "Former Democratic Republic of Viet Nam"
+},
+"VEN": {
+"name": "Venezuela",
+"parent": "WXOECD"
+},
+"VGB": {
+"name": "British Virgin Islands",
+"parent": "WXOECD"
+},
+"VIR": {
+"name": "United States Virgin Islands",
+"parent": "WXOECD"
+},
+"VNM": {
+"name": "Viet Nam",
+"parent": "WXOECD"
+},
+"VUT": {
+"name": "Vanuatu",
+"parent": "WXOECD"
+},
+"W": {
+"name": "World"
+},
+"WB": {
+"name": "World maritime and aviation bunkers"
+},
+"WBA": {
+"name": "World aviation bunkers"
+},
+"WBM": {
+"name": "World maritime bunkers"
+},
+"WLF": {
+"name": "Wallis and Futuna",
+"parent": "WXOECD"
+},
+"WSM": {
+"name": "Samoa",
+"parent": "WXOECD"
+},
+"WXANNEX1": {
+"name": "Non-Annex I of the United Nations Framework Convention on Climate \nChange Parties"
+},
+"WXD": {
+"name": "Rest of the world"
+},
+"WXDAC": {
+"name": "Non-DAC countries"
+},
+"WXEU15": {
+"name": "Extra-European Union (15 countries)"
+},
+"WXEU25": {
+"name": "Extra-European Union (25 countries)"
+},
+"WXEU27": {
+"name": "Extra-European Union (27 countries)"
+},
+"WXEU27_2020": {
+"name": "Extra-European Union (27 countries from 01/02/2020)"
+},
+"WXEU28": {
+"name": "Extra-European Union (28 countries)"
+},
+"WXOECD": {
+"name": "Non-OECD economies"
+},
+"WXOECDXCHN": {
+"name": "Non-OECD economies excluding China"
+},
+"WXTIVA": {
+"name": "Non-target TiVA countries"
+},
+"W_CF": {
+"name": "World confidential"
+},
+"W_IO": {
+"name": "World and international organisations"
+},
+"W_O": {
+"name": "Other countries"
+},
+"W_O_X": {
+"name": "Other countries unspecified"
+},
+"W_X": {
+"name": "World unspecified"
+},
+"XKV": {
+"name": "Kosovo",
+"parent": "WXOECD"
+},
+"YAR_F": {
+"name": "Former Arab Republic of Yemen"
+},
+"YEM": {
+"name": "Yemen",
+"parent": "WXOECD"
+},
+"YMD_F": {
+"name": "Former Democratic Yemen"
+},
+"YUG_F": {
+"name": "Former Yugoslavia"
+},
+"ZAF": {
+"name": "South Africa",
+"parent": "WXOECD"
+},
+"ZMB": {
+"name": "Zambia",
+"parent": "WXOECD"
+},
+"ZWE": {
+"name": "Zimbabwe",
+"parent": "WXOECD"
+},
+"_Z": {
+"name": "Not applicable"
+}
+},
+"version": "1.6"
+},
+"CL_CRS_CHANNEL": {
+"codes": {
+"0": {
+"name": "Not reported",
+"parent": "_T"
+},
+"10000": {
+"name": "Public sector",
+"parent": "_T"
+},
+"20000": {
+"name": "NGOs & civil society",
+"parent": "_T"
+},
+"30000": {
+"name": "Public-private partnerships (PPP)",
+"parent": "_T"
+},
+"40000": {
+"name": "Multilateral organisations",
+"parent": "_T"
+},
+"50000": {
+"name": "Teaching institutions, research institutes or think-tanks",
+"parent": "_T"
+},
+"60000": {
+"name": "Private sector institutions",
+"parent": "_T"
+},
+"90000": {
+"name": "Other",
+"parent": "_T"
+},
+"_T": {
+"name": "All channels"
+}
+},
+"version": "1.2"
+},
+"CL_CRS_MEASURE": {
+"codes": {
+"100": {
+"name": "Official Development Assistance"
+},
+"11": {
+"name": "ODA Grants",
+"parent": "100"
+},
+"13": {
+"name": "ODA Loans",
+"parent": "100"
+},
+"14": {
+"name": "Other Official Flows (non Export Credit)"
+},
+"19": {
+"name": "Equity Investment",
+"parent": "100"
+},
+"30": {
+"name": "Private Development Finance"
+},
+"60": {
+"name": "Private sector instruments (PSI)"
+}
+},
+"version": "1.4"
+},
+"CL_CRS_MODALITY": {
+"codes": {
+"0": {
+"name": "Not applicable",
+"parent": "_T"
+},
+"A": {
+"name": "Budget support",
+"parent": "_T"
+},
+"A01": {
+"name": "General budget support",
+"parent": "A"
+},
+"A02": {
+"name": "Sector budget support",
+"parent": "A"
+},
+"B": {
+"name": "Core contributions and pooled programmes and funds",
+"parent": "_T"
+},
+"B01": {
+"name": "Core support to NGOs, other private bodies, PPPs and research institutes",
+"parent": "B"
+},
+"B02": {
+"name": "Core contributions to multilateral institutions and global funds",
+"parent": "B"
+},
+"B021": {
+"name": "Core contributions to multilateral institutions",
+"parent": "B02"
+},
+"B022": {
+"name": "Core contributions to global funds",
+"parent": "B02"
+},
+"B03": {
+"name": "Contributions to specific-purpose programmes and funds managed by implementing partners",
+"parent": "B"
+},
+"B031": {
+"name": "Contributions to multi-donor/multi-entity funding mechanisms",
+"parent": "B03"
+},
+"B032": {
+"name": "Contributions to multi-donor/single-entity funding mechanisms",
+"parent": "B03"
+},
+"B033": {
+"name": "Contributions to single-donor funding mechanisms and contributions earmarked for a specific funding window or geographical location",
+"parent": "B03"
+},
+"B04": {
+"name": "Basket funds/pooled funding",
+"parent": "B"
+},
+"B05": {
+"name": "PSI intra-governmental transfers",
+"parent": "B"
+},
+"C": {
+"name": "Project-type interventions",
+"parent": "_T"
+},
+"C01": {
+"name": "Project-type interventions",
+"parent": "C"
+},
+"D": {
+"name": "Experts and other technical assistance",
+"parent": "_T"
+},
+"D01": {
+"name": "Donor country personnel",
+"parent": "D"
+},
+"D02": {
+"name": "Other technical assistance",
+"parent": "D"
+},
+"E": {
+"name": "Scholarships and student costs in donor countries",
+"parent": "_T"
+},
+"E01": {
+"name": "Scholarships/training in donor country",
+"parent": "E"
+},
+"E02": {
+"name": "Imputed student costs",
+"parent": "E"
+},
+"F": {
+"name": "Debt relief",
+"parent": "_T"
+},
+"F01": {
+"name": "Debt relief",
+"parent": "F"
+},
+"G": {
+"name": "Administrative costs not included elsewhere",
+"parent": "_T"
+},
+"G01": {
+"name": "Administrative costs not included elsewhere",
+"parent": "G"
+},
+"H": {
+"name": "Other in-donor expenditures",
+"parent": "_T"
+},
+"H01": {
+"name": "Development awareness",
+"parent": "H"
+},
+"H02": {
+"name": "Refugees/asylum seekers in donor countries",
+"parent": "H"
+},
+"H03": {
+"name": "Asylum-seekers ultimately accepted",
+"parent": "H"
+},
+"H04": {
+"name": "Asylum-seekers ultimately rejected",
+"parent": "H"
+},
+"H05": {
+"name": "Recognised refugees",
+"parent": "H"
+},
+"H06": {
+"name": "Refugees and asylum seekers in other provider countries",
+"parent": "H"
+},
+"J": {
+"name": "In-kind donations"
+},
+"J01": {
+"name": "In-kind donations of goods",
+"parent": "J"
+},
+"_T": {
+"name": "All modalities"
+},
+"_Z": {
+"name": "Not applicable"
+}
+},
+"version": "1.2"
+},
+"CL_DAC157_MEASURE": {
+"codes": {
+"1": {
+"name": "Gross National Income (GNI)"
+},
+"1010": {
+"name": "Official Development Assistance (ODA)",
+"parent": "5"
+},
+"1015": {
+"name": "Bilateral ODA",
+"parent": "1010"
+},
+"1020": {
+"name": "Offsetting entry for debt relief (OOF claims, principal)",
+"parent": "210"
+},
+"1030": {
+"name": "Offsetting entry for debt relief (private claims, principal)",
+"parent": "3320"
+},
+"1041": {
+"name": "Memo: PSI institutional approach, grant equivalents of individual PSI activities",
+"parent": "11040"
+},
+"1042": {
+"name": "Memo: PSI instrument approach, capital increases of ODA-eligible PSI vehicles",
+"parent": "11040"
+},
+"1044": {
+"name": "Memo: PSI outstanding ODA equities upon transition to grant equivalent measurement ex ante",
+"parent": "11040"
+},
+"1045": {
+"name": "Memo: PSI decapitalisations and dividends paid to the government",
+"parent": "11040"
+},
+"1100": {
+"name": "Budget support",
+"parent": "1015"
+},
+"11002": {
+"name": "ODA as percent of GNI, grant equivalent"
+},
+"11010": {
+"name": "Official Development Assistance (ODA), grant equivalent"
+},
+"11015": {
+"name": "Bilateral ODA, grant equivalent",
+"parent": "11010"
+},
+"11016": {
+"name": "Bilateral grants, grant equivalent",
+"parent": "11015"
+},
+"11017": {
+"name": "Bilateral loans, grant equivalent",
+"parent": "11015"
+},
+"11018": {
+"name": "Other bilateral ODA, net flows",
+"parent": "11015"
+},
+"11019": {
+"name": "Bilateral loans to LDCs & OLICs, grant equivalent",
+"parent": "11017"
+},
+"11020": {
+"name": "Bilateral loans to LMICs, grant equivalent",
+"parent": "11017"
+},
+"11021": {
+"name": "Bilateral loans to UMICs, grant equivalent",
+"parent": "11017"
+},
+"11022": {
+"name": "Bilateral loans for multi-country agreements, grant equivalent",
+"parent": "11017"
+},
+"11023": {
+"name": "Private sector instruments - institutional approach",
+"parent": "11030"
+},
+"11024": {
+"name": "Private sector instruments - instrument approach",
+"parent": "11030"
+},
+"11026": {
+"name": "Debt relief, grant equivalent",
+"parent": "11015"
+},
+"11030": {
+"name": "Private sector instruments",
+"parent": "1015"
+},
+"11040": {
+"name": "Private sector instruments (PSI), grant equivalent",
+"parent": "11015"
+},
+"11041": {
+"name": "PSI institutional approach, capital increases of ODA-eligible PSI vehicles, grant equivalents",
+"parent": "11040"
+},
+"11042": {
+"name": "PSI instrument approach, individual PSI activities, grant equivalents",
+"parent": "11040"
+},
+"11044": {
+"name": "PSI Decapitalisations and dividends paid to the government",
+"parent": "11040"
+},
+"1110": {
+"name": "General budget support",
+"parent": "1100"
+},
+"1120": {
+"name": "Sector budget support",
+"parent": "1100"
+},
+"1200": {
+"name": "Bilateral core contributions & pooled programmes & funds",
+"parent": "1015"
+},
+"12000": {
+"name": "Multilateral ODA, grant equivalent",
+"parent": "11010"
+},
+"1210": {
+"name": "Core support to NGOs, other private bodies, PPPs & research institutes",
+"parent": "1200"
+},
+"12100": {
+"name": "Multilateral grants and capital subscriptions, Grant equivalent",
+"parent": "12000"
+},
+"1211": {
+"name": "Core support to donor country-based NGOs & civil society",
+"parent": "1210"
+},
+"12110": {
+"name": "Multilateral loans, grant equivalent",
+"parent": "12000"
+},
+"1212": {
+"name": "Core support to international NGOs (including developing country-based NGOs)",
+"parent": "1210"
+},
+"1213": {
+"name": "Core support to Public-Private Partnerships (including networks)",
+"parent": "1210"
+},
+"1214": {
+"name": "Other core contributions & pooled programmes & funds",
+"parent": "1210"
+},
+"1220": {
+"name": "Specific-purpose programmes & funds managed by international organisations",
+"parent": "1200"
+},
+"1230": {
+"name": "Basket funds/pooled funding",
+"parent": "1200"
+},
+"1300": {
+"name": "Project-type interventions",
+"parent": "1015"
+},
+"1301": {
+"name": "Memo: Cost of donor experts included in projects (optional reporting)",
+"parent": "1300"
+},
+"1310": {
+"name": "Investment projects",
+"parent": "1300"
+},
+"1320": {
+"name": "Other projects",
+"parent": "1300"
+},
+"1330": {
+"name": "Memo: Projects qualifying as programme-based approaches",
+"parent": "1300"
+},
+"1400": {
+"name": "Experts and other technical assistance",
+"parent": "1015"
+},
+"1410": {
+"name": "Donor personnel",
+"parent": "1400"
+},
+"1420": {
+"name": "Other technical assistance",
+"parent": "1400"
+},
+"1500": {
+"name": "Scholarships and student costs in donor countries",
+"parent": "1015"
+},
+"1510": {
+"name": "Scholarships/training in donor country",
+"parent": "1500"
+},
+"1520": {
+"name": "Imputed student costs",
+"parent": "1500"
+},
+"1600": {
+"name": "Debt relief",
+"parent": "1015"
+},
+"1610": {
+"name": "Debt forgiveness and debt rescheduling",
+"parent": "1600"
+},
+"1611": {
+"name": "Debt forgiveness and rescheduling, ODA claims (for loans, only capitalised interest)",
+"parent": "1610"
+},
+"1614": {
+"name": "Memo: Grants for debt service reduction",
+"parent": "1600"
+},
+"1615": {
+"name": "Debt forgiveness and rescheduling, OOF claims",
+"parent": "1610"
+},
+"1616": {
+"name": "Debt forgiveness and rescheduling, claims of officially supported export credits",
+"parent": "1610"
+},
+"1617": {
+"name": "Debt forgiveness and rescheduling, private claims",
+"parent": "1610"
+},
+"1620": {
+"name": "Other action on debt",
+"parent": "1600"
+},
+"1621": {
+"name": "Service payments to third parties",
+"parent": "1620"
+},
+"1622": {
+"name": "Debt conversion",
+"parent": "1620"
+},
+"1623": {
+"name": "Debt buybacks",
+"parent": "1620"
+},
+"1624": {
+"name": "Other action on debt, other",
+"parent": "1620"
+},
+"1630": {
+"name": "Offsetting entry for debt forgiveness (principal ODA claim)",
+"parent": "1600"
+},
+"1640": {
+"name": "Memo: Offsetting entry for forgiven interest (interest ODA claim)",
+"parent": "1600"
+},
+"1700": {
+"name": "Administrative costs not included elsewhere",
+"parent": "1015"
+},
+"1800": {
+"name": "Other in-donor expenditures",
+"parent": "1015"
+},
+"1810": {
+"name": "Development awareness",
+"parent": "1800"
+},
+"1820": {
+"name": "Refugees in donor countries",
+"parent": "1800"
+},
+"1826": {
+"name": "Refugees in donor countries, of which: Support to refugees and asylum seekers in other provider countries",
+"parent": "1800"
+},
+"1900": {
+"name": "Recoveries on bilateral ODA grants / negative commitments",
+"parent": "1015"
+},
+"1901": {
+"name": "Memo: Programme-based approaches (PBAs)",
+"parent": "1015"
+},
+"1902": {
+"name": "Memo: Free-standing technical co-operation (FTC)",
+"parent": "1015"
+},
+"1903": {
+"name": "Memo: ODA channelled through private entities",
+"parent": "1015"
+},
+"1904": {
+"name": "Memo: ODA channelled through multilateral organisations",
+"parent": "1015"
+},
+"1905": {
+"name": "Memo: Post-conflict peacebuilding operations",
+"parent": "1015"
+},
+"1906": {
+"name": "Memo: Relief food aid",
+"parent": "1015"
+},
+"1910": {
+"name": "In-kind donations of goods",
+"parent": "1015"
+},
+"1999": {
+"name": "Other loans repayments",
+"parent": "1015"
+},
+"2": {
+"name": "ODA as percent of GNI, net disbursements"
+},
+"200": {
+"name": "Other Official Flows (OOF)",
+"parent": "5"
+},
+"2000": {
+"name": "Multilateral ODA (capital subscriptions are included with grants)",
+"parent": "1010"
+},
+"207": {
+"name": "Total participation in peacebuilding operations (incl. non-ODA)"
+},
+"210": {
+"name": "Other official bilateral flows",
+"parent": "200"
+},
+"2100": {
+"name": "Multilateral contributions to:",
+"parent": "2000"
+},
+"2101": {
+"name": "UN agencies",
+"parent": "2100"
+},
+"2102": {
+"name": "EU institutions",
+"parent": "2100"
+},
+"2103": {
+"name": "IDA",
+"parent": "2100"
+},
+"2104": {
+"name": "Other World Bank (IBRD, IFC, MIGA)",
+"parent": "2100"
+},
+"2105": {
+"name": "Regional development banks",
+"parent": "2100"
+},
+"2106": {
+"name": "Global Environment Facility (96%)",
+"parent": "2100"
+},
+"2107": {
+"name": "Montreal Protocol",
+"parent": "2100"
+},
+"2108": {
+"name": "Other agencies",
+"parent": "2100"
+},
+"2110": {
+"name": "Recoveries on multilateral ODA grants and capital subscriptions / negative commitments",
+"parent": "2000"
+},
+"2210": {
+"name": "OOF Budget support",
+"parent": "210"
+},
+"2220": {
+"name": "Investment-related transactions",
+"parent": "210"
+},
+"2221": {
+"name": "Through debt",
+"parent": "2220"
+},
+"2222": {
+"name": "Through equity investments",
+"parent": "2220"
+},
+"2223": {
+"name": "Through equity investments, of which shares in CIVs",
+"parent": "2222"
+},
+"2224": {
+"name": "Through mezzanine finance",
+"parent": "2220"
+},
+"2225": {
+"name": "Memo: Investment-related transactions, of which to the private sector",
+"parent": "2220"
+},
+"2231": {
+"name": "Memo: 1. Development finance in blended finance packages",
+"parent": "5"
+},
+"2232": {
+"name": "Memo: 1. Development finance in blended finance packages, of which through funds and facilities",
+"parent": "2231"
+},
+"2233": {
+"name": "Memo: 2. Amounts mobilised from the private sector",
+"parent": "5"
+},
+"2234": {
+"name": "Memo: 2. Amounts mobilised from the private sector, of which through guarantees",
+"parent": "2233"
+},
+"2901": {
+"name": "Memo: HIPC Initiative",
+"parent": "2000"
+},
+"2902": {
+"name": "Memo: IDA Debt Reduction Facility",
+"parent": "2000"
+},
+"295": {
+"name": "Other bilateral securities and claims",
+"parent": "210"
+},
+"298": {
+"name": "Other claims and grants (includes developmental OOF loans)",
+"parent": "210"
+},
+"299": {
+"name": "Other acquisition of equity",
+"parent": "295"
+},
+"2999": {
+"name": "Other reimbursements on previously OOF rescheduled loans",
+"parent": "210"
+},
+"3": {
+"name": "Flows as per cent of GNI, net disbursements"
+},
+"300": {
+"name": "Debt rescheduling",
+"parent": "210"
+},
+"3000": {
+"name": "Officially supported export credits",
+"parent": "5"
+},
+"301": {
+"name": "Non-concessional rescheduling",
+"parent": "300"
+},
+"303": {
+"name": "OOF component of debt service reduction",
+"parent": "300"
+},
+"304": {
+"name": "OOF claims (capitalised interest)",
+"parent": "301"
+},
+"305": {
+"name": "Claims of officially supported export credits",
+"parent": "301"
+},
+"306": {
+"name": "Private claims",
+"parent": "301"
+},
+"307": {
+"name": "Offsetting entry for PSI reported using the institutional approach",
+"parent": "210"
+},
+"3100": {
+"name": "Official direct export credits",
+"parent": "3000"
+},
+"3102": {
+"name": "Offsetting entry for debt relief (export credit claims, principal)",
+"parent": "3000"
+},
+"3200": {
+"name": "Officially guaranteed or insured export credits",
+"parent": "3000"
+},
+"325": {
+"name": "Transactions with multilateral agencies at market terms",
+"parent": "200"
+},
+"326": {
+"name": "Purchase of securities from issuing agencies",
+"parent": "325"
+},
+"327": {
+"name": "Other transactions",
+"parent": "325"
+},
+"3300": {
+"name": "Private flows at market terms",
+"parent": "5"
+},
+"3320": {
+"name": "Bilateral private flows",
+"parent": "3300"
+},
+"340": {
+"name": "Direct investment",
+"parent": "3320"
+},
+"3400": {
+"name": "Private sector instruments (PSI) (flows)",
+"parent": "5"
+},
+"3401": {
+"name": "PSI, grants",
+"parent": "3400"
+},
+"3402": {
+"name": "PSI, debt instruments",
+"parent": "3400"
+},
+"3403": {
+"name": "PSI, equities and shares in collective investment vehicles",
+"parent": "3400"
+},
+"3404": {
+"name": "PSI, mezzanine finance instruments",
+"parent": "3400"
+},
+"3405": {
+"name": "PSI Memo:  - Interest received on PSI",
+"parent": "3400"
+},
+"345": {
+"name": "Direct investment, of which: New capital outflows",
+"parent": "340"
+},
+"3530": {
+"name": "Other securities and claims",
+"parent": "3320"
+},
+"359": {
+"name": "Multilateral private flows",
+"parent": "3300"
+},
+"3840": {
+"name": "Total banks (long-term)",
+"parent": "3530"
+},
+"3860": {
+"name": "Non-banks",
+"parent": "3530"
+},
+"388": {
+"name": "Bonds (non-banks)",
+"parent": "3860"
+},
+"3890": {
+"name": "Other securities (incl. equities)",
+"parent": "3860"
+},
+"3999": {
+"name": "Memo: Other official flows + Export credits",
+"parent": "3000"
+},
+"4": {
+"name": "Population"
+},
+"415": {
+"name": "Private grants, net",
+"parent": "5"
+},
+"420": {
+"name": "Support received from official sector",
+"parent": "415"
+},
+"425": {
+"name": "Gross outflow from private sources",
+"parent": "415"
+},
+"5": {
+"name": "Official and private flows"
+},
+"751": {
+"name": "Bonds (banks)",
+"parent": "3840"
+},
+"7530": {
+"name": "Other bank",
+"parent": "3840"
+},
+"7860": {
+"name": "Memo: - Offsetting entry for forgiven interest (OOF claims, interest)",
+"parent": "325"
+},
+"7950": {
+"name": "Memo: - Interest received on OOF, total (bilat.+multilat.)",
+"parent": "325"
+},
+"8000": {
+"name": "Memo: - Interest received on OOF (Bilateral)",
+"parent": "7950"
+},
+"805": {
+"name": "Memo: - Interest received on OOF (Multilateral)",
+"parent": "7950"
+},
+"99999": {
+"name": "Other ODA not assigned to the above categories (historical series)",
+"parent": "1015"
+}
+},
+"version": "1.3"
+},
+"CL_DAC2_MEASURE": {
+"codes": {
+"106": {
+"name": "Imputed multilateral ODA"
+},
+"201": {
+"name": "ODA grants, disbursements",
+"parent": "206"
+},
+"204": {
+"name": "Gross ODA Loans",
+"parent": "218"
+},
+"205": {
+"name": "ODA Loans, repayments",
+"parent": "218"
+},
+"206": {
+"name": "Official development assistance (ODA), disbursements"
+},
+"207": {
+"name": "Technical cooperation, disbursements"
+},
+"208": {
+"name": "Associated financing/interest subsidies, disbursements",
+"parent": "201"
+},
+"209": {
+"name": "Interest received, ODA"
+},
+"210": {
+"name": "Capital subscriptions, deposits",
+"parent": "206"
+},
+"211": {
+"name": "Memo: capital subscriptions, encashment basis"
+},
+"212": {
+"name": "Debt forgiveness",
+"parent": "201"
+},
+"213": {
+"name": "Development food aid"
+},
+"214": {
+"name": "ODA Loans, rescheduled debt",
+"parent": "204"
+},
+"215": {
+"name": "Offsetting entries for debt relief (ODA claims)",
+"parent": "218"
+},
+"216": {
+"name": "Humanitarian aid"
+},
+"217": {
+"name": "ODA Loans, equity investment",
+"parent": "204"
+},
+"218": {
+"name": "ODA Loans, net disbursements",
+"parent": "206"
+},
+"219": {
+"name": "Recoveries on grants",
+"parent": "206"
+},
+"221": {
+"name": "Other debt grants",
+"parent": "201"
+},
+"240": {
+"name": "Gross ODA"
+},
+"250": {
+"name": "ODA, total net excluding debt relief"
+},
+"255": {
+"name": "Net debt relief"
+},
+"286": {
+"name": "ODA as percent of recipient GNI"
+},
+"296": {
+"name": "ODA per capita"
+},
+"299": {
+"name": "Regional LDC"
+}
+},
+"version": "1.4"
+},
+"CL_DAC_SECTOR": {
+"codes": {
+"100": {
+"name": "Social infrastructure and services",
+"parent": "450"
+},
+"1000": {
+"name": "All sectors"
+},
+"110": {
+"name": "Education",
+"parent": "100"
+},
+"111": {
+"name": "Education, level unspecified",
+"parent": "110"
+},
+"11110": {
+"name": "Education policy and administrative management",
+"parent": "111"
+},
+"11120": {
+"name": "Education facilities and training",
+"parent": "111"
+},
+"11130": {
+"name": "Teacher training",
+"parent": "111"
+},
+"11182": {
+"name": "Educational research",
+"parent": "111"
+},
+"112": {
+"name": "Basic education",
+"parent": "110"
+},
+"11220": {
+"name": "Primary education",
+"parent": "112"
+},
+"11230": {
+"name": "Basic life skills for adults",
+"parent": "112"
+},
+"11231": {
+"name": "Basic life skills for youth",
+"parent": "112"
+},
+"11232": {
+"name": "Primary education equivalent for adults",
+"parent": "112"
+},
+"11240": {
+"name": "Early childhood education",
+"parent": "112"
+},
+"11250": {
+"name": "School feeding",
+"parent": "112"
+},
+"11260": {
+"name": "Lower secondary education",
+"parent": "112"
+},
+"113": {
+"name": "Secondary education",
+"parent": "110"
+},
+"11320": {
+"name": "Upper secondary education",
+"parent": "113"
+},
+"11330": {
+"name": "Vocational training",
+"parent": "113"
+},
+"114": {
+"name": "Post-secondary education",
+"parent": "110"
+},
+"11420": {
+"name": "Higher education",
+"parent": "114"
+},
+"11430": {
+"name": "Advanced technical and managerial training",
+"parent": "114"
+},
+"120": {
+"name": "Health",
+"parent": "100"
+},
+"121": {
+"name": "Health, general",
+"parent": "120"
+},
+"12110": {
+"name": "Health policy and administrative management",
+"parent": "121"
+},
+"12181": {
+"name": "Medical education/training",
+"parent": "121"
+},
+"12182": {
+"name": "Medical research",
+"parent": "121"
+},
+"12191": {
+"name": "Medical services",
+"parent": "121"
+},
+"122": {
+"name": "Basic health",
+"parent": "120"
+},
+"12220": {
+"name": "Basic health care",
+"parent": "122"
+},
+"12230": {
+"name": "Basic health infrastructure",
+"parent": "122"
+},
+"12240": {
+"name": "Basic nutrition",
+"parent": "122"
+},
+"12250": {
+"name": "Infectious disease control",
+"parent": "122"
+},
+"12261": {
+"name": "Health education",
+"parent": "122"
+},
+"12262": {
+"name": "Malaria control",
+"parent": "122"
+},
+"12263": {
+"name": "Tuberculosis control",
+"parent": "122"
+},
+"12264": {
+"name": "COVID-19 control",
+"parent": "122"
+},
+"12281": {
+"name": "Health personnel development",
+"parent": "122"
+},
+"123": {
+"name": "Non-communicable diseases (NCDs)",
+"parent": "120"
+},
+"12310": {
+"name": "NCDs control, general",
+"parent": "123"
+},
+"12320": {
+"name": "Tobacco use control",
+"parent": "123"
+},
+"12330": {
+"name": "Control of harmful use of alcohol and drugs",
+"parent": "123"
+},
+"12340": {
+"name": "Promotion of mental health and well-being",
+"parent": "123"
+},
+"12350": {
+"name": "Other prevention and treatment of NCDs",
+"parent": "123"
+},
+"12382": {
+"name": "Research for prevention and control of NCDs",
+"parent": "123"
+},
+"130": {
+"name": "Population policies/Programmes & reproductive health",
+"parent": "100"
+},
+"13010": {
+"name": "Population policy and administrative management",
+"parent": "130"
+},
+"13020": {
+"name": "Reproductive health care",
+"parent": "130"
+},
+"13030": {
+"name": "Family planning",
+"parent": "130"
+},
+"13040": {
+"name": "STD control including HIV/AIDS",
+"parent": "130"
+},
+"13081": {
+"name": "Personnel development for population and reproductive health",
+"parent": "130"
+},
+"139": {
+"name": "Health + population policies",
+"parent": "100"
+},
+"140": {
+"name": "Water supply & sanitation",
+"parent": "100"
+},
+"14010": {
+"name": "Water sector policy and administrative management",
+"parent": "140"
+},
+"14015": {
+"name": "Water resources conservation (including data collection)",
+"parent": "140"
+},
+"14020": {
+"name": "Water supply and sanitation - large systems",
+"parent": "140"
+},
+"14021": {
+"name": "Water supply - large systems",
+"parent": "140"
+},
+"14022": {
+"name": "Sanitation - large systems",
+"parent": "140"
+},
+"14030": {
+"name": "Basic drinking water supply and basic sanitation",
+"parent": "140"
+},
+"14031": {
+"name": "Basic drinking water supply",
+"parent": "140"
+},
+"14032": {
+"name": "Basic sanitation",
+"parent": "140"
+},
+"14040": {
+"name": "River basins development",
+"parent": "140"
+},
+"14050": {
+"name": "Waste management/disposal",
+"parent": "140"
+},
+"14081": {
+"name": "Education and training in water supply and sanitation",
+"parent": "140"
+},
+"150": {
+"name": "Government and civil society",
+"parent": "100"
+},
+"151": {
+"name": "Government and civil society, general",
+"parent": "150"
+},
+"15110": {
+"name": "Public sector policy and administrative management",
+"parent": "151"
+},
+"15111": {
+"name": "Public finance management (PFM)",
+"parent": "151"
+},
+"15112": {
+"name": "Decentralisation and support to subnational government",
+"parent": "151"
+},
+"15113": {
+"name": "Anti-corruption organisations and institutions",
+"parent": "151"
+},
+"15114": {
+"name": "Domestic revenue mobilisation",
+"parent": "151"
+},
+"15125": {
+"name": "Public procurement",
+"parent": "151"
+},
+"15130": {
+"name": "Legal and judicial development",
+"parent": "151"
+},
+"15142": {
+"name": "Macroeconomic policy",
+"parent": "151"
+},
+"15150": {
+"name": "Democratic participation and civil society",
+"parent": "151"
+},
+"15151": {
+"name": "Elections",
+"parent": "151"
+},
+"15152": {
+"name": "Legislatures and political parties",
+"parent": "151"
+},
+"15153": {
+"name": "Media and free flow of information",
+"parent": "151"
+},
+"15160": {
+"name": "Human rights",
+"parent": "151"
+},
+"15170": {
+"name": "Women's rights organisations and movements, and government institutions",
+"parent": "151"
+},
+"15180": {
+"name": "Ending violence against women and girls",
+"parent": "151"
+},
+"15190": {
+"name": "Facilitation of orderly, safe, regular and responsible migration and mobility",
+"parent": "151"
+},
+"152": {
+"name": "Conflict, peace and security",
+"parent": "150"
+},
+"15210": {
+"name": "Security system management and reform",
+"parent": "152"
+},
+"15220": {
+"name": "Civilian peace-building, conflict prevention and resolution",
+"parent": "152"
+},
+"15230": {
+"name": "Participation in international peacekeeping operations",
+"parent": "152"
+},
+"15240": {
+"name": "Reintegration and SALW control",
+"parent": "152"
+},
+"15250": {
+"name": "Removal of land mines and explosive remnants of war",
+"parent": "152"
+},
+"15261": {
+"name": "Child soldiers (prevention and demobilisation)",
+"parent": "152"
+},
+"160": {
+"name": "Other social infrastructure and services",
+"parent": "100"
+},
+"16010": {
+"name": "Social protection",
+"parent": "160"
+},
+"16020": {
+"name": "Employment creation",
+"parent": "160"
+},
+"16030": {
+"name": "Housing policy and administrative management",
+"parent": "160"
+},
+"16040": {
+"name": "Low-cost housing",
+"parent": "160"
+},
+"16050": {
+"name": "Multisector aid for basic social services",
+"parent": "160"
+},
+"16061": {
+"name": "Culture and cultural diversity",
+"parent": "160"
+},
+"16062": {
+"name": "Statistical capacity building",
+"parent": "160"
+},
+"16063": {
+"name": "Narcotics control",
+"parent": "160"
+},
+"16064": {
+"name": "Social mitigation of HIV/AIDS",
+"parent": "160"
+},
+"16070": {
+"name": "Labour rights",
+"parent": "160"
+},
+"16080": {
+"name": "Social dialogue",
+"parent": "160"
+},
+"200": {
+"name": "Economic infrastructure and services",
+"parent": "450"
+},
+"210": {
+"name": "Transport and storage",
+"parent": "200"
+},
+"21010": {
+"name": "Transport policy and administrative management",
+"parent": "210"
+},
+"21020": {
+"name": "Road transport",
+"parent": "210"
+},
+"21030": {
+"name": "Rail transport",
+"parent": "210"
+},
+"21040": {
+"name": "Water transport",
+"parent": "210"
+},
+"21050": {
+"name": "Air transport",
+"parent": "210"
+},
+"21061": {
+"name": "Storage",
+"parent": "210"
+},
+"21081": {
+"name": "Education and training in transport and storage",
+"parent": "210"
+},
+"215": {
+"name": "Transport and communications",
+"parent": "200"
+},
+"220": {
+"name": "Communications",
+"parent": "200"
+},
+"22010": {
+"name": "Communications policy and administrative management",
+"parent": "220"
+},
+"22020": {
+"name": "Telecommunications",
+"parent": "220"
+},
+"22030": {
+"name": "Radio/television/print media",
+"parent": "220"
+},
+"22040": {
+"name": "Information and communication technology (ICT)",
+"parent": "220"
+},
+"22081": {
+"name": "Education and training in ICT, telecommunications and media",
+"parent": "220"
+},
+"230": {
+"name": "Energy",
+"parent": "200"
+},
+"231": {
+"name": "Energy policy",
+"parent": "230"
+},
+"23110": {
+"name": "Energy policy and administrative management",
+"parent": "231"
+},
+"23181": {
+"name": "Energy education/training",
+"parent": "231"
+},
+"23182": {
+"name": "Energy research",
+"parent": "231"
+},
+"23183": {
+"name": "Energy conservation and demand-side efficiency",
+"parent": "231"
+},
+"232": {
+"name": "Energy generation, renewable sources",
+"parent": "230"
+},
+"23210": {
+"name": "Energy generation, renewable sources - multiple technologies",
+"parent": "232"
+},
+"23220": {
+"name": "Hydro-electric power plants",
+"parent": "232"
+},
+"23230": {
+"name": "Solar energy for centralised grids",
+"parent": "232"
+},
+"23231": {
+"name": "Solar energy for isolated grids and standalone systems",
+"parent": "232"
+},
+"23232": {
+"name": "Solar energy - thermal applications",
+"parent": "232"
+},
+"23240": {
+"name": "Wind energy",
+"parent": "232"
+},
+"23250": {
+"name": "Marine energy",
+"parent": "232"
+},
+"23260": {
+"name": "Geothermal energy",
+"parent": "232"
+},
+"23270": {
+"name": "Biofuel-fired power plants",
+"parent": "232"
+},
+"233": {
+"name": "Energy generation, non-renewable sources",
+"parent": "230"
+},
+"23310": {
+"name": "Energy generation, non-renewable sources, unspecified",
+"parent": "233"
+},
+"23320": {
+"name": "Coal-fired electric power plants",
+"parent": "233"
+},
+"23330": {
+"name": "Oil-fired electric power plants",
+"parent": "233"
+},
+"23340": {
+"name": "Natural gas-fired electric power plants",
+"parent": "233"
+},
+"23350": {
+"name": "Fossil fuel electric power plants with carbon capture and storage (CCS)",
+"parent": "233"
+},
+"23360": {
+"name": "Non-renewable waste-fired electric power plants",
+"parent": "233"
+},
+"234": {
+"name": "Hybrid energy plants",
+"parent": "230"
+},
+"23410": {
+"name": "Hybrid energy electric power plants",
+"parent": "234"
+},
+"235": {
+"name": "Nuclear energy plants",
+"parent": "230"
+},
+"23510": {
+"name": "Nuclear energy electric power plants and nuclear safety",
+"parent": "235"
+},
+"236": {
+"name": "Energy distribution",
+"parent": "230"
+},
+"23610": {
+"name": "Heat plants",
+"parent": "236"
+},
+"23620": {
+"name": "District heating and cooling",
+"parent": "236"
+},
+"23630": {
+"name": "Electric power transmission and distribution (centralised grids)",
+"parent": "236"
+},
+"23631": {
+"name": "Electric power transmission and distribution (isolated mini-grids)",
+"parent": "236"
+},
+"23640": {
+"name": "Retail gas distribution",
+"parent": "236"
+},
+"23641": {
+"name": "Retail distribution of liquid or solid fossil fuels",
+"parent": "236"
+},
+"23642": {
+"name": "Electric mobility infrastructures",
+"parent": "236"
+},
+"240": {
+"name": "Banking and financial services",
+"parent": "200"
+},
+"24010": {
+"name": "Financial policy and administrative management",
+"parent": "240"
+},
+"24020": {
+"name": "Monetary institutions",
+"parent": "240"
+},
+"24030": {
+"name": "Formal sector financial intermediaries",
+"parent": "240"
+},
+"24040": {
+"name": "Informal/semi-formal financial intermediaries",
+"parent": "240"
+},
+"24050": {
+"name": "Remittance facilitation, promotion and optimisation",
+"parent": "240"
+},
+"24081": {
+"name": "Education/training in banking and financial services",
+"parent": "240"
+},
+"250": {
+"name": "Business and other services",
+"parent": "200"
+},
+"25010": {
+"name": "Business policy and administration",
+"parent": "250"
+},
+"25020": {
+"name": "Privatisation",
+"parent": "250"
+},
+"25030": {
+"name": "Business development services",
+"parent": "250"
+},
+"25040": {
+"name": "Responsible business conduct",
+"parent": "250"
+},
+"300": {
+"name": "Production sectors",
+"parent": "450"
+},
+"310": {
+"name": "Agriculture, forestry, fishing",
+"parent": "300"
+},
+"311": {
+"name": "Agriculture",
+"parent": "310"
+},
+"31110": {
+"name": "Agricultural policy and administrative management",
+"parent": "311"
+},
+"31120": {
+"name": "Agricultural development",
+"parent": "311"
+},
+"31130": {
+"name": "Agricultural land resources",
+"parent": "311"
+},
+"31140": {
+"name": "Agricultural water resources",
+"parent": "311"
+},
+"31150": {
+"name": "Agricultural inputs",
+"parent": "311"
+},
+"31161": {
+"name": "Food crop production",
+"parent": "311"
+},
+"31162": {
+"name": "Industrial crops/export crops",
+"parent": "311"
+},
+"31163": {
+"name": "Livestock",
+"parent": "311"
+},
+"31164": {
+"name": "Agrarian reform",
+"parent": "311"
+},
+"31165": {
+"name": "Agricultural alternative development",
+"parent": "311"
+},
+"31166": {
+"name": "Agricultural extension",
+"parent": "311"
+},
+"31181": {
+"name": "Agricultural education/training",
+"parent": "311"
+},
+"31182": {
+"name": "Agricultural research",
+"parent": "311"
+},
+"31191": {
+"name": "Agricultural services",
+"parent": "311"
+},
+"31192": {
+"name": "Plant and post-harvest protection and pest control",
+"parent": "311"
+},
+"31193": {
+"name": "Agricultural financial services",
+"parent": "311"
+},
+"31194": {
+"name": "Agricultural co-operatives",
+"parent": "311"
+},
+"31195": {
+"name": "Livestock/veterinary services",
+"parent": "311"
+},
+"312": {
+"name": "Forestry",
+"parent": "310"
+},
+"31210": {
+"name": "Forestry policy and administrative management",
+"parent": "312"
+},
+"31220": {
+"name": "Forestry development",
+"parent": "312"
+},
+"31261": {
+"name": "Fuelwood/charcoal",
+"parent": "312"
+},
+"31281": {
+"name": "Forestry education/training",
+"parent": "312"
+},
+"31282": {
+"name": "Forestry research",
+"parent": "312"
+},
+"31291": {
+"name": "Forestry services",
+"parent": "312"
+},
+"313": {
+"name": "Fishing",
+"parent": "310"
+},
+"31310": {
+"name": "Fishing policy and administrative management",
+"parent": "313"
+},
+"31320": {
+"name": "Fishery development",
+"parent": "313"
+},
+"31381": {
+"name": "Fishery education/training",
+"parent": "313"
+},
+"31382": {
+"name": "Fishery research",
+"parent": "313"
+},
+"31391": {
+"name": "Fishery services",
+"parent": "313"
+},
+"320": {
+"name": "Industry, mining, construction",
+"parent": "300"
+},
+"321": {
+"name": "Industry",
+"parent": "320"
+},
+"32110": {
+"name": "Industrial policy and administrative management",
+"parent": "321"
+},
+"32120": {
+"name": "Industrial development",
+"parent": "321"
+},
+"32130": {
+"name": "Small and medium-sized enterprises (SME) development",
+"parent": "321"
+},
+"32140": {
+"name": "Cottage industries and handicraft",
+"parent": "321"
+},
+"32161": {
+"name": "Agro-industries",
+"parent": "321"
+},
+"32162": {
+"name": "Forest industries",
+"parent": "321"
+},
+"32163": {
+"name": "Textiles, leather and substitutes",
+"parent": "321"
+},
+"32164": {
+"name": "Chemicals",
+"parent": "321"
+},
+"32165": {
+"name": "Fertilizer plants",
+"parent": "321"
+},
+"32166": {
+"name": "Cement/lime/plaster",
+"parent": "321"
+},
+"32167": {
+"name": "Energy manufacturing (fossil fuels)",
+"parent": "321"
+},
+"32168": {
+"name": "Pharmaceutical production",
+"parent": "321"
+},
+"32169": {
+"name": "Basic metal industries",
+"parent": "321"
+},
+"32170": {
+"name": "Non-ferrous metal industries",
+"parent": "321"
+},
+"32171": {
+"name": "Engineering",
+"parent": "321"
+},
+"32172": {
+"name": "Transport equipment industry",
+"parent": "321"
+},
+"32173": {
+"name": "Modern biofuels manufacturing",
+"parent": "321"
+},
+"32174": {
+"name": "Clean cooking appliances manufacturing, market development and distribution",
+"parent": "321"
+},
+"32182": {
+"name": "Technological research and development",
+"parent": "321"
+},
+"322": {
+"name": "Mineral resources and mining",
+"parent": "320"
+},
+"32210": {
+"name": "Mineral/mining policy and administrative management",
+"parent": "322"
+},
+"32220": {
+"name": "Mineral prospection and exploration",
+"parent": "322"
+},
+"32261": {
+"name": "Coal",
+"parent": "322"
+},
+"32262": {
+"name": "Oil and gas (upstream)",
+"parent": "322"
+},
+"32263": {
+"name": "Ferrous metals",
+"parent": "322"
+},
+"32264": {
+"name": "Nonferrous metals",
+"parent": "322"
+},
+"32265": {
+"name": "Precious metals/materials",
+"parent": "322"
+},
+"32266": {
+"name": "Industrial minerals",
+"parent": "322"
+},
+"32267": {
+"name": "Fertilizer minerals",
+"parent": "322"
+},
+"32268": {
+"name": "Offshore minerals",
+"parent": "322"
+},
+"323": {
+"name": "Construction",
+"parent": "320"
+},
+"32310": {
+"name": "Construction policy and administrative management",
+"parent": "323"
+},
+"330": {
+"name": "Trade and tourism",
+"parent": "300"
+},
+"331": {
+"name": "Trade policies and regulations",
+"parent": "300"
+},
+"33110": {
+"name": "Trade policy and administrative management",
+"parent": "331"
+},
+"33120": {
+"name": "Trade facilitation",
+"parent": "331"
+},
+"33130": {
+"name": "Regional trade agreements (RTAs)",
+"parent": "331"
+},
+"33140": {
+"name": "Multilateral trade negotiations",
+"parent": "331"
+},
+"33150": {
+"name": "Trade-related adjustment",
+"parent": "331"
+},
+"33181": {
+"name": "Trade education/training",
+"parent": "331"
+},
+"332": {
+"name": "Tourism",
+"parent": "300"
+},
+"33210": {
+"name": "Tourism policy and administrative management",
+"parent": "332"
+},
+"400": {
+"name": "Multi-sector / Cross-cutting",
+"parent": "450"
+},
+"410": {
+"name": "General environment protection",
+"parent": "400"
+},
+"41010": {
+"name": "Environmental policy and administrative management",
+"parent": "410"
+},
+"41020": {
+"name": "Biosphere protection",
+"parent": "410"
+},
+"41030": {
+"name": "Biodiversity",
+"parent": "410"
+},
+"41040": {
+"name": "Site preservation",
+"parent": "410"
+},
+"41081": {
+"name": "Environmental education/training",
+"parent": "410"
+},
+"41082": {
+"name": "Environmental research",
+"parent": "410"
+},
+"430": {
+"name": "Other multisector",
+"parent": "400"
+},
+"43010": {
+"name": "Multisector aid",
+"parent": "430"
+},
+"43030": {
+"name": "Urban development and management",
+"parent": "430"
+},
+"43040": {
+"name": "Rural development",
+"parent": "430"
+},
+"43050": {
+"name": "Non-agricultural alternative development",
+"parent": "430"
+},
+"43060": {
+"name": "Disaster risk reduction",
+"parent": "430"
+},
+"43071": {
+"name": "Food security policy and administrative management",
+"parent": "430"
+},
+"43072": {
+"name": "Household food security programmes",
+"parent": "430"
+},
+"43073": {
+"name": "Food safety and quality",
+"parent": "430"
+},
+"43081": {
+"name": "Multisector education/training",
+"parent": "430"
+},
+"43082": {
+"name": "Research/scientific institutions",
+"parent": "430"
+},
+"450": {
+"name": "Sector allocable",
+"parent": "1000"
+},
+"500": {
+"name": "Commodity aid / General programme assistance",
+"parent": "1000"
+},
+"510": {
+"name": "General budget support",
+"parent": "500"
+},
+"51010": {
+"name": "General budget support-related aid",
+"parent": "510"
+},
+"520": {
+"name": "Development food assistance",
+"parent": "500"
+},
+"52010": {
+"name": "Food assistance",
+"parent": "520"
+},
+"530": {
+"name": "Other commodity assistance",
+"parent": "500"
+},
+"53030": {
+"name": "Import support (capital goods)",
+"parent": "530"
+},
+"53040": {
+"name": "Import support (commodities)",
+"parent": "530"
+},
+"600": {
+"name": "Action relating to debt",
+"parent": "1000"
+},
+"60010": {
+"name": "Action relating to debt",
+"parent": "600"
+},
+"60020": {
+"name": "Debt forgiveness",
+"parent": "600"
+},
+"60030": {
+"name": "Relief of multilateral debt",
+"parent": "600"
+},
+"60040": {
+"name": "Rescheduling and refinancing",
+"parent": "600"
+},
+"60061": {
+"name": "Debt for development swap",
+"parent": "600"
+},
+"60062": {
+"name": "Other debt swap",
+"parent": "600"
+},
+"60063": {
+"name": "Debt buy-back",
+"parent": "600"
+},
+"700": {
+"name": "Humanitarian aid",
+"parent": "1000"
+},
+"720": {
+"name": "Emergency response",
+"parent": "700"
+},
+"72010": {
+"name": "Material relief assistance and services",
+"parent": "720"
+},
+"72040": {
+"name": "Emergency food assistance",
+"parent": "720"
+},
+"72050": {
+"name": "Relief co-ordination and support services",
+"parent": "720"
+},
+"730": {
+"name": "Reconstruction relief and rehabilitation",
+"parent": "700"
+},
+"73010": {
+"name": "Immediate post-emergency reconstruction and rehabilitation",
+"parent": "730"
+},
+"740": {
+"name": "Disaster prevention and preparedness",
+"parent": "700"
+},
+"74020": {
+"name": "Multi-hazard response preparedness",
+"parent": "740"
+},
+"910": {
+"name": "Administrative costs of donors",
+"parent": "1000"
+},
+"91010": {
+"name": "Administrative costs (non-sector allocable)",
+"parent": "910"
+},
+"930": {
+"name": "Refugees in donor countries",
+"parent": "1000"
+},
+"93010": {
+"name": "Refugees/asylum seekers  in donor countries (non-sector allocable)",
+"parent": "930"
+},
+"998": {
+"name": "Unallocated / unspecified",
+"parent": "1000"
+},
+"99810": {
+"name": "Sectors not specified",
+"parent": "998"
+},
+"99820": {
+"name": "Promotion of development awareness (non-sector allocable)",
+"parent": "998"
+},
+"_O": {
+"name": "Other"
+},
+"_T": {
+"name": "Total"
+},
+"_Z": {
+"name": "Not applicable"
+}
+},
+"version": "1.3"
+}
+}

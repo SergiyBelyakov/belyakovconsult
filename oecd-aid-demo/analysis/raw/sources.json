@@ -1,0 +1,130 @@
+{
+ "crs_ukr_channel": {
+  "about": "CRS: виплати ODA Україні за донорами й каналами (держсектор, багатосторонні, НУО, приватний сектор)",
+  "bytes": 505250,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 3835,
+  "sha256": "0a8baa4cfb0a3d2420003930c30cb284a59e29c55e94e7fd4b52ffd966395b50",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/.UKR.1000.100.._T.D.Q._T.0.USD?startPeriod=2010"
+ },
+ "crs_ukr_commit": {
+  "about": "CRS: зобов’язання і виплати ODA Україні за донорами",
+  "bytes": 291853,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 2245,
+  "sha256": "4e9afcc0bf3dbb1f6850307cb9597c3a4d3656f9372ce066b4e5e231d0b20513",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/.UKR.1000.100._T._T.C+D.Q._T.0.USD?startPeriod=2005"
+ },
+ "crs_ukr_modality": {
+  "about": "CRS: виплати ODA Україні за донорами й типами допомоги (бюджетна підтримка, проєкти, внески у фонди тощо)",
+  "bytes": 2308535,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 17893,
+  "sha256": "c58a5b331b659a7480b75bec46603025ab76446ad3c8c7e8f0002164c9260cf0",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/.UKR.1000.100+11+13._T..D.Q._T.0.USD?startPeriod=2010"
+ },
+ "crs_ukr_sector": {
+  "about": "CRS: виплати ODA Україні за донорами й секторами (усі рівні класифікації), гранти й позики, постійні ціни",
+  "bytes": 12517444,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 97129,
+  "sha256": "bbe036b4f94eafc4091888656b1abd2251b55d787b9905fb9eb7c8788912d85d",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/.UKR..100+11+13._T._T.D.Q._T.0.USD?startPeriod=2010"
+ },
+ "crs_world_modality": {
+  "about": "CRS: ODA всім отримувачам за типами допомоги, 2022+",
+  "bytes": 692468,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 5358,
+  "sha256": "fd8286b04ea5d59c9d0bd2bfffc9bef730e3d5187bc4fdccf2b960d0f143bc96",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/ALLD..1000.100._T.A+B+C+D+E+F+G+H+J+0.D.Q._T.0.USD?startPeriod=2022"
+ },
+ "crs_world_sector": {
+  "about": "CRS: ODA всім отримувачам за секторами, гранти й позики, 2022+",
+  "bytes": 5110650,
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 39782,
+  "sha256": "1fa61668f90ed0e9473afbb5a947aaedd30e1375a74c0f7e4d0361c60999de35",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/ALLD..1000+110+120+130+140+150+160+210+220+230+240+250+310+320+330+410+430+510+520+530+600+700+910+930+998.100+11+13._T._T.D.Q._T.0.USD?startPeriod=2022"
+ },
+ "dac1_donors": {
+  "about": "Донори: ВНД, населення, уся ODA (нетто і грантовий еквівалент), ODA у % ВНД",
+  "bytes": 1798431,
+  "dataflow": "OECD.DCD.FSD:DSD_DAC1@DF_DAC1(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 21972,
+  "sha256": "cbb32c340bc9bd1523532f35488d84fe0ea104fdbaed95fce6c46b0f488fa4df",
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC1@DF_DAC1,1.8/._Z.1+4+1010+11010+2+11002._Z...?startPeriod=2010"
+ },
+ "dac2a_ukr": {
+  "about": "ODA Україні від кожного донора: нетто й брутто, гранти, позики, гуманітарна, технічна, імпутована багатостороння, % ВНД, на особу",
+  "bytes": 1570602,
+  "dataflow": "OECD.DCD.FSD:DSD_DAC2@DF_DAC2A(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 20296,
+  "sha256": "6eb5c781285eaa98f43b8081f5894b95c57c60d376c5cf3fffc8ba8d97242023",
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.8/.UKR.206+240+201+204+205+218+216+207+213+106+286+296..?startPeriod=2005"
+ },
+ "dac2a_world_q": {
+  "about": "ODA всім отримувачам від усіх офіційних донорів, постійні ціни (зокрема без списання боргів)",
+  "bytes": 3935464,
+  "dataflow": "OECD.DCD.FSD:DSD_DAC2@DF_DAC2A(1.8)",
+  "fetched_at": "2026-12-25T08:50:24Z",
+  "rows": 47296,
+  "sha256": "d7ace404bb985b90676c70ec72c8e9b2c861b3edfb8e9b9c4af9417a5b5cd0da",
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.8/ALLD..206+240+201+204+216+250.USD.Q?startPeriod=1990"
+ },
+ "dac2a_world_split": {
+  "about": "ODA всім отримувачам за групами донорів: країни DAC, багатосторонні, інституції ЄС, США, країни поза DAC",
+  "bytes": 1408785,
+  "dataflow": "OECD.DCD.FSD:DSD_DAC2@DF_DAC2A(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 16979,
+  "sha256": "6772c5c91fcc0452762ba244088056c8367250e5b194c0d8bcad1f0a9904e466",
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.8/DAC+ALLM+4EU001+USA+WXDAC..206.USD.Q?startPeriod=2010"
+ },
+ "dac2a_world_v": {
+  "about": "ODA всім отримувачам у поточних цінах, на особу і у % ВНД отримувача (для населення й частки ВНД)",
+  "bytes": 1589278,
+  "dataflow": "OECD.DCD.FSD:DSD_DAC2@DF_DAC2A(1.8)",
+  "fetched_at": "2026-12-25T08:44:19Z",
+  "rows": 20918,
+  "sha256": "535f05df90070fffae242abc54dbfba0fa8f01e0dcb3ff6cb6c1733100ba5930",
+  "url": "https://sdmx.oecd.org/public/rest/data/OECD.DCD.FSD,DSD_DAC2@DF_DAC2A,1.8/ALLD..206+296+286.USD.V?startPeriod=1990"
+ },
+ "struct_crs": {
+  "dataflow": "OECD.DCD.FSD:DSD_CRS@DF_CRS(1.8)",
+  "fetched_at": "2026-12-25T08:47:36Z",
+  "files": [
+   "CRS-README|https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/crs readme_en.txt",
+   "CRS-Parquet-v20261218|https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/CRS.parquet",
+   "CRS-reduced-parquet-v20261218|https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/CRS-reduced.parquet"
+  ],
+  "name": "CRS: Creditor Reporting System (flows)",
+  "url": "https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.8?references=all&detail=referencepartial"
+ },
+ "struct_dac1": {
+  "dataflow": "OECD.DCD.FSD:DSD_DAC1@DF_DAC1(1.8)",
+  "fetched_at": "2026-12-25T08:47:36Z",
+  "files": [
+   "DAC1 full dataset (dotStat format)|https://webfs-dcd.oecd.org/files/dotStat/DSD_DAC1/Table1_Data.zip"
+  ],
+  "name": "DAC1: Flows by provider (ODA+OOF+Private)",
+  "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.DCD.FSD/DSD_DAC1@DF_DAC1/1.8?references=all&detail=referencepartial"
+ },
+ "struct_dac2a": {
+  "dataflow": "OECD.DCD.FSD:DSD_DAC2@DF_DAC2A(1.8)",
+  "fetched_at": "2026-12-25T08:47:36Z",
+  "files": [
+   "DAC2A full dataset (dotStat format)|https://webfs-dcd.oecd.org/files/dotStat/DSD_DAC2/Table2a_Data.zip"
+  ],
+  "name": "DAC2A: Aid (ODA) disbursements to countries and regions",
+  "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.DCD.FSD/DSD_DAC2@DF_DAC2A/1.8?references=all&detail=referencepartial"
+ }
+}

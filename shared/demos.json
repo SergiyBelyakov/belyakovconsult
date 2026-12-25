@@ -1388,6 +1388,60 @@
         "public",
         "learning"
       ]
+    },
+    {
+      "slug": "oecd-aid-ukraine",
+      "dir": "oecd-aid-demo",
+      "attr": "data-oecd-demo",
+      "anchor": "oecd-aid-ukraine",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "data-analysis",
+        "business-intelligence",
+        "data-quality"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "oecd-aid-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Допомога Україні на відкритих даних OECD: хто, скільки і як | Belyakov Consult",
+          "description": "Інтерактивне дослідження на реальних даних OECD DAC і CRS: офіційна допомога розвитку Україні 2005-2025 від усіх донорів. Динаміка, гранти й позики, концентрація донорів, сектори, кластеризація донорів і отримувачів, регресія, аналіз сплесків допомоги і карта потоків до Києва.",
+          "name": "Допомога Україні на даних OECD",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо досліджує офіційну допомогу розвитку Україні за 2005-2025 роки на відкритих даних OECD: хто, скільки і в якій формі допомагає, на які сектори і як Україна виглядає на тлі інших отримувачів.",
+          "kind": "Відкриті дані · Статистичне дослідження",
+          "teaser": "У 2025 році Україна отримала 19,6% усієї офіційної допомоги розвитку світу. Хто дає, скільки позиками і на що: карта потоків до Києва, сектори, кластери донорів і регресія на реальних даних OECD."
+        },
+        "en": {
+          "title": "Aid to Ukraine on OECD open data: who, how much and how | Belyakov Consult",
+          "description": "An interactive study on real OECD DAC and CRS data: official development assistance to Ukraine in 2005-2025 from every donor. Trends, grants and loans, donor concentration, sectors, clustering of donors and recipients, regression, an event study of aid surges and a map of flows to Kyiv.",
+          "name": "Aid to Ukraine on OECD data",
+          "noscript": "The demo needs JavaScript. It explores official development assistance to Ukraine in 2005-2025 on OECD open data: who gives, how much and in what form, for which sectors, and how Ukraine compares with other recipients.",
+          "kind": "Open data · Statistical study",
+          "teaser": "In 2025 Ukraine received 19.6% of all official development assistance in the world. Who gives, how much as loans and for what: a map of flows to Kyiv, sectors, donor clusters and regression on real OECD data."
+        }
+      },
+      "audiences": [
+        "donors",
+        "public",
+        "communities"
+      ]
     }
   ],
   "exhibits": [
