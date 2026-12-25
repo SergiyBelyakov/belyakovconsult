@@ -1,5 +1,78 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "078eb217e7100946b85b",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/backtesting/": [
+   "5993394c32382ccd7a98",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/decision-tree/": [
+   "49fe9ea130c2538cf7fd",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/purchasing-power-parity/": [
+   "e716a3fa9c15e75c0ba8",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/random-forest/": [
+   "1e254ede2aeea049ec82",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tax-wedge/": [
+   "ffd48c6541d15a88a505",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "7f66111e55f09e1fa02b",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/backtesting/": [
+   "e111638ae58be5d6d22c",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/decision-tree/": [
+   "27107eee73c758015eef",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/purchasing-power-parity/": [
+   "5894309898ab4a350548",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/random-forest/": [
+   "80ad886a5c0122bb2e1b",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/tax-wedge/": [
+   "9413f25bfe7b4ac92bce",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "600abac018250d30b614",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/backtesting/": [
+   "98a4adb7c4b7fb39e8e3",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/decision-tree/": [
+   "cdad711190125d3a3af0",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/purchasing-power-parity/": [
+   "37e3b8930b1b0d6bf546",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/random-forest/": [
+   "67da4542880abeb77227",
+   "2026-12-25T09:32:58+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/tax-wedge/": [
+   "197d8c3c0be4a3b96f97",
+   "2026-12-25T09:32:58+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "1e18bc1146f743be72f1",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
