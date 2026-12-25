@@ -1,84 +1,12 @@
 {
- "pending": {
-  "https://www.belyakovconsult.com/en/glossary/": [
-   "078eb217e7100946b85b",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/backtesting/": [
-   "5993394c32382ccd7a98",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/decision-tree/": [
-   "49fe9ea130c2538cf7fd",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/purchasing-power-parity/": [
-   "e716a3fa9c15e75c0ba8",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/random-forest/": [
-   "1e254ede2aeea049ec82",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/en/glossary/tax-wedge/": [
-   "ffd48c6541d15a88a505",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/": [
-   "7f66111e55f09e1fa02b",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/backtesting/": [
-   "e111638ae58be5d6d22c",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/decision-tree/": [
-   "27107eee73c758015eef",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/purchasing-power-parity/": [
-   "5894309898ab4a350548",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/random-forest/": [
-   "80ad886a5c0122bb2e1b",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/glossary/tax-wedge/": [
-   "9413f25bfe7b4ac92bce",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/": [
-   "600abac018250d30b614",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/backtesting/": [
-   "98a4adb7c4b7fb39e8e3",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/decision-tree/": [
-   "cdad711190125d3a3af0",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/purchasing-power-parity/": [
-   "37e3b8930b1b0d6bf546",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/random-forest/": [
-   "67da4542880abeb77227",
-   "2026-12-25T09:32:58+00:00"
-  ],
-  "https://www.belyakovconsult.com/pt/glossary/tax-wedge/": [
-   "197d8c3c0be4a3b96f97",
-   "2026-12-25T09:32:58+00:00"
-  ]
- },
+ "pending": {},
  "sent": {
-  "https://www.belyakovconsult.com/en/glossary/": "1e18bc1146f743be72f1",
+  "https://www.belyakovconsult.com/en/glossary/": "078eb217e7100946b85b",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
   "https://www.belyakovconsult.com/en/glossary/anomaly-detection/": "db3a8c00e44cd3f49fb8",
   "https://www.belyakovconsult.com/en/glossary/apache-spark/": "0eee684e326f424616a5",
   "https://www.belyakovconsult.com/en/glossary/associative-model/": "42fe38353b401109b571",
+  "https://www.belyakovconsult.com/en/glossary/backtesting/": "5993394c32382ccd7a98",
   "https://www.belyakovconsult.com/en/glossary/best-practice-analyzer/": "bb21bc98c2af497f502f",
   "https://www.belyakovconsult.com/en/glossary/business-intelligence/": "80ffbd00d34554c919d4",
   "https://www.belyakovconsult.com/en/glossary/calculation-group/": "89470a43343dcc947e5a",
@@ -111,6 +39,7 @@
   "https://www.belyakovconsult.com/en/glossary/date-table/": "91b23cb474d6bd753d7e",
   "https://www.belyakovconsult.com/en/glossary/dax/": "d4463248994b87fcd94a",
   "https://www.belyakovconsult.com/en/glossary/dbt/": "c9904145201455cffe71",
+  "https://www.belyakovconsult.com/en/glossary/decision-tree/": "49fe9ea130c2538cf7fd",
   "https://www.belyakovconsult.com/en/glossary/delta-lake/": "064f150b07fe928a14fe",
   "https://www.belyakovconsult.com/en/glossary/deployment-pipeline/": "5e47c3a28d38c07f7cb7",
   "https://www.belyakovconsult.com/en/glossary/dimension-table/": "c06232e59a6411327f51",
@@ -168,10 +97,12 @@
   "https://www.belyakovconsult.com/en/glossary/prediction-interval/": "762481168f3086a27eaa",
   "https://www.belyakovconsult.com/en/glossary/price-volume-mix/": "15b1ed3b281361ed6e85",
   "https://www.belyakovconsult.com/en/glossary/published-data-source/": "39e86e4f5904fb49d19b",
+  "https://www.belyakovconsult.com/en/glossary/purchasing-power-parity/": "e716a3fa9c15e75c0ba8",
   "https://www.belyakovconsult.com/en/glossary/qlik/": "ca959b544d13d2bc27f9",
   "https://www.belyakovconsult.com/en/glossary/query-folding/": "b025b4e3bf7b2694a723",
   "https://www.belyakovconsult.com/en/glossary/qvd/": "06e77c6992c907dc8970",
   "https://www.belyakovconsult.com/en/glossary/r-squared/": "c73e9df7c0efa2ebcae2",
+  "https://www.belyakovconsult.com/en/glossary/random-forest/": "1e254ede2aeea049ec82",
   "https://www.belyakovconsult.com/en/glossary/ranking-robustness/": "764ef0963bf801cb787e",
   "https://www.belyakovconsult.com/en/glossary/reporting/": "b956848ab5fda24b9e90",
   "https://www.belyakovconsult.com/en/glossary/reproducibility/": "e2d62b7a59fa1a47e035",
@@ -193,6 +124,7 @@
   "https://www.belyakovconsult.com/en/glossary/tableau-bridge/": "e25089e57a293f472936",
   "https://www.belyakovconsult.com/en/glossary/tableau-extract/": "8fa39d9a2c8d41c347cc",
   "https://www.belyakovconsult.com/en/glossary/tableau/": "7c980559e1fa73177dfe",
+  "https://www.belyakovconsult.com/en/glossary/tax-wedge/": "ffd48c6541d15a88a505",
   "https://www.belyakovconsult.com/en/glossary/thin-report/": "553eda0e7cbf2da33fd6",
   "https://www.belyakovconsult.com/en/glossary/vertipaq/": "4d87558fd00b0151d723",
   "https://www.belyakovconsult.com/en/glossary/what-if-analysis/": "f47b18c8952ad2c1d650",
@@ -224,11 +156,12 @@
   "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/": "7e11455a41022c700667",
   "https://www.belyakovconsult.com/en/insights/tableau-practical-guide/": "bec6c1ab48b8ff058ddd",
   "https://www.belyakovconsult.com/en/insights/which-bi-platform-to-choose/": "80c68b14f8b0072c4d01",
-  "https://www.belyakovconsult.com/glossary/": "f143fdc99e58d976f5ec",
+  "https://www.belyakovconsult.com/glossary/": "7f66111e55f09e1fa02b",
   "https://www.belyakovconsult.com/glossary/analytics-engineer/": "b324d2da580be4d5527e",
   "https://www.belyakovconsult.com/glossary/anomaly-detection/": "68f1d1facc27e3ea261e",
   "https://www.belyakovconsult.com/glossary/apache-spark/": "b6500b211f687bacbde0",
   "https://www.belyakovconsult.com/glossary/associative-model/": "0d8bd02fcdffc27f1144",
+  "https://www.belyakovconsult.com/glossary/backtesting/": "e111638ae58be5d6d22c",
   "https://www.belyakovconsult.com/glossary/best-practice-analyzer/": "6d4fb18bd70f75f10c3e",
   "https://www.belyakovconsult.com/glossary/business-intelligence/": "51cc1047ed09f63fc43a",
   "https://www.belyakovconsult.com/glossary/calculation-group/": "31d32147b50c6078cab0",
@@ -261,6 +194,7 @@
   "https://www.belyakovconsult.com/glossary/date-table/": "f5b057fcb8c7713fa1be",
   "https://www.belyakovconsult.com/glossary/dax/": "3fd741598af216b9e3b4",
   "https://www.belyakovconsult.com/glossary/dbt/": "4b992a3b729211b2584a",
+  "https://www.belyakovconsult.com/glossary/decision-tree/": "27107eee73c758015eef",
   "https://www.belyakovconsult.com/glossary/delta-lake/": "5a0b05a6cc8c1d1b748f",
   "https://www.belyakovconsult.com/glossary/deployment-pipeline/": "278d87c70cf6fc4a01f6",
   "https://www.belyakovconsult.com/glossary/dimension-table/": "62d05499aaef22b0d5db",
@@ -318,10 +252,12 @@
   "https://www.belyakovconsult.com/glossary/prediction-interval/": "1996e9d8a1bfa7dbac47",
   "https://www.belyakovconsult.com/glossary/price-volume-mix/": "f1def88d078f7373acac",
   "https://www.belyakovconsult.com/glossary/published-data-source/": "a3394d379239c02357fc",
+  "https://www.belyakovconsult.com/glossary/purchasing-power-parity/": "5894309898ab4a350548",
   "https://www.belyakovconsult.com/glossary/qlik/": "1998dc7154d0f6a0c251",
   "https://www.belyakovconsult.com/glossary/query-folding/": "cd92562c8e1befea2072",
   "https://www.belyakovconsult.com/glossary/qvd/": "012ed26568dc612a51b8",
   "https://www.belyakovconsult.com/glossary/r-squared/": "a39b16982ce08a4e96e9",
+  "https://www.belyakovconsult.com/glossary/random-forest/": "80ad886a5c0122bb2e1b",
   "https://www.belyakovconsult.com/glossary/ranking-robustness/": "96851100dc3a5aae16f8",
   "https://www.belyakovconsult.com/glossary/reporting/": "168b5e4198c0870e2444",
   "https://www.belyakovconsult.com/glossary/reproducibility/": "d02d9500cdd4dcbf4d46",
@@ -343,6 +279,7 @@
   "https://www.belyakovconsult.com/glossary/tableau-bridge/": "0a596e833e3b7f1db664",
   "https://www.belyakovconsult.com/glossary/tableau-extract/": "31c8269d6cfa891f90df",
   "https://www.belyakovconsult.com/glossary/tableau/": "d246eecfb9ccd1df8ce0",
+  "https://www.belyakovconsult.com/glossary/tax-wedge/": "9413f25bfe7b4ac92bce",
   "https://www.belyakovconsult.com/glossary/thin-report/": "83a6cea900a3483ed86a",
   "https://www.belyakovconsult.com/glossary/vertipaq/": "55c1fca798435d87ab78",
   "https://www.belyakovconsult.com/glossary/what-if-analysis/": "a14fb3d0be9b013dd171",
@@ -374,11 +311,12 @@
   "https://www.belyakovconsult.com/insights/tableau-bi-architecture/": "ab93693b7e5c21fde6f5",
   "https://www.belyakovconsult.com/insights/tableau-practical-guide/": "0c80b3e021b99d6c86e0",
   "https://www.belyakovconsult.com/insights/which-bi-platform-to-choose/": "e8d9ca7d1ee0136ee8e1",
-  "https://www.belyakovconsult.com/pt/glossary/": "6ddf12eb77c52232bcb2",
+  "https://www.belyakovconsult.com/pt/glossary/": "600abac018250d30b614",
   "https://www.belyakovconsult.com/pt/glossary/analytics-engineer/": "4509fd545fad64e8c4d2",
   "https://www.belyakovconsult.com/pt/glossary/anomaly-detection/": "642400fa5bba1a9b5322",
   "https://www.belyakovconsult.com/pt/glossary/apache-spark/": "0ad2b6fadff470d203a7",
   "https://www.belyakovconsult.com/pt/glossary/associative-model/": "8842e27fd66f6fee7f63",
+  "https://www.belyakovconsult.com/pt/glossary/backtesting/": "98a4adb7c4b7fb39e8e3",
   "https://www.belyakovconsult.com/pt/glossary/best-practice-analyzer/": "5d7de0c613a668643169",
   "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": "ae4290e1939e627c346e",
   "https://www.belyakovconsult.com/pt/glossary/calculation-group/": "ad044aa2695eb4f93db8",
@@ -411,6 +349,7 @@
   "https://www.belyakovconsult.com/pt/glossary/date-table/": "45a4fd0ae4ed73ce9fc1",
   "https://www.belyakovconsult.com/pt/glossary/dax/": "ab694e52329d94dcebee",
   "https://www.belyakovconsult.com/pt/glossary/dbt/": "2a1d9441412080d3cce4",
+  "https://www.belyakovconsult.com/pt/glossary/decision-tree/": "cdad711190125d3a3af0",
   "https://www.belyakovconsult.com/pt/glossary/delta-lake/": "15300068516b06a2ee8b",
   "https://www.belyakovconsult.com/pt/glossary/deployment-pipeline/": "6f07ee73255ed81ca0b5",
   "https://www.belyakovconsult.com/pt/glossary/dimension-table/": "8773e1036998c3d57296",
@@ -468,10 +407,12 @@
   "https://www.belyakovconsult.com/pt/glossary/prediction-interval/": "e98844fda6df0dc7efff",
   "https://www.belyakovconsult.com/pt/glossary/price-volume-mix/": "553dc3759675a5fe9cb3",
   "https://www.belyakovconsult.com/pt/glossary/published-data-source/": "a9433cbbc88ba2dbc2ae",
+  "https://www.belyakovconsult.com/pt/glossary/purchasing-power-parity/": "37e3b8930b1b0d6bf546",
   "https://www.belyakovconsult.com/pt/glossary/qlik/": "9d24a494c0c5b4164150",
   "https://www.belyakovconsult.com/pt/glossary/query-folding/": "9b2c24d48ce5d56951a0",
   "https://www.belyakovconsult.com/pt/glossary/qvd/": "3524d5d66706871ab2d1",
   "https://www.belyakovconsult.com/pt/glossary/r-squared/": "4956e1b4a8a44733d2fe",
+  "https://www.belyakovconsult.com/pt/glossary/random-forest/": "67da4542880abeb77227",
   "https://www.belyakovconsult.com/pt/glossary/ranking-robustness/": "b23f2b0bd8b6913dbdd0",
   "https://www.belyakovconsult.com/pt/glossary/reporting/": "f198c3c6ef3f47d8e3b0",
   "https://www.belyakovconsult.com/pt/glossary/reproducibility/": "5150c1b675cfe7cabc5f",
@@ -493,6 +434,7 @@
   "https://www.belyakovconsult.com/pt/glossary/tableau-bridge/": "b9740d31458e3b5b3537",
   "https://www.belyakovconsult.com/pt/glossary/tableau-extract/": "e07324aa5e20858a2ae0",
   "https://www.belyakovconsult.com/pt/glossary/tableau/": "cffd91077dfde0cd829c",
+  "https://www.belyakovconsult.com/pt/glossary/tax-wedge/": "197d8c3c0be4a3b96f97",
   "https://www.belyakovconsult.com/pt/glossary/thin-report/": "a925f9919cef833f9954",
   "https://www.belyakovconsult.com/pt/glossary/vertipaq/": "dd76708a6fd8ac8a6bb1",
   "https://www.belyakovconsult.com/pt/glossary/what-if-analysis/": "dfd70a02b8175ed945e6",
