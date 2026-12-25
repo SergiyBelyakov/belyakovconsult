@@ -4645,9 +4645,9 @@
     "url": "https://t.me/belyakovconsult/124"
   },
   "wb-world-closer/threads-uk": {
-    "at": "2026-12-25 21:48",
+    "at": "2026-12-25 22:03",
     "auth_error": true,
-    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Friday, 25-Dec-26 11:48:19 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ah3oIXKtKSRFJOAm7PBE2lz\"}}",
+    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Friday, 25-Dec-26 12:03:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AL51mRv_1_PUE2WqWBSzKjE\"}}",
     "publish_at": "2026-12-25 12:00",
     "status": "retry"
   },
