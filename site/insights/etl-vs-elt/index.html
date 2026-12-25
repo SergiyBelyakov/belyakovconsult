@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>ETL і ELT: які бувають, навіщо вони і як виглядають | Belyakov Consult</title>
+<meta content="Чим ETL відрізняється від ELT, які бувають способи завантаження даних, як виглядають самописні конвеєри і готові інструменти та як обрати між ними." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Сергій Бєляков" name="author"/>
+<link href="https://www.belyakovconsult.com/insights/etl-vs-elt/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/etl-vs-elt/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/etl-vs-elt/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/etl-vs-elt/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/etl-vs-elt/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/feed.xml" rel="alternate" title="Belyakov Consult · Матеріали" type="application/rss+xml"/>
+<meta content="uk_UA" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="ETL і ELT: які бувають, навіщо вони і як виглядають | Belyakov Consult" property="og:title"/>
+<meta content="Чим ETL відрізняється від ELT, які бувають способи завантаження даних, як виглядають самописні конвеєри і готові інструменти та як обрати між ними." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/insights/etl-vs-elt/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/etl-vs-elt/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="ETL і ELT: які бувають, навіщо вони і як виглядають | Belyakov Consult" name="twitter:title"/>
+<meta content="Чим ETL відрізняється від ELT, які бувають способи завантаження даних, як виглядають самописні конвеєри і готові інструменти та як обрати між ними." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/etl-vs-elt/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/insights/etl-vs-elt/#article", "headline": "ETL і ELT: які бувають, навіщо вони і як виглядають", "description": "Чим ETL відрізняється від ELT, які бувають способи завантаження даних, як виглядають самописні конвеєри і готові інструменти та як обрати між ними.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "inLanguage": "uk", "image": "https://www.belyakovconsult.com/assets/insights/etl-vs-elt/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/insights/etl-vs-elt/", "wordCount": 1765, "keywords": "ETL, ELT, конвеєр даних, сховище даних, dbt, Airflow, Azure Data Factory, архітектура даних", "author": {"@type": "Person", "name": "Сергій Бєляков", "url": "https://www.belyakovconsult.com/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/"}, {"@type": "ListItem", "position": 2, "name": "Матеріали", "item": "https://www.belyakovconsult.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "ETL і ELT: які бувають, навіщо вони і як виглядають", "item": "https://www.belyakovconsult.com/insights/etl-vs-elt/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/services/">Послуги</a><a href="/cases/">Лабораторія</a><a href="/insights/">Матеріали</a><a href="/sergiy-belyakov/">Про мене</a><a href="/contact/">Контакти</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Меню</button>
+<div aria-label="Language" class="lang-switch"><a aria-current="page" class="active" href="/insights/etl-vs-elt/" lang="uk">UA</a><a href="/en/insights/etl-vs-elt/" lang="en">EN</a><a href="/pt/insights/etl-vs-elt/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/">Belyakov Consult</a><span>/</span><a href="/insights/">Матеріали</a><span>/</span><span>ETL і ELT: які бувають, навіщо вони і як виглядають</span></nav>
+<span class="section-kicker">Матеріали</span>
+<h1>ETL і ELT: які бувають, навіщо вони і як виглядають</h1>
+<p>Чим ETL відрізняється від ELT, які бувають способи завантаження даних, як виглядають самописні конвеєри і готові інструменти та як обрати між ними.</p>
+<div class="bc-meta"><time datetime="2026-12-25">25 грудня 2026</time><span>9 хв читання</span><span>Сергій Бєляков</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p>Звіт о дев’ятій ранку показує вчорашні продажі, тільки якщо вночі хтось забрав дані з CRM, обліку й сайту, звів їх докупи і поклав туди, звідки читає <a class="bc-term" href="/glossary/business-intelligence/" title="Процеси й інструменти, які перетворюють дані компанії на звіти, дашборди й показники для ухвалення рішень.">BI</a>. Цю роботу роблять конвеєри даних, і два найпоширеніші підходи до них називаються <a class="bc-term" href="/glossary/etl/" title="Extract, Transform, Load. Дані вивантажують із джерел, перетворюють і лише потім завантажують у сховище.">ETL</a> та <a class="bc-term" href="/glossary/elt/" title="Extract, Load, Transform. Дані спершу завантажують у сховище як є, а перетворюють уже всередині нього, часто кодом (наприклад, у dbt).">ELT</a>. Від вибору між ними залежить, де живе логіка розрахунків, скільки коштує зміна звіту і що станеться, коли джерело поміняє формат.</p>
+<p>Нижче чим вони відрізняються, які бувають конвеєри, як виглядають самописні рішення і готові інструменти та як обрати.</p>
+<h2>Що таке ETL і ELT</h2>
+<p><strong><a href="/glossary/etl/">ETL</a></strong> розшифровується як Extract, Transform, Load: вивантажити, перетворити, завантажити. Дані забирають із джерел, чистять і зводять на окремому сервері, а у сховище кладуть уже готовий результат.</p>
+<p><strong><a href="/glossary/elt/">ELT</a></strong> міняє останні два кроки місцями: Extract, Load, Transform. Сирі дані одразу копіюють у сховище, а перетворюють уже там, засобами самого сховища, зазвичай <a class="bc-term" href="/glossary/sql/" title="Мова запитів до реляційних баз даних: вибрати, відфільтрувати, з’єднати й підсумувати дані таблиць.">SQL</a>.</p>
+<figure class="bc-etl"><svg viewBox="0 0 600 380" role="img" aria-label="ETL: дані з джерел спершу перетворюються на окремому сервері, потім потрапляють у сховище. ELT: сирі дані одразу завантажуються у сховище і перетворюються вже там." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes eam1{0%,8%{transform:translateX(0)}30%,45%{transform:translateX(220px)}70%,100%{transform:translateX(440px)}}@keyframes eam2{0%,8%{transform:translateX(0)}30%,50%{transform:translateX(244px)}72%,100%{transform:translateX(416px)}}@keyframes eaf{0%{opacity:0}5%,90%{opacity:1}100%{opacity:0}}@keyframes ear1{0%,38%{opacity:1}44%,100%{opacity:0}}@keyframes eac1{0%,38%{opacity:0}44%,100%{opacity:1}}@keyframes ear2{0%,74%{opacity:1}80%,100%{opacity:0}}@keyframes eac2{0%,74%{opacity:0}80%,100%{opacity:1}}@keyframes eah1{0%,26%{opacity:0}32%,46%{opacity:1}54%,100%{opacity:0}}@keyframes eah2{0%,68%{opacity:0}74%,88%{opacity:1}96%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.ea1{animation:eam1 8s cubic-bezier(.45,0,.55,1) infinite,eaf 8s linear infinite}.ea2{animation:eam2 8s cubic-bezier(.45,0,.55,1) infinite,eaf 8s linear infinite}.ea1r{animation:ear1 8s linear infinite}.ea1c{animation:eac1 8s linear infinite}.ea2r{animation:ear2 8s linear infinite}.ea2c{animation:eac2 8s linear infinite}.eah1{animation:eah1 8s linear infinite}.eah2{animation:eah2 8s linear infinite}}.ea1c,.ea2c,.eah1,.eah2{opacity:0}</style><text x="10" y="22" fill="#FF8A9B" font-size="15" font-weight="600">ETL: спершу перетворити, потім завантажити</text><rect x="10" y="40" width="140" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><text x="80.0" y="82.0" fill="#F4F6F8" font-size="17" font-weight="700" text-anchor="middle">Джерела</text><text x="80.0" y="103.0" fill="#C9CED6" font-size="13" text-anchor="middle">CRM, ERP, файли</text><rect x="230" y="40" width="140" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><text x="300.0" y="82.0" fill="#F4F6F8" font-size="17" font-weight="700" text-anchor="middle">Перетворення</text><text x="300.0" y="103.0" fill="#C9CED6" font-size="13" text-anchor="middle">окремий сервер</text><rect class="eah1" x="230" y="40" width="140" height="90" rx="6" fill="rgba(217,4,41,0.14)" stroke="#D90429" stroke-width="2"/><rect x="450" y="40" width="140" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><text x="520.0" y="82.0" fill="#F4F6F8" font-size="17" font-weight="700" text-anchor="middle">Сховище</text><text x="520.0" y="103.0" fill="#C9CED6" font-size="13" text-anchor="middle">лише чисті дані</text><line x1="150" y1="85" x2="228" y2="85" stroke="#8A93A1" stroke-width="1.5"/><path d="M221 80 L229 85 L221 90" fill="none" stroke="#8A93A1" stroke-width="1.5"/><line x1="370" y1="85" x2="448" y2="85" stroke="#8A93A1" stroke-width="1.5"/><path d="M441 80 L449 85 L441 90" fill="none" stroke="#8A93A1" stroke-width="1.5"/><line x1="80" y1="152" x2="520" y2="152" stroke="#8A93A1" stroke-width="1" stroke-dasharray="3 5"/><g class="ea1"><circle class="ea1r" cx="80" cy="152" r="9" fill="rgba(201,206,214,0.25)" stroke="#C9CED6" stroke-width="1.5"/><circle class="ea1c" cx="80" cy="152" r="9" fill="#D90429" stroke="#FF8A9B" stroke-width="1.5"/></g><line x1="10" y1="186" x2="590" y2="186" stroke="rgba(201,206,214,0.18)" stroke-width="1"/><text x="10" y="212" fill="#FF8A9B" font-size="15" font-weight="600">ELT: спершу завантажити, перетворювати в сховищі</text><rect x="10" y="230" width="140" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><text x="80.0" y="272.0" fill="#F4F6F8" font-size="17" font-weight="700" text-anchor="middle">Джерела</text><text x="80.0" y="293.0" fill="#C9CED6" font-size="13" text-anchor="middle">CRM, ERP, файли</text><line x1="150" y1="275" x2="228" y2="275" stroke="#8A93A1" stroke-width="1.5"/><path d="M221 270 L229 275 L221 280" fill="none" stroke="#8A93A1" stroke-width="1.5"/><rect x="230" y="230" width="360" height="90" rx="6" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><text x="244" y="249" fill="#F4F6F8" font-size="14" font-weight="700">Сховище: тут і обчислення</text><rect x="244" y="258" width="160" height="52" rx="5" fill="rgba(255,255,255,0.06)" stroke="#8A93A1" stroke-width="1.1"/><text x="324" y="289" fill="#C9CED6" font-size="14" text-anchor="middle">сирі дані</text><rect x="416" y="258" width="160" height="52" rx="5" fill="rgba(255,255,255,0.06)" stroke="#8A93A1" stroke-width="1.1"/><text x="496" y="289" fill="#C9CED6" font-size="14" text-anchor="middle">моделі: SQL, dbt</text><rect class="eah2" x="416" y="258" width="160" height="52" rx="5" fill="rgba(217,4,41,0.16)" stroke="#D90429" stroke-width="2"/><line x1="404" y1="284" x2="414" y2="284" stroke="#8A93A1" stroke-width="1.5"/><path d="M407 279 L415 284 L407 289" fill="none" stroke="#8A93A1" stroke-width="1.5"/><line x1="80" y1="350" x2="496" y2="350" stroke="#8A93A1" stroke-width="1" stroke-dasharray="3 5"/><g class="ea2"><circle class="ea2r" cx="80" cy="350" r="9" fill="rgba(201,206,214,0.25)" stroke="#C9CED6" stroke-width="1.5"/><circle class="ea2c" cx="80" cy="350" r="9" fill="#D90429" stroke="#FF8A9B" stroke-width="1.5"/></g></svg><figcaption>Умовна схема. В ETL сирі дані не доходять до сховища, в ELT вони зберігаються, а логіка перетворення живе поруч із ними.</figcaption></figure>
+
+<p>Різниця здається технічною, але наслідки управлінські:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ETL</th>
+<th>ELT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Де відбувається перетворення</td>
+<td>на окремому сервері інструмента</td>
+<td>у <a class="bc-term" href="/glossary/data-warehouse/" title="Окрема база, куди за розкладом збираються й узгоджуються дані з різних систем для аналітики та звітності.">сховищі даних</a></td>
+</tr>
+<tr>
+<td>Чи зберігаються сирі дані</td>
+<td>зазвичай ні</td>
+<td>так, їх можна перерахувати</td>
+</tr>
+<tr>
+<td>Що треба, щоб змінити логіку</td>
+<td>змінити і перезапустити конвеєр</td>
+<td>змінити SQL-модель і перерахувати</td>
+</tr>
+<tr>
+<td>Хто може працювати з логікою</td>
+<td>розробники інструмента</td>
+<td>будь-хто, хто знає SQL</td>
+</tr>
+<tr>
+<td>Де найкраще працює</td>
+<td>локальні сервери, суворі вимоги до того, що потрапляє у сховище</td>
+<td>хмарні сховища: Snowflake, BigQuery, <a class="bc-term" href="/glossary/microsoft-fabric/" title="Аналітична платформа Microsoft, яка об&#x27;єднує інженерію даних, сховище, lakehouse, Power BI та інші інструменти навколо спільного сховища OneLake.">Fabric</a>, <a class="bc-term" href="/glossary/databricks/" title="Хмарна платформа даних на основі Apache Spark і Delta Lake, побудована навколо архітектури lakehouse: обробка, сховище, машинне навчання й SQL в одному місці.">Databricks</a></td>
+</tr>
+<tr>
+<td>Головний ризик</td>
+<td>логіка схована в інструменті</td>
+<td>у сховищі накопичується безлад із сирих таблиць</td>
+</tr>
+</tbody>
+</table>
+<p>ELT став популярним тоді, коли хмарні сховища зробили обчислення дешевими й масштабованими: простіше покласти все як є і перетворювати SQL, ніж тримати окремий сервер для перетворень. Але ETL нікуди не зник. Він доречний, коли персональні дані треба знеособити ще до сховища, коли сховище локальне й слабке або коли джерело віддає дані, які без обробки просто не завантажити.</p>
+<p>На практиці часто живе гібрид: легка обробка дорогою (типи, знеособлення, відкидання сміття), а бізнес-логіка вже у сховищі. Іноді його називають ETLT.</p>
+<h2>Які бувають конвеєри за способом доставки</h2>
+<p>Окрім питання «де перетворювати», є питання «як часто і що саме забирати». Тут чотири основні варіанти.</p>
+<figure class="bc-etl"><svg viewBox="0 0 600 330" role="img" aria-label="Чотири способи доставки даних: повне перевантаження раз на добу, інкрементне завантаження змінених рядків, CDC з журналу змін бази і безперервний потік подій." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes ebm{from{transform:translateX(0)}to{transform:translateX(var(--p))}}@media (prefers-reduced-motion:no-preference){.eb-m{animation:ebm linear infinite}}</style><defs><clipPath id="ebc0"><rect x="214" y="35" width="306" height="34"/></clipPath><clipPath id="ebc1"><rect x="214" y="110" width="306" height="34"/></clipPath><clipPath id="ebc2"><rect x="214" y="185" width="306" height="34"/></clipPath><clipPath id="ebc3"><rect x="214" y="260" width="306" height="34"/></clipPath></defs><text x="10" y="49" fill="#F4F6F8" font-size="15" font-weight="700">Повне перевантаження</text><text x="10" y="68" fill="#C9CED6" font-size="12.5">раз на добу, усі рядки</text><rect x="214" y="35" width="306" height="34" rx="5" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width=".9"/><g clip-path="url(#ebc0)"><g class="eb-m" style="--p:306.00px;animation-duration:8.000s"><rect x="-390.0" y="42" width="118" height="20" rx="4" fill="rgba(217,4,41,0.5)" stroke="#D90429" stroke-width="1.2"/><rect x="-84.0" y="42" width="118" height="20" rx="4" fill="rgba(217,4,41,0.5)" stroke="#D90429" stroke-width="1.2"/><rect x="222.0" y="42" width="118" height="20" rx="4" fill="rgba(217,4,41,0.5)" stroke="#D90429" stroke-width="1.2"/><rect x="528.0" y="42" width="118" height="20" rx="4" fill="rgba(217,4,41,0.5)" stroke="#D90429" stroke-width="1.2"/></g></g><line x1="520" y1="52" x2="530" y2="52" stroke="#8A93A1" stroke-width="1.5"/><path d="M523 47 L531 52 L523 57" fill="none" stroke="#8A93A1" stroke-width="1.5"/><text x="10" y="124" fill="#F4F6F8" font-size="15" font-weight="700">Інкрементне</text><text x="10" y="143" fill="#C9CED6" font-size="12.5">лише нові й змінені</text><rect x="214" y="110" width="306" height="34" rx="5" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width=".9"/><g clip-path="url(#ebc1)"><g class="eb-m" style="--p:76.50px;animation-duration:2.000s"><rect x="69.0" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="145.5" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="222.0" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="298.5" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="375.0" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="451.5" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/><rect x="528.0" y="119" width="24" height="16" rx="3" fill="rgba(255,255,255,0.22)" stroke="#C9CED6" stroke-width="1.1"/></g></g><line x1="520" y1="127" x2="530" y2="127" stroke="#8A93A1" stroke-width="1.5"/><path d="M523 122 L531 127 L523 132" fill="none" stroke="#8A93A1" stroke-width="1.5"/><text x="10" y="199" fill="#F4F6F8" font-size="15" font-weight="700">CDC</text><text x="10" y="218" fill="#C9CED6" font-size="12.5">кожна зміна з журналу бази</text><rect x="214" y="185" width="306" height="34" rx="5" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width=".9"/><g clip-path="url(#ebc2)"><g class="eb-m" style="--p:153.00px;animation-duration:4.000s"><rect x="-84.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="-61.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="-23.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="-12.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="34.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="69.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="92.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="130.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="141.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="187.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="222.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="245.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="283.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="294.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="340.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="375.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="398.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="436.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="447.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="493.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="528.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="551.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="589.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="600.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/><rect x="646.0" y="193" width="6" height="18" rx="2" fill="#F4F6F8" fill-opacity=".8"/></g></g><line x1="520" y1="202" x2="530" y2="202" stroke="#8A93A1" stroke-width="1.5"/><path d="M523 197 L531 202 L523 207" fill="none" stroke="#8A93A1" stroke-width="1.5"/><text x="10" y="274" fill="#F4F6F8" font-size="15" font-weight="700">Потік</text><text x="10" y="293" fill="#C9CED6" font-size="12.5">події за секунди</text><rect x="214" y="260" width="306" height="34" rx="5" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width=".9"/><g clip-path="url(#ebc3)"><g class="eb-m" style="--p:15.30px;animation-duration:0.400s"><circle cx="195.4" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="210.7" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="226.0" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="241.3" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="256.6" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="271.9" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="287.2" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="302.5" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="317.8" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="333.1" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="348.4" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="363.7" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="379.0" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="394.3" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="409.6" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="424.9" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="440.2" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="455.5" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="470.8" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="486.1" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="501.4" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="516.7" cy="277" r="3.2" fill="#FF8A9B"/><circle cx="532.0" cy="277" r="3.2" fill="#FF8A9B"/></g></g><line x1="520" y1="277" x2="530" y2="277" stroke="#8A93A1" stroke-width="1.5"/><path d="M523 272 L531 277 L523 282" fill="none" stroke="#8A93A1" stroke-width="1.5"/><rect x="534" y="20" width="56" height="290" rx="6" fill="rgba(217,4,41,0.10)" stroke="#D90429" stroke-width="1.6"/><text x="567" y="165" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle" transform="rotate(-90 567 165)">Сховище</text></svg><figcaption>Що нижче рядок, то свіжіші дані у звітах і то дорожче це в експлуатації.</figcaption></figure>
+
+<ul>
+<li><strong>Повне перевантаження.</strong> Щоночі забираємо всю таблицю і перезаписуємо. Найпростіше і найнадійніше, поки таблиця мала. На мільйонах рядків стає довгим і навантажує джерело.</li>
+<li><strong>Інкрементне завантаження.</strong> Забираємо лише рядки, змінені після останнього запуску. Для цього потрібна позначка, до якого моменту дані вже є, так званий <a href="/glossary/high-water-mark/">водяний знак</a>, найчастіше за полем дати зміни. Слабке місце: видалення в джерелі так не побачити.</li>
+<li><strong><a href="/glossary/cdc/">CDC</a> (<a class="bc-term" href="/glossary/cdc/" title="Спосіб передавати далі лише зміни в базі джерела, зазвичай читаючи журнал транзакцій, замість повного копіювання таблиць.">Change Data Capture</a>).</strong> Зміни читаються з журналу транзакцій бази: кожна вставка, зміна і видалення. Свіжість у хвилинах, видалення видно, джерело майже не навантажується. Складніше налаштувати і потрібні права на журнал.</li>
+<li><strong><a href="/glossary/streaming/">Потік</a>.</strong> Події (кліки, платежі, показники датчиків) надходять безперервно через Kafka чи Event Hubs і обробляються за секунди. Потрібен там, де рішення приймають одразу: фрод, моніторинг, логістика. Для щоденної управлінської <a class="bc-term" href="/glossary/reporting/" title="Регулярний набір звітів із погодженими показниками, періодами й датами зрізу, який отримують керівники, рада чи регулятор.">звітності</a> зазвичай зайвий.</li>
+</ul>
+<p>Це той самий поділ, який часто називають пакетною (batch) і <a class="bc-term" href="/glossary/streaming/" title="Обробка даних подія за подією в міру надходження, а не пакетами за розкладом. Класичні схеми: Lambda і Kappa.">потоковою обробкою</a>: перші два варіанти пакетні, потік безперервний, CDC можна використовувати і так, і так.</p>
+<h2>Для чого все це</h2>
+<ul>
+<li><strong>Одна версія цифр.</strong> Продажі з CRM, оплати з обліку і повернення зі складу зводяться за спільними ключами, і всі звіти рахують однаково.</li>
+<li><strong>Історія.</strong> Джерела часто зберігають лише поточний стан. Конвеєр щодня фіксує зріз, і з’являється можливість бачити, як змінювався клієнт, ціна чи статус.</li>
+<li><strong>Розвантаження робочих систем.</strong> Важкі аналітичні запити йдуть до сховища, а не до бази, в якій працюють продавці.</li>
+<li><strong><a class="bc-term" href="/glossary/data-quality/" title="Наскільки дані придатні для свого призначення: повні, точні, узгоджені, своєчасні й без дублікатів.">Якість даних</a>.</strong> Перевірки на дублікати, пропуски і <a class="bc-term" href="/glossary/orphan-record/" title="Запис дочірньої таблиці, що посилається на батьківський запис, якого немає, наприклад замовлення з кодом неіснуючого магазину.">сиротські записи</a> вбудовуються в конвеєр, і проблему видно до того, як вона потрапить у звіт.</li>
+<li><strong>Швидкість змін.</strong> Коли логіка в одному місці, новий показник додається за години, а не за тижні розкопок у п’яти звітах.</li>
+</ul>
+<h2>Самописні конвеєри: як вони виглядають</h2>
+<p>Самописний конвеєр це код, який команда пише і підтримує сама: скрипти на Python, SQL-процедури у сховищі, а над ними планувальник. Для кількох джерел і сильного розробника це часто найшвидший старт.</p>
+<p>Ось як виглядає типовий інкрементний ETL-скрипт: забрати змінені замовлення з API, привести типи й валюту і довантажити у сховище.</p>
+<pre><code class="language-python"># etl_orders.py: щогодини забирає змінені замовлення з API і довантажує у сховище
+import os
+from datetime import datetime, timezone
+
+import psycopg
+import requests
+
+with psycopg.connect(os.environ[&quot;DWH_DSN&quot;]) as db:
+    # 1. Водяний знак: до якого моменту дані вже є у сховищі
+    since = db.execute(&quot;SELECT coalesce(max(updated_at), '2000-01-01') FROM stg.orders&quot;).fetchone()[0]
+
+    # 2. Extract: лише змінене після водяного знака, сторінка за сторінкою
+    rows, page = [], 1
+    while True:
+        r = requests.get(&quot;https://crm.example.com/api/orders&quot;,
+                         params={&quot;updated_since&quot;: since.isoformat(), &quot;page&quot;: page}, timeout=30)
+        r.raise_for_status()
+        batch = r.json()[&quot;items&quot;]
+        if not batch:
+            break
+        rows += batch
+        page += 1
+
+    # 3. Transform: типи, гривня, без тестових замовлень
+    clean = [(o[&quot;id&quot;], o[&quot;customer_id&quot;], round(float(o[&quot;total&quot;]) * o.get(&quot;fx_rate&quot;, 1), 2),
+              o[&quot;status&quot;].lower(), o[&quot;updated_at&quot;])
+             for o in rows if o[&quot;status&quot;] != &quot;TEST&quot;]
+
+    # 4. Load: upsert, щоб повторний запуск не створював дублікатів
+    with db.cursor() as cur:
+        cur.executemany(&quot;&quot;&quot;
+            INSERT INTO stg.orders (order_id, customer_id, total_uah, status, updated_at)
+            VALUES (%s, %s, %s, %s, %s)
+            ON CONFLICT (order_id) DO UPDATE
+            SET customer_id = EXCLUDED.customer_id, total_uah = EXCLUDED.total_uah,
+                status = EXCLUDED.status, updated_at = EXCLUDED.updated_at&quot;&quot;&quot;, clean)
+
+print(f&quot;{datetime.now(timezone.utc):%Y-%m-%d %H:%M} завантажено {len(clean)} з {len(rows)}&quot;)
+</code></pre>
+<p>Тут уже є три речі, без яких самописний конвеєр швидко ламається: водяний знак, обробка сторінок і <a href="/glossary/idempotency/">ідемпотентність</a> (upsert замість простого INSERT, тож повторний запуск після збою не задвоїть дані).</p>
+<p>У підході ELT той самий результат виглядає інакше. Сирі дані вже лежать у сховищі так, як їх привіз конектор, а перетворення це SQL-модель. Так виглядає модель у стилі dbt:</p>
+<pre><code class="language-sql">-- models/marts/fct_orders.sql: перетворення всередині сховища
+WITH src AS (
+    SELECT
+        id                                                 AS order_id,
+        customer_id,
+        CAST(total AS numeric(12, 2)) * coalesce(fx_rate, 1) AS total_uah,
+        lower(status)                                      AS status,
+        CAST(updated_at AS timestamp)                      AS updated_at,
+        row_number() OVER (PARTITION BY id ORDER BY _loaded_at DESC) AS rn
+    FROM {{ source('crm', 'orders') }}
+    WHERE status &lt;&gt; 'TEST'
+)
+SELECT order_id, customer_id, total_uah, status, updated_at
+FROM src
+WHERE rn = 1  -- конектор міг привезти кілька версій рядка: беремо останню
+</code></pre>
+<p>А поруч описані перевірки, які запускаються після кожного перерахунку:</p>
+<pre><code class="language-yaml">models:
+  - name: fct_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: total_uah
+        data_tests: [not_null]
+</code></pre>
+<p>Окремі скрипти треба ще запускати за розкладом, у правильному порядку, з повторами і сповіщеннями. Це робота <a href="/glossary/data-orchestration/">оркестратора</a>. Найвідоміший відкритий варіант Apache Airflow, де конвеєр описується кодом:</p>
+<pre><code class="language-python">from datetime import datetime, timedelta
+
+from airflow.sdk import dag, task  # Airflow 3; в Airflow 2: from airflow.decorators import dag, task
+
+
+@dag(schedule=&quot;0 * * * *&quot;, start_date=datetime(2026, 1, 1), catchup=False,
+     default_args={&quot;retries&quot;: 3, &quot;retry_delay&quot;: timedelta(minutes=5)})
+def orders_hourly():
+    @task
+    def extract_load():
+        ...  # код з etl_orders.py
+
+    @task
+    def check_freshness():
+        ...  # якщо нових замовлень немає три години поспіль, падаємо і шлемо сповіщення
+
+    extract_load() &gt;&gt; check_freshness()
+
+
+orders_hourly()
+</code></pre>
+<p>Схожу роль виконують Dagster і Prefect, а в найпростішому випадку cron на сервері. Але cron не знає про залежності, не повторює запуск після збою і не скаже, що вночі нічого не завантажилося.</p>
+<p><strong>Плюси самописних конвеєрів:</strong> немає ліцензій, повний контроль, можна обробити будь-яке дивне джерело, логіка лежить у Git поруч з іншим кодом.</p>
+<p><strong>Мінуси:</strong> кожне нове джерело це новий код; API джерел змінюються, і хтось мусить це помітити й виправити; моніторинг, повтори, журнали й документацію доводиться будувати самому; знання часто живе в голові однієї людини.</p>
+<h2>Готові (пакетні) інструменти: як вони виглядають</h2>
+<p>Готовий інструмент дає конектори до популярних джерел, візуальний редактор, розклад, повтори і журнал запусків з коробки. Замість коду ви бачите схему з блоків:</p>
+<figure class="bc-etl"><svg viewBox="0 0 600 300" role="img" aria-label="Умовний вигляд конвеєра в готовому інструменті: блоки джерела, фільтра, зіставлення ключів і приймача, з’єднані стрілками, статус запуску і розклад." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes ecf{to{stroke-dashoffset:-24}}@keyframes ech0{0%,8%{opacity:0}12%,24%{opacity:1}30%,100%{opacity:0}}@keyframes ecn0{0%,14%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}@keyframes ech1{0%,28%{opacity:0}32%,44%{opacity:1}50%,100%{opacity:0}}@keyframes ecn1{0%,34%{opacity:0}38%,92%{opacity:1}100%{opacity:0}}@keyframes ech2{0%,48%{opacity:0}52%,64%{opacity:1}70%,100%{opacity:0}}@keyframes ecn2{0%,54%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}@keyframes ech3{0%,68%{opacity:0}72%,84%{opacity:1}90%,100%{opacity:0}}@keyframes ecn3{0%,74%{opacity:0}78%,92%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.ec-l{animation:ecf 1s linear infinite}.ech0{animation:ech0 7s linear infinite}.ecn0{animation:ecn0 7s linear infinite}.ech1{animation:ech1 7s linear infinite}.ecn1{animation:ecn1 7s linear infinite}.ech2{animation:ech2 7s linear infinite}.ecn2{animation:ecn2 7s linear infinite}.ech3{animation:ech3 7s linear infinite}.ecn3{animation:ecn3 7s linear infinite}}.ech0,.ech1,.ech2,.ech3{opacity:0}</style><rect x="1" y="1" width="598" height="298" rx="10" fill="rgba(255,255,255,0.02)" stroke="#8A93A1" stroke-width="1"/><line x1="1" y1="44" x2="599" y2="44" stroke="rgba(201,206,214,0.2)"/><circle cx="20" cy="22" r="4" fill="rgba(201,206,214,0.35)"/><circle cx="34" cy="22" r="4" fill="rgba(201,206,214,0.35)"/><circle cx="48" cy="22" r="4" fill="rgba(201,206,214,0.35)"/><text x="70" y="27" fill="#F4F6F8" font-size="14" font-weight="600">Конвеєр: orders_daily</text><rect x="429" y="11" width="159" height="22" rx="11" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="1"/><text x="509" y="26" fill="#B9F3DC" font-size="12.5" text-anchor="middle">✓ Успішно · 6 хв 12 с</text><circle cx="30" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="30" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="60" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="90" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="120" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="150" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="180" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="210" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="240" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="270" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="300" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="330" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="360" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="390" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="420" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="450" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="480" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="510" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="540" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="64" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="94" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="124" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="154" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="184" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="214" r="1" fill="rgba(201,206,214,0.12)"/><circle cx="570" cy="244" r="1" fill="rgba(201,206,214,0.12)"/><path class="ec-l" d="M146 142 L162 142" stroke="#FF8A9B" stroke-width="2" stroke-dasharray="6 6" fill="none"/><path d="M155 137 L163 142 L155 147" fill="none" stroke="#FF8A9B" stroke-width="2"/><path class="ec-l" d="M291 142 L307 142" stroke="#FF8A9B" stroke-width="2" stroke-dasharray="6 6" fill="none"/><path d="M300 137 L308 142 L300 147" fill="none" stroke="#FF8A9B" stroke-width="2"/><path class="ec-l" d="M436 142 L452 142" stroke="#FF8A9B" stroke-width="2" stroke-dasharray="6 6" fill="none"/><path d="M445 137 L453 142 L445 147" fill="none" stroke="#FF8A9B" stroke-width="2"/><rect x="20" y="108" width="126" height="68" rx="8" fill="#0F141B" stroke="#C9CED6" stroke-width="1.3"/><rect x="20" y="108" width="6" height="68" rx="3" fill="#D90429"/><text x="36" y="136" fill="#F4F6F8" font-size="15" font-weight="700">Джерело</text><text x="36" y="158" fill="#C9CED6" font-size="12.5">CRM (API)</text><rect class="ech0" x="18" y="106" width="130" height="72" rx="9" fill="none" stroke="#D90429" stroke-width="2.4"/><text class="ecn0" x="83" y="200" fill="#B9F3DC" font-size="12.5" text-anchor="middle">✓ 12 840 рядків</text><rect x="165" y="108" width="126" height="68" rx="8" fill="#0F141B" stroke="#C9CED6" stroke-width="1.3"/><rect x="165" y="108" width="6" height="68" rx="3" fill="#8A93A1"/><text x="181" y="136" fill="#F4F6F8" font-size="15" font-weight="700">Фільтр</text><text x="181" y="158" fill="#C9CED6" font-size="12.5">без тестових</text><rect class="ech1" x="163" y="106" width="130" height="72" rx="9" fill="none" stroke="#D90429" stroke-width="2.4"/><text class="ecn1" x="228" y="200" fill="#B9F3DC" font-size="12.5" text-anchor="middle">✓ 12 611</text><rect x="310" y="108" width="126" height="68" rx="8" fill="#0F141B" stroke="#C9CED6" stroke-width="1.3"/><rect x="310" y="108" width="6" height="68" rx="3" fill="#8A93A1"/><text x="326" y="136" fill="#F4F6F8" font-size="15" font-weight="700">Зіставлення</text><text x="326" y="158" fill="#C9CED6" font-size="12.5">ключі клієнтів</text><rect class="ech2" x="308" y="106" width="130" height="72" rx="9" fill="none" stroke="#D90429" stroke-width="2.4"/><text class="ecn2" x="373" y="200" fill="#B9F3DC" font-size="12.5" text-anchor="middle">✓ 12 611</text><rect x="455" y="108" width="126" height="68" rx="8" fill="#0F141B" stroke="#C9CED6" stroke-width="1.3"/><rect x="455" y="108" width="6" height="68" rx="3" fill="#D90429"/><text x="471" y="136" fill="#F4F6F8" font-size="15" font-weight="700">Приймач</text><text x="471" y="158" fill="#C9CED6" font-size="12.5">сховище</text><rect class="ech3" x="453" y="106" width="130" height="72" rx="9" fill="none" stroke="#D90429" stroke-width="2.4"/><text class="ecn3" x="518" y="200" fill="#B9F3DC" font-size="12.5" text-anchor="middle">✓ 12 611</text><line x1="1" y1="246" x2="599" y2="246" stroke="rgba(201,206,214,0.2)"/><text x="300" y="276" fill="#C9CED6" font-size="13" text-anchor="middle">Розклад: щодня о 05:00 · Повтор при збої: 3 рази · Сповіщення: пошта, Teams</text></svg><figcaption>Умовна схема. Так виглядає робота в Azure Data Factory, SSIS, Informatica чи Apache Hop: блоки й стрілки замість коду, а розклад, повтори й журнал запусків уже вбудовані.</figcaption></figure>
+
+<p>Готові інструменти діляться на кілька груп:</p>
+<table>
+<thead>
+<tr>
+<th>Група</th>
+<th>Приклади</th>
+<th>Де перетворюються дані</th>
+<th>Коли доречні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Класичні ETL-платформи</td>
+<td>Informatica, SQL Server Integration Services (SSIS), Qlik Talend, Apache Hop</td>
+<td>на сервері інструмента</td>
+<td>локальна інфраструктура, складні перетворення, суворий контроль</td>
+</tr>
+<tr>
+<td>Хмарні сервіси інтеграції</td>
+<td>Azure Data Factory, Data Factory у Microsoft Fabric, AWS Glue, Google Cloud Data Fusion</td>
+<td>і в інструменті, і у сховищі</td>
+<td>компанія вже живе в одній із хмар</td>
+</tr>
+<tr>
+<td>Конектори для ELT</td>
+<td>Fivetran, Airbyte, Stitch</td>
+<td>лише копіюють у сховище</td>
+<td>багато SaaS-джерел: CRM, реклама, платежі</td>
+</tr>
+<tr>
+<td>Перетворення у сховищі</td>
+<td><a href="/glossary/dbt/">dbt</a>, Dataform, SQL-процедури</td>
+<td>у сховищі</td>
+<td>ELT, команда добре знає SQL</td>
+</tr>
+</tbody>
+</table>
+<p>Часто їх поєднують: конектор копіює сирі дані у сховище, dbt перетворює, а оркестратор запускає все в правильному порядку.</p>
+<p><strong>Плюси готових інструментів:</strong> нове типове джерело підключається за години; зміни в API джерел відстежує постачальник; моніторинг, повтори і сповіщення вже є; з конвеєром може працювати не лише розробник.</p>
+<p><strong>Мінуси:</strong> ліцензія чи оплата за обсяг, яка росте разом із даними; нестандартне джерело все одно доведеться писати руками; логіка в графічному редакторі гірше переглядається і порівнюється між версіями; є ризик залежності від постачальника.</p>
+<h2>Як обрати</h2>
+<figure class="bc-etl"><svg viewBox="0 0 600 330" role="img" aria-label="Умовний графік: витрати на підтримку самописних конвеєрів ростуть швидше з кожним новим джерелом, готовий інструмент дорожчий на старті, але дешевшає в розрахунку на джерело." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes edl{0%,4%{stroke-dashoffset:560}40%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}@keyframes edt{0%,38%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}@keyframes edx{0%,48%{opacity:0;transform:scale(.4)}56%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.ed-l{stroke-dasharray:560;animation:edl 9s ease-in-out infinite}.ed-t{animation:edt 9s linear infinite}.ed-x{transform-box:fill-box;transform-origin:center;animation:edx 9s ease-out infinite}}</style><line x1="74" y1="225.5" x2="570" y2="225.5" stroke="rgba(201,206,214,0.10)"/><line x1="74" y1="171.0" x2="570" y2="171.0" stroke="rgba(201,206,214,0.10)"/><line x1="74" y1="116.5" x2="570" y2="116.5" stroke="rgba(201,206,214,0.10)"/><line x1="74" y1="62.0" x2="570" y2="62.0" stroke="rgba(201,206,214,0.10)"/><line x1="74" y1="280" x2="570" y2="280" stroke="#8A93A1" stroke-width="1.3"/><line x1="74" y1="280" x2="74" y2="34" stroke="#8A93A1" stroke-width="1.3"/><text x="90.5" y="300" fill="#C9CED6" font-size="13" text-anchor="middle">1</text><text x="239.3" y="300" fill="#C9CED6" font-size="13" text-anchor="middle">10</text><text x="404.7" y="300" fill="#C9CED6" font-size="13" text-anchor="middle">20</text><text x="570.0" y="300" fill="#C9CED6" font-size="13" text-anchor="middle">30</text><text x="322.0" y="324" fill="#C9CED6" font-size="14" text-anchor="middle">кількість джерел</text><text x="34" y="157.0" fill="#C9CED6" font-size="14" text-anchor="middle" transform="rotate(-90 34 157.0)">витрати на підтримку</text><line x1="280.7" y1="176.4" x2="280.7" y2="280" stroke="#8A93A1" stroke-dasharray="3 4"/><path class="ed-l" d="M74.0 203.7 L107.1 199.3 L140.1 195.0 L173.2 190.6 L206.3 186.3 L239.3 181.9 L272.4 177.5 L305.5 173.2 L338.5 168.8 L371.6 164.5 L404.7 160.1 L437.7 155.7 L470.8 151.4 L503.9 147.0 L536.9 142.7 L570.0 138.3" fill="none" stroke="#D90429" stroke-width="2.4" stroke-linecap="round"/><path class="ed-l" d="M74.0 258.2 L107.1 245.1 L140.1 232.0 L173.2 219.0 L206.3 205.9 L239.3 192.8 L272.4 179.7 L305.5 166.6 L338.5 153.6 L371.6 140.5 L404.7 127.4 L437.7 114.3 L470.8 101.2 L503.9 88.2 L536.9 75.1 L570.0 62.0" fill="none" stroke="#F4F6F8" stroke-width="2.4" stroke-linecap="round"/><g class="ed-x"><circle cx="280.7" cy="176.4" r="11" fill="rgba(217,4,41,0.25)"/><circle cx="280.7" cy="176.4" r="5" fill="#D90429" stroke="#07090D" stroke-width="2"/></g><g class="ed-t"><text x="292.7" y="234" fill="#C9CED6" font-size="13">звідси готовий</text><text x="292.7" y="252" fill="#C9CED6" font-size="13">інструмент дешевший</text></g><text x="570" y="50.0" fill="#F4F6F8" font-size="15" font-weight="700" text-anchor="end">Самописні</text><text x="570" y="162.3" fill="#FF8A9B" font-size="15" font-weight="700" text-anchor="end">Готовий інструмент</text></svg><figcaption>Умовна ілюстрація, а не розрахунок. Де лінії перетнуться, залежить від джерел, команди й ліцензії.</figcaption></figure>
+
+<p>Кілька правил, які працюють у більшості компаній:</p>
+<ol>
+<li><strong>Два-три стабільні джерела і сильний розробник:</strong> самописний конвеєр з оркестратором цілком нормальний старт. Головне одразу закласти водяні знаки, upsert, перевірки й сповіщення.</li>
+<li><strong>Десяток SaaS-джерел (CRM, реклама, платежі, служба підтримки):</strong> конектори для ELT майже завжди дешевші за підтримку десятка власних інтеграцій.</li>
+<li><strong>Хмарне сховище:</strong> ELT з перетворенням у SQL (dbt чи аналог) дає прозору логіку і можливість перерахувати історію.</li>
+<li><strong>Персональні чи чутливі дані:</strong> знеособлення до сховища, тобто елемент ETL, навіть якщо решта працює як ELT.</li>
+<li><strong>Хвилинна свіжість потрібна лише для частини даних:</strong> CDC чи потік саме для неї, а для решти звичайні пакетні завантаження раз на добу чи щогодини.</li>
+</ol>
+<h2>Типові помилки</h2>
+<ul>
+<li><strong>Немає ідемпотентності.</strong> Конвеєр упав посередині, його перезапустили, і половина даних задвоїлася. Будь-який запуск має бути безпечно повторюваним.</li>
+<li><strong>Тиша замість збою.</strong> Скрипт «успішно» завантажив нуль рядків, бо змінився токен API. Перевіряйте свіжість і кількість рядків, а не лише код завершення.</li>
+<li><strong>Логіка в п’яти місцях.</strong> Частина розрахунку в ETL, частина в поданні у сховищі, частина в мірі Power BI. Ніхто не знає, де правда. Визначте один шар, де живе бізнес-логіка.</li>
+<li><strong>Повна історія щоразу.</strong> Щоночі перевантажують десять років даних, бо так простіше. Інкрементне завантаження зменшує і час, і навантаження на джерело.</li>
+<li><strong>Видалення не видно.</strong> Інкрементне завантаження за датою зміни не бачить видалених рядків, і у звіті живуть замовлення, яких уже немає. Тут допомагає CDC або періодична звірка ключів.</li>
+<li><strong>Немає власника.</strong> Конвеєр написав підрядник чи колега, який пішов. Документація, код у Git і відповідальна людина потрібні так само, як і сам код.</li>
+</ul>
+<p>Якщо у вашій компанії звіти залежать від нічних скриптів, які знає одна людина, або цифри в різних звітах не сходяться, <a href="/contact/">напишіть мені</a>: почнемо з карти джерел і конвеєрів і визначимо, що варто залишити самописним, а що перевести на готовий інструмент.</p>
+<div class="bc-chips"><a class="text-link" href="/data-architecture/">Архітектура даних (Data Architecture)</a><a class="text-link" href="/business-intelligence/">Бізнес-аналітика (BI)</a><a class="text-link" href="/data-quality/">Якість даних (Data Quality)</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>Схожа задача у вашій команді?</h2>
+<p>Опишіть ситуацію кількома реченнями. Відповім, з чого я б почав і чи можу допомогти.</p>
+<a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+<p class="bc-channel">Короткі розбори про дані щотижня в Telegram-каналі: <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/insights/">Усі матеріали</a></p>
+<p class="bc-back"><a class="text-link" href="/glossary/">Словник термінів</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Бєляков Сергій Олександрович. Консультація, окремий аналітичний проєкт або супровід команди. Пишіть, якщо потрібно розібрати дані, архітектуру, звітність або логіку показників.</p>
+<div aria-label="Розділи сайту" class="footer-site-links"><a href="/data-strategy/">Стратегія даних (Data Strategy)</a><a href="/data-analysis/">Аналіз даних (Data Analysis)</a><a href="/business-intelligence/">Бізнес-аналітика (Business Intelligence, BI)</a><a href="/data-architecture/">Архітектура даних (Data Architecture)</a><a href="/data-quality/">Якість даних (Data Quality)</a><a href="/data-governance/">Управління даними (Data Governance)</a><a href="/geospatial-analysis/">Геопросторовий аналіз (Geospatial Analysis)</a><a href="/financial-analytics/">Фінансова аналітика</a><a href="/management-analytics/">Управлінська аналітика</a><a href="/cases/">Лабораторія</a><a href="/insights/">Матеріали</a></div>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Обговорімо вашу задачу</h3>
+<div class="form-row">
+<label for="name">Ваше ім’я</label><input autocomplete="name" id="name" name="name" placeholder="Ваше ім’я" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Робоча електронна пошта</label><input autocomplete="email" id="email" name="email" placeholder="Робоча електронна пошта" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Ваша задача</label><textarea id="message" name="message" placeholder="Організація, напрям співпраці, ваша задача, очікуваний результат і строк." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Надіслати запит</button>
+<p class="form-note">Натискаючи «Надіслати запит», ви передаєте дані форми через Formspree для відповіді на ваше звернення. Не додавайте конфіденційних даних. <a class="text-link" href="/privacy/">Політика конфіденційності</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>
