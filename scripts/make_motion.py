@@ -547,6 +547,9 @@ def build(cfg, article, force: bool = False, out_dir: Path | None = None, seed: 
     seed = seed or article.slug
     out.mkdir(parents=True, exist_ok=True)
     mp4, meta = out / "motion.mp4", out / "motion.json"
+    from common import is_pruned
+    if not force and is_pruned(mp4):            # прибране старе відео (prune_videos.py) не перезбираємо
+        return None
     specs = make_cards.slide_specs(cfg, article)
     style = article.style or {}
     fp = fingerprint(cfg, article, specs + [{"seed": seed, "short": short, "style": {k: v for k, v in style.items() if k != "k"}}])

@@ -498,6 +498,20 @@ def _lang_sub(lang: str | None) -> str:
     return "" if not lang or lang == "uk" else f"/{lang}"
 
 
+PRUNED_VIDEOS = ROOT / "state" / "pruned-videos.json"   # 25.12.2026: відео, прибрані scripts/prune_videos.py (старші за місяць)
+
+
+def is_pruned(path) -> bool:
+    """Відео прибрано як старе: конвеєр не перезбирає його і не вважає відсутність файлу помилкою."""
+    if not PRUNED_VIDEOS.exists():
+        return False
+    try:
+        rel = Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return False
+    return rel in (json.loads(PRUNED_VIDEOS.read_text(encoding="utf-8")).get("files") or {})
+
+
 def social_asset_dir(cfg: dict, slug: str, lang: str | None = None) -> Path:
     """Візуали статті: українська версія в assets/insights/<slug>/, інші мови в підпапці <slug>/<lang>/."""
     return ROOT / cfg["site"]["output_dir"] / "assets" / "insights" / (slug + _lang_sub(lang))

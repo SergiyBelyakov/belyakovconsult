@@ -443,6 +443,9 @@ def build(cfg, article, style: dict, out_dir: Path, seed: str, force: bool = Fal
     out_dir.mkdir(parents=True, exist_ok=True)
     name_mp4, name_cover, name_meta = L["files"]
     mp4, meta = out_dir / name_mp4, out_dir / name_meta
+    from common import is_pruned
+    if not force and is_pruned(mp4):            # прибране старе відео (prune_videos.py) не перезбираємо
+        return None
     if style.get("look") == "glass" and not style.get("visual"):
         style = {**style, "visual": glass_scenes.pick(article)}
     fp = fingerprint(spec, style, fmt)

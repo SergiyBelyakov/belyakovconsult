@@ -34,6 +34,10 @@ def main() -> int:
     import publish  # noqa: E402  перевірка: поле video допису веде на наявний файл (інакше вийде допис без відео)
     for p in posts:
         if p.video and not publish.video_file(p, cfg):
+            from common import is_pruned, social_asset_dir as _sad  # noqa: E402
+            _lang, _, _rel = str(p.video).partition("/")
+            if is_pruned(_sad(cfg, p.slug, _lang) / _rel):      # старе відео прибрано свідомо (prune_videos.py)
+                continue
             errors.append(f"{p.key}: відео «{p.video}» не знайдено (uk: site/assets/insights/<slug>/<файл>, en: .../<slug>/en/<файл>)")
     import json
     import first_frame  # noqa: E402  правило «хук на кадрі 0»: відео не починається з порожнього екрану
