@@ -70,7 +70,9 @@ class Article:
 
     @property
     def words(self) -> int:
-        return len(re.findall(r"\w+", self.body))
+        # розмітка вбудованих SVG-схем (стилі, координати) не читається, тож у час читання не входить
+        text = re.sub(r"<svg\b.*?</svg>|<[^>]+>", " ", self.body, flags=re.S)
+        return len(re.findall(r"\w+", text))
 
     @property
     def read_minutes(self) -> int:

@@ -2610,3 +2610,60 @@
     short: "Conjunto de centenas de árvores de decisão, cada uma treinada numa amostra aleatória de dados e variáveis; a previsão da floresta é a média das previsões delas."
     why: "Uma floresta é mais precisa e estável do que uma única árvore e mostra a importância das variáveis: quanto piora a previsão sem cada uma. É uma boa forma de verificar as conclusões de uma regressão com um modelo que dispensa relações lineares."
     aliases: ["floresta aleatória", "florestas aleatórias"]
+
+- slug: high-water-mark
+  service: data-architecture
+  related: [etl, elt, cdc, incremental-refresh]
+  uk:
+    term: "Водяний знак (high-water mark)"
+    short: "Позначка, до якого моменту дані вже завантажені, найчастіше максимальна дата зміни. Наступний запуск забирає лише те, що змінилося після неї."
+    why: "Дає змогу завантажувати лише нове замість усієї історії. Слабке місце: видалені в джерелі рядки так не видно."
+    aliases: ["водян* знак*", "high-water mark"]
+  en:
+    term: "High-water mark"
+    short: "A marker of how far data has already been loaded, usually the latest modification date. The next run fetches only what changed after it."
+    why: "It lets a pipeline load only new data instead of the whole history. The weak spot: rows deleted in the source stay invisible."
+    aliases: ["high-water mark*"]
+  pt:
+    term: "Marca d’água (high-water mark)"
+    short: "Marca de até onde os dados já foram carregados, normalmente a data de alteração mais recente. A execução seguinte só busca o que mudou depois dela."
+    why: "Permite carregar só o que é novo em vez de todo o histórico. Ponto fraco: as linhas eliminadas na fonte ficam invisíveis."
+    aliases: ["marca d’água", "marca d'água", "high-water mark"]
+
+- slug: idempotency
+  service: data-architecture
+  related: [etl, elt, data-quality, duplicate-record]
+  uk:
+    term: "Ідемпотентність"
+    short: "Властивість процесу давати той самий результат, скільки б разів його не запустили. Для конвеєра даних: повторний запуск не створює дублікатів."
+    why: "Конвеєри падають і їх перезапускають. Без ідемпотентності кожен збій загрожує задвоєними сумами у звітах."
+    aliases: ["ідемпотентн*"]
+  en:
+    term: "Idempotency"
+    short: "The property of a process to give the same result however many times it runs. For a data pipeline: a rerun creates no duplicates."
+    why: "Pipelines fail and get rerun. Without idempotency every failure risks doubled totals in reports."
+    aliases: ["idempoten*"]
+  pt:
+    term: "Idempotência"
+    short: "Propriedade de um processo que dá o mesmo resultado quantas vezes for executado. Num pipeline de dados: repetir a execução não cria duplicados."
+    why: "Os pipelines falham e voltam a correr. Sem idempotência cada falha arrisca totais duplicados nos relatórios."
+    aliases: ["idempotên*", "idempoten*"]
+
+- slug: data-orchestration
+  service: data-architecture
+  related: [etl, elt, dbt, data-freshness]
+  uk:
+    term: "Оркестрація даних"
+    short: "Запуск кроків конвеєра за розкладом і в правильному порядку, з повторами при збоях, сповіщеннями і журналом. Приклади: Apache Airflow, Dagster, Prefect, Azure Data Factory."
+    why: "Без оркестратора скрипти запускаються навмання, і про нічний збій дізнаються вранці зі звіту з учорашніми цифрами."
+    aliases: ["оркестрац* даних", "оркестратор*"]
+  en:
+    term: "Data orchestration"
+    short: "Running pipeline steps on schedule and in the right order, with retries on failure, alerts and a log. Examples: Apache Airflow, Dagster, Prefect, Azure Data Factory."
+    why: "Without an orchestrator scripts run at random, and an overnight failure is discovered in the morning from a report with yesterday's numbers."
+    aliases: ["data orchestration", "orchestrator*"]
+  pt:
+    term: "Orquestração de dados"
+    short: "Execução dos passos do pipeline a horas e pela ordem certa, com repetições em falha, alertas e registo. Exemplos: Apache Airflow, Dagster, Prefect, Azure Data Factory."
+    why: "Sem orquestrador os scripts correm ao acaso, e uma falha noturna só se descobre de manhã num relatório com números de ontem."
+    aliases: ["orquestração de dados", "orquestrador*"]
