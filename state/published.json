@@ -3634,9 +3634,9 @@
     "status": "skipped-late"
   },
   "note-2026-12-26/threads-en": {
-    "at": "2026-12-26 23:33",
+    "at": "2026-12-26 23:49",
     "auth_error": true,
-    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Saturday, 26-Dec-26 13:33:55 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AZgcKfayNCzaJT5jaLUMWou\"}}",
+    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Saturday, 26-Dec-26 13:49:36 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AX67sfT6w_9sm7odJbZNZrp\"}}",
     "publish_at": "2026-12-26 22:30",
     "status": "retry"
   },
