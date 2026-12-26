@@ -3633,6 +3633,13 @@
     "publish_at": "2026-12-25 22:00",
     "status": "skipped-late"
   },
+  "note-2026-12-26/threads-en": {
+    "at": "2026-12-26 23:04",
+    "auth_error": true,
+    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Saturday, 26-Dec-26 13:04:02 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AP7pejIlOeDtmhVNsPYGTp4\"}}",
+    "publish_at": "2026-12-26 22:30",
+    "status": "retry"
+  },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
     "id": "18342537928273259",
