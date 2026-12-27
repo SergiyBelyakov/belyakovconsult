@@ -1,10 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 0. Час: 2026-12-27 18:03
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 0. Час: 2026-12-27 22:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-⏭ Пропущено прострочений допис (48 год): Threads, wb-world-closer. Змініть publish_at у threads-en.md, якщо його треба опублікувати.
+🔑 Threads: ключ доступу недійсний, публікації в цю мережу стоять. Згенеруйте новий токен і оновіть секрет у GitHub. Дописи вийдуть самі, щойно ключ запрацює.
+Threads (контейнер): HTTP 400 {"error":{"message":"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Sunday, 27-Dec-26 12:03:28 PST.","code":190,"type":"OAuthException","error_subcode":0,"fbtrace_id":"A7rZzJxc5yGUPppC0L8hVeV"}}
 ```
