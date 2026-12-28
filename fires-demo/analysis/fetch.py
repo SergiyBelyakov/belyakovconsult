@@ -393,7 +393,7 @@ def firms(nev, parts=('modis', 'viirs')):
 
 # ---------------------------------------------------------------- Sentinel-2
 
-VALID_SCL = (2, 4, 5, 7)     # темні ділянки, рослинність, ґрунт, некласифіковане; без хмар, тіней, води, снігу
+VALID_SCL = (2, 4, 5)        # темні ділянки (сюди часто потрапляють опіки), рослинність, ґрунт; без хмар, тіней, води, снігу і «некласифікованого» (7: краї хмар і серпанок)
 SEV = [0.10, 0.27, 0.44, 0.66]   # пороги dNBR (Key & Benson, USGS): низька, помірно низька, помірно висока, висока
 SEV_COL = [(255, 214, 102), (248, 150, 30), (232, 93, 4), (217, 4, 41)]
 
@@ -684,7 +684,7 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
         img = np.dstack(ch)
         got = shrink(band[t, 'got'].astype(np.float32), 'mean') > 0.5
         # пікселі, що на всіх датах композиту були під хмарами, тінню чи без даних, приглушуємо: це не попіл і не опік
-        cloudy = shrink(np.isin(band[t, 'scl'], (0, 1, 3, 8, 9, 10)).astype(np.float32), 'mean') > 0.5
+        cloudy = shrink(np.isin(band[t, 'scl'], (0, 1, 3, 7, 8, 9, 10)).astype(np.float32), 'mean') > 0.5
         img[cloudy] = (img[cloudy].astype(np.float32) * 0.28 + np.array([38, 44, 56], np.float32) * 0.72).astype(np.uint8)
         img[~got] = (11, 14, 20)
         stats.setdefault('cloudy', {})[t] = round(float(cloudy.mean()), 4)
