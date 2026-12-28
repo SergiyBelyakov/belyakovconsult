@@ -1,0 +1,169 @@
+/* Belyakov Consult · якість повітря України і сусідів: NO₂ Sentinel-5P, OpenStreetMap, населення, геозважена регресія.
+   Основа: стилі демо «Дані ОЕСР» (і через них «Продажі та маржа»), тож класи oe-* для заголовків, приміток, стовпців і ліній
+   доступні тут. Власні класи мають префікс aq-. NO₂ у палітрі від темно-синього через бірюзовий і пісочний до рубінового;
+   охолодження в Cyan, нагрів у Coral; Ruby для головних чисел і обраного. */
+@import "../../oecd-demo/src/styles.css";
+
+.aq-app { --cool: #22D3EE; --warm: #FF6B5C; }
+
+/* ---------- заставка в шапці ---------- */
+.aq-art { width: 300px; height: 170px; margin-left: auto; flex: none; }
+.aq-art svg { width: 100%; height: 100%; overflow: visible; }
+.aq-art-cell { opacity: .85; animation: aq-breath 4.6s ease-in-out infinite; }
+.aq-art-wind { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 60 260; animation: aq-wind 5.5s linear infinite; }
+@keyframes aq-breath { 0%, 100% { opacity: .6; } 50% { opacity: .95; } }
+@keyframes aq-wind { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .aq-art-cell, .aq-art-wind { animation: none; } }
+
+/* ---------- карта міста ---------- */
+.aq-map { position: relative; width: 100%; max-width: 1100px; margin: 0 auto; min-width: 0; border-radius: var(--r); overflow: hidden; background: #070A10; touch-action: pan-y; }
+.aq-map canvas { display: block; cursor: crosshair; }
+.aq-swipe { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px; cursor: ew-resize; touch-action: none; z-index: 2; outline: none; }
+.aq-swipe::before { content: ''; position: absolute; left: 13px; top: 0; bottom: 0; border-left: 2px solid #fff; box-shadow: 0 0 12px rgba(0, 0, 0, .7); }
+.aq-swipe span { position: absolute; top: 50%; left: -4px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: -18px; border-radius: 50%; background: #D90429; color: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+.aq-swipe:focus-visible span { box-shadow: 0 0 0 3px rgba(255, 255, 255, .7); }
+.aq-tag { position: absolute; top: 10px; z-index: 1; padding: 4px 9px; border-radius: 4px; background: rgba(7, 11, 18, .85); color: #fff; font: 600 12px var(--body); pointer-events: none; }
+.aq-tag.l { left: 10px; } .aq-tag.r { right: 10px; }
+.aq-map-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; pointer-events: none; }
+.aq-mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
+.aq-mapfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+.aq-scale { display: grid; gap: 3px; width: min(340px, 100%); font-size: 11px; color: var(--muted); }
+.aq-scale-t { font-size: 11px; color: var(--faint); }
+.aq-scale i { display: block; height: 9px; border-radius: 5px; }
+.aq-scale span { display: flex; justify-content: space-between; gap: 8px; }
+.aq-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.aq-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.aq-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+
+/* перемикачі на панелях переносяться на новий рядок, а не розтягують сторінку */
+.aq-app .panel .segmented { flex-wrap: wrap; height: auto; min-height: 42px; max-width: 100%; }
+.aq-app .panel .segmented button { min-height: 34px; }
+.aq-app .panel .select { max-width: 100%; }
+
+/* ---------- ключові числа і висновки ---------- */
+.aq-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.aq-kpi { display: grid; gap: 6px; align-content: start; padding: 16px 16px 14px; border-radius: var(--r); min-width: 0; }
+.aq-kpi em { font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.aq-kpi b { font: 800 clamp(26px, 2.6vw, 36px)/1 var(--heading); color: #fff; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aq-kpi p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.aq-kpi.hot { border-color: rgba(217, 4, 41, .45); background: linear-gradient(135deg, rgba(217, 4, 41, .18), rgba(9, 13, 20, .6) 60%), rgba(12, 16, 23, .6); }
+.aq-kpi.hot b { text-shadow: 0 0 24px rgba(217, 4, 41, .55); }
+.aq-kpi.cool b { color: #9BEFFF; }
+.aq-finds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.aq-find { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: var(--r); text-align: left; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s; }
+.aq-find:hover { border-color: rgba(217, 4, 41, .5); transform: translateY(-1px); }
+.aq-find small { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #FF8A5C; }
+.aq-find b { font: 800 26px/1.05 var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.aq-find p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.aq-find span { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #FF5C77; }
+
+/* ---------- карта і профіль ---------- */
+.aq-two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.aq-prof { display: grid; gap: 12px; }
+.aq-prof h3 { margin: 0; font: 700 18px/1.2 var(--heading); }
+.aq-prof h3 small { display: block; margin-top: 4px; font: 500 12px var(--body); color: var(--muted); }
+.aq-prof .oe-kv { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.aq-prof-big { display: flex; align-items: baseline; gap: 10px; }
+.aq-prof-big b { font: 800 34px/1 var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.aq-prof-big small { font-size: 12.5px; color: var(--muted); }
+.aq-prof-empty { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.aq-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.aq-pick button { padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12.5px var(--body); cursor: pointer; }
+.aq-pick button.on { border-color: rgba(217, 4, 41, .7); background: rgba(217, 4, 41, .2); color: #fff; }
+.aq-prof h4 { margin: 4px 0 0; font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.aq-eff { display: grid; gap: 6px; }
+.aq-eff div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 12.5px; color: var(--muted); }
+.aq-eff b { font: 700 15px var(--heading); font-variant-numeric: tabular-nums; }
+.aq-eff b.cool { color: #7FE9FA; }
+.aq-eff b.warm { color: #FF8F84; }
+.aq-eff b.ns { color: var(--muted); }
+
+/* ---------- кореляції ---------- */
+.aq-corr { display: grid; gap: 3px; font-size: 12px; }
+.aq-corr div { display: grid; grid-template-columns: 96px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.aq-corr span { display: grid; place-items: center; min-height: 38px; border-radius: 4px; font-variant-numeric: tabular-nums; color: #fff; }
+.aq-corr span.h { min-height: 0; padding: 4px 0; background: none; color: var(--faint); font-size: 11px; }
+.aq-corr span.l { place-items: center start; background: none; color: var(--muted); }
+
+/* ---------- ширина вікна: AICc і обумовленість ---------- */
+.aq-bwbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.aq-bwbar .seg { flex-wrap: wrap; }
+.aq-curve { position: relative; width: 100%; min-width: 0; }
+.aq-curve svg { display: block; overflow: visible; font-family: var(--body); }
+.aq-curve .a { fill: none; stroke: #FF5C77; stroke-width: 2.2; }
+.aq-curve .c { fill: none; stroke: #22D3EE; stroke-width: 2; stroke-dasharray: 5 4; }
+.aq-curve .lim { stroke: rgba(34, 211, 238, .45); stroke-dasharray: 2 4; }
+.aq-curve .mk { stroke: rgba(255, 255, 255, .35); stroke-dasharray: 3 4; }
+.aq-curve text.mk-t { font-size: 11px; fill: var(--ink); }
+
+/* ---------- сценарії ---------- */
+.aq-sc { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
+.aq-ctrl { display: grid; gap: 14px; }
+.aq-ctrl label { display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.aq-ctrl label b { color: #fff; font: 700 15px var(--heading); font-variant-numeric: tabular-nums; }
+.aq-ctrl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.aq-ctrl select { width: 100%; }
+.aq-pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.aq-pre button { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12.5px var(--body); cursor: pointer; }
+.aq-pre button:hover { border-color: rgba(217, 4, 41, .6); }
+.aq-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.aq-res span { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(255, 255, 255, .025); min-width: 0; }
+.aq-res em { font-style: normal; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.aq-res b { font: 800 26px/1.1 var(--heading); font-variant-numeric: tabular-nums; color: #fff; }
+.aq-res b.cool { color: #7FE9FA; }
+.aq-res b.warm { color: #FF8F84; }
+.aq-res small { font-size: 11.5px; color: var(--muted); }
+.aq-res span.main { grid-column: 1 / -1; border-color: rgba(217, 4, 41, .45); background: linear-gradient(135deg, rgba(217, 4, 41, .14), rgba(9, 13, 20, .5) 70%); }
+.aq-res span.main b { font-size: 38px; }
+
+/* ---------- методика ---------- */
+.aq-steps { display: grid; gap: 10px; counter-reset: gws; margin: 0; padding: 0; }
+.aq-steps li { list-style: none; position: relative; padding: 10px 12px 10px 46px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(255, 255, 255, .02); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.aq-steps li::before { counter-increment: gws; content: counter(gws); position: absolute; left: 12px; top: 10px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(217, 4, 41, .2); color: #fff; font: 700 12px var(--heading); }
+.aq-steps li b { color: var(--ink); }
+.aq-src { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.aq-src th, .aq-src td { padding: 7px 8px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.aq-src th { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.aq-dates { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.aq-dates summary { cursor: pointer; width: fit-content; color: #FF5C77; font-weight: 600; }
+.aq-dates p { margin: 8px 0 0; line-height: 1.7; }
+.aq-table td.num, .aq-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.aq-table tr.on td { background: rgba(217, 4, 41, .1); }
+.aq-table td small { display: block; font-size: 11px; color: var(--faint); }
+.aq-app .oe-formula { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.aq-hot { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: aqh; }
+.aq-hot li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: var(--r); }
+.aq-hot li::before { counter-increment: aqh; content: counter(aqh); font: 700 12px var(--heading); color: #FF5C77; }
+.aq-hot .n { display: grid; min-width: 0; }
+.aq-hot .n b { color: var(--ink); font: 600 13px var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aq-hot .n small { font-size: 11.5px; color: var(--muted); }
+.aq-hot .v { font: 700 15px var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.aq-stack { display: grid; gap: 8px; }
+.aq-stack div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.aq-stack div b { color: var(--ink); font-weight: 600; }
+.aq-stack i { display: flex; height: 18px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .04); }
+.aq-stack i em { display: block; height: 100%; }
+.aq-stack small { text-align: right; font-variant-numeric: tabular-nums; }
+.aq-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; }
+.aq-h4 { margin: 0 0 8px; font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.aq-cool { color: #7FE9FA; }
+.aq-warm { color: #FF8F84; }
+
+@media (max-width: 1180px) {
+  .aq-two, .aq-sc { grid-template-columns: 1fr; }
+  .aq-finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .aq-art { display: none; }
+  .aq-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .aq-kpi { padding: 12px; }
+  .aq-kpi b { font-size: 24px; }
+  .aq-finds { grid-template-columns: 1fr; }
+  .aq-corr div { grid-template-columns: 64px repeat(var(--n), minmax(0, 1fr)); }
+  .aq-stack div { grid-template-columns: 84px minmax(0, 1fr) 46px; }
+  .aq-corr span { min-height: 32px; font-size: 11px; }
+  .aq-res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aq-res span:last-child { grid-column: 1 / -1; }
+  .aq-res b { font-size: 22px; }
+  .aq-res span.main b { font-size: 30px; }
+}

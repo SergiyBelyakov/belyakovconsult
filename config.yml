@@ -302,6 +302,7 @@ post_links:
   oecd: /cases/oecd-research/
   fires: /cases/world-fires/
   heat: /cases/geo-regression/
+  air: /cases/air-quality/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

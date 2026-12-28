@@ -8,7 +8,9 @@
 часткою промислових земель (%) і щільністю населення (log10 осіб/км²). OLS, кореляції, VIF, I Морана; GWR (власна
 реалізація gwr-demo/analysis/gwr.py, звірена з mgwr) для низки ширин вікна з оптимумом AICc і стійкою шириною
 (найменша з перевірених, за якої число обумовленості понад 30 мають не більше 10% околів).
-Також: експозиція населення (середнє NO₂, зважене на населення), зміна 2021 → 2025, гарячі точки з найближчим містом.
+Також: експозиція населення (середнє NO₂, зважене на населення), гарячі точки з найближчим містом і перевірка, чи можна
+порівнювати 2025 рік з 2021-м (ні: у січні-червні 2021 року інша версія обробки, а висновок для серпня-грудня і
+серпня-листопада різний за знаком).
 Вихід: air-demo/src/model/data.js, air-demo/public/air/cells.json. Числа для текстів друкуються наприкінці.
 Запуск: python3 air-demo/analysis/analyze_air.py   (numpy, scipy, shapely, pyproj)
 """
@@ -32,10 +34,13 @@ PUB.mkdir(parents=True, exist_ok=True)
 BASE = 2021                                    # рік для порівняння (до повномасштабної війни)
 VARS = ['roads', 'ind', 'pop']                 # щільність головних доріг, частка промислових земель, log10 щільності населення
 UNIT = {'roads': 0.1, 'ind': 1.0, 'pop': 1.0}  # ефект на +0,1 км/км², +1 в.п., ×10 щільності населення
-MIN_MONTHS, MIN_PIX = 9, 3                     # клітинка має середнє, якщо є щонайменше 9 місяців по 3 чисті пікселі
+MIN_MONTHS, MIN_PIX = 9, 3                     # клітинка має середнє, якщо є щонайменше 9 з 11 місяців по 3 чисті пікселі
+CHG_SETS = {'augDec': [8, 9, 10, 11, 12], 'augNov': [8, 9, 10, 11]}   # перевірка порівняння з 2021 роком (лише місяці з обробкою версій 2.x)
+CHG_MIN = 3                                    # щонайменше 3 місяці з набору
 FINE = [50, 75, 100, 150, 200, 300, 400, 600, 800, 1200, 1600, 2400, 3200]
-CELL_EXTRA = [1600]                            # ширини, клітинки яких ідуть у демо, крім оптимуму і стійкої
+CELL_EXTRA = [1600]                            # ширини, клітинки яких ідуть у демо, крім оптимуму і регіональної
 CN_LIM, CN_SHARE = 30.0, 0.10
+SIG_SHARE = 0.5                                # регіональна ширина: найменша, де ефект населення значущий щонайменше в половині клітинок
 BIG_RES = 5.0                                  # мкмоль/м²: «помітна» похибка моделі
 K_PROJ = float(np.cos(np.radians((BBOX[1] + BBOX[3]) / 2)))   # рівнопроміжна проєкція з масштабом на середній широті
 SC = 1000.0 / ((BBOX[2] - BBOX[0]) * K_PROJ)
@@ -52,11 +57,14 @@ def wmean(v, w):
 
 
 # ---------------------------------------------------------------- NO₂: середнє місячних середніх
+EXCLUDE = {(2025, 7)}                          # у липні 2025 року в архіві Planetary Computer лише 9 орбіт (ні OFFL, ні NRTI): місяць не береться
+
+
 def no2_year(year):
     mm = []
     for m in range(1, 13):
         p = RAW / 'no2' / f'{year}-{m:02d}.npz'
-        if not p.exists():
+        if not p.exists() or (year, m) in EXCLUDE:
             mm.append(np.full((NY, NX), np.nan)); continue
         d = np.load(p)
         mm.append(np.where(d['cnt'] >= MIN_PIX, d['sum'] / np.maximum(d['cnt'], 1) * 1e6, np.nan))
@@ -67,15 +75,27 @@ def no2_year(year):
 
 
 M25, NO2, NMON = no2_year(YEAR)
-M21, NO2B, NMONB = no2_year(BASE)
-files = {}
+M21, _, _ = no2_year(BASE)
+
+
+def months_mean(M, months):
+    S = M[[m - 1 for m in months]]
+    n = np.isfinite(S).sum(0)
+    return np.where(n >= CHG_MIN, np.nanmean(np.where(np.isfinite(S), S, np.nan), axis=0), np.nan)
+
+
+CHG = {k: (months_mean(M25, ms), months_mean(M21, ms)) for k, ms in CHG_SETS.items()}
+files, excl_files = {}, {}
 for y in (YEAR, BASE):
-    n_f, n_m = 0, 0
+    n_f, n_m, n_fail = 0, 0, 0
     for m in range(1, 13):
         p = RAW / f'sources_no2-{m:02d}.json' if y == YEAR else RAW / f'sources_no2-{y}-{m:02d}.json'
         if p.exists():
-            s = json.loads(p.read_text(encoding='utf8')); n_f += s['read']; n_m += 1
-    files[y] = {'files': n_f, 'months': n_m}
+            s = json.loads(p.read_text(encoding='utf8'))
+            if (y, m) in EXCLUDE:
+                excl_files[f'{y}-{m:02d}'] = s['read']; continue
+            n_f += s['read']; n_m += 1; n_fail += s['failed']
+    files[y] = {'files': n_f, 'months': n_m, 'failed': n_fail}
 
 # ---------------------------------------------------------------- країни, площі, OSM, населення
 cfeat = json.loads((RAW / 'ne' / 'countries.geojson').read_text(encoding='utf8'))['features']
@@ -125,19 +145,20 @@ for k, a3 in enumerate(COUNTRIES):
     row = {'a3': a3, 'n': int(m.sum()), 'area': r(float(area[m].sum()), 0), 'no2': r(wmean(y[m], area[m]), 1), 'no2Pop': r(wmean(y[m], pop[m]), 1),
            'roads': r(wmean(X[m, 0], area[m]), 3), 'ind': r(wmean(X[m, 1], area[m]), 2), 'popd': r(float(pop[m].sum() / area[m].sum()), 1),
            'pop': r(float(pop[m].sum()), 0), 'no2p90': r(float(np.percentile(y[m], 90)), 1)}
-    b = NO2B[sel][m]
-    ok = np.isfinite(b)
-    row['no2Base'] = r(wmean(b[ok], area[m][ok]), 1)
-    row['chg'] = r((wmean(y[m][ok], area[m][ok]) / wmean(b[ok], area[m][ok]) - 1) * 100, 1)
-    row['chgPop'] = r((wmean(y[m][ok], pop[m][ok]) / wmean(b[ok], pop[m][ok]) - 1) * 100, 1)
+    row['chgTest'] = {}
+    for kk, (A_, B_) in CHG.items():
+        a_, b = A_[sel][m], B_[sel][m]
+        ok = np.isfinite(a_) & np.isfinite(b)
+        row['chgTest'][kk] = r((wmean(a_[ok], area[m][ok]) / wmean(b[ok], area[m][ok]) - 1) * 100, 1)
     est = EST.get({'UKR': 'UA', 'POL': 'PL', 'SVK': 'SK', 'HUN': 'HU', 'ROU': 'RO', 'MDA': 'MD'}[a3], {})
     if est:
         yr = max(est); row['est'] = {'year': int(yr), 'pop': est[yr]}
     by_country.append(row)
 reg = {'no2': r(wmean(y, area), 1), 'no2Pop': r(wmean(y, pop), 1), 'pop': r(float(pop.sum()), 0), 'area': r(float(area.sum()), 0)}
-bOk = np.isfinite(NO2B[sel])
-reg['no2Base'] = r(wmean(NO2B[sel][bOk], area[bOk]), 1)
-reg['chg'] = r((wmean(y[bOk], area[bOk]) / wmean(NO2B[sel][bOk], area[bOk]) - 1) * 100, 1)
+reg['chgTest'] = {}
+for kk, (A_, B_) in CHG.items():
+    a_, b = A_[sel], B_[sel]; ok = np.isfinite(a_) & np.isfinite(b)
+    reg['chgTest'][kk] = r((wmean(a_[ok], area[ok]) / wmean(b[ok], area[ok]) - 1) * 100, 1)
 
 
 def by_bins(v, edges, w=None):
@@ -169,6 +190,13 @@ for yr, MM in ((YEAR, M25), (BASE, M21)):
     for k, a3 in enumerate(COUNTRIES):
         mk = (CID == k)
         monthly[yr][a3] = [r(wmean(MM[mi][mk], AREA[mk]), 1) for mi in range(12)]
+# грудень проти листопада 2025 року за країнами і для порівняння над Білоруссю (поза моделлю): чи падіння в Україні локальне
+BLR = shapely.contains_xy(geoms['BLR'], LON, LAT) if 'BLR' in geoms else np.zeros((NY, NX), bool)
+dec_check = {}
+for a3, mk in [(a, CID == k) for k, a in enumerate(COUNTRIES)] + [('BLR', BLR)]:
+    if mk.any():
+        dec_check[a3] = r(wmean(M25[11][mk], AREA[mk]) / wmean(M25[10][mk], AREA[mk]), 2)
+print('грудень / листопад', dec_check)
 corr_keys = ['no2', 'roads', 'ind', 'pop']
 Z = np.column_stack([y, X])
 CM = np.corrcoef(Z.T)
@@ -196,11 +224,20 @@ for bw in FINE:
     if bw >= N:
         continue
     rr = g.fit(bw)
-    fine[bw] = {'aicc': rr['aicc'], 'cn30': float((rr['cn'] > CN_LIM).mean()), 'R2': rr['R2']}
-    print('  тонка шкала', bw, round(rr['aicc'], 1), round(fine[bw]['cn30'], 3), round(rr['R2'], 4))
-stable = next((bw for bw in sorted(fine) if bw >= bw_opt and fine[bw]['cn30'] <= CN_SHARE), max(fine))
-bw_list = sorted(set([bw_opt, stable, 200, 600, 1600]))
+    sg = (np.abs(rr['t'][:, 1:]) > rr['tcrit']) & ~rr['degen']
+    fine[bw] = {'aicc': rr['aicc'], 'cn30': float((rr['cn'] > CN_LIM).mean()), 'R2': rr['R2'], 'sig': [float(v) for v in sg.mean(0)]}
+    print('  тонка шкала', bw, round(rr['aicc'], 1), round(fine[bw]['cn30'], 3), round(rr['R2'], 4), [round(v, 3) for v in fine[bw]['sig']])
+KPOP = VARS.index('pop')
+stable = next((bw for bw in sorted(fine) if bw >= bw_opt and fine[bw]['sig'][KPOP] >= SIG_SHARE and fine[bw]['cn30'] <= CN_SHARE), max(fine))
+bw_list = sorted(set([bw_opt, stable, 100, 200, 1600]))
 cell_bws = sorted(set([bw_opt, stable] + CELL_EXTRA))
+# лише місцевий фон: GWR без ознак (локальне середнє) з тією самою шириною, що й оптимум AICc
+g0 = GWR(coords, y, np.zeros((N, 0)), chunk=300)
+r0 = g0.fit(bw_opt)
+bg = {'bw': int(bw_opt), 'R2': r0['R2'], 'aicc': r0['aicc']}
+r0s = g0.fit(stable)
+bg_st = {'bw': int(stable), 'R2': r0s['R2'], 'aicc': r0s['aicc']}
+print('лише фон (локальне середнє): оптимум', round(bg['R2'], 4), round(bg['aicc'], 1), '; регіональна', round(bg_st['R2'], 4), round(bg_st['aicc'], 1))
 radius = lambda bw: float(np.median(g.tree.query(coords, k=bw)[0][:, -1]))
 models, cells_gwr, local_st = [], {}, None
 for bw in bw_list:
@@ -243,11 +280,17 @@ pex, pey = tr.transform(P_LL[:, 0], P_LL[:, 1])
 P_XY = np.column_stack([pex, pey]) / 1000.0
 
 
-def nearest(i, max_km=45):
+P_A3 = np.array([p['a3'] for p in places])
+
+
+def nearest(i, max_km=45, far_km=90):
+    """Найближче помітне місто тієї самої країни: у межах 45 км більше місто важить більше, інакше найближче в межах 90 км."""
     d = np.hypot(P_XY[:, 0] - coords[i, 0], P_XY[:, 1] - coords[i, 1])
+    d = np.where(P_A3 == COUNTRIES[cid[i]], d, np.inf)
     cand = np.where(d <= max_km)[0]
     if not len(cand):
-        return None
+        j = int(np.argmin(d))
+        return None if d[j] > far_km else {'uk': places[j]['uk'], 'en': places[j]['en'], 'a3': places[j]['a3'], 'km': r(float(d[j]), 0)}
     j = cand[np.argmax([places[c]['pop'] / (1 + d[c] / 10) ** 2 for c in cand])]   # більше місто ближче важить більше
     return {'uk': places[j]['uk'], 'en': places[j]['en'], 'a3': places[j]['a3'], 'km': r(float(d[j]), 0)}
 
@@ -271,11 +314,6 @@ res_pos = top_cells(rr_st['resid'], 8)
 res_neg = top_cells(-rr_st['resid'], 6)
 for t in res_neg:
     t['v'] = -t['v']
-dB = y - NO2B[sel]
-chg_down = top_cells(-np.where(np.isfinite(dB), dB, np.nan), 6)
-for t in chg_down:
-    t['v'] = -t['v']
-chg_up = top_cells(np.where(np.isfinite(dB), dB, np.nan), 6)
 
 # ---------------------------------------------------------------- контури країн і мітки міст у координатах карти
 def proj(lon, lat):
@@ -314,12 +352,11 @@ for p in places:
 
 # ---------------------------------------------------------------- вихід
 cells = {'n': N, 'res': RES, 'c': [int(v) for v in ix], 'r': [int(v) for v in iy], 'ctry': [int(v) for v in cid],
-         'no2': [r(v, 1) for v in y], 'no2b': [r(v, 1) for v in NO2B[sel]], 'roads': [r(v, 3) for v in X[:, 0]], 'ind': [r(v, 2) for v in X[:, 1]],
-         'popd': [r(v, 1) for v in POPD_S], 'olsRes': [r(v, 1) for v in o['resid']], 'gwr': cells_gwr,
-         'months': [[r(M25[mi][iy[i], ix[i]], 0) for i in range(N)] for mi in range(12)]}
+         'no2': [r(v, 1) for v in y], 'roads': [r(v, 3) for v in X[:, 0]], 'ind': [r(v, 2) for v in X[:, 1]],
+         'popd': [r(v, 1) for v in POPD_S], 'olsRes': [r(v, 1) for v in o['resid']], 'gwr': cells_gwr}
 (PUB / 'cells.json').write_text(json.dumps(cells, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 D = {
-    'meta': {'snapshot': '2026-12-28', 'year': YEAR, 'base': BASE, 'bbox': BBOX, 'res': RES, 'k': r(K_PROJ, 5), 'sc': r(SC, 4), 'mapH': MAPH, 'nx': NX, 'ny': NY,
+    'meta': {'snapshot': '2026-12-28', 'year': YEAR, 'base': BASE, 'chgSets': CHG_SETS, 'excluded': sorted(f'{a}-{b:02d}' for a, b in EXCLUDE), 'excludedFiles': excl_files, 'bbox': BBOX, 'res': RES, 'k': r(K_PROJ, 5), 'sc': r(SC, 4), 'mapH': MAPH, 'nx': NX, 'ny': NY,
              'n': N, 'countries': COUNTRIES, 'names': {a: cname[a] for a in cname}, 'files': files, 'minMonths': MIN_MONTHS, 'minPix': MIN_PIX,
              'osm': {k: v for k, v in src_osm.items() if k != 'extracts'}, 'osmExtracts': {k: {kk: vv for kk, vv in v.items() if kk in ('url', 'osm_timestamp', 'km_motorway_trunk', 'km_primary_secondary', 'industrial_km2')} for k, v in src_osm.get('extracts', {}).items()},
              'pop': {k: src_pop[k] for k in ('source', 'url', 'licence', 'fetched_at') if k in src_pop}, 'bigRes': BIG_RES},
@@ -327,13 +364,14 @@ D = {
     'desc': {'q10': r(q10, 1), 'q50': r(q50, 1), 'q90': r(q90, 1), 'min': r(float(y.min()), 1), 'max': r(float(y.max()), 1), 'mean': r(float(y.mean()), 1),
              'ratio': r(gap_ratio, 2), 'hot': r(float(y[hot].mean()), 1), 'cool': r(float(y[cool].mean()), 1),
              'byPopd': by_popd, 'byRoads': by_roads, 'byInd': by_ind, 'corr': corr, 'vif': [r(v, 2) for v in vifs]},
-    'region': reg, 'countries': by_country, 'expo': expo, 'bands': [b if np.isfinite(b) else None for b in BANDS], 'monthly': monthly,
+    'region': reg, 'decCheck': dec_check, 'countries': by_country, 'expo': expo, 'bands': [b if np.isfinite(b) else None for b in BANDS], 'monthly': monthly,
     'single': {v: {'a': r(single[v]['beta'][0], 3), 'b': r(single[v]['beta'][1], 3), 'R2': r(single[v]['R2'], 3)} for v in VARS},
     'ols': ols_out,
     'gwr': {'opt': int(bw_opt), 'stable': int(stable), 'cellBws': cell_bws, 'models': models,
-            'fine': [{'bw': bw, 'aicc': r(v['aicc'], 1), 'cn30': r(v['cn30'], 3), 'R2': r(v['R2'], 4)} for bw, v in fine.items()],
+            'fine': [{'bw': bw, 'aicc': r(v['aicc'], 1), 'cn30': r(v['cn30'], 3), 'R2': r(v['R2'], 4), 'sigPop': r(v['sig'][KPOP], 3), 'sig': [r(x, 3) for x in v['sig']]} for bw, v in fine.items()],
+            'bg': {'opt': {'R2': r(bg['R2'], 4), 'aicc': r(bg['aicc'], 1)}, 'main': {'R2': r(bg_st['R2'], 4), 'aicc': r(bg_st['aicc'], 1)}}, 'sigShare': SIG_SHARE,
             'curve': sorted([[int(k), r(v, 1)] for k, v in cache.items()])},
-    'hot': {'no2': hot_no2, 'resPos': res_pos, 'resNeg': res_neg, 'chgDown': chg_down, 'chgUp': chg_up},
+    'hot': {'no2': hot_no2, 'resPos': res_pos, 'resNeg': res_neg},
     'paths': paths, 'labels': labels,
 }
 OUT_JS.parent.mkdir(parents=True, exist_ok=True)
@@ -344,7 +382,7 @@ print('файлів', files)
 print('NO2 p10/p50/p90', r(q10, 1), r(q50, 1), r(q90, 1), 'min/max', r(float(y.min()), 1), r(float(y.max()), 1), 'найгарячіші/найчистіші 10%', r(gap_ratio, 2), r(float(y[hot].mean()), 1), r(float(y[cool].mean()), 1))
 print('регіон', reg)
 for row in by_country:
-    print(' ', row['a3'], {k: row[k] for k in ('n', 'no2', 'no2Pop', 'no2Base', 'chg', 'chgPop', 'roads', 'ind', 'popd', 'pop', 'eff', 'sig', 'lr2', 'resOls', 'resGwr', 'est') if k in row})
+    print(' ', row['a3'], {k: row[k] for k in ('n', 'no2', 'no2Pop', 'chgTest', 'roads', 'ind', 'popd', 'pop', 'eff', 'sig', 'lr2', 'resOls', 'resGwr', 'est') if k in row})
 print('за щільністю населення', by_popd)
 print('за дорогами', by_roads)
 print('за промисловими землями', by_ind)
@@ -354,6 +392,4 @@ print('GWR оптимум', bw_opt, 'стійка', stable)
 print('гарячі точки NO2', [(t['v'], t['near'] and t['near']['uk'], t['a3']) for t in hot_no2])
 print('залишки +', [(t['v'], t['near'] and t['near']['uk'], t['a3']) for t in res_pos])
 print('залишки -', [(t['v'], t['near'] and t['near']['uk'], t['a3']) for t in res_neg])
-print('зміна вниз', [(t['v'], t['near'] and t['near']['uk'], t['a3']) for t in chg_down])
-print('зміна вгору', [(t['v'], t['near'] and t['near']['uk'], t['a3']) for t in chg_up])
 print('розмір cells.json', round((PUB / 'cells.json').stat().st_size / 1024), 'КБ; data.js', round(OUT_JS.stat().st_size / 1024), 'КБ')

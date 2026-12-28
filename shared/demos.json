@@ -1507,6 +1507,65 @@
         "donors",
         "learning"
       ]
+    },
+    {
+      "slug": "air-quality",
+      "dir": "air-demo",
+      "attr": "data-aq-demo",
+      "anchor": "air-quality",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "geospatial-analysis",
+        "data-analysis",
+        "data-quality"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "air-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "air-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Повітря України і сусідів: NO₂ із супутника і геозважена регресія | Belyakov Consult",
+          "description": "Інтерактивне дослідження діоксиду азоту над Україною, Польщею, Словаччиною, Угорщиною, Румунією й Молдовою за даними Copernicus Sentinel-5P за 2025 рік (1 082 орбіти) на сітці 0,125°: карта NO₂, експозиція населення, звичайна і геозважена регресія на щільність доріг і промислових земель з OpenStreetMap і щільність населення, звірка з національною статистикою, методика, CSV і код.",
+          "name": "Повітря України і сусідів: NO₂ і геозважена регресія",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує, де над Україною і сусідніми країнами найбільше діоксиду азоту за даними супутника Copernicus Sentinel-5P, яка частка населення ним дихає і як із забрудненням пов’язані дороги, промислові землі й щільність населення.",
+          "kind": "Відкриті дані · Геоаналітика",
+          "teaser": "36% населення регіону живе там, де NO₂ від 40 мкмоль/м²: супутник Copernicus Sentinel-5P, дороги й промзони з OpenStreetMap і геозважена регресія, яка відділяє регіональний фон від міст."
+        },
+        "en": {
+          "title": "Air over Ukraine and its neighbours: satellite NO₂ and geographically weighted regression | Belyakov Consult",
+          "description": "An interactive study of nitrogen dioxide over Ukraine, Poland, Slovakia, Hungary, Romania and Moldova from Copernicus Sentinel-5P data for 2025 (1,082 orbits) on a 0.125° grid: an NO₂ map, population exposure, ordinary and geographically weighted regression on road and industrial land density from OpenStreetMap and population density, a check against national statistics, methods, CSV and code.",
+          "name": "Air over Ukraine and its neighbours: NO₂ and geographically weighted regression",
+          "noscript": "The demo needs JavaScript. It shows where nitrogen dioxide is highest over Ukraine and neighbouring countries according to the Copernicus Sentinel-5P satellite, what share of the population breathes it, and how roads, industrial land and population density relate to the pollution.",
+          "kind": "Open data · Geospatial analytics",
+          "teaser": "36% of the region’s population live where NO₂ is 40 µmol/m² or more: the Copernicus Sentinel-5P satellite, roads and industry from OpenStreetMap and a geographically weighted regression that separates the regional background from cities."
+        }
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors",
+        "learning"
+      ]
     }
   ],
   "exhibits": [

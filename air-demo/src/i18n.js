@@ -1,0 +1,448 @@
+// Тексти демо якості повітря (NO₂ над Україною і сусідами). Без довгих і середніх тире. Усі числа з data.js (analyze_air.py).
+import { D, STABLE, OPT, cName } from './common.jsx';
+
+export const LANGS = [{ id: 'uk', short: 'UA', prefix: '' }, { id: 'en', short: 'EN', prefix: '/en' }];
+const plUk = (n, f) => { const a = Math.abs(Math.round(n)) % 10, b = Math.abs(Math.round(n)) % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2]; };
+const MON_UK_G = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dmy = iso => iso.split('-').reverse().join('.');
+const last = a => a[a.length - 1];
+
+// похідні числа для текстів
+const R = D.region, O = D.ols, K = { roads: 0, ind: 1, pop: 2 };
+const byNo2 = D.countries.slice().sort((a, b) => b.no2 - a.no2);
+const C = a3 => D.countries.find(c => c.a3 === a3);
+const ALL = D.expo.find(e => e.a3 === 'ALL');
+const ge40 = e => e.shares[3] + e.shares[4];
+const expoBy = D.expo.filter(e => e.a3 !== 'ALL').sort((a, b) => ge40(b) - ge40(a));
+const popEff = D.countries.slice().sort((a, b) => b.eff[K.pop] - a.eff[K.pop]);
+const resBy = D.countries.slice().sort((a, b) => b.resOls - a.resOls);
+const corrOrder = ['pop', 'roads', 'ind'].sort((a, b) => D.desc.corr.no2[b] - D.desc.corr.no2[a]);
+const pairR = [D.desc.corr.roads.ind, D.desc.corr.roads.pop, D.desc.corr.ind.pop];
+const osmKm = Object.values(D.meta.osmExtracts).reduce((s, e) => s + (e.km_motorway_trunk || 0) + (e.km_primary_secondary || 0), 0);
+const osmKm2 = Object.values(D.meta.osmExtracts).reduce((s, e) => s + (e.industrial_km2 || 0), 0);
+const osmDate = (Object.values(D.meta.osmExtracts)[0].osm_timestamp || '').slice(0, 10);
+const estYears = D.countries.filter(c => c.est).map(c => c.est.year);
+const natGap = D.countries.filter(c => c.est).sort((a, b) => Math.abs(b.pop / b.est.pop - 1) - Math.abs(a.pop / a.est.pop - 1))[0];
+const cellKm = [D.meta.res * 111.32 * D.meta.k, D.meta.res * 111.32];
+const julyN = Object.values(D.meta.excludedFiles || {})[0];
+const pd0 = D.desc.byPopd[0], pd1 = last(D.desc.byPopd), in0 = D.desc.byInd[0], in1 = last(D.desc.byInd);
+export const F = { R, O, byNo2, ALL, expoBy, popEff, resBy, corrOrder, pairR, osmKm, osmKm2, osmDate, cellKm };
+
+const uk = {
+  locale: 'uk-UA', dec: ',', mln: 'млн', thou: 'тис.', thouHa: 'тис. га', haShort: 'га', perYr: 'на рік',
+  dateFmt: (y, m, d) => `${d} ${MON_UK_G[m - 1]} ${y}`,
+  monthsShort: ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'],
+  demoName: 'Повітря України і сусідів: NO₂ і геозважена регресія',
+  navCaption: 'Дослідження',
+  nav: { overview: 'Повітря регіону', health: 'Хто дихає NO₂', global: 'Одна модель', local: 'Локальна модель GWR', method: 'Дані й методика' },
+  kickers: {
+    overview: 'Copernicus Sentinel-5P • 2025 рік • сітка 0,125°',
+    health: 'Населення • експозиція • смуги NO₂',
+    global: 'OLS • кореляції й VIF • I Морана',
+    local: 'GWR • адаптивне ядро • AICc • регіональна ширина',
+    method: 'Методика • джерела • код',
+  },
+  demo: 'Реальні дані',
+  titles: {
+    overview: 'Де над Україною і сусідами найбільше NO₂',
+    health: 'Хто дихає повітрям з найбільшим NO₂',
+    global: 'Одна модель для всього регіону',
+    local: 'Геозважена регресія: дороги, промзони й населення',
+    method: 'Звідки дані і як їх рахували',
+  },
+  leads: {
+    overview: fmt => `Діоксид азоту (NO₂) дають передусім транспорт, електростанції й промисловість. Супутник Copernicus Sentinel-5P щодня вимірює його над Україною, Польщею, Словаччиною, Угорщиною, Румунією й Молдовою. У 2025 році найзабрудненіші 10% території мали в ${fmt.num(D.desc.ratio, 1)} раза більше NO₂, ніж найчистіші 10%.`,
+    health: fmt => `Люди живуть там, де NO₂ більше: середнє, зважене на населення, на ${fmt.int((R.no2Pop / R.no2 - 1) * 100)}% вище за середнє по території. Тут видно, яка частка населення кожної країни живе в клітинках з високим NO₂.`,
+    global: () => 'Звичайна регресія пояснює NO₂ щільністю доріг, часткою промислових земель і щільністю населення однаково для всього регіону. Перевіряємо, скільки вона пояснює і що лишається в її помилках.',
+    local: () => 'GWR рахує регресію для кожної клітинки за її сусідами. Так видно, де ознаки міст пов’язані з NO₂ сильніше, а де слабше, і скільки пояснює сам регіональний фон.',
+    method: () => 'Супутникові орбіти, витяги OpenStreetMap, населення й національна статистика, формули, перевірки, CSV і код на Python.',
+  },
+  nextPage: 'Далі', loading: 'Завантажую клітинки…', loadErr: 'Не вдалося завантажити клітинки. Оновіть сторінку.', cell: 'Клітинка 0,125°', km: 'км',
+  unit: 'мкмоль/м²', unitShort: 'мкмоль/м²', kmKm2: 'км/км²', perKm2: 'осіб/км²', swipeLabel: 'Повзунок',
+  v: { no2: 'NO₂', roads: 'Дороги', ind: 'Промзони', pop: 'Населення', res: 'Залишок', lr2: 'Локальне R²' },
+  vLong: { roads: 'Щільність головних доріг, км/км²', ind: 'Частка промислових земель', pop: 'Щільність населення, осіб/км² (логарифмічна шкала)' },
+  unitE: { roads: 'на +0,1 км/км²', ind: 'на +1 в.п.', pop: 'на ×10 щільності' },
+  pv: p => (p < 0.001 ? 'p < 0,001' : `p = ${String(p.toFixed(3)).replace('.', ',')}`),
+
+  ov: {
+    kpis: fmt => [
+      ['Середній NO₂, 2025', fmt.num(R.no2, 1), `мкмоль/м² по території; у 80% клітинок від ${fmt.num(D.desc.q10, 1)} до ${fmt.num(D.desc.q90, 1)}`],
+      ['Найзабрудненіші 10%', '×' + fmt.num(D.desc.ratio, 1), `${fmt.num(D.desc.hot, 1)} проти ${fmt.num(D.desc.cool, 1)} мкмоль/м² у найчистіших 10% території`],
+      ['Там, де живуть люди', '+' + fmt.int((R.no2Pop / R.no2 - 1) * 100) + '%', `середнє, зважене на населення (${fmt.num(R.no2Pop, 1)}), проти середнього по території`],
+      ['Одна модель на всіх', 'R² ' + fmt.num(O.R2, 2), `дороги, промзони й населення пояснюють ${fmt.pct(O.R2 * 100, 0)} розкиду; решту значною мірою дає регіональний фон`],
+    ],
+    mapTitle: 'Карта NO₂ і ознак', layer: 'Шар',
+    layers: { no2: 'NO₂ 2025', roads: 'Головні дороги', ind: 'Промзони', pop: 'Населення' },
+    mapSub: {
+      no2: 'Тропосферний стовп NO₂, середнє місячних середніх за 2025 рік (без липня), мкмоль/м²',
+      roads: 'Автомагістралі, магістральні, основні й другорядні дороги OpenStreetMap, км на км² клітинки',
+      ind: 'Частка площі під landuse=industrial за OpenStreetMap',
+      pop: 'Осіб на км², WorldPop 2020',
+    },
+    mapHint: 'Наведіть на клітинку, щоб побачити значення; клік відкриває її профіль',
+    profTitle: 'Профіль клітинки', profEmpty: 'Клікніть клітинку на карті: тут з’являться її показники і локальні ефекти.', pickHot: 'Найбільший NO₂',
+    cellAt: (c, r) => { const lon = D.meta.bbox[0] + (c + 0.5) * D.meta.res, lat = D.meta.bbox[3] - (r + 0.5) * D.meta.res; return `${lat.toFixed(2).replace('.', ',')}° пн. ш., ${lon.toFixed(2).replace('.', ',')}° сх. д.`; },
+    profVsCountry: x => `${x >= 1 ? 'вище' : 'нижче'} за середнє країни на ${Math.round(Math.abs(x - 1) * 100)}%`,
+    profEff: 'Локальні ефекти (GWR, регіональна ширина)',
+    cTitle: 'Країни', cSub: 'Середній NO₂ по території і для населення (мкмоль/м²), середні ознаки',
+    cCols: ['Країна', 'NO₂', 'NO₂ для населення', 'Дороги, км/км²', 'Промзони', 'Осіб/км²'],
+    mTitle: 'Сезонність', mSub: 'Середній NO₂ країн за місяцями 2025 року, мкмоль/м²',
+    mNote: `Узимку NO₂ вищий: більше спалювання на опалення, нижчий шар перемішування повітря і довше життя молекули. Липня немає: в архіві за нього лише ${julyN} ${plUk(julyN, ['орбіта', 'орбіти', 'орбіт'])}. Грудень в Україні нижчий за листопад (×${String(D.decCheck.UKR).replace('.', ',')}), але так само впав і NO₂ над сусідньою Білоруссю (×${String(D.decCheck.BLR).replace('.', ',')}), тож це, найімовірніше, погода й умови спостереження, а не викиди.`,
+    hTitle: 'Гарячі точки', hSub: 'Клітинки з найбільшим NO₂ (не ближче 60 км одна до одної) і найближче помітне місто тієї самої країни, мкмоль/м²',
+    hNote: 'Найбільший NO₂ над великими містами й промисловими районами; клітинка далеко від міста може означати велике джерело поза ним. Відстань до міста подано, якщо вона від 15 км.',
+    findsTitle: 'Що показують дані', findsSub: 'кожна картка веде на сторінку з аналізом',
+    finds: (fmt, lang) => [
+      { k: 'Країни', big: fmt.num(byNo2[0].no2, 1), text: `мкмоль/м²: ${cName(byNo2[0].a3, 'uk')}, найбільше в регіоні; Україна ${fmt.num(C('UKR').no2, 1)}; ${cName(last(byNo2).a3, 'uk')} ${fmt.num(last(byNo2).no2, 1)}, найменше.`, go: 'health' },
+      { k: 'Експозиція', big: fmt.pct(ge40(ALL) * 100, 0), text: `населення регіону живе в клітинках з NO₂ від 40 мкмоль/м²: ${cName(expoBy[0].a3, 'uk')} ${fmt.pct(ge40(expoBy[0]) * 100, 0)}, Україна ${fmt.pct(ge40(D.expo.find(e => e.a3 === 'UKR')) * 100, 0)}.`, go: 'health' },
+      { k: 'Одна модель', big: 'R² ' + fmt.num(O.R2, 2), text: `ознаки міст пояснюють ${fmt.pct(O.R2 * 100, 0)} розкиду; помилки утворюють плями (I Морана ${fmt.num(O.moran, 2)}).`, go: 'global' },
+      { k: 'Локальна модель', big: fmt.signed(STABLE.vars[K.pop].med, 1), text: `мкмоль/м² на кожне десятикратне зростання щільності населення (медіана GWR); найбільше: ${cName(popEff[0].a3, 'uk')} ${fmt.num(popEff[0].eff[K.pop], 1)}, найменше: ${cName(last(popEff).a3, 'uk')} ${fmt.num(last(popEff).eff[K.pop], 1)}.`, go: 'local' },
+    ],
+    colTitle: 'Стовп NO₂, а не концентрація біля землі',
+    colText: 'Супутник бачить усю кількість NO₂ у стовпі повітря над клітинкою близько 13:30 за місцевим сонячним часом у ясну погоду. Це добрий показник джерел і забруднення в масштабі міст і регіонів, але не заміна станціям моніторингу: концентрацію біля землі й відповідність нормам так не перевірити.',
+  },
+
+  hl: {
+    kpis: fmt => [
+      ['NO₂ для населення', fmt.num(R.no2Pop, 1), `мкмоль/м², середнє, зважене на населення; по території ${fmt.num(R.no2, 1)}`],
+      ['Від 40 мкмоль/м²', fmt.pct(ge40(ALL) * 100, 0), 'населення регіону живе в клітинках з таким NO₂'],
+      ['10% найзабрудненішої площі', fmt.pct(ALL.top10 * 100, 0), 'населення регіону живе на цих 10% території'],
+      ['Щільність і NO₂', `${fmt.num(pd1.no2, 1)} / ${fmt.num(pd0.no2, 1)}`, `мкмоль/м² у клітинках від ${fmt.int(pd1.a)} осіб/км² і до ${fmt.int(pd0.b)} осіб/км²`],
+    ],
+    sTitle: 'Частки населення за рівнем NO₂', sSub: 'Населення WorldPop 2020 у клітинках 0,125°; праворуч частка з NO₂ від 40 мкмоль/м²',
+    all: 'Увесь регіон',
+    sNote: fmt => `Найбільша частка населення в клітинках від 40 мкмоль/м²: ${cName(expoBy[0].a3, 'uk')} (${fmt.pct(ge40(expoBy[0]) * 100, 0)}); найменша: ${cName(last(expoBy).a3, 'uk')} (${fmt.pct(ge40(last(expoBy)) * 100, 0)}). Смуги рахуються за річним середнім стовпа NO₂.`,
+    cTitle: 'Країни: NO₂ для населення', cSub: 'Населення WorldPop 2020 у клітинках моделі, NO₂ у мкмоль/м²',
+    cCols: ['Країна', 'Населення, млн', 'NO₂ для населення', 'NO₂ по території', 'Різниця', 'У 10% найзабрудненішої площі'],
+    pTitle: 'NO₂ за щільністю населення', pSub: 'Середній NO₂ клітинок, мкмоль/м²; осіб на км²',
+    rTitle: 'NO₂ за щільністю доріг', rSub: 'Середній NO₂ клітинок, мкмоль/м²; км головних доріг на км²',
+    iTitle: 'NO₂ за часткою промислових земель', iSub: 'Середній NO₂ клітинок, мкмоль/м²; частка площі під landuse=industrial',
+    iNote: fmt => `Від клітинок майже без промзон до клітинок, де вони займають понад ${fmt.int(in1.a)}% площі, NO₂ зростає з ${fmt.num(in0.no2, 1)} до ${fmt.num(in1.no2, 1)} мкмоль/м². Але промзони, дороги й населення зосереджені в тих самих містах, тож окремий внесок кожної ознаки показують моделі на наступних сторінках.`,
+    cellsN: (n, fmt) => `${fmt.int(n)} ${plUk(n, ['клітинка', 'клітинки', 'клітинок'])}`,
+    limTitle: 'Обмеження',
+    limText: `Населення взято з WorldPop 2020 (з поправкою на оцінки ООН): для України це розселення до повномасштабної війни, тож частки для України наближені. Стовп NO₂ над клітинкою 0,125° (близько ${Math.round(cellKm[0])} × ${Math.round(cellKm[1])} км) не показує, наскільки забруднена конкретна вулиця.`,
+  },
+
+  gl: {
+    leadTitle: fmt => `Одна модель пояснює ${fmt.pct(O.R2 * 100, 0)} розкиду NO₂`,
+    leadText: fmt => `Найтісніше з NO₂ пов’язана ознака «${uk.v[corrOrder[0]].toLowerCase()}» (r = ${fmt.num(D.desc.corr.no2[corrOrder[0]], 2)}), далі «${uk.v[corrOrder[1]].toLowerCase()}» (${fmt.num(D.desc.corr.no2[corrOrder[1]], 2)}) і «${uk.v[corrOrder[2]].toLowerCase()}» (${fmt.num(D.desc.corr.no2[corrOrder[2]], 2)}). Але помилки моделі утворюють великі плями (I Морана ${fmt.num(O.moran, 2)}): над регіоном є фон, який не залежить від того, скільки в клітинці доріг чи людей.`,
+    scTitle: 'NO₂ проти кожної ознаки', scSub: (k, r2, fmt) => `Кожна ${k}-та клітинка з ${fmt.int(D.meta.n)}; R² моделі з однією цією ознакою ${fmt.num(r2, 3)}`, scVar: 'Ознака',
+    logNote: 'Щільність населення на логарифмічній шкалі: кожна поділка осі означає зростання в рази.',
+    corrTitle: 'Кореляції', corrSub: 'Пірсон, клітинки 0,125°; населення в логарифмі',
+    corrNote: fmt => `Ознаки пов’язані між собою помірно (r від ${fmt.num(Math.min(...pairR), 2)} до ${fmt.num(Math.max(...pairR), 2)}): у містах є і дороги, і промзони, і люди.`,
+    vifTitle: 'Мультиколінеарність', vifSub: 'VIF: у скільки разів розкид оцінки коефіцієнта більший через зв’язок ознак',
+    vifNote: fmt => `Найбільший VIF ${fmt.num(Math.max(...D.desc.vif), 2)}, менше за 5, тож, на відміну від демо острова тепла, окремі ефекти тут можна читати напряму.`,
+    effTitle: 'Ефекти в OLS', effSub: 'мкмоль/м²; 95% довірчі інтервали',
+    effRows: { roads: 'Дороги +0,1 км/км²', ind: 'Промзони +1 в.п.', pop: 'Населення ×10' },
+    effNote: fmt => `Наприклад, у клітинці з удесятеро щільнішим населенням NO₂ у середньому вищий на ${fmt.num(O.eff[K.pop], 1)} мкмоль/м² за тих самих доріг і промзон.`,
+    resTitle: 'Де помиляється OLS', resSub: 'Залишки: теплий колір, де NO₂ вищий, ніж передбачає модель, холодний, де нижчий',
+    kR2: 'R²', kAicc: 'AICc', kMoran: 'I Морана залишків', kMoranSub: p => `перестановочний тест, p = ${p}`, kMae: 'Середня похибка', kMaeSub: 'середнє абсолютне відхилення, мкмоль/м²',
+    resNote: fmt => `${cName(resBy[0].a3, 'uk')} в середньому вище за модель на ${fmt.num(resBy[0].resOls, 1)} мкмоль/м², ${cName(last(resBy).a3, 'uk')} нижче на ${fmt.num(-last(resBy).resOls, 1)}: між країнами є різниця фону, яку ознаки землекористування не пояснюють. Далі пробуємо модель, у якій фон може змінюватися.`,
+  },
+
+  lc: {
+    leadTitle: () => 'GWR: регіональний фон і локальні ефекти',
+    leadText: fmt => `Найменше вікно за AICc (${fmt.int(OPT.bw)} сусідів, радіус близько ${fmt.int(OPT.km)} км) пояснює ${fmt.pct(OPT.R2 * 100, 1)} розкиду, але майже все це робить локальний фон: модель без ознак з тим самим вікном пояснює ${fmt.pct(D.gwr.bg.opt.R2 * 100, 1)}. Тому ефекти показано для регіонального вікна (${fmt.int(STABLE.bw)} сусідів, близько ${fmt.int(STABLE.km)} км), найменшого з перевірених, де ефект населення значущий щонайменше в половині клітинок.`,
+    bw: 'Ширина вікна', bwOpt: 'оптимум AICc', bwStable: 'регіональна',
+    layer: 'Що показати', layers: { roads: 'Дороги', ind: 'Промзони', pop: 'Населення', lr2: 'Локальне R²', cn: 'Число обумовленості' },
+    mapSub: {
+      roads: 'мкмоль/м² на +0,1 км/км² головних доріг; бляклі клітинки незначущі після поправки на множинні перевірки',
+      ind: 'мкмоль/м² на +1 в.п. промислових земель; бляклі клітинки незначущі',
+      pop: 'мкмоль/м² на десятикратне зростання щільності населення; бляклі клітинки незначущі',
+      lr2: 'Наскільки добре локальна модель пояснює NO₂ в околі',
+      cn: 'Число обумовленості локальної регресії: понад 30 ознаки надто взаємозалежні',
+    },
+    kSig: 'Значущих клітинок', kSigSub: 'після поправки на множинні перевірки', kCn: 'Околів з CN > 30', kBw: 'Сусідів у вікні', kBwSub: km => `радіус близько ${km} км`,
+    kLr2: 'Медіана локального R²', kCnMed: 'Медіана CN',
+    scaleMore: 'більше NO₂', scaleLess: 'менше NO₂', scaleNs: 'бляклі: незначущі', scaleDeg: 'сірі: неоцінювані',
+    curveTitle: 'Як обрано ширину вікна', curveSub: 'AICc і частка клітинок зі значущим ефектом населення для різних ширин',
+    curveA: 'AICc (менше краще)', curveC: 'клітинок зі значущим ефектом населення, %',
+    curveText: fmt => `AICc спадає аж до найменшого вікна (${fmt.int(OPT.bw)} сусідів): NO₂ змінюється плавно, і локальний вільний член просто повторює фон. У малих вікнах ефекти ознак переважно незначущі (населення лише в ${fmt.pct(OPT.vars[K.pop].sig * 100, 0)} клітинок). У регіональному вікні (${fmt.int(STABLE.bw)}) ефект населення значущий у ${fmt.pct(STABLE.vars[K.pop].sig * 100, 0)} клітинок, а R² ${fmt.num(STABLE.R2, 3)} проти ${fmt.num(D.gwr.bg.main.R2, 3)} у моделі лише з фоном.`,
+    cmpTitle: 'OLS і GWR', cmpCols: ['Модель', 'R²', 'AICc', 'I Морана залишків', 'CN > 30', 'Середня похибка'],
+    mOls: 'OLS, одна модель', mGwr: (km, tag) => `GWR, ${km} км${tag ? ' · ' + tag : ''}`,
+    cTitle: 'Ефекти за країнами', cSub: 'Медіани локальних ефектів регіональної моделі, мкмоль/м²; під числом частка значущих клітинок',
+    cCols: ['Країна', 'Дороги +0,1 км/км²', 'Промзони +1 в.п.', 'Населення ×10', 'Локальне R²'], sigShare: p => `значущі: ${p}`,
+    cNote: fmt => `Населення найсильніше пов’язане з NO₂: ${cName(popEff[0].a3, 'uk')} (${fmt.num(popEff[0].eff[K.pop], 1)} мкмоль/м² на ×10); найслабше: ${cName(last(popEff).a3, 'uk')} (${fmt.num(last(popEff).eff[K.pop], 1)}). В Україні ефект ${fmt.num(C('UKR').eff[K.pop], 1)} і значущий у ${fmt.pct(C('UKR').sig[K.pop] * 100, 0)} клітинок; зважайте, що населення тут за 2020 рік, до переміщень після 2022 року.`,
+    resTitle: 'Де NO₂ вищий чи нижчий, ніж пояснює модель', resSub: 'Найбільші залишки регіональної моделі, мкмоль/м², і найближче помітне місто тієї самої країни',
+    resPos: 'Вищий за модель', resNeg: 'Нижчий за модель',
+    resNote: 'Там, де NO₂ значно вищий, ніж пояснюють дороги, промзони й населення, варто шукати великі точкові джерела, яких немає серед ознак (наприклад, електростанції чи металургію). Частина нижчих за модель клітинок лежить біля найбільших міст: регіональна модель розносить їхній вплив на околиці.',
+  },
+
+  m: {
+    srcTitle: 'Джерела', srcSub: `знімок даних ${dmy(D.meta.snapshot)}`,
+    cols: ['Джерело', 'Що взято', 'Період', 'Ліцензія'],
+    src: fmt => [
+      ['Copernicus Sentinel-5P TROPOMI, NO₂ L2 OFFL, через Microsoft Planetary Computer', `Тропосферний стовп NO₂, пікселі з qa_value ≥ 0,75: ${fmt.int(D.meta.files[D.meta.year].files)} орбіт; для перевірки ще ${fmt.int(D.meta.files[D.meta.base].files)} орбіт ${D.meta.base} року`, `${D.meta.year} рік, без липня`, 'Copernicus Sentinel data: вільне використання з посиланням на джерело'],
+      ['OpenStreetMap, витяги Geofabrik', `Автомагістралі, магістральні, основні й другорядні дороги (${fmt.int(osmKm)} км), промислові землі (${fmt.int(osmKm2)} км²)`, `стан на ${dmy(osmDate)}`, 'ODbL, © учасники OpenStreetMap'],
+      ['WorldPop, 1 км, з поправкою на оцінки ООН', 'Осіб у клітинці (GHSL 2025 на дату знімка був недоступний: сервіс JRC на перерві)', '2020', 'CC BY 4.0'],
+      ['Eurostat, demo_gind', 'Населення на 1 січня за даними національних статистичних служб, для звірки', `${Math.min(...estYears)}-${Math.max(...estYears)}`, 'вільне використання з посиланням'],
+      ['Natural Earth 10m', 'Кордони з точки зору України (АР Крим і Севастополь у складі України), міста й назви', '·', 'суспільне надбання'],
+    ],
+    stepsTitle: 'Як зібрано',
+    steps: [
+      ['GitHub Actions.', 'Мережа сесії до Planetary Computer, Geofabrik і WorldPop закрита, тож дані збирає workflow air-data.yml: місяці NO₂ паралельно, OpenStreetMap і населення окремими задачами.'],
+      ['NO₂.', 'З кожного файлу орбіти читаються лише широти, довготи, NO₂ і qa_value для рядків над регіоном (HTTP-запити діапазонів), а не весь файл. Пікселі з qa_value ≥ 0,75 підсумовуються в клітинки 0,125°.'],
+      ['Середнє.', `Для кожного місяця рахується середнє клітинки (щонайменше ${D.meta.minPix} пікселі), а за рік середнє місячних середніх (щонайменше ${D.meta.minMonths} місяців). Липень ${D.meta.year} року не береться: в архіві за нього лише ${julyN} ${plUk(julyN, ['орбіта', 'орбіти', 'орбіт'])}.`],
+      ['OpenStreetMap.', 'osmium відбирає головні дороги й landuse=industrial; довжини рахуються в проєкції LAEA Europe, промзони в кількох клітинках діляться за площею перетину. Шляхи на кордоні, які є у двох витягах, рахуються один раз.'],
+      ['Модель.', 'analyze_air.py рахує описову статистику, OLS, GWR для низки ширин вікна й модель лише з фоном; усі числа на сторінках беруться з його результату.'],
+    ],
+    fTitle: 'Формули', formulas: [
+      ['NO₂ клітинки', 'середнє за місяцями (Σ NO₂ пікселів / n пікселів) × 10⁶', 'мкмоль/м², середнє місячних середніх'],
+      ['Дороги', 'довжина головних доріг, км / площа клітинки, км²', 'щільність, км/км²'],
+      ['Промзони', 'площа landuse=industrial / площа клітинки × 100', 'частка, %'],
+      ['Населення', 'log₁₀(1 + осіб/км²)', 'ефект подано на десятикратне зростання щільності'],
+      ['GWR', 'β(i) = (Xᵀ W(i) X)⁻¹ Xᵀ W(i) y,  w_ij = (1 − (d_ij / b_i)²)²', 'адаптивне біквадратне ядро, відстані в LAEA Europe'],
+      ['Регіональна ширина', `найменша з перевірених, де ефект населення значущий щонайменше в ${Math.round(D.gwr.sigShare * 100)}% клітинок`, 'оптимум AICc лежить на нижній межі пошуку'],
+      ['Значущість', 'α* = 0,05 · p / tr S,  |t| > t(1 − α*/2, n − 1)', 'поправка da Silva і Fotheringham на множинні перевірки'],
+    ],
+    cavTitle: 'Застереження',
+    caveats: [
+      'Супутник міряє стовп NO₂ у всій товщі атмосфери близько 13:30 за місцевим сонячним часом у ясну погоду, а не концентрацію біля землі вдень і вночі.',
+      'Хмари й сніг відсіюють частину днів, особливо взимку, і середні окремих місяців сильно залежать від погоди, тому модель бере річне середнє.',
+      'Населення WorldPop 2020 не враховує переміщень після 2022 року.',
+      'OpenStreetMap неоднаково повний у різних країнах; промзони, що вже не працюють, у ньому лишаються.',
+      'Зв’язки описові: модель не розділяє внесок транспорту, енергетики й промисловості, а великі точкові джерела бачить лише як залишки.',
+      'Країна клітинки визначається за її центром; клітинки над морем і за межами шести країн не беруться.',
+    ],
+    qTitle: 'Перевірки',
+    natTitle: 'Населення: WorldPop і національна статистика', natCols: ['Країна', 'WorldPop 2020, млн', 'Eurostat, млн (рік)'],
+    natNote: `WorldPop рахується в клітинках моделі й узгоджений з оцінками ООН 2020 року; Eurostat подає оцінки національних статистичних служб на 1 січня. Для України останні офіційні дані на 1 січня 2022 року. Найбільша розбіжність: ${cName(natGap.a3, 'uk')}.`,
+    chgTitle: 'Чи можна порівняти з 2021 роком', chgCols: ['Країна', 'Серпень-грудень', 'Серпень-листопад'],
+    chgNote: fmt => `Зміна середнього NO₂ 2025 року проти 2021-го. У січні-червні 2021 року орбіти оброблено версією 1.x, тож порівнюємо лише місяці версій 2.x. Для України серпень-грудень дає ${fmt.signed(C('UKR').chgTest.augDec, 1)}%, а серпень-листопад ${fmt.signed(C('UKR').chgTest.augNov, 1)}%: один місяць змінює висновок, тому зміну 2021 → 2025 у демо не подаємо.`,
+    q: fmt => [
+      ['Ядро GWR', 'та сама реалізація, що в демо острова тепла: на синтетичних даних збігається з бібліотекою mgwr, розбіжність менша за 10⁻¹³'],
+      ['Орбіти', `${fmt.int(D.meta.files[D.meta.year].files)} орбіт ${D.meta.year} року прочитано, помилок ${D.meta.files[D.meta.year].failed}; у кожній клітинці моделі щонайменше ${D.meta.minMonths} місяців`],
+      ['Крим і Севастополь', 'кордони з точки зору України; скрипт перевіряє, що Сімферополь і Севастополь лежать у контурі України'],
+    ],
+    filesTitle: 'Файли й код', filesSub: 'CSV з даними сторінок і читання орбіт Sentinel-5P на Python',
+    fCells: 'Клітинки 0,125° (CSV)', fCountries: 'Країни (CSV)', fModels: 'Моделі (CSV)',
+    codeTitle: 'Python: місячний NO₂ із Sentinel-5P на сітці', codeNote: 'Повний код збору й аналізу лежить у репозиторії сайту (air-demo/analysis).',
+  },
+
+  copyCode: 'Копіювати', copiedCode: 'Скопійовано', downloaded: 'Файл завантажено',
+  files: 'Файли', cta: 'Обговорити задачу', ctaLong: 'Таке дослідження для вас',
+  ctaSide: 'Просторова аналітика', ctaSideText: 'Зберу супутникові й відкриті дані для вашого регіону, побудую модель і покажу, де проблема найгостріша.', ctaSideButton: 'Обговорити',
+  ctaTitle: 'Повітря, здоров’я і відкриті дані',
+  ctaText: 'Карти забруднення, експозиція населення, внесок доріг і промисловості, вибір місць для станцій моніторингу: допоможу зібрати дані, побудувати модель і показати результат картою й зрозумілими числами.',
+  foot: 'Аналітика даних для бізнесу, держсектору і громад',
+  dataNote: `Дані: містить модифіковані дані Copernicus Sentinel (${D.meta.year}) через Microsoft Planetary Computer, © учасники OpenStreetMap (ODbL), WorldPop (CC BY 4.0), Eurostat, Natural Earth. Знімок ${dmy(D.meta.snapshot)}. Розрахунки Belyakov Consult.`,
+  close: 'Закрити', menu: 'Меню', language: 'Мова', copied: 'Посилання скопійовано', link: 'Посилання',
+  leadMsg: page => `Демо: якість повітря, NO₂ і геозважена регресія. Переглядав(ла): ${page}.`,
+  lead: {
+    title: 'Обговорити дослідження', subject: 'Заявка з демо якості повітря',
+    text: 'Опишіть регіон і питання: забруднення повітря, експозиція населення, джерела чи місця для станцій. Відповім і запропоную, з чого почати.',
+    name: 'Ім’я', email: 'Email', org: 'Організація', orgHint: '(необов’язково)', message: 'Задача', messagePh: 'Наприклад: карта NO₂ для області, оцінка внеску доріг, вибір місць для датчиків',
+    send: 'Надіслати', sending: 'Надсилаю…', ok: 'Дякую! Заявку отримано, відповім найближчим часом.', fail: 'Не вдалося надіслати. Спробуйте ще раз або напишіть на пошту з сайту.',
+    note: 'Дані з форми потрапляють лише до Belyakov Consult і не передаються третім особам.',
+  },
+};
+
+const en = {
+  locale: 'en-GB', dec: '.', mln: 'million', thou: 'thousand', thouHa: 'thousand ha', haShort: 'ha', perYr: 'a year',
+  dateFmt: (y, m, d) => `${d} ${MON_EN[m - 1]} ${y}`,
+  monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  demoName: 'Air over Ukraine and its neighbours: NO₂ and geographically weighted regression',
+  navCaption: 'Research',
+  nav: { overview: 'Air in the region', health: 'Who breathes NO₂', global: 'One model', local: 'Local model: GWR', method: 'Data and methods' },
+  kickers: {
+    overview: 'Copernicus Sentinel-5P • 2025 • 0.125° grid',
+    health: 'Population • exposure • NO₂ bands',
+    global: 'OLS • correlations and VIF • Moran’s I',
+    local: 'GWR • adaptive kernel • AICc • regional bandwidth',
+    method: 'Methods • sources • code',
+  },
+  demo: 'Real data',
+  titles: {
+    overview: 'Where NO₂ is highest over Ukraine and its neighbours',
+    health: 'Who breathes the air with the most NO₂',
+    global: 'One model for the whole region',
+    local: 'Geographically weighted regression: roads, industry and population',
+    method: 'Where the data come from and how they were processed',
+  },
+  leads: {
+    overview: fmt => `Nitrogen dioxide (NO₂) comes mainly from transport, power plants and industry. The Copernicus Sentinel-5P satellite measures it daily over Ukraine, Poland, Slovakia, Hungary, Romania and Moldova. In 2025 the most polluted 10% of the area had ${fmt.num(D.desc.ratio, 1)} times as much NO₂ as the cleanest 10%.`,
+    health: fmt => `People live where NO₂ is higher: the population-weighted mean is ${fmt.int((R.no2Pop / R.no2 - 1) * 100)}% above the mean over the area. Here you can see what share of each country’s population lives in cells with high NO₂.`,
+    global: () => 'Ordinary regression explains NO₂ by road density, the share of industrial land and population density, the same way for the whole region. We check how much it explains and what remains in its errors.',
+    local: () => 'GWR fits a regression for every cell from its neighbours. It shows where urban features are tied to NO₂ more strongly or more weakly, and how much the regional background explains on its own.',
+    method: () => 'Satellite orbits, OpenStreetMap extracts, population and national statistics, formulas, checks, CSV and Python code.',
+  },
+  nextPage: 'Next', loading: 'Loading cells…', loadErr: 'Could not load the cells. Please reload the page.', cell: '0.125° cell', km: 'km',
+  unit: 'µmol/m²', unitShort: 'µmol/m²', kmKm2: 'km/km²', perKm2: 'people/km²', swipeLabel: 'Slider',
+  v: { no2: 'NO₂', roads: 'Roads', ind: 'Industry', pop: 'Population', res: 'Residual', lr2: 'Local R²' },
+  vLong: { roads: 'Major road density, km/km²', ind: 'Share of industrial land', pop: 'Population density, people/km² (log scale)' },
+  unitE: { roads: 'per +0.1 km/km²', ind: 'per +1 pp', pop: 'per ×10 density' },
+  pv: p => (p < 0.001 ? 'p < 0.001' : `p = ${p.toFixed(3)}`),
+
+  ov: {
+    kpis: fmt => [
+      ['Mean NO₂, 2025', fmt.num(R.no2, 1), `µmol/m² over the area; from ${fmt.num(D.desc.q10, 1)} to ${fmt.num(D.desc.q90, 1)} in 80% of cells`],
+      ['Most polluted 10%', '×' + fmt.num(D.desc.ratio, 1), `${fmt.num(D.desc.hot, 1)} against ${fmt.num(D.desc.cool, 1)} µmol/m² in the cleanest 10% of the area`],
+      ['Where people live', '+' + fmt.int((R.no2Pop / R.no2 - 1) * 100) + '%', `population-weighted mean (${fmt.num(R.no2Pop, 1)}) against the mean over the area`],
+      ['One model for all', 'R² ' + fmt.num(O.R2, 2), `roads, industry and population explain ${fmt.pct(O.R2 * 100, 0)} of the spread; much of the rest is regional background`],
+    ],
+    mapTitle: 'Map of NO₂ and features', layer: 'Layer',
+    layers: { no2: 'NO₂ 2025', roads: 'Major roads', ind: 'Industry', pop: 'Population' },
+    mapSub: {
+      no2: 'Tropospheric NO₂ column, mean of monthly means for 2025 (without July), µmol/m²',
+      roads: 'OpenStreetMap motorways, trunk, primary and secondary roads, km per km² of a cell',
+      ind: 'Share of area under landuse=industrial in OpenStreetMap',
+      pop: 'People per km², WorldPop 2020',
+    },
+    mapHint: 'Hover over a cell to see its values; a click opens its profile',
+    profTitle: 'Cell profile', profEmpty: 'Click a cell on the map to see its indicators and local effects here.', pickHot: 'Highest NO₂',
+    cellAt: (c, r) => { const lon = D.meta.bbox[0] + (c + 0.5) * D.meta.res, lat = D.meta.bbox[3] - (r + 0.5) * D.meta.res; return `${lat.toFixed(2)}° N, ${lon.toFixed(2)}° E`; },
+    profVsCountry: x => `${Math.round(Math.abs(x - 1) * 100)}% ${x >= 1 ? 'above' : 'below'} the country mean`,
+    profEff: 'Local effects (GWR, regional bandwidth)',
+    cTitle: 'Countries', cSub: 'Mean NO₂ over the area and for the population (µmol/m²), mean features',
+    cCols: ['Country', 'NO₂', 'NO₂ for people', 'Roads, km/km²', 'Industry', 'People/km²'],
+    mTitle: 'Seasonality', mSub: 'Mean NO₂ of the countries by month of 2025, µmol/m²',
+    mNote: `NO₂ is higher in winter: more burning for heating, a lower mixing layer and a longer lifetime of the molecule. July is missing: the archive has only ${julyN} ${julyN === 1 ? 'orbit' : 'orbits'} for it. December in Ukraine is lower than November (×${D.decCheck.UKR}), but NO₂ over neighbouring Belarus fell the same way (×${D.decCheck.BLR}), so this is most likely the weather and observing conditions rather than emissions.`,
+    hTitle: 'Hotspots', hSub: 'Cells with the highest NO₂ (at least 60 km apart) and the nearest notable city of the same country, µmol/m²',
+    hNote: 'The highest NO₂ is over large cities and industrial areas; a cell far from a city may mean a large source outside it. The distance to the city is given if it is 15 km or more.',
+    findsTitle: 'What the data show', findsSub: 'each card leads to a page with the analysis',
+    finds: (fmt, lang) => [
+      { k: 'Countries', big: fmt.num(byNo2[0].no2, 1), text: `µmol/m²: ${cName(byNo2[0].a3, 'en')}, the highest in the region; Ukraine ${fmt.num(C('UKR').no2, 1)}; ${cName(last(byNo2).a3, 'en')} ${fmt.num(last(byNo2).no2, 1)}, the lowest.`, go: 'health' },
+      { k: 'Exposure', big: fmt.pct(ge40(ALL) * 100, 0), text: `of the region’s population live in cells with NO₂ of 40 µmol/m² or more: ${cName(expoBy[0].a3, 'en')} ${fmt.pct(ge40(expoBy[0]) * 100, 0)}, Ukraine ${fmt.pct(ge40(D.expo.find(e => e.a3 === 'UKR')) * 100, 0)}.`, go: 'health' },
+      { k: 'One model', big: 'R² ' + fmt.num(O.R2, 2), text: `urban features explain ${fmt.pct(O.R2 * 100, 0)} of the spread; the errors form patches (Moran’s I ${fmt.num(O.moran, 2)}).`, go: 'global' },
+      { k: 'Local model', big: fmt.signed(STABLE.vars[K.pop].med, 1), text: `µmol/m² for every tenfold increase in population density (GWR median); highest: ${cName(popEff[0].a3, 'en')} ${fmt.num(popEff[0].eff[K.pop], 1)}, lowest: ${cName(last(popEff).a3, 'en')} ${fmt.num(last(popEff).eff[K.pop], 1)}.`, go: 'local' },
+    ],
+    colTitle: 'The NO₂ column, not the concentration at ground level',
+    colText: 'The satellite sees all the NO₂ in the column of air above a cell at about 13:30 local solar time in clear weather. This is a good indicator of sources and pollution at the scale of cities and regions, but not a substitute for monitoring stations: it cannot check ground-level concentration or compliance with standards.',
+  },
+
+  hl: {
+    kpis: fmt => [
+      ['NO₂ for people', fmt.num(R.no2Pop, 1), `µmol/m², population-weighted mean; over the area ${fmt.num(R.no2, 1)}`],
+      ['40 µmol/m² or more', fmt.pct(ge40(ALL) * 100, 0), 'of the region’s population live in cells with such NO₂'],
+      ['Most polluted 10% of the area', fmt.pct(ALL.top10 * 100, 0), 'of the region’s population live on this 10% of the area'],
+      ['Density and NO₂', `${fmt.num(pd1.no2, 1)} / ${fmt.num(pd0.no2, 1)}`, `µmol/m² in cells with ${fmt.int(pd1.a)} or more people/km² and below ${fmt.int(pd0.b)} people/km²`],
+    ],
+    sTitle: 'Shares of population by NO₂ level', sSub: 'WorldPop 2020 population in 0.125° cells; on the right, the share with NO₂ of 40 µmol/m² or more',
+    all: 'Whole region',
+    sNote: fmt => `The largest share of population in cells of 40 µmol/m² or more: ${cName(expoBy[0].a3, 'en')} (${fmt.pct(ge40(expoBy[0]) * 100, 0)}); the smallest: ${cName(last(expoBy).a3, 'en')} (${fmt.pct(ge40(last(expoBy)) * 100, 0)}). Bands use the annual mean NO₂ column.`,
+    cTitle: 'Countries: NO₂ for people', cSub: 'WorldPop 2020 population in the model cells, NO₂ in µmol/m²',
+    cCols: ['Country', 'Population, million', 'NO₂ for people', 'NO₂ over the area', 'Difference', 'In the most polluted 10% of the area'],
+    pTitle: 'NO₂ by population density', pSub: 'Mean NO₂ of cells, µmol/m²; people per km²',
+    rTitle: 'NO₂ by road density', rSub: 'Mean NO₂ of cells, µmol/m²; km of major roads per km²',
+    iTitle: 'NO₂ by share of industrial land', iSub: 'Mean NO₂ of cells, µmol/m²; share of area under landuse=industrial',
+    iNote: fmt => `From cells with almost no industrial land to cells where it covers more than ${fmt.int(in1.a)}% of the area, NO₂ rises from ${fmt.num(in0.no2, 1)} to ${fmt.num(in1.no2, 1)} µmol/m². But industry, roads and people are concentrated in the same cities, so the separate contribution of each feature is shown by the models on the next pages.`,
+    cellsN: (n, fmt) => `${fmt.int(n)} ${n === 1 ? 'cell' : 'cells'}`,
+    limTitle: 'Limitations',
+    limText: `Population is taken from WorldPop 2020 (adjusted to UN estimates): for Ukraine this is the settlement pattern before the full-scale war, so the shares for Ukraine are approximate. The NO₂ column over a 0.125° cell (about ${Math.round(cellKm[0])} × ${Math.round(cellKm[1])} km) does not show how polluted a particular street is.`,
+  },
+
+  gl: {
+    leadTitle: fmt => `One model explains ${fmt.pct(O.R2 * 100, 0)} of the spread in NO₂`,
+    leadText: fmt => `NO₂ is most closely tied to ${en.v[corrOrder[0]].toLowerCase()} (r = ${fmt.num(D.desc.corr.no2[corrOrder[0]], 2)}), then ${en.v[corrOrder[1]].toLowerCase()} (${fmt.num(D.desc.corr.no2[corrOrder[1]], 2)}) and ${en.v[corrOrder[2]].toLowerCase()} (${fmt.num(D.desc.corr.no2[corrOrder[2]], 2)}). But the model’s errors form large patches (Moran’s I ${fmt.num(O.moran, 2)}): there is a background over the region that does not depend on how many roads or people a cell has.`,
+    scTitle: 'NO₂ against each feature', scSub: (k, r2, fmt) => `Every ${k}th cell out of ${fmt.int(D.meta.n)}; R² of a model with this feature alone ${fmt.num(r2, 3)}`, scVar: 'Feature',
+    logNote: 'Population density on a log scale: each step on the axis means a multiple increase.',
+    corrTitle: 'Correlations', corrSub: 'Pearson, 0.125° cells; population in logs',
+    corrNote: fmt => `The features are moderately related (r from ${fmt.num(Math.min(...pairR), 2)} to ${fmt.num(Math.max(...pairR), 2)}): cities have roads, industry and people.`,
+    vifTitle: 'Multicollinearity', vifSub: 'VIF: how many times the variance of a coefficient estimate grows because features are related',
+    vifNote: fmt => `The largest VIF is ${fmt.num(Math.max(...D.desc.vif), 2)}, below 5, so unlike in the heat island demo the single effects can be read directly here.`,
+    effTitle: 'Effects in OLS', effSub: 'µmol/m²; 95% confidence intervals',
+    effRows: { roads: 'Roads +0.1 km/km²', ind: 'Industry +1 pp', pop: 'Population ×10' },
+    effNote: fmt => `For example, in a cell with ten times denser population NO₂ is on average ${fmt.num(O.eff[K.pop], 1)} µmol/m² higher with the same roads and industry.`,
+    resTitle: 'Where OLS errs', resSub: 'Residuals: warm colour where NO₂ is higher than the model predicts, cold where lower',
+    kR2: 'R²', kAicc: 'AICc', kMoran: 'Moran’s I of residuals', kMoranSub: p => `permutation test, p = ${p}`, kMae: 'Mean error', kMaeSub: 'mean absolute deviation, µmol/m²',
+    resNote: fmt => `${cName(resBy[0].a3, 'en')} is on average ${fmt.num(resBy[0].resOls, 1)} µmol/m² above the model and ${cName(last(resBy).a3, 'en')} ${fmt.num(-last(resBy).resOls, 1)} below: countries differ in background that land use features do not explain. Next we try a model in which the background can vary.`,
+  },
+
+  lc: {
+    leadTitle: () => 'GWR: regional background and local effects',
+    leadText: fmt => `The smallest window by AICc (${fmt.int(OPT.bw)} neighbours, a radius of about ${fmt.int(OPT.km)} km) explains ${fmt.pct(OPT.R2 * 100, 1)} of the spread, but the local background does almost all of it: a model without features and with the same window explains ${fmt.pct(D.gwr.bg.opt.R2 * 100, 1)}. So the effects are shown for the regional window (${fmt.int(STABLE.bw)} neighbours, about ${fmt.int(STABLE.km)} km), the smallest tested where the population effect is significant in at least half of the cells.`,
+    bw: 'Bandwidth', bwOpt: 'AICc optimum', bwStable: 'regional',
+    layer: 'What to show', layers: { roads: 'Roads', ind: 'Industry', pop: 'Population', lr2: 'Local R²', cn: 'Condition number' },
+    mapSub: {
+      roads: 'µmol/m² per +0.1 km/km² of major roads; faded cells are not significant after the multiple testing correction',
+      ind: 'µmol/m² per +1 pp of industrial land; faded cells are not significant',
+      pop: 'µmol/m² per tenfold increase in population density; faded cells are not significant',
+      lr2: 'How well the local model explains NO₂ in the neighbourhood',
+      cn: 'Condition number of the local regression: above 30 the features are too interdependent',
+    },
+    kSig: 'Significant cells', kSigSub: 'after the multiple testing correction', kCn: 'Neighbourhoods with CN > 30', kBw: 'Neighbours in the window', kBwSub: km => `a radius of about ${km} km`,
+    kLr2: 'Median local R²', kCnMed: 'Median CN',
+    scaleMore: 'more NO₂', scaleLess: 'less NO₂', scaleNs: 'faded: not significant', scaleDeg: 'grey: not estimable',
+    curveTitle: 'How the bandwidth was chosen', curveSub: 'AICc and the share of cells with a significant population effect for different bandwidths',
+    curveA: 'AICc (lower is better)', curveC: 'cells with a significant population effect, %',
+    curveText: fmt => `AICc keeps falling down to the smallest window (${fmt.int(OPT.bw)} neighbours): NO₂ changes smoothly, and the local intercept simply follows the background. In small windows the effects of the features are mostly not significant (population in only ${fmt.pct(OPT.vars[K.pop].sig * 100, 0)} of cells). In the regional window (${fmt.int(STABLE.bw)}) the population effect is significant in ${fmt.pct(STABLE.vars[K.pop].sig * 100, 0)} of cells, and R² is ${fmt.num(STABLE.R2, 3)} against ${fmt.num(D.gwr.bg.main.R2, 3)} for the background-only model.`,
+    cmpTitle: 'OLS and GWR', cmpCols: ['Model', 'R²', 'AICc', 'Moran’s I of residuals', 'CN > 30', 'Mean error'],
+    mOls: 'OLS, one model', mGwr: (km, tag) => `GWR, ${km} km${tag ? ' · ' + tag : ''}`,
+    cTitle: 'Effects by country', cSub: 'Medians of local effects of the regional model, µmol/m²; under each number the share of significant cells',
+    cCols: ['Country', 'Roads +0.1 km/km²', 'Industry +1 pp', 'Population ×10', 'Local R²'], sigShare: p => `significant: ${p}`,
+    cNote: fmt => `Population is most strongly tied to NO₂ in ${cName(popEff[0].a3, 'en')} (${fmt.num(popEff[0].eff[K.pop], 1)} µmol/m² per ×10) and most weakly in ${cName(last(popEff).a3, 'en')} (${fmt.num(last(popEff).eff[K.pop], 1)}). In Ukraine the effect is ${fmt.num(C('UKR').eff[K.pop], 1)} and significant in ${fmt.pct(C('UKR').sig[K.pop] * 100, 0)} of cells; note that population here is for 2020, before displacement after 2022.`,
+    resTitle: 'Where NO₂ is higher or lower than the model explains', resSub: 'Largest residuals of the regional model, µmol/m², and the nearest notable city of the same country',
+    resPos: 'Above the model', resNeg: 'Below the model',
+    resNote: 'Where NO₂ is much higher than roads, industry and population explain, it is worth looking for large point sources that are not among the features (such as power plants or steelworks). Some of the cells below the model lie next to the largest cities: the regional model spreads their influence onto the surroundings.',
+  },
+
+  m: {
+    srcTitle: 'Sources', srcSub: `data snapshot of ${dmy(D.meta.snapshot)}`,
+    cols: ['Source', 'What was used', 'Period', 'Licence'],
+    src: fmt => [
+      ['Copernicus Sentinel-5P TROPOMI, NO₂ L2 OFFL, via Microsoft Planetary Computer', `Tropospheric NO₂ column, pixels with qa_value ≥ 0.75: ${fmt.int(D.meta.files[D.meta.year].files)} orbits; for the check another ${fmt.int(D.meta.files[D.meta.base].files)} orbits of ${D.meta.base}`, `${D.meta.year}, without July`, 'Copernicus Sentinel data: free use with attribution'],
+      ['OpenStreetMap, Geofabrik extracts', `Motorways, trunk, primary and secondary roads (${fmt.int(osmKm)} km), industrial land (${fmt.int(osmKm2)} km²)`, `as of ${dmy(osmDate)}`, 'ODbL, © OpenStreetMap contributors'],
+      ['WorldPop, 1 km, adjusted to UN estimates', 'People per cell (GHSL 2025 was unavailable on the snapshot date: the JRC service was on a break)', '2020', 'CC BY 4.0'],
+      ['Eurostat, demo_gind', 'Population on 1 January from national statistical offices, for the check', `${Math.min(...estYears)}-${Math.max(...estYears)}`, 'free use with attribution'],
+      ['Natural Earth 10m', 'Borders from Ukraine’s point of view (the Autonomous Republic of Crimea and Sevastopol within Ukraine), cities and names', '·', 'public domain'],
+    ],
+    stepsTitle: 'How it was collected',
+    steps: [
+      ['GitHub Actions.', 'The session network cannot reach Planetary Computer, Geofabrik or WorldPop, so the air-data.yml workflow collects the data: NO₂ months in parallel, OpenStreetMap and population as separate tasks.'],
+      ['NO₂.', 'From each orbit file only latitudes, longitudes, NO₂ and qa_value for the scanlines over the region are read (HTTP range requests), not the whole file. Pixels with qa_value ≥ 0.75 are summed into 0.125° cells.'],
+      ['Mean.', `For each month the mean of a cell is computed (at least ${D.meta.minPix} pixels), and for the year the mean of monthly means (at least ${D.meta.minMonths} months). July ${D.meta.year} is left out: the archive has only ${julyN} ${julyN === 1 ? 'orbit' : 'orbits'} for it.`],
+      ['OpenStreetMap.', 'osmium selects major roads and landuse=industrial; lengths are computed in the LAEA Europe projection, industrial areas spanning several cells are split by intersection area. Ways on a border that appear in two extracts are counted once.'],
+      ['Model.', 'analyze_air.py computes descriptive statistics, OLS, GWR for a range of bandwidths and a background-only model; every number on the pages comes from its output.'],
+    ],
+    fTitle: 'Formulas', formulas: [
+      ['NO₂ of a cell', 'mean over months (Σ NO₂ of pixels / n pixels) × 10⁶', 'µmol/m², mean of monthly means'],
+      ['Roads', 'length of major roads, km / cell area, km²', 'density, km/km²'],
+      ['Industry', 'area of landuse=industrial / cell area × 100', 'share, %'],
+      ['Population', 'log₁₀(1 + people/km²)', 'effect given per tenfold increase in density'],
+      ['GWR', 'β(i) = (Xᵀ W(i) X)⁻¹ Xᵀ W(i) y,  w_ij = (1 − (d_ij / b_i)²)²', 'adaptive bisquare kernel, distances in LAEA Europe'],
+      ['Regional bandwidth', `the smallest tested where the population effect is significant in at least ${Math.round(D.gwr.sigShare * 100)}% of cells`, 'the AICc optimum lies at the lower bound of the search'],
+      ['Significance', 'α* = 0.05 · p / tr S,  |t| > t(1 − α*/2, n − 1)', 'da Silva and Fotheringham correction for multiple testing'],
+    ],
+    cavTitle: 'Caveats',
+    caveats: [
+      'The satellite measures the NO₂ column through the whole atmosphere at about 13:30 local solar time in clear weather, not the ground-level concentration by day and night.',
+      'Clouds and snow remove part of the days, especially in winter, and the means of single months depend strongly on the weather, so the model uses the annual mean.',
+      'WorldPop 2020 population does not reflect displacement after 2022.',
+      'OpenStreetMap is not equally complete in all countries; industrial areas that no longer operate remain in it.',
+      'The relationships are descriptive: the model does not separate the contributions of transport, energy and industry, and sees large point sources only as residuals.',
+      'A cell’s country is defined by its centre; cells over the sea and outside the six countries are left out.',
+    ],
+    qTitle: 'Checks',
+    natTitle: 'Population: WorldPop and national statistics', natCols: ['Country', 'WorldPop 2020, million', 'Eurostat, million (year)'],
+    natNote: `WorldPop is counted in the model cells and matched to UN estimates for 2020; Eurostat gives the estimates of national statistical offices on 1 January. For Ukraine the latest official data are for 1 January 2022. The largest gap: ${cName(natGap.a3, 'en')}.`,
+    chgTitle: 'Can 2025 be compared with 2021', chgCols: ['Country', 'August-December', 'August-November'],
+    chgNote: fmt => `Change in mean NO₂ in 2025 against 2021. Orbits of January-June 2021 were processed with version 1.x, so only months of versions 2.x are compared. For Ukraine August-December gives ${fmt.signed(C('UKR').chgTest.augDec, 1)}%, while August-November gives ${fmt.signed(C('UKR').chgTest.augNov, 1)}%: one month changes the conclusion, so the demo does not present a 2021 → 2025 change.`,
+    q: fmt => [
+      ['GWR core', 'the same implementation as in the heat island demo: on synthetic data it matches the mgwr library with differences below 10⁻¹³'],
+      ['Orbits', `${fmt.int(D.meta.files[D.meta.year].files)} orbits of ${D.meta.year} read, errors: ${D.meta.files[D.meta.year].failed}; every model cell has at least ${D.meta.minMonths} months`],
+      ['Crimea and Sevastopol', 'borders from Ukraine’s point of view; the script checks that Simferopol and Sevastopol lie within Ukraine’s outline'],
+    ],
+    filesTitle: 'Files and code', filesSub: 'CSV with the data of the pages and reading Sentinel-5P orbits in Python',
+    fCells: '0.125° cells (CSV)', fCountries: 'Countries (CSV)', fModels: 'Models (CSV)',
+    codeTitle: 'Python: monthly NO₂ from Sentinel-5P on a grid', codeNote: 'The full collection and analysis code is in the site repository (air-demo/analysis).',
+  },
+
+  copyCode: 'Copy', copiedCode: 'Copied', downloaded: 'File downloaded',
+  files: 'Files', cta: 'Discuss a task', ctaLong: 'A study like this for you',
+  ctaSide: 'Spatial analytics', ctaSideText: 'I will collect satellite and open data for your region, build a model and show where the problem is most acute.', ctaSideButton: 'Discuss',
+  ctaTitle: 'Air, health and open data',
+  ctaText: 'Pollution maps, population exposure, the contribution of roads and industry, choosing sites for monitoring stations: I will help collect the data, build a model and present the result as a map and clear numbers.',
+  foot: 'Data analytics for business, the public sector and communities',
+  dataNote: `Data: contains modified Copernicus Sentinel data (${D.meta.year}) via Microsoft Planetary Computer, © OpenStreetMap contributors (ODbL), WorldPop (CC BY 4.0), Eurostat, Natural Earth. Snapshot of ${dmy(D.meta.snapshot)}. Calculations by Belyakov Consult.`,
+  close: 'Close', menu: 'Menu', language: 'Language', copied: 'Link copied', link: 'Link',
+  leadMsg: page => `Demo: air quality, NO₂ and geographically weighted regression. Looked at: ${page}.`,
+  lead: {
+    title: 'Discuss a study', subject: 'Request from the air quality demo',
+    text: 'Describe the region and the question: air pollution, population exposure, sources or sites for stations. I will reply and suggest where to start.',
+    name: 'Name', email: 'Email', org: 'Organisation', orgHint: '(optional)', message: 'Task', messagePh: 'For example: an NO₂ map for a region, the contribution of roads, choosing sites for sensors',
+    send: 'Send', sending: 'Sending…', ok: 'Thank you! Your request has arrived, I will reply soon.', fail: 'Could not send. Please try again or use the email on the site.',
+    note: 'Form data goes only to Belyakov Consult and is not shared with third parties.',
+  },
+};
+
+export const STRINGS = { uk, en };
