@@ -1,0 +1,90 @@
+{
+ "rasters": [
+  {
+   "file": "ukr_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 43733759
+  },
+  {
+   "file": "pol_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 37846605
+  },
+  {
+   "file": "svk_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 5459643
+  },
+  {
+   "file": "hun_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 9660350
+  },
+  {
+   "file": "rou_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 19237682
+  },
+  {
+   "file": "mda_ppp_2020_1km_Aggregated_UNadj.tif",
+   "crs": "EPSG:4326",
+   "res": [
+    0.0083333333,
+    0.0083333333
+   ],
+   "nodata": -99999.0,
+   "sum_in_grid": 4033963
+  }
+ ],
+ "source": "WorldPop Global 2000-2020 1 km UN-adjusted, 2020 (University of Southampton)",
+ "urls": [
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/UKR/ukr_ppp_2020_1km_Aggregated_UNadj.tif",
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/POL/pol_ppp_2020_1km_Aggregated_UNadj.tif",
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/SVK/svk_ppp_2020_1km_Aggregated_UNadj.tif",
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/HUN/hun_ppp_2020_1km_Aggregated_UNadj.tif",
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/ROU/rou_ppp_2020_1km_Aggregated_UNadj.tif",
+  "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/MDA/mda_ppp_2020_1km_Aggregated_UNadj.tif"
+ ],
+ "licence": "CC BY 4.0; WorldPop (www.worldpop.org), School of Geography and Environmental Science, University of Southampton (2020). doi:10.5258/SOTON/WP00671",
+ "note": "GHSL (jeodpp.jrc.ec.europa.eu) was unavailable on the fetch date: \"This service is temporarily unavailable until 4 January.\"",
+ "national_statistics": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_gind?format=JSON&lang=EN&indic_de=JAN&geo=PL&geo=SK&geo=HU&geo=RO&geo=MD&geo=UA&sinceTimePeriod=2018",
+  "dataset": "Eurostat demo_gind, population on 1 January",
+  "ok": true
+ },
+ "fetched_at": "2026-12-28T21:36:51Z",
+ "grid": {
+  "bbox": [
+   14.0,
+   43.5,
+   40.25,
+   55.0
+  ],
+  "res": 0.125
+ }
+}

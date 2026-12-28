@@ -1,0 +1,11 @@
+завантаження GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.zip 0 200 text/html; charset=utf-8 102751 
+GHSL недоступний (сервіс JRC повідомляє про перерву), беру WorldPop 2020 1 км з поправкою на оцінки ООН
+завантаження ukr_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 4881313 
+завантаження pol_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 2662643 
+завантаження svk_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 401344 
+завантаження hun_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 734115 
+завантаження rou_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 1812705 
+завантаження mda_ppp_2020_1km_Aggregated_UNadj.tif 0 200 image/tiff 272120 
+сума населення в сітці 119972002 [{'file': 'ukr_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 43733759}, {'file': 'pol_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 37846605}, {'file': 'svk_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 5459643}, {'file': 'hun_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 9660350}, {'file': 'rou_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 19237682}, {'file': 'mda_ppp_2020_1km_Aggregated_UNadj.tif', 'crs': 'EPSG:4326', 'res': [0.0083333333, 0.0083333333], 'nodata': -99999.0, 'sum_in_grid': 4033963}]
+Eurostat: {'HU': '2026 9488428', 'PL': '2026 36332765', 'RO': '2026 19041322', 'SK': '2026 5409407', 'MD': '2026 2365645', 'UA': '2022 40997698'}
+готово за 10 с
