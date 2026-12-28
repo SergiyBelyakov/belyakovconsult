@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="uk"><head><meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#05070A" name="theme-color"/>
+<meta content="dark" name="color-scheme"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="/style.css" rel="stylesheet"/><script defer="" src="/script.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"/><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"/><link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png"/><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"/>
+<title>Снепшот даних: що це, навіщо і як його робити | Belyakov Consult</title>
+<meta content="Що таке снепшот даних, які бувають знімки, де вони потрібні і як їх робити: SQL, dbt snapshots, time travel у Snowflake і Delta Lake, зберігання і типові помилки." name="description"/>
+<meta content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" name="robots"/>
+<meta content="Сергій Бєляков" name="author"/>
+<link href="https://www.belyakovconsult.com/insights/data-snapshots/" rel="canonical"/>
+<link href="https://www.belyakovconsult.com/insights/data-snapshots/" hreflang="uk" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/en/insights/data-snapshots/" hreflang="en" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/pt/insights/data-snapshots/" hreflang="pt" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/data-snapshots/" hreflang="x-default" rel="alternate"/>
+<link href="https://www.belyakovconsult.com/insights/feed.xml" rel="alternate" title="Belyakov Consult · Матеріали" type="application/rss+xml"/>
+<meta content="uk_UA" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<meta content="Belyakov Consult" property="og:site_name"/>
+<meta content="Снепшот даних: що це, навіщо і як його робити | Belyakov Consult" property="og:title"/>
+<meta content="Що таке снепшот даних, які бувають знімки, де вони потрібні і як їх робити: SQL, dbt snapshots, time travel у Snowflake і Delta Lake, зберігання і типові помилки." property="og:description"/>
+<meta content="https://www.belyakovconsult.com/insights/data-snapshots/" property="og:url"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/data-snapshots/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Снепшот даних: що це, навіщо і як його робити | Belyakov Consult" name="twitter:title"/>
+<meta content="Що таке снепшот даних, які бувають знімки, де вони потрібні і як їх робити: SQL, dbt snapshots, time travel у Snowflake і Delta Lake, зберігання і типові помилки." name="twitter:description"/>
+<meta content="https://www.belyakovconsult.com/assets/insights/data-snapshots/og.png" name="twitter:image"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://www.belyakovconsult.com/insights/data-snapshots/#article", "headline": "Снепшот даних: що це, навіщо і як його робити", "description": "Що таке снепшот даних, які бувають знімки, де вони потрібні і як їх робити: SQL, dbt snapshots, time travel у Snowflake і Delta Lake, зберігання і типові помилки.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "uk", "image": "https://www.belyakovconsult.com/assets/insights/data-snapshots/og.png", "mainEntityOfPage": "https://www.belyakovconsult.com/insights/data-snapshots/", "wordCount": 1387, "keywords": "снепшот даних, знімок даних, сховище даних, SCD2, dbt, архітектура даних, звітність", "author": {"@type": "Person", "name": "Сергій Бєляков", "url": "https://www.belyakovconsult.com/sergiy-belyakov/", "sameAs": ["https://www.linkedin.com/in/sergiy-belyakov"]}, "publisher": {"@type": "Organization", "name": "Belyakov Consult", "url": "https://www.belyakovconsult.com/", "logo": "https://www.belyakovconsult.com/assets/logo-original.png"}, "isPartOf": {"@id": "https://www.belyakovconsult.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Belyakov Consult", "item": "https://www.belyakovconsult.com/"}, {"@type": "ListItem", "position": 2, "name": "Матеріали", "item": "https://www.belyakovconsult.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "Снепшот даних: що це, навіщо і як його робити", "item": "https://www.belyakovconsult.com/insights/data-snapshots/"}]}]}</script>
+<link href="/assets/insights/insights.css" rel="stylesheet"/>
+</head><body><header class="header glass"><div class="container nav">
+<a aria-label="Belyakov Consult" class="brand-lockup" href="/"><img alt="BC." class="logo-original-image" decoding="async" height="170" src="/assets/logo-original.png" width="360"/><span aria-hidden="true" class="brand-lockup-divider"></span><span class="brand-lockup-copy"><span class="brand-lockup-name">Belyakov Consult</span><span class="brand-lockup-signature">BI • Data Architecture • Data Governance</span></span></a>
+<nav aria-label="Main navigation" class="nav-links" id="main-nav"><a href="/services/">Послуги</a><a href="/cases/">Лабораторія</a><a href="/insights/">Матеріали</a><a href="/sergiy-belyakov/">Про мене</a><a href="/contact/">Контакти</a></nav>
+<div class="nav-actions"><button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Меню</button>
+<div aria-label="Language" class="lang-switch"><a aria-current="page" class="active" href="/insights/data-snapshots/" lang="uk">UA</a><a href="/en/insights/data-snapshots/" lang="en">EN</a><a href="/pt/insights/data-snapshots/" lang="pt">PT</a></div>
+<div class="social-top"><a aria-label="LinkedIn" class="icon-circle linkedin-link" href="https://www.linkedin.com/in/sergiy-belyakov" rel="me noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a><a aria-label="Instagram @belyakovconsult" class="icon-circle bc-social-link" href="https://www.instagram.com/belyakovconsult/" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a><a aria-label="Threads @belyakovconsult" class="icon-circle bc-social-link" href="https://www.threads.com/@belyakovconsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a><a aria-label="YouTube @BelyakovConsult" class="icon-circle bc-social-link" href="https://www.youtube.com/@BelyakovConsult" target="_blank" rel="me noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</div></header><main><section class="detail-hero compact-hero bc-article-hero"><div class="container detail-hero-grid"><div class="detail-hero-copy">
+<nav class="breadcrumbs"><a href="/">Belyakov Consult</a><span>/</span><a href="/insights/">Матеріали</a><span>/</span><span>Снепшот даних: що це, навіщо і як його робити</span></nav>
+<span class="section-kicker">Матеріали</span>
+<h1>Снепшот даних: що це, навіщо і як його робити</h1>
+<p>Що таке снепшот даних, які бувають знімки, де вони потрібні і як їх робити: SQL, dbt snapshots, time travel у Snowflake і Delta Lake, зберігання і типові помилки.</p>
+<div class="bc-meta"><time datetime="2026-12-28">28 грудня 2026</time><span>7 хв читання</span><span>Сергій Бєляков</span></div>
+</div></div></section>
+<article class="section insight-article bc-article"><div class="container prose">
+<p>На нараді 3 квітня фінансовий директор бачить виручку за березень 12,4 млн грн. У травні той самий звіт показує 11,8 млн. Ніхто не помилився: за цей час оформили повернення, провели запізнілі накладні й виправили кілька документів заднім числом. Але питання «яка ж цифра правильна і на що ми спиралися, коли ухвалювали рішення» лишається без відповіді. Відповідь на нього дає <a class="bc-term" href="/glossary/data-snapshot/" title="Збережений стан даних на конкретну дату (дату зрізу), який більше не змінюється, навіть якщо джерело згодом виправили.">снепшот</a> даних.</p>
+<h2>Що таке снепшот даних</h2>
+<p><strong><a href="/glossary/data-snapshot/">Снепшот</a></strong> (знімок даних, зріз) це збережена копія стану даних на певний момент, яка після збереження більше не змінюється. У кожного снепшота є дата зрізу: «залишки на 31.03 23:59», «статус клієнтів на кінець кварталу».</p>
+<p>Ключова причина, навіщо він потрібен: більшість робочих систем зберігає лише поточний стан. CRM знає, в якому статусі клієнт зараз, але не пам’ятає, в якому він був місяць тому. Облікова система знає залишок на складі зараз, а не на минулу п’ятницю. Якщо цей стан щодня не зберегти, він зникає назавжди.</p>
+<figure class="bc-snap"><svg viewBox="0 0 600 300" role="img" aria-label="Залишки товарів у джерелі змінюються щодня, а щоночі їхній стан копіюється в окремий стовпчик зі своєю датою, який більше не змінюється." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes sav0{0%,27%{opacity:1}30%,100%{opacity:0}}@keyframes sav1{0%,27%{opacity:0}30%,57%{opacity:1}60%,100%{opacity:0}}@keyframes sav2{0%,57%{opacity:0}60%,96%{opacity:1}100%{opacity:0}}@keyframes saf{0%,100%{opacity:0}2%{opacity:.4}10%{opacity:0}}@keyframes sac0{0%,23%{opacity:0;transform:translateX(-24px)}28%,96%{opacity:1;transform:none}100%{opacity:0}}@keyframes sac1{0%,53%{opacity:0;transform:translateX(-24px)}58%,96%{opacity:1;transform:none}100%{opacity:0}}@keyframes sac2{0%,83%{opacity:0;transform:translateX(-24px)}88%,96%{opacity:1;transform:none}100%{opacity:0}}@keyframes sap{0%,100%{transform:translateX(0);opacity:0}5%{opacity:1}60%{opacity:1}75%{transform:translateX(56px);opacity:0}}@media (prefers-reduced-motion:no-preference){.sav0{animation:sav0 10s linear infinite}.sav1{animation:sav1 10s linear infinite}.sav2{animation:sav2 10s linear infinite}.saf0,.saf1,.saf2{animation:saf 10s linear infinite}.saf0{animation-delay:2.2s}.saf1{animation-delay:5.2s}.saf2{animation-delay:8.2s}.sac0{animation:sac0 10s ease-out infinite}.sac1{animation:sac1 10s ease-out infinite}.sac2{animation:sac2 10s ease-out infinite}.sap{animation:sap 3.333s ease-in-out infinite}}.sav0,.sav1{opacity:0}.saf0,.saf1,.saf2,.sap{opacity:0}</style><text x="20" y="34" fill="#FF8A9B" font-size="14.5" font-weight="600">Джерело: стан зараз</text><text x="330" y="34" fill="#FF8A9B" font-size="14.5" font-weight="600">Снепшоти: стан на кінець дня</text><rect x="20" y="48" width="230" height="226" rx="8" fill="rgba(255,255,255,0.04)" stroke="#C9CED6" stroke-width="1.4"/><rect class="saf0" x="20" y="48" width="230" height="226" rx="8" fill="#F4F6F8"/><rect class="saf1" x="20" y="48" width="230" height="226" rx="8" fill="#F4F6F8"/><rect class="saf2" x="20" y="48" width="230" height="226" rx="8" fill="#F4F6F8"/><text x="40" y="110" fill="#F4F6F8" font-size="17" font-weight="600">Кава</text><text class="sav0" x="226" y="110" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">120</text><text class="sav1" x="226" y="110" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">96</text><text class="sav2" x="226" y="110" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">140</text><line x1="34" y1="135" x2="236" y2="135" stroke="rgba(201,206,214,0.16)"/><text x="40" y="168" fill="#F4F6F8" font-size="17" font-weight="600">Чай</text><text class="sav0" x="226" y="168" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">45</text><text class="sav1" x="226" y="168" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">45</text><text class="sav2" x="226" y="168" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">12</text><line x1="34" y1="193" x2="236" y2="193" stroke="rgba(201,206,214,0.16)"/><text x="40" y="226" fill="#F4F6F8" font-size="17" font-weight="600">Цукор</text><text class="sav0" x="226" y="226" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">8</text><text class="sav1" x="226" y="226" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">30</text><text class="sav2" x="226" y="226" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="end">30</text><line x1="256" y1="161" x2="318" y2="161" stroke="#8A93A1" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M311 156 L318 161 L311 166" fill="none" stroke="#8A93A1" stroke-width="1.5"/><text x="287" y="150" fill="#C9CED6" font-size="12.5" text-anchor="middle">щоночі</text><circle class="sap" cx="262" cy="161" r="5" fill="#D90429"/><g class="sac0"><rect x="330" y="48" width="80" height="226" rx="8" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width="1.1"/><rect x="330" y="48" width="80" height="30" rx="8" fill="rgba(255,255,255,0.07)"/><text x="370" y="68" fill="#F4F6F8" font-size="13" font-weight="700" text-anchor="middle">29.03</text><text x="370" y="110" fill="#C9CED6" font-size="18" text-anchor="middle">120</text><text x="370" y="168" fill="#C9CED6" font-size="18" text-anchor="middle">45</text><text x="370" y="226" fill="#C9CED6" font-size="18" text-anchor="middle">8</text></g><g class="sac1"><rect x="420" y="48" width="80" height="226" rx="8" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width="1.1"/><rect x="420" y="48" width="80" height="30" rx="8" fill="rgba(255,255,255,0.07)"/><text x="460" y="68" fill="#F4F6F8" font-size="13" font-weight="700" text-anchor="middle">30.03</text><text x="460" y="110" fill="#C9CED6" font-size="18" text-anchor="middle">96</text><text x="460" y="168" fill="#C9CED6" font-size="18" text-anchor="middle">45</text><text x="460" y="226" fill="#C9CED6" font-size="18" text-anchor="middle">30</text></g><g class="sac2"><rect x="510" y="48" width="80" height="226" rx="8" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width="1.1"/><rect x="510" y="48" width="80" height="30" rx="8" fill="rgba(217,4,41,0.22)"/><text x="550" y="68" fill="#F4F6F8" font-size="13" font-weight="700" text-anchor="middle">31.03</text><text x="550" y="110" fill="#C9CED6" font-size="18" text-anchor="middle">140</text><text x="550" y="168" fill="#C9CED6" font-size="18" text-anchor="middle">12</text><text x="550" y="226" fill="#C9CED6" font-size="18" text-anchor="middle">30</text></g></svg><figcaption>Джерело пам’ятає лише поточний стан. Снепшот щоночі зберігає його копію з датою, і вчорашній стан уже не зникне.</figcaption></figure>
+
+<p>Варто відрізняти аналітичний снепшот від двох схожих речей:</p>
+<ul>
+<li><strong>Снепшот бази чи диска</strong> в адмініструванні це резервна копія для відновлення після збою. Він зберігає все, але не призначений для звітів і зазвичай живе кілька днів.</li>
+<li><strong>Журнал подій</strong> (продажі, платежі, переміщення) вже має дату кожного запису, тож історію можна відновити сумуванням. Снепшот потрібен саме для станів: залишків, статусів, балансів, атрибутів, які перезаписуються на місці.</li>
+</ul>
+<h2>Навіщо снепшоти</h2>
+<figure class="bc-snap"><svg viewBox="0 0 600 316" role="img" aria-label="Виручка за березень у живому розрахунку змінюється з кожним новим звітом через повернення й виправлення, а в снепшоті на 31 березня лишається тією самою." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes sbh{0%,28%{transform:scaleY(1)}36%,61%{transform:scaleY(0.917)}69%,94%{transform:scaleY(0.827)}100%{transform:scaleY(1)}}@keyframes sbt0{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}@keyframes sbt1{0%,30%{opacity:0}36%,61%{opacity:1}66%,100%{opacity:0}}@keyframes sbt2{0%,63%{opacity:0}69%,94%{opacity:1}99%,100%{opacity:0}}@keyframes sbg{0%,28%{opacity:0}34%{opacity:.9}50%{opacity:0}64%{opacity:0}69%{opacity:.9}85%,100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.sb-bar{transform-box:fill-box;transform-origin:bottom;animation:sbh 9s ease-in-out infinite}.sbt0{animation:sbt0 9s linear infinite}.sbt1{animation:sbt1 9s linear infinite}.sbt2{animation:sbt2 9s linear infinite}.sbg{animation:sbg 9s linear infinite}}.sbt1,.sbt2,.sbg{opacity:0}</style><text x="300" y="24" fill="#C9CED6" font-size="14" text-anchor="middle">Виручка за березень, млн грн</text><text x="160" y="284" fill="#F4F6F8" font-size="15" font-weight="700" text-anchor="middle">Живий розрахунок</text><text x="440" y="284" fill="#F4F6F8" font-size="15" font-weight="700" text-anchor="middle">Снепшот на 31.03</text><line x1="40" y1="250" x2="560" y2="250" stroke="#8A93A1" stroke-width="1.3"/><rect class="sb-bar" x="110" y="94" width="100" height="156" rx="4" fill="rgba(201,206,214,0.55)" stroke="#C9CED6" stroke-width="1.2"/><rect class="sbg" x="104" y="88" width="112" height="162" rx="6" fill="none" stroke="#FF8A9B" stroke-width="2" stroke-dasharray="4 4"/><g class="sbt0"><text x="160" y="80" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="middle">12,4</text><text x="160" y="304" fill="#C9CED6" font-size="13" text-anchor="middle">звіт від 01.04</text></g><g class="sbt1"><text x="160" y="93" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="middle">12,1</text><text x="160" y="304" fill="#C9CED6" font-size="13" text-anchor="middle">звіт від 15.04</text></g><g class="sbt2"><text x="160" y="107" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="middle">11,8</text><text x="160" y="304" fill="#C9CED6" font-size="13" text-anchor="middle">звіт від 02.05</text></g><rect x="390" y="94" width="100" height="156" rx="4" fill="rgba(217,4,41,0.6)" stroke="#D90429" stroke-width="1.4"/><text x="440" y="80" fill="#F4F6F8" font-size="20" font-weight="700" text-anchor="middle">12,4</text><g transform="translate(440 32)"><rect x="-8" y="-4" width="16" height="12" rx="2" fill="#FF8A9B"/><path d="M-5 -4 V-8 A5 5 0 0 1 5 -8 V-4" fill="none" stroke="#FF8A9B" stroke-width="2"/></g><text x="440" y="58" fill="#FF8A9B" font-size="12.5" text-anchor="middle">заморожено</text></svg><figcaption>Повернення, запізнілі накладні й виправлення заднім числом змінюють минулий місяць. Снепшот фіксує цифру, яку бачили на нараді.</figcaption></figure>
+
+<ul>
+<li><strong><a class="bc-term" href="/glossary/reproducibility/" title="Здатність отримати ту саму опубліковану цифру повторно: з тими самими даними на дату зрізу, тією самою логікою розрахунку й поясненням кожної зміни.">Відтворюваність</a> <a class="bc-term" href="/glossary/reporting/" title="Регулярний набір звітів із погодженими показниками, періодами й датами зрізу, який отримують керівники, рада чи регулятор.">звітності</a>.</strong> Цифра, яку показали правлінню, донору чи регулятору, має відтворюватися через рік. Закритий місяць фіксується снепшотом, а виправлення потрапляють у наступний період або окремим коригуванням.</li>
+<li><strong>Історія станів.</strong> Залишки на кінець кожного дня, дебіторська заборгованість на кінець місяця, кількість активних клієнтів на початок тижня. Без знімків таких рядів просто немає.</li>
+<li><strong>Аналіз змін.</strong> Порівняння двох знімків показує, хто перейшов із «активних» у «відтік», які товари зникли з асортименту, чий ліміт змінили.</li>
+<li><strong>Аудит і розслідування.</strong> Що бачила система в день, коли ухвалили рішення. Це важливо для фінансів, закупівель, гуманітарних програм і будь-де, де потім перевіряють.</li>
+<li><strong>Навчання моделей.</strong> Модель прогнозу відтоку треба вчити на тому, що було відомо на момент прогнозу, а не на сьогоднішніх даних. Інакше в навчання потрапляє майбутнє, і модель здається точнішою, ніж є.</li>
+</ul>
+<h2>Які бувають снепшоти</h2>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Що зберігає</th>
+<th>Приклад</th>
+<th>Коли обирати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Повний періодичний</td>
+<td>копію всієї таблиці на кожну дату</td>
+<td>залишки всіх товарів щоночі</td>
+<td>таблиця невелика, потрібна проста логіка запитів</td>
+</tr>
+<tr>
+<td>Періодичний факт</td>
+<td>агрегат на кінець періоду</td>
+<td>баланс рахунку на кінець місяця</td>
+<td>потрібні підсумки, а не кожен рядок</td>
+</tr>
+<tr>
+<td>Накопичувальний</td>
+<td>один рядок на процес, дати етапів заповнюються</td>
+<td>замовлення: створено, оплачено, відвантажено, доставлено</td>
+<td>процес з відомими етапами, важлива тривалість</td>
+</tr>
+<tr>
+<td>Лише зміни (SCD2)</td>
+<td>нову версію рядка, коли щось змінилося</td>
+<td>клієнт змінив сегмент чи менеджера</td>
+<td>велика таблиця, змінюється мала частка рядків</td>
+</tr>
+<tr>
+<td><a class="bc-term" href="/glossary/time-travel/" title="Вбудована можливість сховища прочитати таблицю такою, якою вона була в минулий момент, наприклад AT у Snowflake чи TIMESTAMP AS OF у Delta Lake.">Time travel</a> сховища</td>
+<td>попередні версії таблиці на кілька днів</td>
+<td><code>AT</code> у Snowflake, <code>TIMESTAMP AS OF</code> у <a class="bc-term" href="/glossary/delta-lake/" title="Відкритий формат таблиць поверх файлів Parquet з журналом транзакцій, що дає надійні зміни й історію версій. У Microsoft Fabric це стандартний формат таблиць OneLake.">Delta Lake</a></td>
+<td>швидко відкотити помилку чи подивитися вчорашній стан</td>
+</tr>
+</tbody>
+</table>
+<p>Накопичувальний знімок поводиться інакше, ніж інші: рядок не додається щодня, а оновлюється, коли процес проходить етап.</p>
+<figure class="bc-snap"><svg viewBox="0 0 600 220" role="img" aria-label="Накопичувальний снепшот: один рядок замовлення, у якому з часом заповнюються дати етапів, а наприкінці рахується тривалість." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes scc0{0%,6%{opacity:0}10%,94%{opacity:1}100%{opacity:0}}@keyframes sch0{0%,6%{opacity:0}9%{opacity:1}18%,100%{opacity:0}}@keyframes scc1{0%,21%{opacity:0}25%,94%{opacity:1}100%{opacity:0}}@keyframes sch1{0%,21%{opacity:0}24%{opacity:1}33%,100%{opacity:0}}@keyframes scc2{0%,36%{opacity:0}40%,94%{opacity:1}100%{opacity:0}}@keyframes sch2{0%,36%{opacity:0}39%{opacity:1}48%,100%{opacity:0}}@keyframes scc3{0%,51%{opacity:0}55%,94%{opacity:1}100%{opacity:0}}@keyframes sch3{0%,51%{opacity:0}54%{opacity:1}63%,100%{opacity:0}}@keyframes scc4{0%,66%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}@keyframes sch4{0%,66%{opacity:0}69%{opacity:1}78%,100%{opacity:0}}@keyframes scm{0%{transform:translateX(0)}6%{transform:translateX(0)}10%,21%{transform:translateX(0px)}25%,36%{transform:translateX(88px)}40%,51%{transform:translateX(183px)}55%,66%{transform:translateX(285px)}94%{transform:translateX(371px)}100%{transform:translateX(0)}}@media (prefers-reduced-motion:no-preference){.scc0{animation:scc0 10s linear infinite}.sch0{animation:sch0 10s linear infinite}.scc1{animation:scc1 10s linear infinite}.sch1{animation:sch1 10s linear infinite}.scc2{animation:scc2 10s linear infinite}.sch2{animation:sch2 10s linear infinite}.scc3{animation:scc3 10s linear infinite}.sch3{animation:sch3 10s linear infinite}.scc4{animation:scc4 10s linear infinite}.sch4{animation:sch4 10s linear infinite}.scm{animation:scm 10s ease-in-out infinite}}.sch0,.sch1,.sch2,.sch3,.sch4{opacity:0}</style><rect x="10" y="40" width="580" height="44" rx="8" fill="rgba(255,255,255,0.06)"/><text x="75.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Замовлення</text><text x="181.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Створено</text><text x="269.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Оплачено</text><text x="364.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Відвантажено</text><text x="466.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Доставлено</text><text x="552.0" y="67" fill="#C9CED6" font-size="13.5" font-weight="600" text-anchor="middle">Днів</text><rect x="10" y="92" width="580" height="60" rx="8" fill="rgba(255,255,255,0.03)" stroke="#8A93A1" stroke-width="1.1"/><text x="75.0" y="128" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle">#50417</text><rect x="144" y="100" width="74" height="44" rx="6" fill="none" stroke="rgba(201,206,214,0.22)" stroke-dasharray="3 4"/><rect class="sch0" x="144" y="100" width="74" height="44" rx="6" fill="rgba(217,4,41,0.25)" stroke="#D90429" stroke-width="1.8"/><text class="scc0" x="181.0" y="128" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle">02.03</text><rect x="232" y="100" width="74" height="44" rx="6" fill="none" stroke="rgba(201,206,214,0.22)" stroke-dasharray="3 4"/><rect class="sch1" x="232" y="100" width="74" height="44" rx="6" fill="rgba(217,4,41,0.25)" stroke="#D90429" stroke-width="1.8"/><text class="scc1" x="269.0" y="128" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle">03.03</text><rect x="320" y="100" width="88" height="44" rx="6" fill="none" stroke="rgba(201,206,214,0.22)" stroke-dasharray="3 4"/><rect class="sch2" x="320" y="100" width="88" height="44" rx="6" fill="rgba(217,4,41,0.25)" stroke="#D90429" stroke-width="1.8"/><text class="scc2" x="364.0" y="128" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle">06.03</text><rect x="422" y="100" width="88" height="44" rx="6" fill="none" stroke="rgba(201,206,214,0.22)" stroke-dasharray="3 4"/><rect class="sch3" x="422" y="100" width="88" height="44" rx="6" fill="rgba(217,4,41,0.25)" stroke="#D90429" stroke-width="1.8"/><text class="scc3" x="466.0" y="128" fill="#F4F6F8" font-size="16" font-weight="700" text-anchor="middle">09.03</text><rect x="524" y="100" width="56" height="44" rx="6" fill="none" stroke="rgba(201,206,214,0.22)" stroke-dasharray="3 4"/><rect class="sch4" x="524" y="100" width="56" height="44" rx="6" fill="rgba(217,4,41,0.25)" stroke="#D90429" stroke-width="1.8"/><text class="scc4" x="552.0" y="128" fill="#FF8A9B" font-size="19" font-weight="700" text-anchor="middle">7</text><g class="scm"><path d="M181 162 l-7 10 h14 z" fill="#D90429"/></g><line x1="140" y1="196" x2="584" y2="196" stroke="#8A93A1" stroke-width="1"/><path d="M577 191 L585 196 L577 201" fill="none" stroke="#8A93A1" stroke-width="1.2"/></svg><figcaption>Накопичувальний снепшот: рядок не додається щодня, а оновлюється, коли процес проходить черговий етап.</figcaption></figure>
+
+<p>Підхід «лише зміни» відомий як <a href="/glossary/slowly-changing-dimension/">повільно змінні виміри другого типу</a> (SCD2): кожна версія рядка має дату початку і кінця дії. Технічно це теж знімок, тільки стиснений: стан на будь-яку дату відновлюється запитом.</p>
+<h2>Як робити снепшоти</h2>
+<h3>1. Повний щоденний зріз на SQL</h3>
+<p>Найпростіший і найнадійніший варіант для невеликих таблиць. Важливо, щоб запуск був <a href="/glossary/idempotency/">ідемпотентним</a>: повторний запуск за ту саму дату не має задвоювати рядки.</p>
+<pre><code class="language-sql">-- щоночі о 23:30: зріз залишків на складах
+BEGIN;
+
+DELETE FROM snap.stock_daily
+WHERE snapshot_date = CURRENT_DATE;
+
+INSERT INTO snap.stock_daily (snapshot_date, warehouse_id, product_id, qty, reserved, unit_cost)
+SELECT CURRENT_DATE, warehouse_id, product_id, qty, reserved, unit_cost
+FROM erp.stock;
+
+COMMIT;
+</code></pre>
+<p>Стан на будь-яку дату тепер читається одним фільтром:</p>
+<pre><code class="language-sql">SELECT warehouse_id, sum(qty * unit_cost) AS stock_value
+FROM snap.stock_daily
+WHERE snapshot_date = DATE '2026-03-31'
+GROUP BY warehouse_id;
+</code></pre>
+<p>А порівняння двох знімків показує, що саме змінилося:</p>
+<pre><code class="language-sql">SELECT coalesce(a.warehouse_id, b.warehouse_id) AS warehouse_id,
+       coalesce(a.product_id, b.product_id)     AS product_id,
+       a.qty AS qty_before,
+       b.qty AS qty_after
+FROM (SELECT * FROM snap.stock_daily WHERE snapshot_date = DATE '2026-03-30') a
+FULL JOIN (SELECT * FROM snap.stock_daily WHERE snapshot_date = DATE '2026-03-31') b
+  ON a.warehouse_id = b.warehouse_id AND a.product_id = b.product_id
+WHERE a.qty IS DISTINCT FROM b.qty;
+</code></pre>
+<h3>2. Лише зміни: dbt snapshots</h3>
+<p>Коли таблиця велика, а змінюється мала частка рядків, зберігати щодня повну копію дорого. <a class="bc-term" href="/glossary/dbt/" title="Відкритий інструмент для перетворень даних у сховищі: моделі пишуться як SQL-код, мають тести, документацію й версії в Git.">dbt</a> має вбудований механізм, який порівнює джерело з останньою версією і додає нову лише для змінених рядків. Так виглядає опис знімка у форматі YAML (dbt 1.9 і новіші):</p>
+<pre><code class="language-yaml">snapshots:
+  - name: customers_snapshot
+    relation: source('crm', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: timestamp      # нова версія, коли змінилося updated_at
+      updated_at: updated_at
+</code></pre>
+<p>Команда <code>dbt snapshot</code> за розкладом веде таблицю з колонками <code>dbt_valid_from</code> і <code>dbt_valid_to</code>. Стан клієнтів на кінець березня:</p>
+<pre><code class="language-sql">SELECT *
+FROM snapshots.customers_snapshot
+WHERE dbt_valid_from &lt;= TIMESTAMP '2026-03-31 23:59:59'
+  AND (dbt_valid_to IS NULL OR dbt_valid_to &gt; TIMESTAMP '2026-03-31 23:59:59');
+</code></pre>
+<p>Якщо в джерелі немає надійної дати зміни, є стратегія <code>check</code>: dbt порівнює значення обраних колонок.</p>
+<h3>3. Time travel у сховищі</h3>
+<p>Сучасні сховища зберігають попередні версії таблиць самі. У Snowflake:</p>
+<pre><code class="language-sql">SELECT * FROM erp.stock AT (TIMESTAMP =&gt; '2026-03-31 23:59:59'::timestamp_ltz);
+</code></pre>
+<p>У Delta Lake (<a class="bc-term" href="/glossary/databricks/" title="Хмарна платформа даних на основі Apache Spark і Delta Lake, побудована навколо архітектури lakehouse: обробка, сховище, машинне навчання й SQL в одному місці.">Databricks</a>, <a class="bc-term" href="/glossary/microsoft-fabric/" title="Аналітична платформа Microsoft, яка об&#x27;єднує інженерію даних, сховище, lakehouse, Power BI та інші інструменти навколо спільного сховища OneLake.">Microsoft Fabric</a>):</p>
+<pre><code class="language-sql">SELECT * FROM erp.stock TIMESTAMP AS OF '2026-03-31 23:59:59';
+</code></pre>
+<p>Це зручно, щоб відкотити помилкове завантаження чи подивитися вчорашній стан. Але <a href="/glossary/time-travel/">time travel</a> не замінює снепшоти: версії живуть обмежений час (у Snowflake за замовчуванням одна доба, у Delta Lake старі файли прибирає VACUUM, типово через 7 днів), а тримати їх роками дорого. Для звітності за минулі періоди потрібні явні знімки.</p>
+<h3>4. Накопичувальний знімок</h3>
+<p>Таблиця з одним рядком на замовлення, заявку чи тендер, де кожен етап має свою колонку дати. Конвеєр щодня оновлює рядки, які пройшли новий етап, і рахує тривалості. Такий знімок відповідає на питання «скільки днів у середньому від оплати до доставки» одним простим запитом.</p>
+<h2>Скільки це коштує і як зберігати</h2>
+<figure class="bc-snap"><svg viewBox="0 0 600 230" role="img" aria-label="За рік щоденних повних знімків таблиці на 2 мільйони рядків накопичується 730 мільйонів рядків, а якщо зберігати лише зміни, близько 7,3 мільйона." style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto;font-family:Inter,Arial,sans-serif"><style>@keyframes sdg{0%,6%{transform:scaleX(0)}70%,94%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}@keyframes sdt{0%,66%{opacity:0}74%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:no-preference){.sd-b{transform-box:fill-box;transform-origin:left;animation:sdg 8s cubic-bezier(.3,0,.3,1) infinite}.sd-t{animation:sdt 8s linear infinite}}</style><text x="10" y="26" fill="#C9CED6" font-size="14">Таблиця на 2 млн рядків, 1% змін на добу, за рік</text><text x="10" y="62" fill="#F4F6F8" font-size="15" font-weight="700">Повний зріз щодня</text><rect x="10" y="74" width="560" height="30" rx="5" fill="rgba(255,255,255,0.03)" stroke="rgba(201,206,214,0.18)"/><rect class="sd-b" x="10" y="74" width="560.0" height="30" rx="4" fill="rgba(201,206,214,0.55)" stroke="#C9CED6" stroke-width="1.2"/><text class="sd-t" x="556" y="95" fill="#07090D" font-size="15" font-weight="700" text-anchor="end">730 млн рядків</text><text x="10" y="144" fill="#F4F6F8" font-size="15" font-weight="700">Лише зміни (SCD2)</text><rect x="10" y="156" width="560" height="30" rx="5" fill="rgba(255,255,255,0.03)" stroke="rgba(201,206,214,0.18)"/><rect class="sd-b" x="10" y="156" width="6.0" height="30" rx="4" fill="#D90429" stroke="#FF8A9B" stroke-width="1.2"/><text class="sd-t" x="28" y="177" fill="#FF8A9B" font-size="15" font-weight="700" text-anchor="start">7,3 млн рядків</text></svg><figcaption>Повний щоденний зріз простий, але росте в сотню разів швидше. Тому для великих таблиць зберігають лише зміни або залишають щоденні зрізи на 90 днів, а далі місячні.</figcaption></figure>
+
+<p>Розрахунок для таблиці на 2 млн рядків, у якій за добу змінюється 1% рядків: щоденний повний зріз дає 730 млн рядків за рік, а SCD2 близько 7,3 млн. Тому працює комбінація:</p>
+<ol>
+<li><strong>Щоденні повні зрізи</strong> для невеликих таблиць (довідники, залишки, плани) і на обмежений строк, наприклад 90 днів.</li>
+<li><strong>Зрізи на кінець місяця</strong> назавжди: саме їх запитують аудитори, донори й правління.</li>
+<li><strong>SCD2</strong> для великих таблиць з атрибутами, які змінюються рідко: клієнти, договори, працівники.</li>
+<li><strong>Time travel</strong> як страховка від помилок завантаження, а не як архів.</li>
+</ol>
+<p>Окреме правило: у снепшотах лежать стани, тому сумувати їх за датами не можна. Залишок на 30.03 плюс залишок на 31.03 не дорівнює жодному реальному залишку. Такі показники називають <a href="/glossary/semi-additive-measure/">напівадитивними</a>: за товарами чи складами їх можна додавати, а за часом береться значення на останню дату або середнє.</p>
+<h2>Типові помилки</h2>
+<ul>
+<li><strong>Пропущений знімок не відновити.</strong> Якщо нічний запуск упав, стан того дня втрачено назавжди: джерело вже перезаписало його. Потрібні сповіщення про збій і перевірка, що знімок за сьогодні є і в ньому очікувана кількість рядків.</li>
+<li><strong>Знімок посеред завантаження.</strong> Зріз зробили, поки ERP ще проводила документи дня, і половина накладних не потрапила. Час знімка треба узгодити з циклом роботи джерела.</li>
+<li><strong>Часовий пояс.</strong> Сервер у UTC знімає «кінець дня» о 02:00 за Києвом або о 22:00 попереднього дня. Дата зрізу має бути явно в бізнес-часі.</li>
+<li><strong>Немає <a class="bc-term" href="/glossary/idempotency/" title="Властивість процесу давати той самий результат, скільки б разів його не запустили. Для конвеєра даних: повторний запуск не створює дублікатів.">ідемпотентності</a>.</strong> Повторний запуск за ту саму дату задвоює залишки. DELETE плюс INSERT у транзакції чи MERGE за ключем із датою зрізу вирішують це.</li>
+<li><strong>Сумування залишків за днями.</strong> Звіт «залишки за березень» складає 31 щоденний знімок і показує число в 31 раз більше за реальне.</li>
+<li><strong>Знімок лише результату.</strong> Зберегли підсумкову цифру, але не дані, з яких її пораховано. Через рік неможливо пояснити, звідки вона взялася. Зберігайте рівень деталізації, з якого будується звіт.</li>
+<li><strong>Тихе виправлення минулого.</strong> Хтось перерахував знімок за березень «бо там була помилка», і звіт, показаний донору, більше не відтворюється. Закриті знімки змінюються лише явним коригуванням з причиною і датою.</li>
+</ul>
+<p>Якщо цифри минулих періодів у ваших звітах «пливуть», а на питання «що ми бачили в день рішення» відповісти нічим, <a href="/contact/">напишіть мені</a>: визначимо, які стани треба фіксувати, з якою частотою і як довго їх зберігати.</p>
+<div class="bc-chips"><a class="text-link" href="/data-architecture/">Архітектура даних (Data Architecture)</a><a class="text-link" href="/business-intelligence/">Бізнес-аналітика (BI)</a><a class="text-link" href="/data-quality/">Якість даних (Data Quality)</a></div>
+</div></article>
+<section class="section bg-darker bc-cta"><div class="container prose">
+<h2>Схожа задача у вашій команді?</h2>
+<p>Опишіть ситуацію кількома реченнями. Відповім, з чого я б почав і чи можу допомогти.</p>
+<a class="btn btn-primary" href="#contact">Обговорити задачу</a>
+<p class="bc-channel">Короткі розбори про дані щотижня в Telegram-каналі: <a class="text-link" href="https://t.me/belyakovconsult" rel="noopener">@belyakovconsult</a></p>
+<p class="bc-back"><a class="text-link" href="/insights/">Усі матеріали</a></p>
+<p class="bc-back"><a class="text-link" href="/glossary/">Словник термінів</a></p>
+</div></section><footer class="footer section" id="contact">
+<div class="container footer-grid">
+<div class="footer-info">
+<div aria-label="Belyakov Consult" class="logo logo-original"><img alt="BC." class="logo-original-image" decoding="async" height="155" src="/assets/logo-original.png" width="334"/></div>
+<p class="footer-desc">Belyakov Consult · Бєляков Сергій Олександрович. Консультація, окремий аналітичний проєкт або супровід команди. Пишіть, якщо потрібно розібрати дані, архітектуру, звітність або логіку показників.</p>
+<div aria-label="Розділи сайту" class="footer-site-links"><a href="/data-strategy/">Стратегія даних (Data Strategy)</a><a href="/data-analysis/">Аналіз даних (Data Analysis)</a><a href="/business-intelligence/">Бізнес-аналітика (Business Intelligence, BI)</a><a href="/data-architecture/">Архітектура даних (Data Architecture)</a><a href="/data-quality/">Якість даних (Data Quality)</a><a href="/data-governance/">Управління даними (Data Governance)</a><a href="/geospatial-analysis/">Геопросторовий аналіз (Geospatial Analysis)</a><a href="/financial-analytics/">Фінансова аналітика</a><a href="/management-analytics/">Управлінська аналітика</a><a href="/cases/">Лабораторія</a><a href="/insights/">Матеріали</a></div>
+<div class="premium-contacts">
+<a class="contact-link" href="mailto:hello@belyakovconsult.com">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
+                            hello@belyakovconsult.com
+                        </a>
+<a class="contact-link" href="tel:+380936859779">
+<span class="icon-box"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            +380 93 685 97 79
+                        </a>
+</div>
+<div class="social-modern">
+<a aria-label="Telegram" class="social-circle" href="https://t.me/+380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+<a aria-label="WhatsApp" class="social-circle" href="https://wa.me/380936859779" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
+<a aria-label="LinkedIn" class="social-circle" href="https://www.linkedin.com/in/sergiy-belyakov" rel="noopener noreferrer"><svg aria-hidden="true" class="linkedin-mark" focusable="false" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.558V9h3.561v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0z" fill="currentColor"></path></svg></a>
+<a aria-label="Instagram @belyakovconsult" class="social-circle" href="https://www.instagram.com/belyakovconsult/" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" fill="none"/><circle cx="12" cy="12" r="4.2" fill="none"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor" stroke="none"/></svg></a>
+<a aria-label="Threads @belyakovconsult" class="social-circle" href="https://www.threads.com/@belyakovconsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+<a aria-label="YouTube @BelyakovConsult" class="social-circle" href="https://www.youtube.com/@BelyakovConsult" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<div class="footer-form">
+<form action="https://formspree.io/f/xykwoaql" class="glass-form glow-border-form" method="POST">
+<h3>Обговорімо вашу задачу</h3>
+<div class="form-row">
+<label for="name">Ваше ім’я</label><input autocomplete="name" id="name" name="name" placeholder="Ваше ім’я" required="" type="text"/>
+</div>
+<div class="form-row">
+<label for="email">Робоча електронна пошта</label><input autocomplete="email" id="email" name="email" placeholder="Робоча електронна пошта" required="" type="email"/>
+</div>
+<div class="form-row">
+<label for="message">Ваша задача</label><textarea id="message" name="message" placeholder="Організація, напрям співпраці, ваша задача, очікуваний результат і строк." required="" rows="4"></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Надіслати запит</button>
+<p class="form-note">Натискаючи «Надіслати запит», ви передаєте дані форми через Formspree для відповіді на ваше звернення. Не додавайте конфіденційних даних. <a class="text-link" href="/privacy/">Політика конфіденційності</a>.</p></form>
+</div>
+</div>
+</footer></main></body></html>

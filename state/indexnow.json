@@ -1,5 +1,166 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "a708e1c152cae739cd1c",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-snapshot/": [
+   "80feca6b4f862c4efa26",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/databricks/": [
+   "3ec63c3fcd7768b71507",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dbt/": [
+   "57c5981a1d299cb3e3c0",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/delta-lake/": [
+   "cd73bedab9260f6e1600",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/idempotency/": [
+   "e851a8eaf9fabfe2e4b4",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/microsoft-fabric/": [
+   "363bd95ccfb338f2daad",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "ab300f78f912653d382e",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reproducibility/": [
+   "4f20c1ee51e068be243b",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/semi-additive-measure/": [
+   "3172f7f8a3edce460c2b",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/time-travel/": [
+   "67f62d2e9fb1b75a5f6f",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "bb88b5f76b81ab762356",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/data-snapshots/": [
+   "17abcccd3529d6f6e40d",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "164e4b1257adba306400",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-snapshot/": [
+   "7525a6e4cab5a90db940",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/databricks/": [
+   "1355725dc1225409adcf",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dbt/": [
+   "7c5efd560e98db44341d",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/delta-lake/": [
+   "f7e36c0eb7a53a183a2e",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/duplicate-record/": [
+   "aa00d2c067a8d180146c",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/idempotency/": [
+   "4fd15a8aee1e964dada8",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/microsoft-fabric/": [
+   "28685b5c5580ee59019e",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "518dd1c8db1499cae2d6",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reproducibility/": [
+   "3ad5a016630ce5773baa",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/semi-additive-measure/": [
+   "bd2a0b607791552e351f",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/time-travel/": [
+   "65a864efaadd79143522",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "144a03ab336170b99e67",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/data-snapshots/": [
+   "4391adb69c3d0a93c745",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/olap-cubes/": [
+   "cd738667c494b7dd7aa7",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "16fc52953d7e6325003c",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-snapshot/": [
+   "fa2d5f2014ecb717ba69",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/databricks/": [
+   "a8f00a145f10ce3491dd",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dbt/": [
+   "3a49174acdd1d96aa037",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/delta-lake/": [
+   "46b4c2ef1edfe274017a",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/idempotency/": [
+   "0a1b5317ed6513d1c92e",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/microsoft-fabric/": [
+   "4cd7bae9705a062ba611",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/reproducibility/": [
+   "8b1a10097b823834318b",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/semi-additive-measure/": [
+   "3d42dd139b94ed7aa9f1",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/time-travel/": [
+   "5d8308bec72684e47d77",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "a1e195df531206157abd",
+   "2026-12-28T11:37:52+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/data-snapshots/": [
+   "6d973decdd2df03a4b62",
+   "2026-12-28T11:37:52+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "476ebd51b48f7a4bb8b4",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
