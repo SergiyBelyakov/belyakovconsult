@@ -1,0 +1,1326 @@
+{
+ "source": "Copernicus Sentinel-5P TROPOMI L2 NO2 via Microsoft Planetary Computer (sentinel-5p-l2-netcdf)",
+ "stac": "https://planetarycomputer.microsoft.com/api/stac/v1",
+ "month": "2025-06",
+ "fetched_at": "2026-12-28T21:31:19Z",
+ "qa_min": 0.75,
+ "grid": {
+  "bbox": [
+   14.0,
+   43.5,
+   40.25,
+   55.0
+  ],
+  "res": 0.125
+ },
+ "files": 163,
+ "read": 163,
+ "failed": 0,
+ "licence": "Contains modified Copernicus Sentinel data (2025), free and open use under the Copernicus Sentinel Data legal notice",
+ "items": [
+  {
+   "id": "S5P_L2_NO2____20250531T233910_20250601T012040_39549",
+   "datetime": "2025-06-01T00:29:56.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 45733,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T012040_20250601T030210_39550",
+   "datetime": "2025-06-01T02:11:26+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2232,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T080641_20250601T094811_39554",
+   "datetime": "2025-06-01T08:57:27+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7479,
+   "pixels_valid": 1135
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T094811_20250601T112941_39555",
+   "datetime": "2025-06-01T10:38:57+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 83914,
+   "pixels_valid": 44885
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T112941_20250601T131111_39556",
+   "datetime": "2025-06-01T12:20:27.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 21194,
+   "pixels_valid": 10990
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T213842_20250601T232012_39562",
+   "datetime": "2025-06-01T22:29:27.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 6090,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250601T232012_20250602T010142_39563",
+   "datetime": "2025-06-02T00:10:58+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 47481,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T010142_20250602T024312_39564",
+   "datetime": "2025-06-02T01:52:28.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7469,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T074742_20250602T092913_39568",
+   "datetime": "2025-06-02T08:35:25+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2185,
+   "pixels_valid": 1739
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T092913_20250602T111043_39569",
+   "datetime": "2025-06-02T10:19:58.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 72641,
+   "pixels_valid": 44345
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T111043_20250602T125213_39570",
+   "datetime": "2025-06-02T12:01:29+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 38158,
+   "pixels_valid": 18860
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T211943_20250602T230113_39576",
+   "datetime": "2025-06-02T22:10:29.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2734,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250602T230113_20250603T004243_39577",
+   "datetime": "2025-06-02T23:51:59.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 44834,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T004243_20250603T022414_39578",
+   "datetime": "2025-06-03T01:33:29.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 14264,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T072844_20250603T091014_39582",
+   "datetime": "2025-06-03T08:19:30+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 82,
+   "pixels_valid": 5
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T091014_20250603T105144_39583",
+   "datetime": "2025-06-03T09:57:56.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 53546,
+   "pixels_valid": 26572
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T105144_20250603T123314_39584",
+   "datetime": "2025-06-03T11:42:30+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 59189,
+   "pixels_valid": 29306
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T210045_20250603T224215_39590",
+   "datetime": "2025-06-03T21:51:31+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 473,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250603T224215_20250604T002345_39591",
+   "datetime": "2025-06-03T23:33:01+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 39424,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250604T002345_20250604T020515_39592",
+   "datetime": "2025-06-04T01:14:31+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 23771,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250604T085115_20250604T103245_39597",
+   "datetime": "2025-06-04T09:42:01+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 33912,
+   "pixels_valid": 13516
+  },
+  {
+   "id": "S5P_L2_NO2____20250604T103245_20250604T121415_39598",
+   "datetime": "2025-06-04T11:20:28+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 78004,
+   "pixels_valid": 54388
+  },
+  {
+   "id": "S5P_L2_NO2____20250604T222316_20250605T000446_39605",
+   "datetime": "2025-06-04T23:14:02+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 28404,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T000446_20250605T014616_39606",
+   "datetime": "2025-06-05T00:55:32+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 35818,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T083216_20250605T101347_39611",
+   "datetime": "2025-06-05T09:23:02.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 19611,
+   "pixels_valid": 9913
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T101347_20250605T115517_39612",
+   "datetime": "2025-06-05T11:04:33+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 84927,
+   "pixels_valid": 63423
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T115517_20250605T133647_39613",
+   "datetime": "2025-06-05T12:42:59.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7600,
+   "pixels_valid": 3304
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T220417_20250605T234547_39619",
+   "datetime": "2025-06-05T22:55:03+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 17040,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250605T234547_20250606T012717_39620",
+   "datetime": "2025-06-06T00:36:33.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 46932,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T012717_20250606T030847_39621",
+   "datetime": "2025-06-06T02:18:03+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1210,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T081317_20250606T095448_39625",
+   "datetime": "2025-06-06T09:04:03+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 10205,
+   "pixels_valid": 7381
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T095448_20250606T113618_39626",
+   "datetime": "2025-06-06T10:45:33.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85333,
+   "pixels_valid": 65213
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T113618_20250606T131748_39627",
+   "datetime": "2025-06-06T12:27:04+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 16898,
+   "pixels_valid": 9331
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T214518_20250606T232648_39633",
+   "datetime": "2025-06-06T22:36:04+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 8844,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250606T232648_20250607T010818_39634",
+   "datetime": "2025-06-07T00:17:34+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 51406,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T010818_20250607T024948_39635",
+   "datetime": "2025-06-07T01:59:04+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5298,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T075418_20250607T093548_39639",
+   "datetime": "2025-06-07T08:45:04.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 3526,
+   "pixels_valid": 2396
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T093548_20250607T111718_39640",
+   "datetime": "2025-06-07T10:26:34.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 77526,
+   "pixels_valid": 59028
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T111718_20250607T125849_39641",
+   "datetime": "2025-06-07T12:08:04.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 31781,
+   "pixels_valid": 15245
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T212619_20250607T230749_39647",
+   "datetime": "2025-06-07T22:17:05.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 4178,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250607T230749_20250608T004919_39648",
+   "datetime": "2025-06-07T23:58:35+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 49999,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T004919_20250608T023049_39649",
+   "datetime": "2025-06-08T01:40:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 12077,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T073519_20250608T091649_39653",
+   "datetime": "2025-06-08T08:26:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 470,
+   "pixels_valid": 335
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T091649_20250608T105819_39654",
+   "datetime": "2025-06-08T10:07:35.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 60520,
+   "pixels_valid": 43936
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T105819_20250608T123949_39655",
+   "datetime": "2025-06-08T11:49:05.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 52032,
+   "pixels_valid": 23392
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T210719_20250608T224850_39661",
+   "datetime": "2025-06-08T21:58:05.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1620,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250608T224850_20250609T003020_39662",
+   "datetime": "2025-06-08T23:39:36+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 45118,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250609T003020_20250609T021150_39663",
+   "datetime": "2025-06-09T01:21:05.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 20991,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250609T085750_20250609T103920_39668",
+   "datetime": "2025-06-09T09:48:36+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 40017,
+   "pixels_valid": 23673
+  },
+  {
+   "id": "S5P_L2_NO2____20250609T103920_20250609T122050_39669",
+   "datetime": "2025-06-09T11:30:05.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 72249,
+   "pixels_valid": 33759
+  },
+  {
+   "id": "S5P_L2_NO2____20250609T222950_20250610T001120_39676",
+   "datetime": "2025-06-09T23:20:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 35076,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T001120_20250610T015250_39677",
+   "datetime": "2025-06-10T01:02:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 32870,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T083850_20250610T102020_39682",
+   "datetime": "2025-06-10T09:29:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 23779,
+   "pixels_valid": 8368
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T102020_20250610T120150_39683",
+   "datetime": "2025-06-10T11:11:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 83544,
+   "pixels_valid": 50294
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T120150_20250610T134320_39684",
+   "datetime": "2025-06-10T12:52:36+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5384,
+   "pixels_valid": 2504
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T221051_20250610T235221_39690",
+   "datetime": "2025-06-10T23:01:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 22381,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250610T235221_20250611T013351_39691",
+   "datetime": "2025-06-11T00:43:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 45542,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T013351_20250611T031521_39692",
+   "datetime": "2025-06-11T02:24:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 472,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T081951_20250611T100121_39696",
+   "datetime": "2025-06-11T09:10:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 13006,
+   "pixels_valid": 4844
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T100121_20250611T114251_39697",
+   "datetime": "2025-06-11T10:52:07.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85897,
+   "pixels_valid": 33762
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T114251_20250611T132421_39698",
+   "datetime": "2025-06-11T12:33:37.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 13238,
+   "pixels_valid": 7153
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T215151_20250611T233321_39704",
+   "datetime": "2025-06-11T22:42:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 12189,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250611T233321_20250612T011451_39705",
+   "datetime": "2025-06-12T00:24:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 53153,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250612T011451_20250612T025621_39706",
+   "datetime": "2025-06-12T02:05:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 3545,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250612T080051_20250612T094221_39710",
+   "datetime": "2025-06-12T08:56:17.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5277,
+   "pixels_valid": 20
+  },
+  {
+   "id": "S5P_L2_NO2____20250612T094221_20250612T112351_39711",
+   "datetime": "2025-06-12T10:33:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 81325,
+   "pixels_valid": 33600
+  },
+  {
+   "id": "S5P_L2_NO2____20250612T112351_20250612T130521_39712",
+   "datetime": "2025-06-12T12:14:37.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 26069,
+   "pixels_valid": 20417
+  },
+  {
+   "id": "S5P_L2_NO2____20250613T005551_20250613T023721_39720",
+   "datetime": "2025-06-13T01:46:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 9882,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250613T074151_20250613T092321_39724",
+   "datetime": "2025-06-13T08:32:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1202,
+   "pixels_valid": 8
+  },
+  {
+   "id": "S5P_L2_NO2____20250613T092321_20250613T110451_39725",
+   "datetime": "2025-06-13T10:14:07.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 67015,
+   "pixels_valid": 22828
+  },
+  {
+   "id": "S5P_L2_NO2____20250613T110451_20250613T124621_39726",
+   "datetime": "2025-06-13T11:55:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 44887,
+   "pixels_valid": 31036
+  },
+  {
+   "id": "S5P_L2_NO2____20250613T211351_20250613T225521_39732",
+   "datetime": "2025-06-13T22:04:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2473,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250614T003651_20250614T021821_39734",
+   "datetime": "2025-06-14T01:27:37.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 17925,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250614T090421_20250614T104551_39739",
+   "datetime": "2025-06-14T09:52:03.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 46671,
+   "pixels_valid": 11835
+  },
+  {
+   "id": "S5P_L2_NO2____20250614T104551_20250614T122721_39740",
+   "datetime": "2025-06-14T11:36:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 65889,
+   "pixels_valid": 46989
+  },
+  {
+   "id": "S5P_L2_NO2____20250614T223621_20250615T001751_39747",
+   "datetime": "2025-06-14T23:27:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 34211,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250615T084521_20250615T102651_39753",
+   "datetime": "2025-06-15T09:36:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 28578,
+   "pixels_valid": 6889
+  },
+  {
+   "id": "S5P_L2_NO2____20250615T102651_20250615T120821_39754",
+   "datetime": "2025-06-15T11:17:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 82494,
+   "pixels_valid": 59559
+  },
+  {
+   "id": "S5P_L2_NO2____20250615T120821_20250615T134951_39755",
+   "datetime": "2025-06-15T12:59:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2280,
+   "pixels_valid": 1929
+  },
+  {
+   "id": "S5P_L2_NO2____20250615T221721_20250615T235851_39761",
+   "datetime": "2025-06-15T23:08:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 27708,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250615T235851_20250616T014021_39762",
+   "datetime": "2025-06-16T00:49:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 42548,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250616T082621_20250616T100751_39767",
+   "datetime": "2025-06-16T09:17:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 16098,
+   "pixels_valid": 4604
+  },
+  {
+   "id": "S5P_L2_NO2____20250616T100751_20250616T114921_39768",
+   "datetime": "2025-06-16T10:58:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85839,
+   "pixels_valid": 57382
+  },
+  {
+   "id": "S5P_L2_NO2____20250616T114921_20250616T133051_39769",
+   "datetime": "2025-06-16T12:40:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 10152,
+   "pixels_valid": 1683
+  },
+  {
+   "id": "S5P_L2_NO2____20250616T215821_20250616T233951_39775",
+   "datetime": "2025-06-16T22:49:07+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 15864,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250616T233951_20250617T012120_39776",
+   "datetime": "2025-06-17T00:30:37+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 52419,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T012120_20250617T030250_39777",
+   "datetime": "2025-06-17T02:12:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2203,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T080720_20250617T094850_39781",
+   "datetime": "2025-06-17T08:58:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7537,
+   "pixels_valid": 772
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T094850_20250617T113020_39782",
+   "datetime": "2025-06-17T10:39:36+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 83958,
+   "pixels_valid": 33028
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T113020_20250617T131150_39783",
+   "datetime": "2025-06-17T12:21:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 21092,
+   "pixels_valid": 10292
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T213920_20250617T232050_39789",
+   "datetime": "2025-06-17T22:30:06.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7841,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250617T232050_20250618T010220_39790",
+   "datetime": "2025-06-18T00:11:36.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 55137,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T010220_20250618T024350_39791",
+   "datetime": "2025-06-18T01:53:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7503,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T074820_20250618T092950_39795",
+   "datetime": "2025-06-18T08:39:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2214,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T092950_20250618T111120_39796",
+   "datetime": "2025-06-18T10:20:36+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 72764,
+   "pixels_valid": 32725
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T111120_20250618T125250_39797",
+   "datetime": "2025-06-18T12:02:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 38025,
+   "pixels_valid": 23328
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T212020_20250618T230150_39803",
+   "datetime": "2025-06-18T22:11:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 3498,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250618T230150_20250619T004319_39804",
+   "datetime": "2025-06-18T23:52:35.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 51730,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T004319_20250619T022449_39805",
+   "datetime": "2025-06-19T01:34:06+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 14986,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T072919_20250619T091049_39809",
+   "datetime": "2025-06-19T08:17:02+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 88,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T091049_20250619T105219_39810",
+   "datetime": "2025-06-19T10:01:35.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 53694,
+   "pixels_valid": 16290
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T105219_20250619T123349_39811",
+   "datetime": "2025-06-19T11:43:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 59039,
+   "pixels_valid": 28141
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T210119_20250619T224249_39817",
+   "datetime": "2025-06-19T21:52:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 618,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250619T224249_20250620T002419_39818",
+   "datetime": "2025-06-19T23:33:35+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 44947,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250620T002419_20250620T020549_39819",
+   "datetime": "2025-06-20T01:15:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 25136,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250620T085148_20250620T103318_39824",
+   "datetime": "2025-06-20T09:42:35+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 34035,
+   "pixels_valid": 7806
+  },
+  {
+   "id": "S5P_L2_NO2____20250620T103318_20250620T121448_39825",
+   "datetime": "2025-06-20T11:24:05+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 77893,
+   "pixels_valid": 39986
+  },
+  {
+   "id": "S5P_L2_NO2____20250620T222348_20250621T000518_39832",
+   "datetime": "2025-06-20T23:14:34+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 32361,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T000518_20250621T014648_39833",
+   "datetime": "2025-06-21T00:56:04.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 38061,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T083248_20250621T101418_39838",
+   "datetime": "2025-06-21T09:20:30.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 19688,
+   "pixels_valid": 3892
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T101418_20250621T115547_39839",
+   "datetime": "2025-06-21T11:05:03.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 84908,
+   "pixels_valid": 51243
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T115547_20250621T133717_39840",
+   "datetime": "2025-06-21T12:46:34+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 7548,
+   "pixels_valid": 7437
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T220447_20250621T234617_39846",
+   "datetime": "2025-06-21T22:55:33.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 12269,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250621T234617_20250622T012747_39847",
+   "datetime": "2025-06-22T00:37:03+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 49674,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T012747_20250622T030917_39848",
+   "datetime": "2025-06-22T02:18:33+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1190,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T081347_20250622T095517_39852",
+   "datetime": "2025-06-22T09:04:33+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 10258,
+   "pixels_valid": 888
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T095517_20250622T113646_39853",
+   "datetime": "2025-06-22T10:42:59.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85352,
+   "pixels_valid": 49069
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T113646_20250622T131816_39854",
+   "datetime": "2025-06-22T12:27:32.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 16817,
+   "pixels_valid": 16223
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T214546_20250622T232716_39860",
+   "datetime": "2025-06-22T22:36:32+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 9911,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250622T232716_20250623T010846_39861",
+   "datetime": "2025-06-23T00:18:01.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 54654,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T010846_20250623T025016_39862",
+   "datetime": "2025-06-23T01:59:32+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5256,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T075445_20250623T093615_39866",
+   "datetime": "2025-06-23T08:45:31+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 3555,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T093615_20250623T111745_39867",
+   "datetime": "2025-06-23T10:27:01+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 77603,
+   "pixels_valid": 33022
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T111745_20250623T125915_39868",
+   "datetime": "2025-06-23T12:05:27.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 31676,
+   "pixels_valid": 19057
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T212645_20250623T230815_39874",
+   "datetime": "2025-06-23T22:17:30.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 4576,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250623T230815_20250624T004945_39875",
+   "datetime": "2025-06-23T23:59:01+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 52800,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T004945_20250624T023114_39876",
+   "datetime": "2025-06-24T01:40:30+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 12213,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T073544_20250624T091714_39880",
+   "datetime": "2025-06-24T08:26:30+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 475,
+   "pixels_valid": 312
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T091714_20250624T105844_39881",
+   "datetime": "2025-06-24T10:08:00+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 60651,
+   "pixels_valid": 25873
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T105844_20250624T124014_39882",
+   "datetime": "2025-06-24T11:49:30+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 51899,
+   "pixels_valid": 27402
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T210743_20250624T224913_39888",
+   "datetime": "2025-06-24T21:58:29.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1724,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250624T224913_20250625T003043_39889",
+   "datetime": "2025-06-24T23:39:59+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 46626,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250625T003043_20250625T021213_39890",
+   "datetime": "2025-06-25T01:21:29.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 21177,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250625T085813_20250625T103943_39895",
+   "datetime": "2025-06-25T09:48:59+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 40129,
+   "pixels_valid": 12884
+  },
+  {
+   "id": "S5P_L2_NO2____20250625T103943_20250625T122113_39896",
+   "datetime": "2025-06-25T11:30:28.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 72139,
+   "pixels_valid": 35303
+  },
+  {
+   "id": "S5P_L2_NO2____20250625T223012_20250626T001142_39903",
+   "datetime": "2025-06-25T23:20:58+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 36008,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T001142_20250626T015312_39904",
+   "datetime": "2025-06-26T01:02:27.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 33055,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T083911_20250626T102041_39909",
+   "datetime": "2025-06-26T09:29:57+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 23856,
+   "pixels_valid": 7597
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T102041_20250626T120211_39910",
+   "datetime": "2025-06-26T11:11:27+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 83545,
+   "pixels_valid": 61567
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T120211_20250626T134341_39911",
+   "datetime": "2025-06-26T12:52:57+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5349,
+   "pixels_valid": 3377
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T221110_20250626T235240_39917",
+   "datetime": "2025-06-26T23:01:56+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 22424,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250626T235240_20250627T013410_39918",
+   "datetime": "2025-06-27T00:43:26+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 45452,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250627T082010_20250627T100140_39923",
+   "datetime": "2025-06-27T09:10:55+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 13055,
+   "pixels_valid": 6484
+  },
+  {
+   "id": "S5P_L2_NO2____20250627T100140_20250627T114309_39924",
+   "datetime": "2025-06-27T10:52:25.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85898,
+   "pixels_valid": 38151
+  },
+  {
+   "id": "S5P_L2_NO2____20250627T114309_20250627T132439_39925",
+   "datetime": "2025-06-27T12:33:55.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 13182,
+   "pixels_valid": 3421
+  },
+  {
+   "id": "S5P_L2_NO2____20250627T215209_20250627T233339_39931",
+   "datetime": "2025-06-27T22:42:54+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 11861,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250627T233339_20250628T011508_39932",
+   "datetime": "2025-06-28T00:24:24.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 52222,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T011508_20250628T025638_39933",
+   "datetime": "2025-06-28T02:05:54+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 3517,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T080108_20250628T094238_39937",
+   "datetime": "2025-06-28T08:51:53.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5304,
+   "pixels_valid": 152
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T094238_20250628T112408_39938",
+   "datetime": "2025-06-28T10:33:23.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 81385,
+   "pixels_valid": 18102
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T112408_20250628T130538_39939",
+   "datetime": "2025-06-28T12:14:53.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 25981,
+   "pixels_valid": 12233
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T213307_20250628T231437_39945",
+   "datetime": "2025-06-28T22:23:52+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 5544,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250628T231437_20250629T005607_39946",
+   "datetime": "2025-06-29T00:05:22+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 51401,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T005607_20250629T023736_39947",
+   "datetime": "2025-06-29T01:46:52.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 9749,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T074206_20250629T092336_39951",
+   "datetime": "2025-06-29T08:32:51.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 1214,
+   "pixels_valid": 197
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T092336_20250629T110506_39952",
+   "datetime": "2025-06-29T10:14:21.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 67117,
+   "pixels_valid": 19038
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T110506_20250629T124636_39953",
+   "datetime": "2025-06-29T11:55:51.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 44770,
+   "pixels_valid": 21452
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T211405_20250629T225535_39959",
+   "datetime": "2025-06-29T22:04:51+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2301,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250629T225535_20250630T003705_39960",
+   "datetime": "2025-06-29T23:46:20.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 46445,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250630T003705_20250630T021835_39961",
+   "datetime": "2025-06-30T01:27:51+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 17490,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250630T090434_20250630T104604_39966",
+   "datetime": "2025-06-30T09:55:20.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 46777,
+   "pixels_valid": 19329
+  },
+  {
+   "id": "S5P_L2_NO2____20250630T104604_20250630T122734_39967",
+   "datetime": "2025-06-30T11:36:50.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 65784,
+   "pixels_valid": 44637
+  },
+  {
+   "id": "S5P_L2_NO2____20250630T223633_20250701T001803_39974",
+   "datetime": "2025-06-30T23:27:19+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 37849,
+   "pixels_valid": 0
+  }
+ ]
+}
