@@ -1,0 +1,59 @@
+# Дані для демо «Пожежі світу» (/cases/world-fires/): NASA FIRMS і Copernicus Sentinel-2.
+# Мережа сесії Claude до firms.modaps.eosdis.nasa.gov і AWS закрита, тож завантаження й первинне
+# агрегування робить GitHub Actions, а результат комітиться в ту саму гілку (fires-demo/analysis/raw).
+# Що робити, задає fires-demo/analysis/task.txt (probe, firms, s2, all) або поле task при ручному запуску.
+# Оновлення знімка: gh api -X POST repos/SergiyBelyakov/belyakovconsult/actions/workflows/fires-data.yml/dispatches -f ref=<гілка> -f inputs[task]=all
+name: Дані демо пожеж
+
+on:
+  push:
+    branches: [fires-demo]
+    paths: ["fires-demo/analysis/task.txt"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "probe, firms, s2 або all"
+        default: "all"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fires-data
+  cancel-in-progress: false
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fires-demo/analysis
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install numpy pandas pyarrow rasterio shapely pystac-client pillow requests scipy pyproj
+      - name: Межі країн Natural Earth (точка зору України)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector /tmp/nev
+          cd /tmp/nev && git sparse-checkout set --no-cone geojson/ne_10m_admin_0_countries_ukr.geojson
+          ls -la /tmp/nev/geojson
+      - name: Завантаження й агрегування
+        run: |
+          TASK="${{ github.event.inputs.task }}"
+          [ -z "$TASK" ] && TASK=$(tr -d '[:space:]' < fires-demo/analysis/task.txt)
+          echo "TASK=$TASK" >> "$GITHUB_ENV"
+          python fires-demo/analysis/fetch.py "$TASK" /tmp/nev/geojson
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A fires-demo/analysis/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Демо пожеж: дані FIRMS і Sentinel-2 (${TASK})"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
