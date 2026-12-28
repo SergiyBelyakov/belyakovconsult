@@ -55,6 +55,34 @@ VW, VH, DPR = 432, 768, 2.5
 # [role=slider] без input, напр. година доби на мостах (10.12.2026). Текст кнопки шукається як початок видимого тексту кнопки; кортеж
 # (текст, N) натискає N-ту (з нуля) з кількох однакових кнопок, напр. «Відкрити в диспетчерській» (07.12.2026).
 SCEN = {
+    # Ролик тижня 28.12.2026 (вихід вт 29.12): наприкінці року компанії переглядають зарплати на 2027; перше відео демо «Дані ОЕСР»
+    # (тести YT10 новий демо, IG15 особистий біль «що доходить вам», IG16 глобальна тема для EN). Q1 податковий клин 2025:
+    # ОЕСР 35,1% (найвищий з 2016), зі 100 витрат роботодавця на руки 64,9, Україна 63,1 (наш розрахунок), Польща 65,0.
+    "oecd-tax-wedge": {
+        "path": "/cases/oecd-research/#q1", "track": 0,
+        "start": [("wait", 1500), ("scroll", {"en": "Where 100 units", "uk": "Куди йдуть 100 одиниць"}), ("wait", 1000), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("wait", 600)], "shots": 1,
+             "cap": {"en": ("WHERE 100 GO", "Out of 100: Poland 65.0 take-home, OECD average 64.9, Ukraine 63.1 by our calculation."),
+                     "uk": ("КУДИ ЙДУТЬ 100", "Зі 100 на руки: Польща 65,0, середнє ОЕСР 64,9, Україна 63,1 за нашим розрахунком.")}},
+            {"act": [("scroll", {"en": "Ranking of 38 countries", "uk": "Рейтинг 38 країн"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("38 COUNTRIES", "Belgium 52.5%, Germany 49.3%, Switzerland 23.0%. Ukraine 36.9% would rank 20th."),
+                     "uk": ("38 КРАЇН", "Бельгія 52,5%, Німеччина 49,3%, Швейцарія 23,0%. Україна з 36,9% була б 20-ю.")}},
+            {"act": [("click", {"en": "Family, two children", "uk": "Сім’я, двоє дітей"}), ("wait", 1200), ("mouse", (420, 6)),
+                     ("scroll", {"en": "How much lower the wedge", "uk": "Наскільки менший клин"}), ("wait", 1000)], "shots": 1,
+             "cap": {"en": ("SAME PAY, A FAMILY", "One earner, two children: in Poland the wedge falls by 20.8 points, the most of 38. Median 9.4."),
+                     "uk": ("ТА САМА ЗАРПЛАТА, СІМ'Я", "Один працює, двоє дітей: у Польщі клин менший на 20,8 п.п., найбільше з 38. Медіана 9,4.")}},
+            {"act": [("scroll", {"en": "How much is left in PPP", "uk": "Скільки лишається на руки"}), ("wait", 1000)], "shots": 1, "result": True,
+             "cap": {"en": ("TAKE-HOME, NOT GROSS", "Average wage after taxes, PPP: Switzerland $87.3k, Poland $40.5k, Mexico $18.4k a year."),
+                     "uk": ("НА РУКИ, А НЕ БРУТТО", "Середня зарплата після податків, ПКС: Швейцарія 87,3 тис. $, Польща 40,5 тис. $, Мексика 18,4 тис. $ на рік.")}},
+        ],
+        "hook": {"en": ("2027 PAY REVIEWS  ·  38 OECD COUNTRIES", "64.9", "of every 100 an employer spends on an average wage reaches the employee. OECD average, 2025."),
+                 "uk": ("ПЕРЕГЛЯД ЗАРПЛАТ НА 2027  ·  ОЕСР", "63,1", "з кожних 100 гривень, які роботодавець витрачає на вашу зарплату, доходить вам.")},
+        "note": {"en": "Real OECD data, Taxing Wages 2026. Ukraine: our calculation", "uk": "Реальні дані ОЕСР, Taxing Wages 2026. Україна: наш розрахунок"},
+        "gain": {"en": "Full labour cost and take-home pay side by side: a pay review talks about what people actually receive. One page instead of 38 tax codes.",
+                 "uk": "Повна вартість праці й сума на руки поруч: перегляд зарплат говорить про те, що люди справді отримують. Одна сторінка замість 38 податкових кодексів."},
+        "end": {"en": "Do you plan raises in gross pay or in take-home pay?", "uk": "Ви плануєте підвищення в брутто чи в сумі на руки?"},
+    },
     # Ролик тижня 21.12.2026 (вихід пн 28.12): річні звіти збирають цього тижня; перше відео демо «Тренажер SQL» (тест YT10, IG15:
     # особистий біль того, хто підписує звіт). Урок 12 «Пастка множення рядків»: після JOIN order_items count() дає 7 946, а
     # замовлень 3 123 (×2,5); урок 11 «LEFT JOIN і сиротські записи»: магазин без продажів (Нова Дарниця, 0) зникає зі звичайного JOIN.

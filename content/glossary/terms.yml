@@ -2667,3 +2667,136 @@
     short: "Execução dos passos do pipeline a horas e pela ordem certa, com repetições em falha, alertas e registo. Exemplos: Apache Airflow, Dagster, Prefect, Azure Data Factory."
     why: "Sem orquestrador os scripts correm ao acaso, e uma falha noturna só se descobre de manhã num relatório com números de ontem."
     aliases: ["orquestração de dados", "orquestrador*"]
+
+- slug: data-pipeline
+  service: data-architecture
+  related: [etl, elt, data-orchestration, idempotency]
+  uk:
+    term: "Конвеєр даних (data pipeline)"
+    short: "Послідовність кроків, яка забирає дані з джерел, перевіряє й перетворює їх і кладе туди, звідки їх беруть звіти: у сховище, озеро чи модель."
+    why: "Коли кроки зібрані в один конвеєр із журналом, видно, на якому з них зламалася цифра, і звіт оновлюється сам, без ручного копіювання файлів."
+    aliases: ["конвеєр* даних", "data pipeline*"]
+  en:
+    term: "Data pipeline"
+    short: "A sequence of steps that takes data from sources, checks and transforms it and puts it where reports read it: a warehouse, a lake or a model."
+    why: "With the steps in one pipeline and a log, you can see at which step a number broke, and the report refreshes on its own without manual file copying."
+    aliases: ["data pipeline*"]
+  pt:
+    term: "Pipeline de dados"
+    short: "Sequência de passos que recolhe dados das fontes, verifica e transforma esses dados e coloca-os onde os relatórios os leem: um armazém, um lago ou um modelo."
+    why: "Com os passos num só pipeline e um registo, vê-se em que passo um número se estragou, e o relatório atualiza-se sozinho, sem copiar ficheiros à mão."
+    aliases: ["pipeline de dados", "pipelines de dados"]
+
+- slug: seasonality
+  service: data-analysis
+  related: [naive-forecast, holt-winters, time-series-decomposition, mase]
+  uk:
+    term: "Сезонність"
+    short: "Коливання показника, що повторюється з тим самим періодом: щороку, щомісяця, щотижня. Наприклад, грудневий пік продажів і січневий спад."
+    why: "Прогноз без сезонності сприймає січневий спад як обвал, а грудневий пік як ріст. Порівнювати місяць варто з тим самим місяцем торік, а не з попереднім."
+    aliases: ["сезонніст*", "сезонн* коливан*"]
+  en:
+    term: "Seasonality"
+    short: "Variation in a measure that repeats with the same period: every year, month or week. For example, a December sales peak and a January dip."
+    why: "A forecast without seasonality reads the January dip as a collapse and the December peak as growth. Compare a month with the same month last year, not with the previous one."
+    aliases: ["seasonality", "seasonal pattern*"]
+  pt:
+    term: "Sazonalidade"
+    short: "Variação de um indicador que se repete com o mesmo período: todos os anos, meses ou semanas. Por exemplo, o pico de vendas de dezembro e a quebra de janeiro."
+    why: "Uma previsão sem sazonalidade lê a quebra de janeiro como um colapso e o pico de dezembro como crescimento. Compare um mês com o mesmo mês do ano anterior, não com o anterior."
+    aliases: ["sazonalidade*"]
+
+- slug: holt-winters
+  service: data-analysis
+  related: [seasonality, naive-forecast, time-series-decomposition, backtesting]
+  uk:
+    term: "Метод Холта-Вінтерса"
+    short: "Експоненційне згладжування з трьома складовими: рівень, тренд і сезонний коефіцієнт для кожного періоду сезону. Свіжі спостереження важать більше за старі."
+    why: "Простий і прозорий прогноз для рядів із сезонністю: зимовий пік не плутається з трендом. Добра планка, яку складніша модель має перевершити в бектесті."
+    aliases: ["Холт* Вінтерс*", "Холта-Вінтерса", "Holt-Winters"]
+  en:
+    term: "Holt-Winters method"
+    short: "Exponential smoothing with three components: level, trend and a seasonal factor for each period of the season. Recent observations weigh more than old ones."
+    why: "A simple, transparent forecast for seasonal series that does not mistake a winter peak for a trend. A good benchmark a more complex model has to beat in a backtest."
+    aliases: ["Holt-Winters*", "Holt Winters"]
+  pt:
+    term: "Método de Holt-Winters"
+    short: "Alisamento exponencial com três componentes: nível, tendência e um fator sazonal para cada período da estação. As observações recentes pesam mais do que as antigas."
+    why: "Uma previsão simples e transparente para séries sazonais, que não confunde um pico de inverno com tendência. Uma boa referência que um modelo mais complexo tem de superar num backtest."
+    aliases: ["Holt-Winters"]
+
+- slug: time-series-decomposition
+  service: data-analysis
+  related: [seasonality, holt-winters, anomaly-detection, naive-forecast]
+  uk:
+    term: "Декомпозиція часового ряду"
+    short: "Розклад ряду на тренд, сезонну складову і залишок. Прогноз продовжує тренд і повторює сезон, а залишок показує незвичні відхилення."
+    why: "Видно, що в зміні показника від тривалого руху, що від сезону, а що випадкове. Великий залишок у конкретному місяці це привід перевірити дані чи подію."
+    aliases: ["декомпозиц* ряд*", "декомпозиц* часов* ряд*"]
+  en:
+    term: "Time series decomposition"
+    short: "Splitting a series into trend, seasonal component and remainder. A forecast extends the trend and repeats the season, while the remainder shows unusual deviations."
+    why: "It shows how much of a change comes from the long-term movement, how much from the season and how much is random. A large remainder in one month is a reason to check the data or the event."
+    aliases: ["time series decomposition", "seasonal decomposition", "decomposition of the series"]
+  pt:
+    term: "Decomposição de séries temporais"
+    short: "Divisão de uma série em tendência, componente sazonal e resíduo. A previsão prolonga a tendência e repete a estação, e o resíduo mostra desvios invulgares."
+    why: "Mostra que parte de uma variação vem do movimento de longo prazo, que parte da estação e que parte é aleatória. Um resíduo grande num mês é motivo para verificar os dados ou o acontecimento."
+    aliases: ["decomposição de séries temporais", "decomposição sazonal", "decomposição da série"]
+
+- slug: digital-twin
+  service: geospatial-analysis
+  related: [data-register, entity-resolution, open-data, isochrone]
+  uk:
+    term: "Цифровий двійник"
+    short: "Модель реального об'єкта чи території з даних кількох джерел: шари рельєфу, мереж, будівель, населення й послуг, які оновлюються і зіставляються між собою."
+    why: "Двійник громади показує не лише запис у реєстрі, а оцінку з кількох незалежних джерел, тож розбіжності видно до того, як на них спланують бюджет чи укриття."
+    aliases: ["цифров* двійник*", "двійник* громад*"]
+  en:
+    term: "Digital twin"
+    short: "A model of a real object or territory built from several data sources: layers of terrain, networks, buildings, population and services that are updated and reconciled with each other."
+    why: "A community twin shows not just the register entry but an estimate from several independent sources, so gaps are visible before a budget or shelters are planned on them."
+    aliases: ["digital twin*"]
+  pt:
+    term: "Gémeo digital"
+    short: "Modelo de um objeto ou território real construído a partir de várias fontes: camadas de relevo, redes, edifícios, população e serviços, atualizadas e conciliadas entre si."
+    why: "Um gémeo da comunidade mostra não só o registo, mas uma estimativa de várias fontes independentes, por isso as diferenças ficam visíveis antes de se planear orçamento ou abrigos com base nelas."
+    aliases: ["gémeo digital", "gémeos digitais", "gêmeo digital"]
+
+- slug: roc-auc
+  service: data-analysis
+  related: [logistic-regression, precision-recall, anomaly-detection]
+  uk:
+    term: "ROC-крива і AUC"
+    short: "ROC-крива показує, як частка знайдених позитивних випадків росте разом із часткою хибних тривог при зміні порога моделі. AUC це площа під нею: 0,5 як навмання, 1,0 ідеально."
+    why: "AUC порівнює моделі незалежно від порога, але не каже, скільки справ доведеться перевірити. Для рішення потрібні ще влучність і повнота при обсязі, який команда реально подужає."
+    aliases: ["AUC", "ROC-крив*", "ROC AUC"]
+  en:
+    term: "ROC curve and AUC"
+    short: "The ROC curve shows how the share of positive cases found rises with the share of false alarms as the model threshold changes. AUC is the area under it: 0.5 is random, 1.0 is perfect."
+    why: "AUC compares models regardless of the threshold, but does not say how many cases will need checking. A decision also needs precision and recall at the volume the team can actually handle."
+    aliases: ["AUC", "ROC curve*", "ROC AUC"]
+  pt:
+    term: "Curva ROC e AUC"
+    short: "A curva ROC mostra como a parte de casos positivos encontrados cresce com a parte de falsos alarmes quando muda o limiar do modelo. A AUC é a área sob ela: 0,5 é ao acaso, 1,0 é perfeito."
+    why: "A AUC compara modelos independentemente do limiar, mas não diz quantos casos será preciso verificar. Uma decisão precisa também de precisão e revocação no volume que a equipa consegue tratar."
+    aliases: ["AUC", "curva ROC", "curvas ROC", "ROC AUC"]
+
+- slug: cohort-component-method
+  service: data-analysis
+  related: [digital-twin, data-register, open-data]
+  uk:
+    term: "Когортно-компонентний метод"
+    short: "Прогноз населення за віковими групами: кожну когорту зсувають на рік уперед, віднімають смерті, додають народження і міграцію."
+    why: "Показує не лише, скільки людей буде, а й скільки дітей шкільного віку чи людей 65+, тож школи, класи й медицину планують під майбутній склад громади."
+    aliases: ["когортн* модел*", "когортно-компонентн* метод*"]
+  en:
+    term: "Cohort-component method"
+    short: "A population projection by age group: each cohort is moved one year forward, deaths are subtracted, births and migration are added."
+    why: "It shows not only how many people there will be but how many school-age children or people aged 65+, so schools, classes and health care are planned for the future make-up of a community."
+    aliases: ["cohort-component*", "cohort model*"]
+  pt:
+    term: "Método das componentes por coortes"
+    short: "Projeção da população por grupos etários: cada coorte avança um ano, subtraem-se os óbitos e somam-se nascimentos e migração."
+    why: "Mostra não só quantas pessoas haverá, mas quantas crianças em idade escolar ou pessoas com 65 anos ou mais, para planear escolas, turmas e saúde para a composição futura da comunidade."
+    aliases: ["componentes por coortes", "modelo de coortes", "modelos de coortes"]
