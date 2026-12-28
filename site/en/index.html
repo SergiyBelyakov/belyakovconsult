@@ -485,7 +485,7 @@ svg { display: block; }
 .p-link .f { display: block; margin-top: 3px; font: 400 12.5px/1.4 var(--fb); color: var(--pale); }
 .beacon.special .b-dot { background: var(--ruby); box-shadow: 0 0 0 3px rgba(217,4,41,0.18); }
 .beacon.study .b-dot { background: var(--ruby); }
-.beacon.study .b-chip { left: 12px; top: 0; font-size: 11.5px; padding: 4px 8px; }
+.beacon.study .b-chip { left: 12px; top: var(--dy, 0px); font-size: 11.5px; padding: 4px 8px; transition: border-color 0.25s, background 0.25s, top 0.35s var(--ease); }
 .beacon.study.flip .b-chip { left: auto; right: 12px; }
 .beacon.study .b-tag { color: var(--pale); }
 
@@ -968,6 +968,8 @@ const LINKS = {
   'kyiv-bridges': { path: '/cases/kyiv-bridges/', langs: 'uk en', kind: 'demo', t: T('Мости Києва', 'Kyiv bridges', 'Kyiv bridges') },
   'hospital-index': { path: '/cases/hospital-index/', langs: 'uk en', kind: 'demo', t: T('Інтегральний показник лікарень', 'Hospital composite index', 'Hospital composite index') },
   'world-fires': { path: '/cases/world-fires/', langs: 'uk en', kind: 'demo', t: T('Пожежі світу', 'Fires of the world', 'Fires of the world') },
+  'geo-regression': { path: '/cases/geo-regression/', langs: 'uk en', kind: 'demo', t: T('Острів тепла Києва', 'Kyiv heat island', 'Kyiv heat island') },
+  'air-quality': { path: '/cases/air-quality/', langs: 'uk en', kind: 'demo', t: T('Повітря України і сусідів', 'Air over Ukraine and its neighbours', 'Air over Ukraine and its neighbours') },
   'oecd-research': { path: '/cases/oecd-research/', langs: 'uk en', kind: 'demo', t: T('Дані ОЕСР: 9 питань', 'OECD data: 9 questions', 'OECD data: 9 questions') },
   'world-bank-research': { path: '/cases/world-bank-research/', langs: 'uk en', kind: 'demo', t: T('Дослідження на даних Світового банку', 'World Bank open data research', 'World Bank open data research') },
   'laser-kitty': { path: '/cases/laser-kitty/', langs: 'uk en', kind: 'game', t: T('Лазерне кошеня проти багів даних', 'Laser Kitty vs the Data Bugs', 'Laser Kitty vs the Data Bugs') },
@@ -3527,6 +3529,14 @@ function updateBeacons(b, dt) {
       else if (bc.type === 'study') { const c = project(EARTH.p, b); pref = !small && !!c && q[0] < c[0] - 4; }
       if (bc.shown) pref = bc.flip;
       opts.push({ flip: pref, chip: pref ? left : right }, { flip: !pref, chip: pref ? right : left });
+      // studies close together on the globe (Kyiv, Europe): stack their chips above or below the dot
+      if (bc.type === 'study') {
+        const sh = (r, d) => ({ x0: r.x0, x1: r.x1, y0: r.y0 + d, y1: r.y1 + d });
+        const steps = [-1, 1, -2, 2].map(s => s * (bc.h + 4));
+        if (bc.shown && bc.dy) steps.sort((a, c) => (c === bc.dy) - (a === bc.dy));
+        if (bc.shown && bc.dy) opts.unshift({ flip: pref, dy: bc.dy, chip: sh(pref ? left : right, bc.dy) });
+        for (const d of steps) opts.push({ flip: pref, dy: d, chip: sh(pref ? left : right, d) }, { flip: !pref, dy: d, chip: sh(pref ? right : left, d) });
+      }
     }
     cand.push({ bc, dot, opts, prio });
   }
@@ -3536,12 +3546,13 @@ function updateBeacons(b, dt) {
     let ok = null;
     for (const o of it.opts) {
       if (o.chip.x0 < 8 || o.chip.x1 > W - 8) continue;
-      if (rectHit(it.dot, placed, 3) || rectHit(it.dot, blocks, 0) || rectHit(o.chip, placed, 3) || rectHit(o.chip, blocks, 0)) continue;
+      if ((it.bc.type !== 'study' && rectHit(it.dot, placed, 3)) || rectHit(it.dot, blocks, 0) || rectHit(o.chip, placed, 3) || rectHit(o.chip, blocks, 0)) continue;
       ok = o; break;
     }
     if (!ok && it.prio >= 6) ok = it.opts[0];
     if (!ok) { it.bc.tgt = 0; continue; }
     it.bc.flip = ok.flip;
+    it.bc.dy = ok.dy || 0;
     placed.push(it.dot, ok.chip);
   }
   const k = S.reduced ? 1 : 1 - Math.exp(-dt * 9);
@@ -3556,6 +3567,7 @@ function updateBeacons(b, dt) {
     bc.el.style.transform = `translate3d(${bc.x.toFixed(1)}px, ${bc.y.toFixed(1)}px, 0)`;
     bc.el.style.opacity = bc.o.toFixed(3);
     bc.el.classList.toggle('flip', bc.flip);
+    if (bc.type === 'study' && bc.dyS !== bc.dy) { bc.dyS = bc.dy; bc.el.style.setProperty('--dy', (bc.dy || 0) + 'px'); }
     const live = bc.o > 0.3;
     bc.el.classList.toggle('off', !live);
     if (live !== bc.tab) { bc.el.tabIndex = live ? 0 : -1; bc.tab = live; }
@@ -4350,14 +4362,22 @@ const STUDIES = [
   { key: 'kyiv-bridges', lat: 50.45, lon: 30.52,
     name: T('Мости Києва', 'Kyiv bridges', 'Pontes de Kyiv'),
     src: T('OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap'),
-    fact: T('Граф доріг на 2,5 тис. вузлів, 6 мостів, рух за годинами', 'A 2,500-node road graph, 6 bridges, traffic by the hour', 'Grafo viário de 2,5 mil nós, 6 pontes, tráfego por hora') }
+    fact: T('Граф доріг на 2,5 тис. вузлів, 6 мостів, рух за годинами', 'A 2,500-node road graph, 6 bridges, traffic by the hour', 'Grafo viário de 2,5 mil nós, 6 pontes, tráfego por hora') },
+  { key: 'geo-regression', lat: 50.45, lon: 30.52,
+    name: T('Острів тепла Києва', 'Kyiv heat island', 'Ilha de calor de Kyiv'),
+    src: T('Landsat 8/9 · ESA WorldCover', 'Landsat 8/9 · ESA WorldCover', 'Landsat 8/9 · ESA WorldCover'),
+    fact: T('Найгарячіші 10% міста на 12,9 °C гарячіші за найпрохолодніші, геозважена регресія', 'The hottest 10% of the city is 12.9 °C hotter than the coolest, geographically weighted regression', 'Os 10% mais quentes da cidade estão 12,9 °C acima dos mais frescos, regressão geograficamente ponderada') },
+  { key: 'air-quality', lat: 47, lon: 24.5,
+    name: T('Повітря України і сусідів', 'Air over Ukraine and its neighbours', 'Ar sobre a Ucrânia e os vizinhos'),
+    src: T('Copernicus Sentinel-5P · OpenStreetMap', 'Copernicus Sentinel-5P · OpenStreetMap', 'Copernicus Sentinel-5P · OpenStreetMap'),
+    fact: T('36% населення живе там, де NO₂ від 40 мкмоль/м², 1 082 орбіти 2025 року', '36% of people live where NO₂ is 40 µmol/m² or more, 1,082 orbits of 2025', '36% da população vive onde o NO₂ é de 40 µmol/m² ou mais, 1 082 órbitas de 2025') }
 ].filter(st => LINKS[st.key]);
 
 const ET = {
   uk: { kicker: 'Лабораторія даних', solarTitle: 'Цифрова Земля', solarTag: 'Сонячна система',
     solarObj: 'Об’єкт: Сонячна система, акцент на Землі',
     solarDesc: 'Тут зібрано дослідження на фактичних даних про нашу планету: супутникові спостереження, відкриті статистики країн і карти. Натисніть на Землю, щоб відкрити їх.',
-    toEarth: 'Летіти до Землі', earthTitle: 'Земля', earthKicker: 'Цифрова Земля', earthTag: '{n} дослідження',
+    toEarth: 'Летіти до Землі', earthTitle: 'Земля', earthKicker: 'Цифрова Земля', earthTag: '{n} досліджень',
     earthDesc: 'Дослідження на справжніх даних про планету. Кожне відтворюється з відкритих джерел: методика, код і CSV усередині.',
     studies: 'Дослідження на фактичних даних', source: 'Джерело', lab: 'Відкрити Лабораторію', back: 'До Сонячної системи', peek: 'Натисніть, щоб наблизитися' },
   en: { kicker: 'Data Lab', solarTitle: 'Digital Earth', solarTag: 'Solar system',
@@ -4672,7 +4692,7 @@ const SWARM = (() => {
   return out;
 })();
 const SWARM_COL = ['255,206,120', '150,220,255', '255,70,100'];
-const HUD_NUMS = '392307568 177 17 1980 2024 38 2035 2500 6 0001 7378 21848 2001 2025 9 3';
+const HUD_NUMS = '392307568 177 17 1980 2024 38 2035 2500 6 0001 7378 21848 2001 2025 9 3 129 2844 36 1082 10421';
 function drawSwarm(c, q, r, b, a, front) {
   const R = b.right, U = b.up, B = vmul(b.fwd, -1);
   const er = earthRadius();
