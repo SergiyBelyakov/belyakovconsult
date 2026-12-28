@@ -1,0 +1,58 @@
+{
+ "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_Ukraine.csv": {
+  "bytes": 7368722,
+  "sha256": "e2031efa3504ebb2c5c872fbe6adb5791bbf155ba828341df448824f9519d9dc",
+  "last_modified": "Tue, 24 Jun 2025 17:44:57 GMT",
+  "fetched_at": "2026-12-28T11:58:04Z",
+  "rows": 94158
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2020/modis_2020_Ukraine.csv": {
+  "bytes": 2059275,
+  "sha256": "afe03152263f93ee0a987555f2ceb3976376903d6e290938c93311fa91672517",
+  "last_modified": "Wed, 04 Dec 2024 21:27:19 GMT",
+  "fetched_at": "2026-12-28T11:58:05Z",
+  "rows": 26349
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2023/viirs-snpp_2023_Greece.csv": {
+  "bytes": 820492,
+  "sha256": "4e2e64268a17f538e1cfffeab4f59aaa0d744db2613593bc0953fe51e56cd855",
+  "last_modified": "Tue, 24 Jun 2025 17:07:05 GMT",
+  "fetched_at": "2026-12-28T11:58:05Z",
+  "rows": 10475
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2023/modis_2023_Greece.csv": {
+  "bytes": 260442,
+  "sha256": "3130a6465f3eefcbd206ad39e0b0fba36c6e09714de2e9aac106499fadc57a9d",
+  "last_modified": "Mon, 03 Jun 2024 18:11:49 GMT",
+  "fetched_at": "2026-12-28T11:58:06Z",
+  "rows": 3262
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2019/viirs-snpp_2019_Australia.csv": {
+  "bytes": 126681711,
+  "sha256": "7f19b3c70f1be553e49bbba8e38cf5f1b8c4fab98ac6a08d972961680d4b2c48",
+  "last_modified": "Tue, 24 Jun 2025 17:50:24 GMT",
+  "fetched_at": "2026-12-28T11:58:10Z",
+  "rows": 1580240
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2019/modis_2019_Australia.csv": {
+  "bytes": 25021097,
+  "sha256": "c24edcdf1bd55862c1e7f897006bcd8d3e00f3d4115a8661f4d687137cabfb39",
+  "last_modified": "Wed, 04 Dec 2024 21:24:19 GMT",
+  "fetched_at": "2026-12-28T11:58:11Z",
+  "rows": 310484
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2020/viirs-snpp_2020_Australia.csv": {
+  "bytes": 68015966,
+  "sha256": "3664ab6ccd2d167f2d77ce25316cfaa4c09bf77f7acc5aee56f1a315df5e5941",
+  "last_modified": "Tue, 24 Jun 2025 17:37:56 GMT",
+  "fetched_at": "2026-12-28T11:58:14Z",
+  "rows": 847691
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/modis/2020/modis_2020_Australia.csv": {
+  "bytes": 12487063,
+  "sha256": "4426abfc1360897daafc066248707696aa84b5e0aba3c6f20183fe455db74176",
+  "last_modified": "Wed, 04 Dec 2024 21:26:54 GMT",
+  "fetched_at": "2026-12-28T11:58:15Z",
+  "rows": 155524
+ }
+}
