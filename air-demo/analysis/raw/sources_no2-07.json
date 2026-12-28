@@ -2,7 +2,7 @@
  "source": "Copernicus Sentinel-5P TROPOMI L2 NO2 via Microsoft Planetary Computer (sentinel-5p-l2-netcdf)",
  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1",
  "month": "2025-07",
- "fetched_at": "2026-12-28T21:29:42Z",
+ "fetched_at": "2026-12-28T21:37:52Z",
  "qa_min": 0.75,
  "grid": {
   "bbox": [
