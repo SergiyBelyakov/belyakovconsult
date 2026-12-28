@@ -1,0 +1,31 @@
+{
+ "https://nominatim.openstreetmap.org/ (Kyiv, Ukraine)": {
+  "fetched_at": "2026-12-28T20:01:48Z",
+  "licence": "ODbL, © OpenStreetMap contributors",
+  "osm_id": "421866"
+ },
+ "https://planetarycomputer.microsoft.com/api/stac/v1 (landsat-c2-l2)": {
+  "fetched_at": "2026-12-28T20:01:54Z",
+  "items": 45,
+  "licence": "Landsat: public domain, courtesy of the U.S. Geological Survey"
+ },
+ "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E030_Map.tif": {
+  "fetched_at": "2026-12-28T20:04:38Z",
+  "licence": "CC BY 4.0, © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+ },
+ "file:cells.parquet": {
+  "sha256": "883b663efe59aca0db256bbe8bb77e96d3d3a9966f2d879991ce5ae620b13ead"
+ },
+ "file:kyiv_boundary.geojson": {
+  "sha256": "94b0fa4753e843de53f94d73893c42d8f3408afc08d9fe7d845f0e16ff90b7e8"
+ },
+ "file:lst25.tif": {
+  "sha256": "7d8de1b730c9e10306f575e11d4e3f628ce6dd0a588e7f6b620db8dfc35dc16d"
+ },
+ "file:ndvi25.tif": {
+  "sha256": "f88b18f53cc2f38168018fe8338c828061f10ee49714a9f25b57270ecb0c371a"
+ },
+ "file:scenes.csv": {
+  "sha256": "60acd15706ea2501ae2360c5a610bc2fe0b285faed47fac71f3e21562051d4ae"
+ }
+}
