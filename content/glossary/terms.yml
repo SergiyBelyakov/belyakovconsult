@@ -2838,3 +2838,41 @@
     short: "Indicador que se pode somar por algumas dimensões, mas não no tempo: stock, saldo, número de clientes ativos. No tempo usa-se o último valor ou uma média."
     why: "Somar o stock diário de um mês dá um número que nunca existiu. É um dos erros mais comuns em relatórios baseados em snapshots."
     aliases: ["semiaditiv*", "semi-aditiv*"]
+
+- slug: data-lineage
+  service: data-governance
+  related: [dbt, data-governance, data-quality]
+  uk:
+    term: "Походження даних (data lineage)"
+    short: "Карта того, з яких джерел і через які перетворення зібрано кожну таблицю, колонку чи показник."
+    why: "Показує, які звіти зачепить зміна в джерелі, і дає змогу пояснити аудитору чи донору, звідки взялася цифра."
+    aliases: ["походженн* даних", "data lineage", "lineage"]
+  en:
+    term: "Data lineage"
+    short: "A map of which sources and transformations every table, column or metric is built from."
+    why: "It shows which reports a change in a source will affect and lets you explain to an auditor or donor where a figure came from."
+    aliases: ["data lineage", "lineage"]
+  pt:
+    term: "Linhagem de dados (data lineage)"
+    short: "Mapa das fontes e transformações a partir das quais é construída cada tabela, coluna ou indicador."
+    why: "Mostra que relatórios uma alteração numa fonte vai afetar e permite explicar a um auditor ou doador de onde veio um número."
+    aliases: ["linhagem de dados", "data lineage"]
+
+- slug: materialization
+  service: data-architecture
+  related: [dbt, data-warehouse, elt]
+  uk:
+    term: "Матеріалізація"
+    short: "Спосіб, яким результат запиту зберігається у сховищі: подання, таблиця, інкрементна таблиця чи матеріалізоване подання."
+    why: "Від вибору залежить, наскільки швидко працюють звіти, скільки триває оновлення і скільки коштують обчислення."
+    aliases: ["матеріалізац*"]
+  en:
+    term: "Materialization"
+    short: "How a query result is stored in the warehouse: a view, a table, an incremental table or a materialized view."
+    why: "The choice decides how fast reports are, how long a refresh takes and how much compute costs."
+    aliases: ["materialization*", "materialisation*"]
+  pt:
+    term: "Materialização"
+    short: "Forma como o resultado de uma consulta é guardado no warehouse: vista, tabela, tabela incremental ou vista materializada."
+    why: "A escolha decide a rapidez dos relatórios, o tempo de atualização e o custo do cálculo."
+    aliases: ["materializaç*"]
