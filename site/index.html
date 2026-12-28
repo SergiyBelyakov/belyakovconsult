@@ -4485,6 +4485,36 @@ const CLOUD = (() => {
   }
   return out;
 })();
+const CITIES = [[40.7,-74],[38.9,-77],[41.9,-87.6],[34,-118.2],[43.7,-79.4],[29.8,-95.4],[19.4,-99.1],[-23.5,-46.6],[-34.6,-58.4],[4.7,-74.1],[51.5,-0.1],[48.9,2.35],[52.5,13.4],[45.5,9.2],[40.4,-3.7],[50.45,30.52],[52.2,21],[55.75,37.6],[41,29],[30,31.2],[6.5,3.4],[-26.2,28],[25.2,55.3],[28.6,77.2],[19.1,72.9],[39.9,116.4],[31.2,121.5],[35.7,139.7],[37.6,127],[1.35,103.8],[-6.2,106.8],[-33.9,151.2],[13.75,100.5],[59.3,18.1],[50.1,8.7],[-1.3,36.8],[24.7,46.7]];
+const CITYF = (() => {
+  const W = 512, H = 256, f = new Float32Array(W * H);
+  CITIES.forEach(([la, lo], ci) => {
+    const w = 0.45 + 0.4 * ((ci * 0.618) % 1), sg = 1.1 + (ci % 3) * 0.55;
+    const cy = (0.5 - la / 180) * H, cx = (lo / 360 + 0.5) * W, cl = Math.max(0.2, Math.cos(la / 57.3));
+    const ry = Math.ceil(sg * 3 * H / 180), rx = Math.ceil(ry / cl);
+    for (let dy = -ry; dy <= ry; dy++) {
+      const y = Math.round(cy + dy); if (y < 0 || y >= H) continue;
+      for (let dx = -rx; dx <= rx; dx++) {
+        const x = ((Math.round(cx + dx) % W) + W) % W;
+        const dla = dy * 180 / H, dlo = dx * 360 / W * cl;
+        f[y * W + x] += w * Math.exp(-(dla * dla + dlo * dlo) / (2 * sg * sg));
+      }
+    }
+  });
+  return f;
+})();
+// network: nodes on cities and open ocean, each linked to its nearest neighbours
+const NET = (() => {
+  const nodes = CITIES.filter((_, i) => i % 2 === 0).map(([la, lo]) => [la, lo, 1]);
+  [[30,-45],[10,-30],[45,-30],[-15,-20],[0,-140],[25,-150],[-30,-110],[20,160],[-10,80],[-35,60],[15,65],[55,-20],[-40,-10],[35,-60],[-20,170],[0,0]].forEach(([la, lo]) => nodes.push([la, lo, 0]));
+  const v = nodes.map(([la, lo]) => { const a = la / 57.3, b = lo / 57.3; return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)]; });
+  const edges = [], seen = new Set();
+  v.forEach((p, i) => {
+    const d = v.map((q, j) => [j === i ? 9 : Math.acos(clamp(p[0] * q[0] + p[1] * q[1] + p[2] * q[2], -1, 1)), j]).sort((a, b) => a[0] - b[0]);
+    for (let k = 0; k < 3; k++) { const j = d[k][1], key = Math.min(i, j) + ':' + Math.max(i, j); if (!seen.has(key) && d[k][0] < 1.1) { seen.add(key); edges.push([i, j, d[k][0]]); } }
+  });
+  return { v, nodes, edges };
+})();
 const bilin = (A, W, H, u, v) => {
   u = ((u % W) + W) % W; v = clamp(v, 0, H - 1.001);
   const x0 = Math.floor(u), y0 = Math.floor(v), fx = u - x0, fy = v - y0, x1 = (x0 + 1) % W;
@@ -4500,7 +4530,7 @@ function earthFrame() {
   return { ex, ey: vcross(ez, ex), ez };
 }
 const hash2 = (a, b) => { let h = (a * 374761393 + b * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-const DOT_ROWS = 96;
+const DOT_ROWS = 120;
 function drawGlobe(c, cx, cy, r, b) {
   const N = Math.max(8, Math.min(320, Math.ceil(2 * r * VIEW.odpr)));
   if (!EFX.off || EFX.n !== N) {
@@ -4534,33 +4564,32 @@ function drawGlobe(c, cx, cy, r, b) {
       const landC = bilin(LANDF, 512, 256, (lonC / TAU + 0.5) * 512, (0.5 - latC / Math.PI) * 256);
       const h = hash2(row, col);
       const dd = Math.hypot(fx - 0.5, fy - 0.5);
-      const dot = 1 - smoothstep(0.2, 0.42, dd);
+      const dot = 1 - smoothstep(0.18, 0.4, dd);
       const isLand = landC > 0.5 ? 1 : 0;
-      // ocean: near black with a faint grid of dots
-      let cr = 0.004, cg = 0.016, cb = 0.04;
-      const od = dot * 0.12 * (1 - isLand) * ds;
-      cr += od * 0.1; cg += od * 0.35; cb += od * 0.8;
-      // land: dark teal fill plus bright dots, a few white, a rare ruby spark
-      const lf = mix(0.35, 0.06, ds) * landPx;
-      cr += lf * 0.08; cg += lf * 0.3; cb += lf * 0.55;
+      const city = Math.min(1.4, bilin(CITYF, 512, 256, u, v));
+      // ocean: deep navy, lighter toward the limb, faint grid
+      let cr = 0.012, cg = 0.045, cb = 0.15;
+      const od = dot * 0.07 * (1 - isLand) * ds;
+      cr += od * 0.3; cg += od * 0.6; cb += od * 1.0;
+      // land: silver blue body, dense bright dots, warm city glow
+      const lf = landPx * mix(0.5, 0.26, ds);
+      cr += lf * 0.2; cg += lf * 0.34; cb += lf * 0.6;
       if (isLand) {
-        const twk = 0.7 + 0.3 * Math.sin(tw + h * 40);
-        const bri = (0.6 + 0.8 * h) * dot * ds * twk;
-        if (h > 0.993) { cr += bri * 1.6; cg += bri * 0.15; cb += bri * 0.3; }
-        else if (h > 0.9) { cr += bri * 0.75; cg += bri * 0.95; cb += bri * 1.05; }
-        else if (h < 0.06 && lat < 0.35) { cr += bri * 0.75; cg += bri * 0.7; cb += bri * 0.3; }
-        else { cr += bri * 0.16; cg += bri * 0.5; cb += bri * 1.0; }
+        const twk = 0.8 + 0.2 * Math.sin(tw + h * 40);
+        const bri = (0.55 + 0.6 * h + city * 0.8) * dot * ds * twk;
+        cr += bri * 0.62; cg += bri * 0.78; cb += bri * 1.0;
       }
-      // coastline glow
-      const coast = smoothstep(0.18, 0.5, landPx) * (1 - smoothstep(0.5, 0.82, landPx));
-      cr += coast * 0.14; cg += coast * 0.4; cb += coast * 0.6;
-      // soft day side, hologram never goes fully dark
+      const cg2 = city * landPx * 0.55;
+      cr += cg2 * 0.9; cg += cg2 * 0.85; cb += cg2 * 0.75;
+      // coastline
+      const coast = smoothstep(0.2, 0.5, landPx) * (1 - smoothstep(0.5, 0.8, landPx));
+      cr += coast * 0.3; cg += coast * 0.45; cb += coast * 0.7;
       const ndl = sx * x + sy * y + sz * z;
-      const lit = 0.55 + 0.6 * smoothstep(-0.35, 0.7, ndl);
+      const lit = 0.72 + 0.4 * smoothstep(-0.4, 0.7, ndl);
       cr *= lit; cg *= lit; cb *= lit;
-      // fresnel rim
-      const f1 = Math.pow(1 - z, 3.2), f2 = Math.pow(1 - z, 1.4) * 0.12;
-      cr += f1 * 0.45 + f2 * 0.3; cg += f1 * 0.85 + f2 * 0.7; cb += f1 * 1.15 + f2 * 1.0;
+      // bright white blue rim, then a broad blue sheen
+      const f1 = Math.pow(1 - z, 4), f2 = Math.pow(1 - z, 1.6);
+      cr += f1 * 1.1 + f2 * 0.08; cg += f1 * 1.4 + f2 * 0.2; cb += f1 * 1.7 + f2 * 0.5;
       const T2 = t => 255 * (1 - Math.exp(-t * 1.8)) / (1 - Math.exp(-1.8));
       px[o] = T2(cr); px[o + 1] = T2(cg); px[o + 2] = T2(cb); px[o + 3] = 255;
     }
@@ -4570,11 +4599,12 @@ function drawGlobe(c, cx, cy, r, b) {
   c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
   c.drawImage(EFX.off, cx - r, cy - r, 2 * r, 2 * r);
   c.globalCompositeOperation = 'lighter';
-  const g = c.createRadialGradient(cx, cy, 0, cx, cy, r * 1.34);
-  g.addColorStop(0, 'rgba(110,200,255,0)'); g.addColorStop(0.69, 'rgba(110,200,255,0)'); g.addColorStop(0.745, 'rgba(110,200,255,0.4)');
-  g.addColorStop(0.8, 'rgba(70,160,255,0.14)'); g.addColorStop(1, 'rgba(40,110,230,0)');
-  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, r * 1.34, 0, TAU); c.fill();
-  c.strokeStyle = 'rgba(190,235,255,0.55)'; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, r + 0.5, 0, TAU); c.stroke();
+  const g = c.createRadialGradient(cx, cy, 0, cx, cy, r * 1.5);
+  g.addColorStop(0, 'rgba(120,200,255,0)'); g.addColorStop(0.64, 'rgba(120,200,255,0)'); g.addColorStop(0.668, 'rgba(200,235,255,0.75)');
+  g.addColorStop(0.7, 'rgba(90,170,255,0.32)'); g.addColorStop(0.8, 'rgba(50,120,255,0.12)'); g.addColorStop(1, 'rgba(30,80,220,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, r * 1.5, 0, TAU); c.fill();
+  c.strokeStyle = 'rgba(225,245,255,0.8)'; c.lineWidth = 1.4; c.beginPath(); c.arc(cx, cy, r + 0.3, 0, TAU); c.stroke();
+  drawNet(c, cx, cy, r, m);
   c.restore();
   // study markers
   EFX.studyQ.clear();
@@ -4588,6 +4618,37 @@ function drawGlobe(c, cx, cy, r, b) {
 }
 
 const drawSwarmFront = (c, q, r, b, a) => drawSwarm(c, q, r, b, a, true);
+function drawNet(c, cx, cy, r, m) {
+  if (r < 40) return;
+  const a = smoothstep(40, 90, r);
+  const toV = p => { const X = p[0], Y = p[1], Z = p[2]; return [m[0] * X + m[3] * Y + m[6] * Z, m[1] * X + m[4] * Y + m[7] * Z, m[2] * X + m[5] * Y + m[8] * Z]; };
+  c.lineWidth = 0.8;
+  c.strokeStyle = `rgba(150,205,255,${0.42 * a})`;
+  c.beginPath();
+  for (const [i, j, ang] of NET.edges) {
+    const p = NET.v[i], q = NET.v[j], n = 14, so = Math.sin(ang) || 1;
+    let pen = false;
+    for (let k = 0; k <= n; k++) {
+      const t = k / n, w0 = Math.sin((1 - t) * ang) / so, w1 = Math.sin(t * ang) / so;
+      const lift = 1 + 0.025 * Math.sin(t * Math.PI);
+      const w = toV([(p[0] * w0 + q[0] * w1) * lift, (p[1] * w0 + q[1] * w1) * lift, (p[2] * w0 + q[2] * w1) * lift]);
+      if (w[2] < 0.04) { pen = false; continue; }
+      const X = cx + w[0] * r, Y = cy - w[1] * r;
+      if (pen) c.lineTo(X, Y); else { c.moveTo(X, Y); pen = true; }
+    }
+  }
+  c.stroke();
+  c.save(); c.globalCompositeOperation = 'lighter';
+  NET.v.forEach((p, i) => {
+    const w = toV(p); if (w[2] < 0.1) return;
+    const X = cx + w[0] * r, Y = cy - w[1] * r, big = NET.nodes[i][2];
+    const gr = c.createRadialGradient(X, Y, 0, X, Y, big ? 9 : 6);
+    gr.addColorStop(0, `rgba(235,248,255,${0.95 * a})`); gr.addColorStop(0.25, `rgba(140,205,255,${0.45 * a})`); gr.addColorStop(1, 'rgba(80,160,255,0)');
+    c.fillStyle = gr; c.beginPath(); c.arc(X, Y, big ? 9 : 6, 0, TAU); c.fill();
+  });
+  c.restore();
+}
+
 /* golden particle swarm around the globe, in Earth radii, Earth-centred and non-spinning */
 const SWARM = (() => {
   let sd = 99173;
