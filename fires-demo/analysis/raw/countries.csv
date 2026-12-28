@@ -1,0 +1,244 @@
+iso,adm0,name_en,name_uk,continent,subregion,region_wb,label_x,label_y,area_km2,idx
+IDN,IDN,Indonesia,Індонезія,Asia,South-Eastern Asia,East Asia & Pacific,101.892949,-0.954404,1879827.37034585,1
+MYS,MYS,Malaysia,Малайзія,Asia,South-Eastern Asia,East Asia & Pacific,113.83708,2.528667,327884.88920266816,2
+CHL,CHL,Chile,Чилі,South America,South America,Latin America & Caribbean,-72.318871,-38.151771,736592.8319614276,3
+BOL,BOL,Bolivia,Болівія,South America,South America,Latin America & Caribbean,-64.593433,-16.666015,1086810.6449247904,4
+PER,PER,Peru,Перу,South America,South America,Latin America & Caribbean,-72.90016,-12.976679,1289866.395476393,5
+ARG,ARG,Argentina,Аргентина,South America,South America,Latin America & Caribbean,-64.173331,-33.501159,2782896.9176943363,6
+ESB,ESB,Dhekelia Cantonment,Муніципалітет Декелія,Asia,Western Asia,Europe & Central Asia,33.790583,35.011042,127.42277622468889,7
+CYP,CYP,Cyprus,Кіпр,Asia,Western Asia,Europe & Central Asia,33.084182,34.913329,9055.530664192775,8
+IND,IND,India,Індія,Asia,Southern Asia,South Asia,79.358105,22.686852,3152833.1162740556,9
+CHN,CHN,People's Republic of China,Китайська Народна Республіка,Asia,Eastern Asia,East Asia & Pacific,106.337289,32.498178,9375233.954866156,10
+ISR,ISR,Israel,Ізраїль,Asia,Western Asia,Middle East & North Africa,34.847915,30.911148,20889.241148357967,11
+PSE,PSX,Palestine,Палестина,Asia,Western Asia,Middle East & North Africa,35.291341,32.047431,6074.330643242619,12
+LBN,LBN,Lebanon,Ліван,Asia,Western Asia,Middle East & North Africa,35.992892,34.133368,10022.03543514312,13
+ETH,ETH,Ethiopia,Ефіопія,Africa,Eastern Africa,Sub-Saharan Africa,39.0886,8.032795,1127375.9954337077,14
+SSD,SDS,South Sudan,Південний Судан,Africa,Eastern Africa,Sub-Saharan Africa,30.390151,7.230477,626861.8229746135,15
+SOM,SOM,Somalia,Сомалі,Africa,Eastern Africa,Sub-Saharan Africa,45.19238,3.568925,639221.9416164348,16
+KEN,KEN,Kenya,Кенія,Africa,Eastern Africa,Sub-Saharan Africa,37.907632,0.549043,585702.5853010939,17
+MWI,MWI,Malawi,Малаві,Africa,Eastern Africa,Sub-Saharan Africa,33.608082,-13.386737,119397.76762180364,18
+TZA,TZA,Tanzania,Танзанія,Africa,Eastern Africa,Sub-Saharan Africa,34.959183,-6.051866,941505.9937544996,19
+SYR,SYR,Syria,Сирія,Asia,Western Asia,Middle East & North Africa,38.277783,35.006636,185938.94020161833,20
+FRA,FRA,France,Франція,Europe,Western Europe,Europe & Central Asia,2.552275,46.696113,636763.5273250174,21
+SUR,SUR,Suriname,Суринам,South America,South America,Latin America & Caribbean,-55.91094,4.143987,145123.52914585566,22
+GUY,GUY,Guyana,Гаяна,South America,South America,Latin America & Caribbean,-58.942643,5.124317,211213.69989325223,23
+KOR,KOR,South Korea,Південна Корея,Asia,Eastern Asia,East Asia & Pacific,128.129504,36.384924,98544.39709902751,24
+PRK,PRK,North Korea,Корейська Народно-Демократична Республіка,Asia,Eastern Asia,East Asia & Pacific,126.444516,39.885252,122379.40187887367,25
+ESH,SAH,Western Sahara,Західна Сахара,Africa,Northern Africa,Middle East & North Africa,-12.630304,23.967592,268343.9329012818,26
+CRI,CRI,Costa Rica,Коста-Рика,North America,Central America,Latin America & Caribbean,-84.077922,10.0651,51151.1998745029,27
+NIC,NIC,Nicaragua,Нікарагуа,North America,Central America,Latin America & Caribbean,-85.069347,12.670697,128684.56883830711,28
+COG,COG,Republic of the Congo,Республіка Конго,Africa,Middle Africa,Sub-Saharan Africa,15.9005,0.142331,344888.67086671374,29
+COD,COD,Democratic Republic of the Congo,Демократична Республіка Конго,Africa,Middle Africa,Sub-Saharan Africa,23.458829,-1.858167,2325240.455969846,30
+BTN,BTN,Bhutan,Бутан,Asia,Southern Asia,South Asia,90.040294,27.536685,40421.27132683162,31
+UKR,UKR,Ukraine,Україна,Europe,Eastern Europe,Europe & Central Asia,32.140865,49.724739,599094.6141100902,32
+BLR,BLR,Belarus,Білорусь,Europe,Eastern Europe,Europe & Central Asia,28.417701,53.821888,207499.13888112907,33
+NAM,NAM,Namibia,Намібія,Africa,Southern Africa,Sub-Saharan Africa,17.108166,-20.575298,822713.0499392479,34
+ZAF,ZAF,South Africa,Південно-Африканська Республіка,Africa,Southern Africa,Sub-Saharan Africa,23.665734,-29.708776,1219826.7276523467,35
+MAF,MAF,Saint Martin,Сен-Мартен,North America,Caribbean,Latin America & Caribbean,-63.049399,18.081302,68.27952196206739,36
+SXM,SXM,Sint Maarten,Сінт-Мартен,North America,Caribbean,Latin America & Caribbean,-63.070133,18.04088,23.358515705982686,37
+OMN,OMN,Oman,Оман,Asia,Western Asia,Middle East & North Africa,57.336553,22.120427,311213.44977808173,38
+UZB,UZB,Uzbekistan,Узбекистан,Asia,Central Asia,Europe & Central Asia,64.005429,41.693603,447830.15275413357,39
+KAZ,KAZ,Kazakhstan,Казахстан,Asia,Central Asia,Europe & Central Asia,68.685548,49.054149,2720764.8031733697,40
+TJK,TJK,Tajikistan,Таджикистан,Asia,Central Asia,Europe & Central Asia,72.587276,38.199835,142238.26561170694,41
+LTU,LTU,Lithuania,Литва,Europe,Northern Europe,Europe & Central Asia,24.089932,55.103703,64939.297221366964,42
+BRA,BRA,Brazil,Бразилія,South America,South America,Latin America & Caribbean,-49.55945,-12.098687,8472404.96082956,43
+URY,URY,Uruguay,Уругвай,South America,South America,Latin America & Caribbean,-55.966942,-32.961127,177342.30983799574,44
+MNG,MNG,Mongolia,Монголія,Asia,Eastern Asia,East Asia & Pacific,104.150405,45.997488,1564648.9906279717,45
+RUS,RUS,Russia,Росія,Europe,Eastern Europe,Europe & Central Asia,44.686469,58.249357,16953103.634444494,46
+CZE,CZE,Czech Republic,Чехія,Europe,Eastern Europe,Europe & Central Asia,15.377555,49.882364,78758.86323865024,47
+DEU,DEU,Germany,Німеччина,Europe,Western Europe,Europe & Central Asia,9.678348,50.961733,357673.8106413754,48
+EST,EST,Estonia,Естонія,Europe,Northern Europe,Europe & Central Asia,25.867126,58.724865,45819.038534017855,49
+LVA,LVA,Latvia,Латвія,Europe,Northern Europe,Europe & Central Asia,25.458723,57.066872,64576.409059332414,50
+NOR,NOR,Norway,Норвегія,Europe,Northern Europe,Europe & Central Asia,9.679975,61.357092,382066.5614008581,51
+SWE,SWE,Sweden,Швеція,Europe,Northern Europe,Europe & Central Asia,19.01705,65.85918,446178.4475944281,52
+FIN,FIN,Finland,Фінляндія,Europe,Northern Europe,Europe & Central Asia,27.276449,63.252361,333059.05884610093,53
+VNM,VNM,Vietnam,В'єтнам,Asia,South-Eastern Asia,East Asia & Pacific,105.387292,21.715416,328892.11457590334,54
+KHM,KHM,Cambodia,Камбоджа,Asia,South-Eastern Asia,East Asia & Pacific,104.50487,12.647584,181059.60754178872,55
+LUX,LUX,Luxembourg,Люксембург,Europe,Western Europe,Europe & Central Asia,6.07762,49.733732,2608.468490849763,56
+ARE,ARE,United Arab Emirates,Об'єднані Арабські Емірати,Asia,Western Asia,Middle East & North Africa,54.547256,23.466285,71084.63497639813,57
+BEL,BEL,Belgium,Бельгія,Europe,Western Europe,Europe & Central Asia,4.800448,50.785392,30669.82909049271,58
+GEO,GEO,Georgia,Грузія,Asia,Western Asia,Europe & Central Asia,43.735724,41.870087,69570.72403994191,59
+MKD,MKD,North Macedonia,Північна Македонія,Europe,Southern Europe,Europe & Central Asia,21.555839,41.558223,25385.272400625116,60
+ALB,ALB,Albania,Албанія,Europe,Southern Europe,Europe & Central Asia,20.11384,40.654855,28335.845739985867,61
+AZE,AZE,Azerbaijan,Азербайджан,Asia,Western Asia,Europe & Central Asia,47.210994,40.402387,86249.80474585797,62
+SRB,SRB,Serbia,Сербія,Europe,Southern Europe,Europe & Central Asia,20.787989,44.189919,88541.78528632219,63
+TUR,TUR,Turkey,Туреччина,Asia,Western Asia,Europe & Central Asia,34.508268,39.345388,780079.6526782983,64
+ESP,ESP,Spain,Іспанія,Europe,Southern Europe,Europe & Central Asia,-3.464718,40.090953,506884.11262354004,65
+MAR,MAR,Morocco,Марокко,Africa,Northern Africa,Middle East & North Africa,-7.187296,31.650723,413896.1860782273,66
+LAO,LAO,Laos,Лаос,Asia,South-Eastern Asia,East Asia & Pacific,102.533912,19.431821,228113.99158753688,67
+KGZ,KGZ,Kyrgyzstan,Киргизстан,Asia,Central Asia,Europe & Central Asia,74.532637,41.66854,198990.45627443612,68
+ARM,ARM,Armenia,Вірменія,Asia,Western Asia,Europe & Central Asia,44.800564,40.459077,29588.311224612735,69
+DNK,DNK,Denmark,Данія,Europe,Northern Europe,Europe & Central Asia,9.018163,55.966965,42696.43461230918,70
+LBY,LBY,Libya,Лівія,Africa,Northern Africa,Middle East & North Africa,18.011015,26.638944,1623760.9047153245,71
+TUN,TUN,Tunisia,Туніс,Africa,Northern Africa,Middle East & North Africa,9.007881,33.687263,156611.7009407718,72
+ROU,ROU,Romania,Румунія,Europe,Eastern Europe,Europe & Central Asia,24.972624,45.733237,236376.65388952018,73
+HUN,HUN,Hungary,Угорщина,Europe,Eastern Europe,Europe & Central Asia,19.447867,47.086841,93200.95262273862,74
+SVK,SVK,Slovakia,Словаччина,Europe,Eastern Europe,Europe & Central Asia,19.049868,48.734044,48457.79029711487,75
+POL,POL,Poland,Польща,Europe,Eastern Europe,Europe & Central Asia,19.490468,51.990316,313430.7713868326,76
+IRL,IRL,Ireland,Ірландія,Europe,Northern Europe,Europe & Central Asia,-7.798588,53.078726,69445.02667087218,77
+GBR,GBR,United Kingdom,Велика Британія,Europe,Northern Europe,Europe & Central Asia,-2.116346,54.402739,243783.21246711529,78
+GRC,GRC,Greece,Греція,Europe,Southern Europe,Europe & Central Asia,21.72568,39.492763,131353.43637040915,79
+ZMB,ZMB,Zambia,Замбія,Africa,Eastern Africa,Sub-Saharan Africa,26.395298,-14.660804,751914.9412701858,80
+SLE,SLE,Sierra Leone,Сьєрра-Леоне,Africa,Western Africa,Sub-Saharan Africa,-11.763677,8.617449,71611.71807300994,81
+GIN,GIN,Guinea,Гвінея,Africa,Western Africa,Sub-Saharan Africa,-10.016402,10.618516,244301.97975066124,82
+LBR,LBR,Liberia,Ліберія,Africa,Western Africa,Sub-Saharan Africa,-9.460379,6.447177,95298.15429277711,83
+CAF,CAF,Central African Republic,Центральноафриканська Республіка,Africa,Middle Africa,Sub-Saharan Africa,20.906897,6.989681,617984.2394491116,84
+SDN,SDN,Sudan,Судан,Africa,Northern Africa,Sub-Saharan Africa,29.260657,16.330746,1844737.8265724196,85
+DJI,DJI,Djibouti,Джибуті,Africa,Eastern Africa,Middle East & North Africa,42.498825,11.976343,21847.61598428501,86
+ERI,ERI,Eritrea,Еритрея,Africa,Eastern Africa,Sub-Saharan Africa,38.285566,15.787401,122537.73151171731,87
+AUT,AUT,Austria,Австрія,Europe,Western Europe,Europe & Central Asia,14.130515,47.518859,83993.19894126471,88
+IRQ,IRQ,Iraq,Ірак,Asia,Western Asia,Middle East & North Africa,43.26181,33.09403,437366.97805428406,89
+ITA,ITA,Italy,Італія,Europe,Southern Europe,Europe & Central Asia,11.076907,44.732482,301185.070087673,90
+CHE,CHE,Switzerland,Швейцарія,Europe,Western Europe,Europe & Central Asia,7.463965,46.719114,41435.80110452072,91
+IRN,IRN,Iran,Іран,Asia,Southern Asia,Middle East & North Africa,54.931495,32.166225,1622510.172280943,92
+NLD,NLD,Netherlands,Нідерланди,Europe,Western Europe,Europe & Central Asia,5.61144,52.422211,37397.7319385335,93
+LIE,LIE,Liechtenstein,Ліхтенштейн,Europe,Western Europe,Europe & Central Asia,9.559439,47.111405,137.25050807152914,94
+CIV,CIV,Ivory Coast,Кот-д'Івуар,Africa,Western Africa,Sub-Saharan Africa,-5.568618,7.49139,320677.1478763328,95
+MLI,MLI,Mali,Малі,Africa,Western Africa,Sub-Saharan Africa,-2.038455,18.692713,1252723.657167301,96
+SEN,SEN,Senegal,Сенегал,Africa,Western Africa,Sub-Saharan Africa,-14.778586,15.138125,196224.29037455967,97
+NGA,NGA,Nigeria,Нігерія,Africa,Western Africa,Sub-Saharan Africa,7.50322,9.439799,907501.0866921352,98
+BEN,BEN,Benin,Бенін,Africa,Western Africa,Sub-Saharan Africa,2.352018,10.324775,116113.3094294102,99
+AGO,AGO,Angola,Ангола,Africa,Middle Africa,Sub-Saharan Africa,17.984249,-12.182762,1244654.299862869,100
+HRV,HRV,Croatia,Хорватія,Europe,Southern Europe,Europe & Central Asia,16.37241,45.805799,55022.59371994602,101
+SVN,SVN,Slovenia,Словенія,Europe,Southern Europe,Europe & Central Asia,14.915312,46.06076,20327.0251976997,102
+QAT,QAT,Qatar,Катар,Asia,Western Asia,Middle East & North Africa,51.143509,25.237383,11150.108336762447,103
+SAU,SAU,Saudi Arabia,Саудівська Аравія,Asia,Western Asia,Middle East & North Africa,44.6996,23.806908,1921725.3810105321,104
+BWA,BWA,Botswana,Ботсвана,Africa,Southern Africa,Sub-Saharan Africa,24.179216,-22.102634,579029.2098123564,105
+ZWE,ZWE,Zimbabwe,Зімбабве,Africa,Eastern Africa,Sub-Saharan Africa,29.925444,-18.91164,389337.4811844178,106
+PAK,PAK,Pakistan,Пакистан,Asia,Southern Asia,South Asia,68.545632,29.328389,872939.2953341999,107
+BGR,BGR,Bulgaria,Болгарія,Europe,Eastern Europe,Europe & Central Asia,25.15709,42.508785,112760.6961193703,108
+THA,THA,Thailand,Таїланд,Asia,South-Eastern Asia,East Asia & Pacific,101.073198,15.45974,514453.6633041307,109
+SMR,SMR,San Marino,Сан-Марино,Europe,Southern Europe,Europe & Central Asia,12.441206,43.933916,60.31697160717231,110
+HTI,HTI,Haiti,Гаїті,North America,Caribbean,Latin America & Caribbean,-72.224051,19.263784,26891.57035132975,111
+DOM,DOM,Dominican Republic,Домініканська Республіка,North America,Caribbean,Latin America & Caribbean,-70.653998,19.104137,48439.78570822528,112
+TCD,TCD,Chad,Чад,Africa,Middle Africa,Sub-Saharan Africa,18.645041,15.142959,1266282.3364706044,113
+KWT,KWT,Kuwait,Кувейт,Asia,Western Asia,Middle East & North Africa,47.313999,29.413628,17474.02475611158,114
+SLV,SLV,El Salvador,Сальвадор,North America,Central America,Latin America & Caribbean,-88.890124,13.685371,20539.22950762316,115
+GTM,GTM,Guatemala,Гватемала,North America,Central America,Latin America & Caribbean,-90.497134,14.982133,108811.28716214946,116
+TLS,TLS,East Timor,Східний Тимор,Asia,South-Eastern Asia,East Asia & Pacific,125.854679,-8.803705,15082.236181702181,117
+BRN,BRN,Brunei,Бруней,Asia,South-Eastern Asia,East Asia & Pacific,114.551943,4.448298,5716.691761614601,118
+MCO,MCO,Monaco,Монако,Europe,Western Europe,Europe & Central Asia,7.398291,43.739652,18.83981022530258,119
+DZA,DZA,Algeria,Алжир,Africa,Northern Africa,Middle East & North Africa,2.808241,27.397406,2308857.8137045945,120
+MOZ,MOZ,Mozambique,Мозамбік,Africa,Eastern Africa,Sub-Saharan Africa,37.83789,-13.94323,788448.5373329028,121
+SWZ,SWZ,Eswatini,Есватіні,Africa,Southern Africa,Sub-Saharan Africa,31.467264,-26.533676,17111.845669452927,122
+BDI,BDI,Burundi,Бурунді,Africa,Eastern Africa,Sub-Saharan Africa,29.917086,-3.332836,27041.261324026258,123
+RWA,RWA,Rwanda,Руанда,Africa,Eastern Africa,Sub-Saharan Africa,30.103894,-1.897196,25305.055191590967,124
+MMR,MMR,Myanmar,М'янма,Asia,South-Eastern Asia,East Asia & Pacific,95.804497,21.573855,663159.3338638128,125
+BGD,BGD,Bangladesh,Бангладеш,Asia,Southern Asia,South Asia,89.684963,24.214956,136903.7013490051,126
+AND,AND,Andorra,Андорра,Europe,Southern Europe,Europe & Central Asia,1.539409,42.547643,452.24776690535936,127
+AFG,AFG,Afghanistan,Афганістан,Asia,Southern Asia,South Asia,66.496586,34.164262,642181.6173730863,128
+MNE,MNE,Montenegro,Чорногорія,Europe,Southern Europe,Europe & Central Asia,19.143727,42.803101,13727.493878323396,129
+BIH,BIH,Bosnia and Herzegovina,Боснія і Герцеговина,Europe,Southern Europe,Europe & Central Asia,18.06841,44.091051,51826.53713781341,130
+UGA,UGA,Uganda,Уганда,Africa,Eastern Africa,Sub-Saharan Africa,32.948555,1.972589,241853.6131434988,131
+USG,USG,Guantanamo Bay Naval Base,Військова база Гуантанамо,North America,Caribbean,Latin America & Caribbean,-75.117277,19.918398,65.35496223152549,132
+CUB,CUB,Cuba,Куба,North America,Caribbean,Latin America & Caribbean,-77.975855,21.334024,109929.17167329998,133
+HND,HND,Honduras,Гондурас,North America,Central America,Latin America & Caribbean,-86.887604,14.794801,112236.693038177,134
+ECU,ECU,Ecuador,Еквадор,South America,South America,Latin America & Caribbean,-78.188375,-1.259076,255014.22248785922,135
+COL,COL,Colombia,Колумбія,South America,South America,Latin America & Caribbean,-73.174347,3.373111,1135118.0130152078,136
+PRY,PRY,Paraguay,Парагвай,South America,South America,Latin America & Caribbean,-60.146394,-21.674509,399901.0584401611,137
+PRT,PRT,Portugal,Португалія,Europe,Southern Europe,Europe & Central Asia,-8.271754,39.606675,91391.04246423539,138
+MDA,MDA,Moldova,Молдова,Europe,Eastern Europe,Europe & Central Asia,28.487904,47.434999,33206.476340340494,139
+TKM,TKM,Turkmenistan,Туркменістан,Asia,Central Asia,Europe & Central Asia,58.676647,39.855246,470850.4046115953,140
+JOR,JOR,Jordan,Йорданія,Asia,Western Asia,Middle East & North Africa,36.375991,30.805025,88863.15187029263,141
+NPL,NPL,Nepal,Непал,Asia,Southern Asia,South Asia,83.639914,28.297925,147105.4833192619,142
+LSO,LSO,Lesotho,Лесото,Africa,Southern Africa,Sub-Saharan Africa,28.246639,-29.480158,30106.51936132388,143
+CMR,CMR,Cameroon,Камерун,Africa,Middle Africa,Sub-Saharan Africa,12.473488,4.585041,464319.2741286488,144
+GAB,GAB,Gabon,Габон,Africa,Middle Africa,Sub-Saharan Africa,11.835939,-0.437739,259968.4842501526,145
+NER,NER,Niger,Нігер,Africa,Western Africa,Sub-Saharan Africa,9.504356,17.446195,1181300.8908172944,146
+BFA,BFA,Burkina Faso,Буркіна-Фасо,Africa,Western Africa,Sub-Saharan Africa,-1.36388,12.673048,272769.39964177867,147
+TGO,TGO,Togo,Того,Africa,Western Africa,Sub-Saharan Africa,1.058113,8.80722,56863.47463802424,148
+GHA,GHA,Ghana,Гана,Africa,Western Africa,Sub-Saharan Africa,-1.036941,7.717639,238668.67418070557,149
+GNB,GNB,Guinea-Bissau,Гвінея-Бісау,Africa,Western Africa,Sub-Saharan Africa,-14.52413,12.163712,32829.63300514898,150
+GIB,GIB,Gibraltar,Гібралтар,Europe,Southern Europe,Europe & Central Asia,-5.3467,36.129426,3.692486042385936,151
+USA,USA,United States of America,Сполучені Штати Америки,North America,Northern America,North America,-97.482602,39.538479,9464228.378778007,152
+CAN,CAN,Canada,Канада,North America,Northern America,North America,-101.9107,60.324287,9945629.47964517,153
+MEX,MEX,Mexico,Мексика,North America,Central America,Latin America & Caribbean,-102.289448,23.919988,1957847.0479823977,154
+BLZ,BLZ,Belize,Беліз,North America,Central America,Latin America & Caribbean,-88.712962,17.202068,22299.42058541802,155
+PAN,PAN,Panama,Панама,North America,Central America,Latin America & Caribbean,-80.352106,8.72198,74530.31533575019,156
+VEN,VEN,Venezuela,Венесуела,South America,South America,Latin America & Caribbean,-64.599381,7.182476,912684.3838146916,157
+PNG,PNG,Papua New Guinea,Папуа Нова Гвінея,Oceania,Melanesia,East Asia & Pacific,143.910216,-5.695285,465147.36103263777,158
+EGY,EGY,Egypt,Єгипет,Africa,Northern Africa,Middle East & North Africa,29.445837,26.186173,1001058.4520443386,159
+YEM,YEM,Yemen,Ємен,Asia,Western Asia,Middle East & North Africa,45.874383,15.328226,453075.7579593585,160
+MRT,MRT,Mauritania,Мавританія,Africa,Western Africa,Sub-Saharan Africa,-9.740299,19.587062,1036391.8503251461,161
+GNQ,GNQ,Equatorial Guinea,Екваторіальна Гвінея,Africa,Middle Africa,Sub-Saharan Africa,8.9902,2.333,26671.68854936721,162
+GMB,GMB,The Gambia,Гамбія,Africa,Western Africa,Sub-Saharan Africa,-14.998318,13.641721,10500.897704034802,163
+HKG,HKG,Hong Kong,Гонконг,Asia,Eastern Asia,East Asia & Pacific,114.097769,22.448829,1036.2044051940832,164
+VAT,VAT,Vatican City,Ватикан,Europe,Southern Europe,Europe & Central Asia,12.453418,41.903323,0.012205784275270998,165
+WSB,WSB,Akrotiri Sovereign Base Area,Акротірі,Asia,Western Asia,Europe & Central Asia,32.979025,34.60083,98.67639880446013,166
+BRT,BRT,Bir Tawil,Бір-Тавіль,Africa,Northern Africa,Middle East & North Africa,33.673428,21.860442,2019.4617155466863,167
+AUS,AUS,Australia,Австралія,Oceania,Australia and New Zealand,East Asia & Pacific,134.04972,-24.129522,7691289.715640517,168
+GRL,GRL,Greenland,Гренландія,North America,Northern America,Europe & Central Asia,-39.335251,74.319387,2154379.331264531,169
+FJI,FJI,Fiji,Фіджі,Oceania,Melanesia,East Asia & Pacific,177.975427,-17.826099,18930.08053409672,170
+NZL,NZL,New Zealand,Нова Зеландія,Oceania,Australia and New Zealand,East Asia & Pacific,172.787,-39.759,268500.73872415844,171
+NCL,NCL,New Caledonia,Нова Каледонія,Oceania,Melanesia,East Asia & Pacific,165.084004,-21.064697,18841.035221293198,172
+MDG,MDG,Madagascar,Мадагаскар,Africa,Eastern Africa,Sub-Saharan Africa,46.704241,-18.628288,592983.8811203963,173
+PHL,PHL,Philippines,Філіппіни,Asia,South-Eastern Asia,East Asia & Pacific,122.465,11.198,293290.63891710225,174
+LKA,LKA,Sri Lanka,Шрі-Ланка,Asia,Southern Asia,South Asia,80.704823,7.581097,66291.21450377548,175
+CUW,CUW,Curaçao,Кюрасао,North America,Caribbean,Latin America & Caribbean,-68.920578,12.145039,463.2498981275269,176
+ABW,ABW,Aruba,Аруба,North America,Caribbean,Latin America & Caribbean,-69.972795,12.5174,169.7665527784292,177
+BHS,BHS,The Bahamas,Багамські Острови,North America,Caribbean,Latin America & Caribbean,-77.146688,26.401789,12603.941613483019,178
+TCA,TCA,Turks and Caicos Islands,Острови Теркс і Кайкос,North America,Caribbean,Latin America & Caribbean,-71.752704,21.81663,445.217584101552,179
+TWN,TWN,Taiwan,Республіка Китай,Asia,Eastern Asia,East Asia & Pacific,120.868204,23.652408,36197.77316437811,180
+JPN,JPN,Japan,Японія,Asia,Eastern Asia,East Asia & Pacific,138.44217,36.142538,373508.02820225334,181
+SPM,SPM,Saint Pierre and Miquelon,Сен-П'єр і Мікелон,North America,Northern America,North America,-56.332352,47.040344,242.74990483924933,182
+ISL,ISL,Iceland,Ісландія,Europe,Northern Europe,Europe & Central Asia,-18.673711,64.779286,102390.06821932693,183
+PCN,PCN,Pitcairn Islands,Піткерн,Oceania,Polynesia,East Asia & Pacific,-128.317536,-24.364576,42.57009567990908,184
+PYF,PYF,French Polynesia,Французька Полінезія,Oceania,Polynesia,East Asia & Pacific,-149.46157,-17.628081,3336.551224683032,185
+ATF,ATF,French Southern and Antarctic Lands,Французькі Південні і Антарктичні території,Seven seas (open ocean),Seven seas (open ocean),Sub-Saharan Africa,69.122136,-49.303721,7279.987022432607,186
+SYC,SYC,Seychelles,Сейшельські Острови,Seven seas (open ocean),Eastern Africa,Sub-Saharan Africa,55.480175,-4.676659,435.66612901065054,187
+KIR,KIR,Kiribati,Кірибаті,Oceania,Micronesia,East Asia & Pacific,-157.384577,1.820437,949.8628549883617,188
+MHL,MHL,Marshall Islands,Маршаллові Острови,Oceania,Micronesia,East Asia & Pacific,171.193609,7.082568,164.8224421534384,189
+TTO,TTO,Trinidad and Tobago,Тринідад і Тобаго,North America,Caribbean,Latin America & Caribbean,-60.9184,10.9989,5122.927346503637,190
+GRD,GRD,Grenada,Гренада,North America,Caribbean,Latin America & Caribbean,-61.680461,12.113156,347.2629455732882,191
+VCT,VCT,Saint Vincent and the Grenadines,Сент-Вінсент і Гренадини,North America,Caribbean,Latin America & Caribbean,-61.3359,13.0879,367.72529161715045,192
+BRB,BRB,Barbados,Барбадос,North America,Caribbean,Latin America & Caribbean,-59.568966,13.163709,444.2213751072278,193
+LCA,LCA,Saint Lucia,Сент-Люсія,North America,Caribbean,Latin America & Caribbean,-60.980094,13.892371,605.1310730913245,194
+DMA,DMA,Dominica,Домініка,North America,Caribbean,Latin America & Caribbean,-61.344958,15.458829,730.3116566020699,195
+UMI,UMI,United States Minor Outlying Islands,Зовнішні малі острови США,North America,Seven seas (open ocean),East Asia & Pacific,166.644535,19.285663,28.004048854251913,196
+MSR,MSR,Montserrat,Монтсеррат,North America,Caribbean,Latin America & Caribbean,-62.188252,16.73717,99.59711477947987,197
+ATG,ATG,Antigua and Barbuda,Антигуа і Барбуда,North America,Caribbean,Latin America & Caribbean,-61.790612,17.352249,451.8493361314153,198
+KNA,KNA,Saint Kitts and Nevis,Сент-Кіттс і Невіс,North America,Caribbean,Latin America & Caribbean,-62.757975,17.336558,264.129494476057,199
+VIR,VIR,United States Virgin Islands,Американські Віргінські Острови,North America,Caribbean,Latin America & Caribbean,-64.779172,17.746706,354.7474039642843,200
+BLM,BLM,Saint Barthélemy,Сен-Бартельмі,North America,Caribbean,Latin America & Caribbean,-62.833193,17.901987,24.423812152236074,201
+PRI,PRI,Puerto Rico,Пуерто-Рико,North America,Caribbean,Latin America & Caribbean,-66.481065,18.234668,9005.97526230989,202
+AIA,AIA,Anguilla,Ангілья,North America,Caribbean,Latin America & Caribbean,-63.026361,18.242979,87.41858995393346,203
+VGB,VGB,British Virgin Islands,Британські Віргінські острови,North America,Caribbean,Latin America & Caribbean,-64.63661,18.426606,144.9415125170606,204
+JAM,JAM,Jamaica,Ямайка,North America,Caribbean,Latin America & Caribbean,-77.318767,18.137124,11032.898528076475,205
+CYM,CYM,Cayman Islands,Кайманові острови,North America,Caribbean,Latin America & Caribbean,-81.24055,19.319862,309.1964104524554,206
+BMU,BMU,Bermuda,Бермудські острови,North America,Northern America,North America,-64.763573,32.296592,62.30124049608785,207
+HMD,HMD,Heard Island and McDonald Islands,Острів Герд і острови Макдональд,Seven seas (open ocean),Seven seas (open ocean),Sub-Saharan Africa,73.50521,-53.103462,394.8634443361001,208
+SHN,SHN,Saint Helena,Острів Святої Єлени,Seven seas (open ocean),Western Africa,Sub-Saharan Africa,-5.71262,-15.950487,366.6611420131262,209
+MUS,MUS,Mauritius,Маврикій,Seven seas (open ocean),Eastern Africa,Sub-Saharan Africa,57.565848,-20.299506,2014.440032700477,210
+COM,COM,Comoros,Коморські Острови,Africa,Eastern Africa,Sub-Saharan Africa,43.318094,-11.727683,1672.2272284587393,211
+STP,STP,São Tomé and Príncipe,Сан-Томе і Принсіпі,Africa,Middle Africa,Sub-Saharan Africa,7.021,0.9709,1037.1559249906463,212
+CPV,CPV,Cape Verde,Кабо-Верде,Africa,Western Africa,Sub-Saharan Africa,-23.639434,15.074761,3926.7115172467775,213
+MLT,MLT,Malta,Мальта,Europe,Southern Europe,Middle East & North Africa,14.433005,35.892886,325.6881058963379,214
+JEY,JEY,Jersey,Джерсі,Europe,Northern Europe,Europe & Central Asia,-2.090146,49.220808,119.05057711097076,215
+GGY,GGY,Guernsey,Гернсі,Europe,Northern Europe,Europe & Central Asia,-2.561736,49.463533,73.98191949683613,216
+IMN,IMN,Isle of Man,Острів Мен,Europe,Northern Europe,Europe & Central Asia,-4.530069,54.220833,574.8171941589682,217
+ALA,ALD,Åland,Аландські острови,Europe,Northern Europe,Europe & Central Asia,19.869671,60.156467,942.0533460078376,218
+FRO,FRO,Faroe Islands,Фарерські острови,Europe,Northern Europe,Europe & Central Asia,-7.058429,62.185604,1328.521126256153,219
+IOT,IOT,British Indian Ocean Territory,Британська територія в Індійському океані,Seven seas (open ocean),Seven seas (open ocean),Sub-Saharan Africa,71.348349,-6.190826,49.060536875649234,220
+SGP,SGP,Singapore,Сінгапур,Asia,South-Eastern Asia,East Asia & Pacific,103.816925,1.366587,510.50233242065434,221
+NFK,NFK,Norfolk Island,острів Норфолк,Oceania,Australia and New Zealand,East Asia & Pacific,167.954531,-29.033042,41.146682401469995,222
+COK,COK,Cook Islands,Острови Кука,Oceania,Polynesia,East Asia & Pacific,-159.785675,-21.215993,191.13178989316137,223
+TON,TON,Tonga,Тонга,Oceania,Polynesia,East Asia & Pacific,-175.163014,-21.210026,603.1134089037009,224
+WLF,WLF,Wallis and Futuna,Волліс і Футуна,Oceania,Polynesia,East Asia & Pacific,-178.137436,-14.286415,139.32917124608124,225
+WSM,WSM,Samoa,Самоа,Oceania,Polynesia,East Asia & Pacific,-172.438241,-13.639139,2780.4116494409855,226
+SLB,SLB,Solomon Islands,Соломонові Острови,Oceania,Melanesia,East Asia & Pacific,159.170468,-8.029548,27198.79661094564,227
+TUV,TUV,Tuvalu,Тувалу,Oceania,Polynesia,East Asia & Pacific,179.209587,-8.513717,23.01855968516856,228
+MDV,MDV,Maldives,Мальдіви,Seven seas (open ocean),Southern Asia,South Asia,73.507554,4.174441,108.74321481828281,229
+NRU,NRU,Nauru,Науру,Oceania,Micronesia,East Asia & Pacific,166.932644,-0.520261,28.766973236883967,230
+FSM,FSM,Federated States of Micronesia,Мікронезія,Oceania,Micronesia,East Asia & Pacific,158.234019,6.887553,633.8449124914124,231
+SGS,SGS,South Georgia and the South Sandwich Islands,Південна Джорджія та Південні Сандвічеві острови,Seven seas (open ocean),Seven seas (open ocean),Antarctica,-31.063179,-55.683402,3921.4818116426313,232
+FLK,FLK,Falkland Islands,Фолклендські острови,South America,South America,Latin America & Caribbean,-58.738602,-51.608913,11597.220107333711,233
+VUT,VUT,Vanuatu,Вануату,Oceania,Melanesia,East Asia & Pacific,166.908762,-15.37153,12296.604515874591,234
+NIU,NIU,Niue,Ніуе,Oceania,Polynesia,East Asia & Pacific,-169.862565,-19.045956,220.5718669496375,235
+ASM,ASM,American Samoa,Східне Самоа,Oceania,Polynesia,East Asia & Pacific,-170.747153,-14.32671,180.30666326823288,236
+PLW,PLW,Palau,Республіка Палау,Oceania,Micronesia,East Asia & Pacific,134.580157,7.518252,491.9329657669822,237
+GUM,GUM,Guam,Гуам,Oceania,Micronesia,East Asia & Pacific,144.703614,13.354173,564.2027741699843,238
+MNP,MNP,Northern Mariana Islands,Північні Маріанські острови,Oceania,Micronesia,East Asia & Pacific,145.734397,15.188188,579.3059125253019,239
+BHR,BHR,Bahrain,Бахрейн,Asia,Western Asia,Middle East & North Africa,50.554816,26.055972,688.1114113045503,240
+PGA,PGA,Wake Island,Вейк,Asia,South-Eastern Asia,East Asia & Pacific,115.81956,10.72954,11.98046662391753,241
+MAC,MAC,Macau,Аоминь,Asia,Eastern Asia,East Asia & Pacific,113.556038,22.129735,30.07576754463225,242
+SCR,SCR,Scarborough Shoal,Скарборо,Asia,South-Eastern Asia,East Asia & Pacific,117.753812,15.152039,0.09778188668900728,243
