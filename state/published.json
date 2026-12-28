@@ -2,7 +2,7 @@
   "_auth_alerts": {
     "instagram": "2026-10-28 07:37",
     "linkedinpage": "2026-11-18 20:17",
-    "threads": "2026-12-27 22:03"
+    "threads": "2026-12-28 21:03"
   },
   "apache-spark-in-analytics/instagram-en": {
     "at": "2026-12-05 21:33",
@@ -3647,6 +3647,13 @@
     "at": "2026-12-27 23:33",
     "publish_at": "2026-12-27 22:00",
     "status": "skipped-late"
+  },
+  "note-2026-12-28/threads-en-2": {
+    "at": "2026-12-28 21:03",
+    "auth_error": true,
+    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Monday, 28-Dec-26 11:03:56 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A74K2fPik1C0KvOqL-cw9RV\"}}",
+    "publish_at": "2026-12-28 21:00",
+    "status": "retry"
   },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
