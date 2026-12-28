@@ -74,14 +74,15 @@ export const SPHERE = (() => {
 // ---------- сітка 1° з grid.bin ----------
 const TYPES = { uint8: Uint8Array, uint16: Uint16Array, uint32: Uint32Array, int16: Int16Array };
 let GRID = null, PENDING = null;
+// стиснуті файли (.gz, удвічі-утричі менші) там, де браузер уміє DecompressionStream; інакше сирі .bin.
+// Перевірка сигнатури gzip потрібна, бо сервер може сам розпакувати файл за Content-Encoding.
+const GZ = typeof DecompressionStream === 'function';
+const unzip = b => { const u = new Uint8Array(b, 0, 2); return u[0] === 0x1f && u[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; };
+const fetchBin = (base, name) => fetch(base + 'data/' + name + (GZ ? '.gz' : '.bin')).then(r => { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }).then(b => (GZ ? unzip(b) : b));
 export function loadGrid(base) {
   if (GRID) return Promise.resolve(GRID);
   if (!PENDING) {
-    // стиснута сітка (grid.gz, удвічі менша) там, де браузер уміє DecompressionStream; інакше сирий grid.bin.
-    // Перевірка сигнатури gzip потрібна, бо сервер може сам розпакувати файл за Content-Encoding.
-    const gz = typeof DecompressionStream === 'function';
-    const unzip = b => { const u = new Uint8Array(b, 0, 2); return u[0] === 0x1f && u[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; };
-    PENDING = fetch(base + (gz ? 'data/grid.gz' : 'data/grid.bin')).then(r => { if (!r.ok) throw new Error('grid ' + r.status); return r.arrayBuffer(); }).then(b => (gz ? unzip(b) : b)).then(buf => {
+    PENDING = fetchBin(base, 'grid').then(buf => {
       const g = { n: D.meta.nCells };
       for (const f of D.meta.gridLayout) g[f.k] = new TYPES[f.t](buf, f.o, f.len);
       // кути клітинок у координатах карти (чотирикутник для кожної клітинки) і пошук за номером
@@ -98,6 +99,13 @@ export function loadGrid(base) {
     });
   }
   return PENDING;
+}
+// VIIRS за клітинками й роками (клітинки в порядку grid, роки D.meta.gridV.years): лише для карти «до і після»
+let GRIDV = null, PENDV = null;
+export function loadGridV(base) {
+  if (GRIDV) return Promise.resolve(GRIDV);
+  if (!PENDV) PENDV = fetchBin(base, 'gridv').then(buf => { GRIDV = new Uint32Array(buf); return GRIDV; }).catch(e => { PENDV = null; throw e; });
+  return PENDV;
 }
 export function useGrid(base) {
   const [g, setG] = useState(GRID);

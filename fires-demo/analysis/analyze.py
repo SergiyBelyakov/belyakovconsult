@@ -475,6 +475,15 @@ for name, arr in fields:
 import gzip
 (PUB / 'grid.gz').write_bytes(gzip.compress(bytes(buf), compresslevel=9, mtime=0))   # браузер розпаковує DecompressionStream; grid.bin лишається запасним
 
+# VIIRS за клітинками й роками для карти «до і після»: окремий файл, браузер вантажить його лише коли обрано VIIRS
+NV = len(VYEARS)
+Vc = np.zeros((NC, NV), np.uint32)
+vv = vcy[vcy['cell'].isin(ci)]
+if len(vv):
+    np.add.at(Vc, (vv['cell'].map(ci).values.astype(int), (vv['year'] - VYEARS[0]).values.astype(int)), vv['n'].values.astype(np.uint32))
+(PUB / 'gridv.bin').write_bytes(Vc.tobytes())
+(PUB / 'gridv.gz').write_bytes(gzip.compress(Vc.tobytes(), compresslevel=9, mtime=0))
+
 # ---------------------------------------------------------------- карти-підкладки в проєкції Equal Earth
 A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
 MM = np.sqrt(3) / 2
@@ -551,6 +560,7 @@ ua = next((d for d in ctab if d['id'] == 'UKR'), None)
 D = {
     'meta': {'snapshot': '2026-12-28', 'years': YEARS, 'tyears': TYEARS, 'vyears': VYEARS, 'map': {'w': 1000, 'h': MAP_H},
              'gridLayout': layout, 'nCells': NC, 'yearsU16': bool(yr_u), 'landCells': land_cells,
+             'gridV': {'t': 'uint32', 'years': VYEARS, 'len': int(Vc.size), 'sum': int(Vc.sum())},
              'sources': [{'url': u, 'bytes': s.get('bytes'), 'sha256': s.get('sha256'), 'rows': s.get('rows'), 'at': s.get('fetched_at')}
                          for u, s in sorted(sources.items())],
              'rows': int(sum(s.get('rows') or 0 for u, s in sources.items() if u.endswith('_all_countries.zip'))),

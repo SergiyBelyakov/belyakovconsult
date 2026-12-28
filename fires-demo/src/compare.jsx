@@ -30,14 +30,14 @@ function useDays(url, w, h) {
 }
 export const addDays = (iso, n) => { const t = new Date(iso + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 
-export function Compare({ cs, base, T, fmt, lang, track }) {
+export function Compare({ cs, base, T, fmt, lang, track, initialOv = 'spread', maxH = 0 }) {
   const dir = base + 'data/s2/' + cs.id + '/';
   const { w, h } = cs.img;
   const ref = useRef(null); const Wd = useWidth(ref, 900);
   const Hd = Math.round((Wd * h) / w);
   const [pos, setPos] = useState(0.5);
   const [bands, setBands] = useState('true');
-  const [ov, setOv] = useState('spread');
+  const [ov, setOv] = useState(initialOv);
   const maxDay = Math.max(0, cs.growth_ha.length - 1, cs.viirs_last || 0);
   const [day, setDay] = useState(maxDay);
   const [play, setPlay] = useState(false);
@@ -82,7 +82,7 @@ export function Compare({ cs, base, T, fmt, lang, track }) {
   const dragTo = e => { const b = ref.current.getBoundingClientRect(); setPos(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width))); };
   const afterSrc = dir + (bands === 'swir' ? 'swir.webp' : 'after.webp');
   return (
-    <div className="fw-cmp">
+    <div className="fw-cmp" style={maxH ? { maxWidth: Math.round((maxH * w) / h), marginInline: 'auto', width: '100%' } : undefined}>
       <div className="fw-cmp-bar">
         <Segmented value={bands} onChange={v => { setBands(v); track('s2_bands', { v }); }} label={T.s2Bands} options={[{ value: 'true', label: T.s2True }, { value: 'swir', label: T.s2Swir }]} />
         <Segmented value={ov} onChange={v => { setOv(v); track('s2_overlay', { v }); }} label={T.s2Overlay} options={[{ value: 'spread', label: T.s2Spread }, { value: 'dnbr', label: T.s2Dnbr }, { value: 'unlinked', label: T.s2Unlinked }, { value: 'none', label: T.s2None }]} />

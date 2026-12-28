@@ -23,7 +23,7 @@ function useImage(src) {
 }
 
 // шкала для річної щільності: логарифм до 99,5-го процентиля всіх клітинок і років
-function densScale(g) {
+export function densScale(g) {
   if (g._dmax) return g._dmax;
   const v = [];
   for (let i = 0; i < g.n; i++) {
@@ -75,8 +75,33 @@ export function cellStyle(g, i, mode, yi, month) {
   return null;
 }
 
-export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang, fmt, label, tipExtra, onCell }) {
-  const ref = useRef(null), cv = useRef(null), hit = useRef(null);
+// «до і після» на карті: середні виявлення за рік у двох періодах (cmp.ma, cmp.mb), повзунок або різниця
+function drawCompare(ctx, g, cmp, k, base, clipLeft) {
+  const q = g.quad;
+  const cell = (i, color, alpha) => { const o = i * 8; ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(q[o], q[o + 1]); ctx.lineTo(q[o + 2], q[o + 3]); ctx.lineTo(q[o + 4], q[o + 5]); ctx.lineTo(q[o + 6], q[o + 7]); ctx.closePath(); ctx.fill(); };
+  const heatCells = vals => {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const L = Math.log10(1 + cmp.dmax);
+    for (let i = 0; i < g.n; i++) { const v = vals[i]; if (!(v > 0)) continue; const t = Math.min(1, Math.log10(1 + (v / areaKm(g, i)) * 1000) / L); cell(i, heat(t), 0.35 + 0.65 * t); }
+    ctx.restore();
+  };
+  if (cmp.view === 'diff') {
+    ctx.save();
+    for (let i = 0; i < g.n; i++) {
+      const a = cmp.ma[i], b = cmp.mb[i]; if (Math.max(a, b) < cmp.thr) continue;
+      const r = Math.log2((b + 1) / (a + 1));
+      if (Math.abs(r) < 0.25) cell(i, NS, 0.55);
+      else cell(i, r > 0 ? UP : DOWN, 0.3 + 0.7 * Math.min(1, Math.abs(r) / 2));
+    }
+    ctx.restore();
+    return;
+  }
+  heatCells(cmp.mb);
+  ctx.save(); clipLeft(); base(); heatCells(cmp.ma); ctx.restore();
+}
+
+export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang, fmt, label, tipExtra, onCell, cmp }) {
+  const ref = useRef(null), cv = useRef(null), hit = useRef(null), swipe = useRef(false);
   const W = useWidth(ref, 900);
   const H = Math.round((W * MAP.h) / MAP.w);
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
@@ -100,9 +125,13 @@ export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang
     ctx.clearRect(0, 0, c.width, c.height);
     const k = view.k;
     ctx.setTransform(dpr * s * k, 0, 0, dpr * s * k, dpr * s * view.x, dpr * s * view.y);
-    if (SPH) { ctx.fillStyle = '#0A0F17'; ctx.fill(SPH); }
-    ctx.fillStyle = '#151C28';
-    for (const sh of SHAPES) if (sh.p) ctx.fill(sh.p);
+    const land = () => { if (SPH) { ctx.fillStyle = '#0A0F17'; ctx.fill(SPH); } ctx.fillStyle = '#151C28'; for (const sh of SHAPES) if (sh.p) ctx.fill(sh.p); };
+    land();
+    if (g && mode === 'compare' && cmp && cmp.ma && cmp.mb) {
+      // ліва частина до повзунка показує період «до»: обрізаємо в екранних координатах і малюємо поверх
+      const clipLeft = () => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.beginPath(); ctx.rect(0, 0, cmp.pos * W, H); ctx.clip(); ctx.setTransform(dpr * s * k, 0, 0, dpr * s * k, dpr * s * view.x, dpr * s * view.y); };
+      drawCompare(ctx, g, cmp, k, land, clipLeft);
+    }
     // шар даних
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -117,7 +146,7 @@ export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang
         ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI);
         ctx.fillStyle = rgba(BRAND.cyan, 0.55); ctx.fill();
       }
-    } else if (g && mode !== 'clim' && mode !== 'viirs') {
+    } else if (g && mode !== 'clim' && mode !== 'viirs' && mode !== 'compare') {
       const q = g.quad;
       ctx.save();
       if (mode === 'year' || mode === 'month') ctx.globalCompositeOperation = 'lighter';
@@ -140,7 +169,7 @@ export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang
         if (sh.dot) { ctx.beginPath(); ctx.arc(sh.dot[0], sh.dot[1], 3 / Math.sqrt(k), 0, 2 * Math.PI); ctx.lineWidth = 1.4 / k; ctx.strokeStyle = BRAND.ruby; ctx.stroke(); }
       }
     }
-  }, [W, H, view, mode, yi, month, sel, g, clim, viirs]);
+  }, [W, H, view, mode, yi, month, sel, g, clim, viirs, cmp]);
 
   // пошук під курсором: клітинка сітки і країна
   const probe = (px, py) => {
@@ -183,6 +212,18 @@ export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang
         <button type="button" onClick={() => zoomAt(1 / 1.6)} aria-label={T.zoomOut} disabled={view.k <= 1}><span aria-hidden="true">−</span></button>
         <button type="button" onClick={() => setView({ k: 1, x: 0, y: 0 })} aria-label={T.zoomReset} disabled={view.k <= 1}><Icon name="reset" size={14} /></button>
       </div>
+      {mode === 'compare' && cmp && cmp.view === 'swipe' && <>
+        <div className="fw-swipe" style={{ left: `${cmp.pos * 100}%` }} role="slider" tabIndex={0} aria-label={T.s2Slider} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(cmp.pos * 100)}
+          onPointerDown={e => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); swipe.current = true; }}
+          onPointerMove={e => { if (!swipe.current) return; const b = ref.current.getBoundingClientRect(); cmp.setPos(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width))); }}
+          onPointerUp={() => { swipe.current = false; }} onPointerCancel={() => { swipe.current = false; }}
+          onKeyDown={e => { if (e.key === 'ArrowLeft') { e.preventDefault(); cmp.setPos(Math.max(0, cmp.pos - 0.05)); } if (e.key === 'ArrowRight') { e.preventDefault(); cmp.setPos(Math.min(1, cmp.pos + 0.05)); } }}>
+          <span><Icon name="arrowLeft" size={12} /><Icon name="arrowRight" size={12} /></span>
+        </div>
+        <span className="fw-cmp-tag l fw-swipe-tag">{T.s2Before}<i> · {cmp.labelA}</i></span>
+        <span className="fw-cmp-tag r fw-swipe-tag">{T.s2After}<i> · {cmp.labelB}</i></span>
+      </>}
+      {mode === 'compare' && cmp && cmp.loading && <div className="fw-map-wait">{T.loading}</div>}
       {!g && mode !== 'clim' && mode !== 'viirs' && <div className="fw-map-wait">{T.loading}</div>}
       <Tip tip={tip} W={W} />
     </div>
@@ -190,7 +231,8 @@ export function FireMap({ g, mode, yi = 0, month = 0, sel, onPick, base, T, lang
 }
 
 // легенда під картою
-export function MapLegend({ mode, T, fmt, g }) {
+export function MapLegend({ mode, T, fmt, g, cmpView }) {
+  if (mode === 'compare' && cmpView === 'diff') return <div className="fw-legend"><span style={{ '--c': DOWN }}><i />{T.ov.cmpLess}</span><span style={{ '--c': NS }}><i />{T.ov.cmpSame}</span><span style={{ '--c': UP }}><i />{T.ov.cmpMore}</span></div>;
   if (mode === 'regime') return <div className="fw-legend">{D.clusters.cent.map((_, k) => <span key={k} style={{ '--c': CL_C[k] }}><i />{T.clNames[k]}</span>)}</div>;
   if (mode === 'trend') return <div className="fw-legend"><span style={{ '--c': UP }}><i />{T.trUp}</span><span style={{ '--c': DOWN }}><i />{T.trDown}</span><span style={{ '--c': NS }}><i />{T.trNs}</span></div>;
   if (mode === 'peak') return <div className="fw-legend fw-legend-months">{T.months.map((m, k) => <span key={k} style={{ '--c': MONTH_C[k] }}><i />{m}</span>)}</div>;
