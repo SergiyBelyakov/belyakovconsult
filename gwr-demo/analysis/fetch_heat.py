@@ -65,8 +65,12 @@ def boundaries():
             d = d[d['name'].fillna('').str.contains('район')] if 'name' in d else d.iloc[0:0]
             lv = d['admin_level'].astype(str) if 'admin_level' in d else None
             log('райони-кандидати', len(d), 'рівні', sorted(set(lv)) if lv is not None else [])
+            if lv is not None:
+                for level in sorted(set(lv)):
+                    x = d[lv == level]
+                    log('  рівень', level, [(nm, bool(pt.within(city))) for nm, pt in zip(x['name'], x.geometry.representative_point())])
             best = None
-            for level in ('7', '6', '8', '9'):
+            for level in ('7', '6', '8', '9', '10'):
                 if lv is None:
                     break
                 x = d[lv == level]
