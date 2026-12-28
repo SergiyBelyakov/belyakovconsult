@@ -131,6 +131,8 @@ class Countries:
         self.tf = rasterio.transform.from_origin(-180, self.TOP, self.RES, self.RES)
         t = time.time()
         self.R = rasterio.features.rasterize(shapes, out_shape=(H, W), transform=self.tf, fill=0, dtype='uint16')
+        # запасний растр: пікселі, яких контур лише торкається (узбережжя, дрібні острови)
+        self.R2 = rasterio.features.rasterize(shapes, out_shape=(H, W), transform=self.tf, fill=0, dtype='uint16', all_touched=True)
         log('растр країн', W, 'x', H, round(time.time() - t, 1), 'с,', len(self.codes) - 1, 'країн')
         self.keys = sorted(geoms)
         self.union = [shapely.union_all(geoms[k]) for k in self.keys]
@@ -142,18 +144,22 @@ class Countries:
             got = int(self.lookup(np.array([lat]), np.array([lon]))[0])
             assert got == ua, f'точка {lon},{lat} у растрі не в Україні: {self.codes[got]}'
 
-    def lookup(self, lat, lon):
+    def lookup(self, lat, lon, R=None):
+        R = self.R if R is None else R
         r = np.floor((self.TOP - lat) / self.RES).astype(np.int64)
         c = np.floor((lon + 180) / self.RES).astype(np.int64)
-        ok = (r >= 0) & (r < self.R.shape[0]) & (c >= 0) & (c < self.R.shape[1])
+        ok = (r >= 0) & (r < R.shape[0]) & (c >= 0) & (c < R.shape[1])
         out = np.zeros(len(lat), np.uint16)
-        out[ok] = self.R[r[ok], np.clip(c[ok], 0, self.R.shape[1] - 1)]
+        out[ok] = R[r[ok], np.clip(c[ok], 0, R.shape[1] - 1)]
         return out
 
     def assign(self, lat, lon, need):
-        """Індекс країни для кожної точки; need: де варто шукати найближчий контур, якщо растр дав 0."""
+        """Індекс країни: растр центрів пікселів, далі растр дотику до контуру, далі найближчий контур у межах 0,05°."""
         import shapely
         idx = self.lookup(lat, lon)
+        m0 = np.where((idx == 0) & need)[0]
+        if len(m0):
+            idx[m0] = self.lookup(lat[m0], lon[m0], self.R2)
         miss = np.where((idx == 0) & need)[0]
         if len(miss):
             pts = shapely.points(lon[miss], lat[miss])
@@ -222,7 +228,7 @@ def in_case(case, lat, lon, dayn):
     return (lon >= lon0) & (lon <= lon1) & (lat >= lat0) & (lat <= lat1) & (dayn >= d0) & (dayn <= d1)
 
 
-def firms(nev):
+def firms(nev, parts=('modis', 'viirs')):
     import pandas as pd
     t0 = time.time()
     C = Countries(nev)
@@ -233,7 +239,7 @@ def firms(nev):
     q25 = {k: np.zeros(N25) for k in ('n', 'frp')}                      # 0,25°, 2003-2025
     hist = np.zeros(N1 * 20)                                             # клітинка × кошик log10 FRP (0,2)
     cy_rows, cty_rows, st_rows, chk_rows, pts = [], [], [], [], []
-    for year in MODIS_YEARS:
+    for year in (MODIS_YEARS if 'modis' in parts else []):
         ty = time.time()
         url = f'{FIRMS}/data/country/zips/modis_{year}_all_countries.zip'
         path = download(url, TMP / f'modis_{year}.zip')
@@ -304,24 +310,25 @@ def firms(nev):
         log('MODIS', year, 'рядків', rows, 'пожеж (тип 0, ≥30)', int(acc['nT'].sum() + acc['nA'].sum()), 'Terra', int(acc['nT'].sum()), 'Aqua', int(acc['nA'].sum()),
             round(time.time() - ty, 1), 'с')
         path.unlink()
-    pd.concat(cy_rows).to_parquet(RAW / 'modis_cell_year.parquet', index=False)
-    pd.concat(cty_rows).to_parquet(RAW / 'modis_country_month.parquet', index=False)
-    st = pd.concat(st_rows)
-    st[st['cell'].notna()].drop(columns=['iso']).astype({'cell': 'int32'}).to_parquet(RAW / 'modis_static_cell.parquet', index=False)
-    st[st['iso'].notna()].drop(columns=['cell']).to_parquet(RAW / 'modis_static_country.parquet', index=False)
-    nz = np.where(cm['n'] > 0)[0]
-    pd.DataFrame({'cell': (nz // 12).astype(np.int32), 'month': (nz % 12 + 1).astype(np.int8), 'n': cm['n'][nz].astype(np.int32),
-                  'nday': cm['nday'][nz].astype(np.int32), 'frp': cm['frp'][nz].astype(np.float32)}).to_parquet(RAW / 'modis_cell_month.parquet', index=False)
-    nz = np.where(q25['n'] > 0)[0]
-    pd.DataFrame({'cell': nz.astype(np.int32), 'n': q25['n'][nz].astype(np.int32), 'frp': q25['frp'][nz].astype(np.float32)}).to_parquet(RAW / 'modis_q25.parquet', index=False)
-    nz = np.where(hist > 0)[0]
-    pd.DataFrame({'cell': (nz // 20).astype(np.int32), 'bin': (nz % 20).astype(np.int8), 'n': hist[nz].astype(np.int32)}).to_parquet(RAW / 'modis_frp_hist.parquet', index=False)
+    if 'modis' in parts:
+        pd.concat(cy_rows).to_parquet(RAW / 'modis_cell_year.parquet', index=False)
+        pd.concat(cty_rows).to_parquet(RAW / 'modis_country_month.parquet', index=False)
+        st = pd.concat(st_rows)
+        st[st['cell'].notna()].drop(columns=['iso']).astype({'cell': 'int32'}).to_parquet(RAW / 'modis_static_cell.parquet', index=False)
+        st[st['iso'].notna()].drop(columns=['cell']).to_parquet(RAW / 'modis_static_country.parquet', index=False)
+        nz = np.where(cm['n'] > 0)[0]
+        pd.DataFrame({'cell': (nz // 12).astype(np.int32), 'month': (nz % 12 + 1).astype(np.int8), 'n': cm['n'][nz].astype(np.int32),
+                      'nday': cm['nday'][nz].astype(np.int32), 'frp': cm['frp'][nz].astype(np.float32)}).to_parquet(RAW / 'modis_cell_month.parquet', index=False)
+        nz = np.where(q25['n'] > 0)[0]
+        pd.DataFrame({'cell': nz.astype(np.int32), 'n': q25['n'][nz].astype(np.int32), 'frp': q25['frp'][nz].astype(np.float32)}).to_parquet(RAW / 'modis_q25.parquet', index=False)
+        nz = np.where(hist > 0)[0]
+        pd.DataFrame({'cell': (nz // 20).astype(np.int32), 'bin': (nz % 20).astype(np.int8), 'n': hist[nz].astype(np.int32)}).to_parquet(RAW / 'modis_frp_hist.parquet', index=False)
     log('MODIS готово', round(time.time() - t0, 1), 'с')
 
     # VIIRS S-NPP: країни за місяцями, клітинки 1° за роками, сітка 0,1° за 2025 рік
     vct_rows, vcy_rows = [], []
     N01 = 3600 * 1800
-    for year in VIIRS_YEARS:
+    for year in (VIIRS_YEARS if 'viirs' in parts else []):
         ty = time.time()
         url = f'{FIRMS}/data/country/zips/viirs-snpp_{year}_all_countries.zip'
         path = download(url, TMP / f'viirs_{year}.zip')
@@ -375,10 +382,12 @@ def firms(nev):
         SOURCES[url]['rows'] = rows
         log('VIIRS', year, 'рядків', rows, 'пожеж', int(ctm['n'].sum()), round(time.time() - ty, 1), 'с')
         path.unlink()
-    pd.concat(vct_rows).to_parquet(RAW / 'viirs_country_month.parquet', index=False)
-    pd.concat(vcy_rows).to_parquet(RAW / 'viirs_cell_year.parquet', index=False)
-    pd.DataFrame(chk_rows).to_csv(RAW / 'assign_check.csv', index=False)
-    pd.DataFrame(pts).to_csv(RAW / 'case_points.csv.gz', index=False)
+    if 'viirs' in parts:
+        pd.concat(vct_rows).to_parquet(RAW / 'viirs_country_month.parquet', index=False)
+        pd.concat(vcy_rows).to_parquet(RAW / 'viirs_cell_year.parquet', index=False)
+    tag = '_'.join(parts)
+    pd.DataFrame(chk_rows).to_csv(RAW / ('assign_check.csv' if len(parts) == 2 else f'assign_check_{tag}.csv'), index=False)
+    pd.DataFrame(pts).to_csv(RAW / ('case_points.csv.gz' if len(parts) == 2 else f'case_points_{tag}.csv.gz'), index=False)
     log('FIRMS готово', round(time.time() - t0, 1), 'с')
 
 
@@ -389,11 +398,38 @@ SEV = [0.10, 0.27, 0.44, 0.66]   # пороги dNBR (Key & Benson, USGS): ни�
 SEV_COL = [(255, 214, 102), (248, 150, 30), (232, 93, 4), (217, 4, 41)]
 
 
+def case_points_direct():
+    """Виявлення VIIRS і MODIS у прямокутниках випадків з річних файлів FIRMS окремих країн (без повного збору)."""
+    import pandas as pd
+    rows = []
+    for case in CASES:
+        for year in case['years']:
+            for sensor, path, viirs in (('viirs', f'viirs-snpp/{year}/viirs-snpp_{year}_{case["country"]}.csv', True),
+                                        ('modis', f'modis/{year}/modis_{year}_{case["country"]}.csv', False)):
+                url = f'{FIRMS}/data/country/{path}'
+                f = download(url, TMP / path.replace('/', '_'))
+                if f is None:
+                    continue
+                r = read_csv_bytes(f.read_bytes(), viirs=viirs)
+                SOURCES[url]['rows'] = int(len(r['lat'])) if r else 0
+                if r is None:
+                    continue
+                m = in_case(case, r['lat'], r['lon'], r['dayn'])
+                for i in np.where(m)[0]:
+                    rows.append({'case': case['id'], 'sensor': sensor, 'lat': round(float(r['lat'][i]), 5), 'lon': round(float(r['lon'][i]), 5),
+                                 'dayn': int(r['dayn'][i]), 'hhmm': int(r['hhmm'][i]), 'frp': float(r['frp'][i]), 'type': int(r['type'][i]),
+                                 'ok': bool(r['ok'][i]), 'day': bool(r['day'][i])})
+                log('точки', case['id'], sensor, year, int(m.sum()))
+    df = pd.DataFrame(rows)
+    df.to_csv(RAW / 'case_points_s2.csv.gz', index=False)
+    return df
+
+
 def s2(only=None):
     import pandas as pd
     from pystac_client import Client
     cat = Client.open('https://earth-search.aws.element84.com/v1')
-    pts = pd.read_csv(RAW / 'case_points.csv.gz') if (RAW / 'case_points.csv.gz').exists() else pd.DataFrame()
+    pts = pd.read_csv(RAW / 'case_points.csv.gz') if (RAW / 'case_points.csv.gz').exists() else case_points_direct()
     for case in CASES:
         if only and case['id'] != only:
             continue
@@ -632,8 +668,8 @@ if __name__ == '__main__':
     try:
         if task == 'probe':
             probe(nev)
-        if task in ('firms', 'all'):
-            firms(nev)
+        if task in ('firms', 'all', 'modis', 'viirs'):
+            firms(nev, parts=('modis', 'viirs') if task in ('firms', 'all') else (task,))
         if task in ('s2', 'all') or task.startswith('s2:'):
             s2(task.split(':', 1)[1] if ':' in task else None)
     finally:

@@ -1,0 +1,52 @@
+# Copernicus Sentinel-2 «до і після» для демо «Пожежі світу» (/cases/world-fires/): окремо від повного збору FIRMS,
+# щоб знімки не чекали на нього. Точки виявлень FIRMS для трьох випадків беруться з річних файлів окремих країн.
+# Що робити, задає fires-demo/analysis/task_s2.txt (s2 або s2:<випадок>).
+name: Знімки Sentinel-2 для демо пожеж
+
+on:
+  push:
+    branches: [fires-demo]
+    paths: ["fires-demo/analysis/task_s2.txt"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "s2 або s2:<випадок>"
+        default: "s2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fires-s2
+  cancel-in-progress: false
+
+jobs:
+  s2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fires-demo/analysis
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install numpy pandas pyarrow rasterio shapely pystac-client pillow requests scipy pyproj
+      - name: Знімки й опіки
+        run: |
+          TASK="${{ github.event.inputs.task }}"
+          [ -z "$TASK" ] && TASK=$(tr -d '[:space:]' < fires-demo/analysis/task_s2.txt)
+          echo "TASK=$TASK" >> "$GITHUB_ENV"
+          python fires-demo/analysis/fetch.py "$TASK" /tmp/none
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A fires-demo/analysis/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Демо пожеж: знімки Sentinel-2 (${TASK})"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 7; done; exit 1
