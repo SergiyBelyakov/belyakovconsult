@@ -1,0 +1,98 @@
+{
+ "source": "OpenStreetMap via Geofabrik extracts",
+ "licence": "ODbL 1.0, © OpenStreetMap contributors",
+ "grid": {
+  "bbox": [
+   14.0,
+   43.5,
+   40.25,
+   55.0
+  ],
+  "res": 0.125
+ },
+ "roads": {
+  "motorway_trunk": [
+   "motorway",
+   "motorway_link",
+   "trunk",
+   "trunk_link"
+  ],
+  "primary_secondary": [
+   "primary",
+   "primary_link",
+   "secondary",
+   "secondary_link"
+  ]
+ },
+ "industrial": "landuse=industrial (ways and multipolygons)",
+ "fetched_at": "2026-12-28T21:29:43Z",
+ "extracts": {
+  "ukraine": {
+   "url": "https://download.geofabrik.de/europe/ukraine-latest.osm.pbf",
+   "bytes": 889246385,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 86177,
+   "km_motorway_trunk": 12657.8,
+   "km_primary_secondary": 51150.9,
+   "industrial_polygons": 31876,
+   "industrial_km2": 1939.4,
+   "duplicates_skipped": 0
+  },
+  "poland": {
+   "url": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+   "bytes": 2135090281,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 238211,
+   "km_motorway_trunk": 14984.7,
+   "km_primary_secondary": 47916.8,
+   "industrial_polygons": 57326,
+   "industrial_km2": 1542.5,
+   "duplicates_skipped": 555
+  },
+  "slovakia": {
+   "url": "https://download.geofabrik.de/europe/slovakia-latest.osm.pbf",
+   "bytes": 350791071,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 37995,
+   "km_motorway_trunk": 2100.8,
+   "km_primary_secondary": 7577.3,
+   "industrial_polygons": 4114,
+   "industrial_km2": 314.3,
+   "duplicates_skipped": 451
+  },
+  "hungary": {
+   "url": "https://download.geofabrik.de/europe/hungary-latest.osm.pbf",
+   "bytes": 334080399,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 80157,
+   "km_motorway_trunk": 4629.4,
+   "km_primary_secondary": 26204.2,
+   "industrial_polygons": 14987,
+   "industrial_km2": 621.4,
+   "duplicates_skipped": 924
+  },
+  "romania": {
+   "url": "https://download.geofabrik.de/europe/romania-latest.osm.pbf",
+   "bytes": 336717967,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 106669,
+   "km_motorway_trunk": 8847.0,
+   "km_primary_secondary": 44530.0,
+   "industrial_polygons": 6966,
+   "industrial_km2": 1140.3,
+   "duplicates_skipped": 1629
+  },
+  "moldova": {
+   "url": "https://download.geofabrik.de/europe/moldova-latest.osm.pbf",
+   "bytes": 101833406,
+   "osm_timestamp": "2026-12-27T21:21:36Z",
+   "roads": 9244,
+   "km_motorway_trunk": 1196.8,
+   "km_primary_secondary": 5634.9,
+   "industrial_polygons": 4463,
+   "industrial_km2": 99.9,
+   "duplicates_skipped": 769
+  }
+ },
+ "crimea_check_km": 4861.8
+}
