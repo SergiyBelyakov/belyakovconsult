@@ -59,6 +59,7 @@ class GWR:
             B = np.einsum('mkp,mk,mkq->mpq', Xn, w ** 2, Xn)          # Xᵀ W² X
             CCT = np.einsum('mpq,mqr,mrs->mps', Ainv, B, Ainv)
             out['cct'] = np.einsum('mpp->mp', CCT)
+            out['cctm'] = CCT                                # повна матриця: похибки лінійних комбінацій коефіцієнтів
             out['nb'] = (j, w)
             # локальне число обумовленості (Wheeler 2007): стовпці √W·X нормовано до одиничної довжини
             Z = Xn * np.sqrt(w)[:, :, None]
@@ -70,7 +71,7 @@ class GWR:
     def _run(self, bw, full=False):
         n = self.n
         beta = np.zeros((n, self.p)); infl = np.zeros(n)
-        extra = {k: [] for k in ('cct', 'cn', 'degen')} if full else None
+        extra = {k: [] for k in ('cct', 'cctm', 'cn', 'degen')} if full else None
         nbs = []
         for s in range(0, n, self.chunk):
             idx = np.arange(s, min(n, s + self.chunk))
@@ -161,7 +162,15 @@ def ols(y, X):
     llf = -0.5 * n * (np.log(2 * np.pi * rss / n) + 1)
     aicc = -2 * llf + 2 * n * (p + 1) / (n - p - 2)
     return {'beta': beta, 'se': se, 't': t, 'p': pv, 'resid': resid, 'yhat': X1 @ beta, 'R2': 1 - rss / tss,
-            'adjR2': 1 - (1 - rss / tss) * (n - 1) / (n - p), 'aicc': float(aicc), 'rss': rss, 'sigma2': sigma2}
+            'adjR2': 1 - (rss / tss) * (n - 1) / (n - p), 'aicc': float(aicc), 'rss': rss, 'sigma2': sigma2}
+
+
+def combo(res, a):
+    """Лінійна комбінація локальних коефіцієнтів a·β_i: значення, похибка і t (для сумарних ефектів)."""
+    a = np.asarray(a, float)
+    val = res['beta'] @ a
+    se = np.sqrt(np.maximum(np.einsum('p,mpq,q->m', a, res['cctm'], a) * res['sigma2'], 0))
+    return val, se, val / np.maximum(se, 1e-12)
 
 
 def vif(X):

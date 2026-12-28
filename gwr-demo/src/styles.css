@@ -1,0 +1,148 @@
+/* Belyakov Consult · геозважена регресія: острів тепла Києва (Landsat 8/9, ESA WorldCover, OpenStreetMap).
+   Основа: стилі демо «Дані ОЕСР» (і через них «Продажі та маржа»), тож класи oe-* для заголовків, приміток, стовпців і ліній
+   доступні тут. Власні класи мають префікс gw-. Тепло в палітрі від синього через пісочний до рубінового; зелень у зеленій;
+   охолодження в Cyan, нагрів у Coral; Ruby для головних чисел і обраного. */
+@import "../../oecd-demo/src/styles.css";
+
+.gw-app { --cool: #22D3EE; --warm: #FF6B5C; }
+
+/* ---------- заставка в шапці ---------- */
+.gw-art { width: 300px; height: 170px; margin-left: auto; flex: none; }
+.gw-art svg { width: 100%; height: 100%; overflow: visible; }
+.gw-art-cell { opacity: .82; animation: gw-breath 4.2s ease-in-out infinite; }
+.gw-art-kernel { fill: rgba(255, 255, 255, .05); stroke: rgba(255, 255, 255, .55); stroke-width: 1.2; stroke-dasharray: 4 5; transform-box: fill-box; transform-origin: center; animation: gw-kernel 6s ease-in-out infinite; }
+.gw-art-kernel.k2 { fill: rgba(255, 255, 255, .07); stroke: #fff; stroke-dasharray: none; animation-delay: -3s; }
+@keyframes gw-breath { 0%, 100% { opacity: .62; } 50% { opacity: .95; } }
+@keyframes gw-kernel { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .gw-art-cell, .gw-art-kernel { animation: none; } }
+
+/* ---------- карта міста ---------- */
+.gw-map { position: relative; width: 100%; max-width: 860px; margin: 0 auto; min-width: 0; border-radius: var(--r); overflow: hidden; background: #070A10; touch-action: pan-y; }
+.gw-map canvas { display: block; cursor: crosshair; }
+.gw-map-wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; pointer-events: none; }
+.gw-mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 10px; }
+.gw-mapfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+.gw-scale { display: grid; gap: 3px; width: min(340px, 100%); font-size: 11px; color: var(--muted); }
+.gw-scale-t { font-size: 11px; color: var(--faint); }
+.gw-scale i { display: block; height: 9px; border-radius: 5px; }
+.gw-scale span { display: flex; justify-content: space-between; gap: 8px; }
+.gw-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
+.gw-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gw-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+
+/* перемикачі на панелях переносяться на новий рядок, а не розтягують сторінку */
+.gw-app .panel .segmented { flex-wrap: wrap; height: auto; min-height: 42px; max-width: 100%; }
+.gw-app .panel .segmented button { min-height: 34px; }
+.gw-app .panel .select { max-width: 100%; }
+
+/* ---------- ключові числа і висновки ---------- */
+.gw-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.gw-kpi { display: grid; gap: 6px; align-content: start; padding: 16px 16px 14px; border-radius: var(--r); min-width: 0; }
+.gw-kpi em { font-style: normal; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.gw-kpi b { font: 800 clamp(26px, 2.6vw, 36px)/1 var(--heading); color: #fff; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gw-kpi p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.gw-kpi.hot { border-color: rgba(217, 4, 41, .45); background: linear-gradient(135deg, rgba(217, 4, 41, .18), rgba(9, 13, 20, .6) 60%), rgba(12, 16, 23, .6); }
+.gw-kpi.hot b { text-shadow: 0 0 24px rgba(217, 4, 41, .55); }
+.gw-kpi.cool b { color: #9BEFFF; }
+.gw-finds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gw-find { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: var(--r); text-align: left; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s; }
+.gw-find:hover { border-color: rgba(217, 4, 41, .5); transform: translateY(-1px); }
+.gw-find small { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #FF8A5C; }
+.gw-find b { font: 800 26px/1.05 var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.gw-find p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.gw-find span { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #FF5C77; }
+
+/* ---------- карта і профіль ---------- */
+.gw-two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.gw-prof { display: grid; gap: 12px; }
+.gw-prof h3 { margin: 0; font: 700 18px/1.2 var(--heading); }
+.gw-prof h3 small { display: block; margin-top: 4px; font: 500 12px var(--body); color: var(--muted); }
+.gw-prof .oe-kv { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gw-prof-big { display: flex; align-items: baseline; gap: 10px; }
+.gw-prof-big b { font: 800 34px/1 var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.gw-prof-big small { font-size: 12.5px; color: var(--muted); }
+.gw-prof-empty { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.gw-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.gw-pick button { padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12.5px var(--body); cursor: pointer; }
+.gw-pick button.on { border-color: rgba(217, 4, 41, .7); background: rgba(217, 4, 41, .2); color: #fff; }
+.gw-prof h4 { margin: 4px 0 0; font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.gw-eff { display: grid; gap: 6px; }
+.gw-eff div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: var(--r); font-size: 12.5px; color: var(--muted); }
+.gw-eff b { font: 700 15px var(--heading); font-variant-numeric: tabular-nums; }
+.gw-eff b.cool { color: #7FE9FA; }
+.gw-eff b.warm { color: #FF8F84; }
+.gw-eff b.ns { color: var(--muted); }
+
+/* ---------- кореляції ---------- */
+.gw-corr { display: grid; gap: 3px; font-size: 12px; }
+.gw-corr div { display: grid; grid-template-columns: 96px repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
+.gw-corr span { display: grid; place-items: center; min-height: 38px; border-radius: 4px; font-variant-numeric: tabular-nums; color: #fff; }
+.gw-corr span.h { min-height: 0; padding: 4px 0; background: none; color: var(--faint); font-size: 11px; }
+.gw-corr span.l { place-items: center start; background: none; color: var(--muted); }
+
+/* ---------- ширина вікна: AICc і обумовленість ---------- */
+.gw-bwbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.gw-bwbar .seg { flex-wrap: wrap; }
+.gw-curve { position: relative; width: 100%; min-width: 0; }
+.gw-curve svg { display: block; overflow: visible; font-family: var(--body); }
+.gw-curve .a { fill: none; stroke: #FF5C77; stroke-width: 2.2; }
+.gw-curve .c { fill: none; stroke: #22D3EE; stroke-width: 2; stroke-dasharray: 5 4; }
+.gw-curve .lim { stroke: rgba(34, 211, 238, .45); stroke-dasharray: 2 4; }
+.gw-curve .mk { stroke: rgba(255, 255, 255, .35); stroke-dasharray: 3 4; }
+.gw-curve text.mk-t { font-size: 11px; fill: var(--ink); }
+
+/* ---------- сценарії ---------- */
+.gw-sc { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 14px; align-items: start; }
+.gw-ctrl { display: grid; gap: 14px; }
+.gw-ctrl label { display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.gw-ctrl label b { color: #fff; font: 700 15px var(--heading); font-variant-numeric: tabular-nums; }
+.gw-ctrl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.gw-ctrl select { width: 100%; }
+.gw-pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.gw-pre button { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12.5px var(--body); cursor: pointer; }
+.gw-pre button:hover { border-color: rgba(217, 4, 41, .6); }
+.gw-res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gw-res span { display: grid; gap: 2px; padding: 12px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(255, 255, 255, .025); min-width: 0; }
+.gw-res em { font-style: normal; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.gw-res b { font: 800 26px/1.1 var(--heading); font-variant-numeric: tabular-nums; color: #fff; }
+.gw-res b.cool { color: #7FE9FA; }
+.gw-res b.warm { color: #FF8F84; }
+.gw-res small { font-size: 11.5px; color: var(--muted); }
+.gw-res span.main { grid-column: 1 / -1; border-color: rgba(217, 4, 41, .45); background: linear-gradient(135deg, rgba(217, 4, 41, .14), rgba(9, 13, 20, .5) 70%); }
+.gw-res span.main b { font-size: 38px; }
+
+/* ---------- методика ---------- */
+.gw-steps { display: grid; gap: 10px; counter-reset: gws; margin: 0; padding: 0; }
+.gw-steps li { list-style: none; position: relative; padding: 10px 12px 10px 46px; border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(255, 255, 255, .02); font-size: 13px; line-height: 1.6; color: var(--muted); }
+.gw-steps li::before { counter-increment: gws; content: counter(gws); position: absolute; left: 12px; top: 10px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(217, 4, 41, .2); color: #fff; font: 700 12px var(--heading); }
+.gw-steps li b { color: var(--ink); }
+.gw-src { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.gw-src th, .gw-src td { padding: 7px 8px; border-bottom: 1px solid var(--line-2); text-align: left; vertical-align: top; }
+.gw-src th { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.gw-dates { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.gw-dates summary { cursor: pointer; width: fit-content; color: #FF5C77; font-weight: 600; }
+.gw-dates p { margin: 8px 0 0; line-height: 1.7; }
+.gw-table td.num, .gw-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.gw-table tr.on td { background: rgba(217, 4, 41, .1); }
+.gw-table td small { display: block; font-size: 11px; color: var(--faint); }
+.gw-app .oe-formula { white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.gw-cool { color: #7FE9FA; }
+.gw-warm { color: #FF8F84; }
+
+@media (max-width: 1180px) {
+  .gw-two, .gw-sc { grid-template-columns: 1fr; }
+  .gw-finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .gw-art { display: none; }
+  .gw-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gw-kpi { padding: 12px; }
+  .gw-kpi b { font-size: 24px; }
+  .gw-finds { grid-template-columns: 1fr; }
+  .gw-corr div { grid-template-columns: 64px repeat(var(--n), minmax(0, 1fr)); }
+  .gw-corr span { min-height: 32px; font-size: 11px; }
+  .gw-res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gw-res span:last-child { grid-column: 1 / -1; }
+  .gw-res b { font-size: 22px; }
+  .gw-res span.main b { font-size: 30px; }
+}

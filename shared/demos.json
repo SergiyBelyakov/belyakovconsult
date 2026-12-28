@@ -1448,6 +1448,65 @@
         "donors",
         "learning"
       ]
+    },
+    {
+      "slug": "geo-regression",
+      "dir": "gwr-demo",
+      "attr": "data-gw-demo",
+      "anchor": "geo-regression",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "geospatial-analysis",
+        "data-analysis",
+        "data-quality"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "gwr-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "gwr-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Острів тепла Києва: геозважена регресія на супутникових даних | Belyakov Consult",
+          "description": "Інтерактивне дослідження температури поверхні Києва за знімками Landsat 8/9 (23 ясні літні дні 2023-2025 років) з NDVI, NDBI і часткою непроникної поверхні ESA WorldCover: карта острова тепла на сітці 500 м, глобальна регресія OLS і геозважена регресія GWR з вибором ширини вікна за AICc і перевіркою мультиколінеарності, сценарії озеленення для районів, методика, CSV і код.",
+          "name": "Острів тепла Києва: геозважена регресія",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує, де Київ нагрівається найбільше в ясні літні дні, і за допомогою геозваженої регресії оцінює, наскільки зелень охолоджує, а забудова нагріває поверхню в різних районах міста.",
+          "kind": "Відкриті дані · Геоаналітика",
+          "teaser": "Найгарячіші 10% території Києва на 12,9 °C гарячіші за найпрохолодніші: карта острова тепла за знімками Landsat і геозважена регресія, яка показує, де озеленення охолоджує найсильніше."
+        },
+        "en": {
+          "title": "Kyiv’s heat island: geographically weighted regression on satellite data | Belyakov Consult",
+          "description": "An interactive study of Kyiv’s surface temperature from Landsat 8/9 images (23 clear summer days in 2023-2025) with NDVI, NDBI and the sealed surface share from ESA WorldCover: a heat island map on a 500 m grid, global OLS and geographically weighted regression (GWR) with the bandwidth chosen by AICc and a multicollinearity check, greening scenarios for districts, methods, CSV and code.",
+          "name": "Kyiv’s heat island: geographically weighted regression",
+          "noscript": "The demo needs JavaScript. It shows where Kyiv heats up most on clear summer days and uses geographically weighted regression to estimate how much greenery cools and buildings heat the surface in different districts of the city.",
+          "kind": "Open data · Geospatial analytics",
+          "teaser": "The hottest 10% of Kyiv’s area is 12.9 °C hotter than the coolest: a heat island map from Landsat images and a geographically weighted regression that shows where greening cools most."
+        }
+      },
+      "audiences": [
+        "communities",
+        "public",
+        "donors",
+        "learning"
+      ]
     }
   ],
   "exhibits": [
