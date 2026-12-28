@@ -38,13 +38,21 @@ def log(*a):
         f.write(s + '\n')
 
 
-def download(url, path):
-    with requests.get(url, stream=True, timeout=120) as r:
-        r.raise_for_status()
-        with open(path, 'wb') as f:
-            for chunk in r.iter_content(8 * 2**20):
-                f.write(chunk)
-    return path.stat().st_size
+MIRRORS = ['https://download.geofabrik.de/{path}-latest.osm.pbf', 'http://download.openstreetmap.fr/extracts/{path}.osm.pbf']
+
+
+def download(urls, path):
+    """curl з IPv4 і повторами; якщо Geofabrik недоступний, дзеркало OSM France."""
+    for url in urls:
+        r = subprocess.run(['curl', '-4', '-L', '-sS', '--fail', '--retry', '4', '--retry-all-errors', '--connect-timeout', '30',
+                            '-A', 'belyakovconsult-data-demo (+https://www.belyakovconsult.com)', '-o', str(path), url], capture_output=True, text=True)
+        if r.returncode == 0 and path.exists() and path.stat().st_size > 1_000_000:
+            with open(path, 'rb') as f:
+                head = f.read(64)
+            if b'OSMHeader' in head:
+                return url, path.stat().st_size
+        log('не вдалося', url, r.returncode, r.stderr.strip()[:200])
+    raise RuntimeError('усі дзеркала недоступні: ' + ', '.join(urls))
 
 
 def cell_of(lon, lat):
@@ -148,9 +156,8 @@ def main():
            'roads': {'motorway_trunk': sorted(MT), 'primary_secondary': sorted(PS)}, 'industrial': 'landuse=industrial (ways and multipolygons)',
            'fetched_at': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'extracts': {}}
     for name, path in EXTRACTS:
-        url = f'https://download.geofabrik.de/{path}-latest.osm.pbf'
         pbf = TMP / f'{name}.osm.pbf'
-        size = download(url, pbf)
+        url, size = download([m.format(path=path) for m in MIRRORS], pbf)
         ts = timestamp(pbf)
         log(name, 'завантажено', round(size / 2**20), 'МБ', 'стан', ts)
         st = process(name, pbf)
@@ -163,9 +170,11 @@ def main():
             log('Крим у витягу України: головних доріг', round(km_cr), 'км (прямокутник з частиною материка)')
             src['crimea_check_km'] = round(km_cr, 1)
             if km_cr < 2500:
-                url = 'https://download.geofabrik.de/russia/crimean-fed-district-latest.osm.pbf'
                 try:
-                    pbf = TMP / 'crimea.osm.pbf'; size = download(url, pbf); ts = timestamp(pbf)
+                    pbf = TMP / 'crimea.osm.pbf'
+                    url, size = download(['https://download.geofabrik.de/russia/crimean-fed-district-latest.osm.pbf',
+                                          'http://download.openstreetmap.fr/extracts/europe/ukraine/crimea.osm.pbf'], pbf)
+                    ts = timestamp(pbf)
                     st = process('crimea', pbf, clip=CRIMEA); pbf.unlink(missing_ok=True)
                     src['extracts']['crimea'] = {'url': url, 'bytes': size, 'osm_timestamp': ts, 'clip_bbox': CRIMEA, **st,
                                                  'note': 'only for the territory of the Autonomous Republic of Crimea and Sevastopol (Ukraine); the extract name is Geofabrik’s'}

@@ -31,11 +31,16 @@ def log(*a):
 def main():
     t0 = time.time()
     zp = Path('/tmp/ghs_pop.zip')
-    with requests.get(URL, stream=True, timeout=300) as r:
-        r.raise_for_status()
-        with open(zp, 'wb') as f:
-            for chunk in r.iter_content(8 * 2**20):
-                f.write(chunk)
+    import subprocess
+    for attempt in range(4):
+        r = subprocess.run(['curl', '-4', '-L', '-sS', '--retry', '4', '--retry-all-errors', '--connect-timeout', '30', '-w', '%{http_code} %{content_type} %{size_download}',
+                            '-A', 'Mozilla/5.0 (belyakovconsult-data-demo)', '-o', str(zp), URL], capture_output=True, text=True)
+        log('GHSL спроба', attempt + 1, r.returncode, r.stdout.strip(), r.stderr.strip()[:200])
+        if zp.exists() and zipfile.is_zipfile(zp):
+            break
+        if zp.exists():
+            log('не zip, початок відповіді:', zp.read_bytes()[:300])
+        time.sleep(20 * (attempt + 1))
     tif = next(n for n in zipfile.ZipFile(zp).namelist() if n.lower().endswith('.tif'))
     log('GHSL завантажено', round(zp.stat().st_size / 2**20), 'МБ', tif)
     dst = np.zeros((NY, NX), np.float64)

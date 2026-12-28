@@ -1,7 +1,8 @@
 """Тропосферний NO₂ з Copernicus Sentinel-5P (TROPOMI, L2 OFFL) через Microsoft Planetary Computer: сума й кількість
 чистих пікселів (qa_value ≥ 0,75) на сітці 0,125° за один місяць 2025 року.
 
-Запуск (GitHub Actions, air-data.yml): python air-demo/analysis/fetch_no2.py no2-01   (місяць 01..12)
+Запуск (GitHub Actions, air-data.yml): python air-demo/analysis/fetch_no2.py no2-01   (місяць 01..12 року 2025)
+    або no2-2021-01 (інший рік для порівняння; для 2018-2022 спершу береться перероблений архів RPRO)
 Мережа сесії до Planetary Computer закрита, тож скрипт працює лише в Actions.
 Читає з кожного файлу орбіти лише потрібні змінні й рядки сканування над регіоном (HTTP range через fsspec), а не весь
 файл (≈ 450 МБ). Вихід: raw/no2/2025-MM.npz (sum, cnt у моль/м²), raw/sources_no2-MM.json, raw/log_no2-MM.txt.
@@ -13,7 +14,11 @@ import numpy as np
 from common_grid import BBOX, RES, NX, NY, YEAR
 
 TASK = sys.argv[1] if len(sys.argv) > 1 else 'no2-01'
-MONTH = int(TASK.split('-')[1])
+_p = TASK.split('-')
+if len(_p) == 3:
+    YEAR, MONTH = int(_p[1]), int(_p[2])
+else:
+    MONTH = int(_p[1])
 HERE = Path(__file__).resolve().parent
 OUT = HERE / 'raw' / 'no2'; OUT.mkdir(parents=True, exist_ok=True)
 LOG = HERE / 'raw' / f'log_{TASK}.txt'
@@ -64,7 +69,7 @@ def main():
     end = (start + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1)
     cat = pystac_client.Client.open(STAC)
     items = []
-    for mode in ('OFFL', 'RPRO'):
+    for mode in (('RPRO', 'OFFL') if YEAR <= 2022 else ('OFFL', 'RPRO')):
         s = cat.search(collections=['sentinel-5p-l2-netcdf'], bbox=BBOX, datetime=f'{start}/{end}',
                        query={'s5p:product_name': {'eq': 'no2'}, 's5p:processing_mode': {'eq': mode}})
         found = list(s.items())
@@ -93,7 +98,7 @@ def main():
     src = {'source': 'Copernicus Sentinel-5P TROPOMI L2 NO2 via Microsoft Planetary Computer (sentinel-5p-l2-netcdf)',
            'stac': STAC, 'month': f'{YEAR}-{MONTH:02d}', 'fetched_at': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
            'qa_min': QA_MIN / 100, 'grid': {'bbox': BBOX, 'res': RES}, 'files': len(hrefs), 'read': done, 'failed': failed,
-           'licence': 'Contains modified Copernicus Sentinel data (2025), free and open use under the Copernicus Sentinel Data legal notice',
+           'licence': f'Contains modified Copernicus Sentinel data ({YEAR}), free and open use under the Copernicus Sentinel Data legal notice',
            'items': sorted(rec, key=lambda r: r['datetime'])}
     (HERE / 'raw' / f'sources_{TASK}.json').write_text(json.dumps(src, ensure_ascii=False, indent=1), encoding='utf8')
     log(f'готово: {done} з {len(hrefs)}, помилок {failed}, клітинок з даними {(C > 0).sum()}, {time.time() - t0:.0f} с')
