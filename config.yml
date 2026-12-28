@@ -300,6 +300,7 @@ post_links:
   sql: /cases/sql-trainer/
   worldbank: /cases/world-bank-research/
   oecd: /cases/oecd-research/
+  fires: /cases/world-fires/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

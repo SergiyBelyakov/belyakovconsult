@@ -1388,6 +1388,66 @@
         "public",
         "learning"
       ]
+    },
+    {
+      "slug": "world-fires",
+      "dir": "fires-demo",
+      "attr": "data-fw-demo",
+      "anchor": "world-fires",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "geospatial-analysis",
+        "data-analysis",
+        "data-architecture",
+        "data-quality"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "fires-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "fires-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Пожежі світу: супутникові дані NASA FIRMS і Copernicus | Belyakov Consult",
+          "description": "Інтерактивне дослідження на супутникових даних NASA FIRMS (392 млн рядків MODIS і VIIRS за 2001-2025 роки) і знімках Copernicus Sentinel-2: карта теплових аномалій світу, календар вогню, тренди з поправкою FDR, аномальні місяці, 6 режимів вогню з кластеризації, опіки до і після трьох великих пожеж, перевірки якості даних.",
+          "name": "Пожежі світу: NASA FIRMS і Copernicus",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо зводить 392 млн рядків супутникових виявлень NASA FIRMS у карту світу: де і коли горить планета, де вогню стає менше, які місяці вийшли за норму, які є режими вогню і як знімки Copernicus Sentinel-2 показують опіки до і після пожеж у Греції, Австралії й Україні.",
+          "kind": "Відкриті дані · Геоаналітика",
+          "teaser": "Де і коли горить планета, чи стало вогню менше і як супутник бачить опік: 23 роки даних NASA FIRMS на інтерактивній карті і знімки Copernicus до і після трьох великих пожеж."
+        },
+        "en": {
+          "title": "Fires of the world: NASA FIRMS and Copernicus satellite data | Belyakov Consult",
+          "description": "An interactive study on NASA FIRMS satellite data (392 million MODIS and VIIRS rows for 2001-2025) and Copernicus Sentinel-2 images: a world map of thermal anomalies, the fire calendar, trends with FDR correction, anomalous months, 6 fire regimes from clustering, burn scars before and after three large fires, data quality checks.",
+          "name": "Fires of the world: NASA FIRMS and Copernicus",
+          "noscript": "The demo needs JavaScript. It turns 392 million rows of NASA FIRMS satellite detections into a world map: where and when the planet burns, where fire is declining, which months broke the norm, what fire regimes exist and how Copernicus Sentinel-2 images show burn scars before and after fires in Greece, Australia and Ukraine.",
+          "kind": "Open data · Geospatial analytics",
+          "teaser": "Where and when the planet burns, whether there is less fire and how a satellite sees a burn scar: 23 years of NASA FIRMS data on an interactive map and Copernicus images before and after three large fires."
+        }
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors",
+        "learning"
+      ]
     }
   ],
   "exhibits": [
