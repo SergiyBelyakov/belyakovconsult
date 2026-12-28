@@ -77,6 +77,15 @@ def main():
         if found:
             items = found
             break
+    if YEAR > 2022 and len(items) < 40:
+        # прогалина в архіві OFFL (так у липні 2025 року): доповнюємо орбітами оперативної обробки NRTI того самого алгоритму
+        orbit = lambda it: it.id.split('_')[-1]
+        have = {orbit(it) for it in items}
+        s = cat.search(collections=['sentinel-5p-l2-netcdf'], bbox=BBOX, datetime=f'{start}/{end}',
+                       query={'s5p:product_name': {'eq': 'no2'}, 's5p:processing_mode': {'eq': 'NRTI'}})
+        extra = [it for it in s.items() if orbit(it) not in have]
+        log('доповнення NRTI: орбіт', len(extra))
+        items += extra
     items.sort(key=lambda it: it.datetime)
     hrefs = [it.assets['no2'].href for it in items]
     meta = {it.assets['no2'].href: {'id': it.id, 'datetime': it.datetime.isoformat(), 'mode': it.properties.get('s5p:processing_mode'),
