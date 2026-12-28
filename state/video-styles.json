@@ -562,6 +562,15 @@
     "music": "analytic",
     "wave": "wave-3.jpg"
   },
+  "hol-digital-earth#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-quality.webp",
+    "k": 144,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-6.jpg"
+  },
   "hol-dq-close#1": {
     "cover": "icon",
     "globe": "globe-2.jpg",
@@ -606,6 +615,33 @@
     "look": "glass",
     "music": "analytic",
     "wave": "wave-4.jpg"
+  },
+  "hol-fires-calendar#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-governance.webp",
+    "k": 147,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-1.jpg"
+  },
+  "hol-fires-pulse#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-data-analysis.webp",
+    "k": 145,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-2.jpg"
+  },
+  "hol-fires-sentinel#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-consulting.webp",
+    "k": 143,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-3.jpg"
   },
   "hol-forecast-2027#1": {
     "cover": "icon",
@@ -652,6 +688,15 @@
     "music": "ambient",
     "wave": "wave-6.jpg"
   },
+  "hol-gis-cards#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-architecture.webp",
+    "k": 142,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-7.jpg"
+  },
   "hol-graph-cards#1": {
     "cover": "icon",
     "globe": "globe-1.jpg",
@@ -687,6 +732,24 @@
     "look": "glass",
     "music": "cinematic",
     "wave": "wave-6.jpg"
+  },
+  "hol-heat-kyiv#1": {
+    "cover": "icon",
+    "globe": "globe-1.jpg",
+    "icon": "service-financial-analytics.webp",
+    "k": 141,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-4.jpg"
+  },
+  "hol-heat-whatif#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-geospatial.webp",
+    "k": 146,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-5.jpg"
   },
   "hol-kpi-2027#1": {
     "cover": "icon",
