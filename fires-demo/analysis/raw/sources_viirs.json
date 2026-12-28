@@ -1,0 +1,100 @@
+{
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2012_all_countries.zip": {
+  "bytes": 369758237,
+  "sha256": "5fbf5d857d261f17c3e06f6c0d1201ec52b88ea6663e6542cc0c43a751758c9b",
+  "last_modified": "Mon, 23 Jun 2025 19:43:11 GMT",
+  "fetched_at": "2026-12-28T12:13:34Z",
+  "rows": 20864680
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2013_all_countries.zip": {
+  "bytes": 344965208,
+  "sha256": "084a978b2a96751c1f44350d17c00457795bce0d51de929d320522e11e2aa1ca",
+  "last_modified": "Mon, 23 Jun 2025 19:43:32 GMT",
+  "fetched_at": "2026-12-28T12:13:57Z",
+  "rows": 19296980
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2014_all_countries.zip": {
+  "bytes": 360173547,
+  "sha256": "f2d4e5bc578ceba9cda5f52118a3a321a46cdb14ca66fb85c05047384a59ed41",
+  "last_modified": "Mon, 23 Jun 2025 19:43:59 GMT",
+  "fetched_at": "2026-12-28T12:14:20Z",
+  "rows": 20190209
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2015_all_countries.zip": {
+  "bytes": 379963894,
+  "sha256": "511cd7d08699b7c48bffed3b219ad25fa82450753831db986500b1574eee04b0",
+  "last_modified": "Mon, 23 Jun 2025 19:44:29 GMT",
+  "fetched_at": "2026-12-28T12:14:45Z",
+  "rows": 21329469
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2016_all_countries.zip": {
+  "bytes": 361719272,
+  "sha256": "dbc2a2bd77a2e5ea7f0caf68ef4a15cf435f4267903d2cc6569bb0e5d4caa100",
+  "last_modified": "Mon, 23 Jun 2025 19:44:58 GMT",
+  "fetched_at": "2026-12-28T12:15:16Z",
+  "rows": 20247889
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2017_all_countries.zip": {
+  "bytes": 356194900,
+  "sha256": "5b996cd72544c549ae7e51e243f7c0f83eade7cadac4db5f0d77a96e9705e5ef",
+  "last_modified": "Mon, 23 Jun 2025 19:45:25 GMT",
+  "fetched_at": "2026-12-28T12:15:40Z",
+  "rows": 19984137
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2018_all_countries.zip": {
+  "bytes": 340393945,
+  "sha256": "b07430dcc76ce42d1dbb917822d1b932f5288404627b540d1e59a2266dea9ebc",
+  "last_modified": "Mon, 23 Jun 2025 19:45:54 GMT",
+  "fetched_at": "2026-12-28T12:16:06Z",
+  "rows": 19067085
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2019_all_countries.zip": {
+  "bytes": 373189317,
+  "sha256": "9ae38fbd33aeed67a75f1652009d43cb41e23ff0da2ea8b5100f0fd261111b84",
+  "last_modified": "Mon, 23 Jun 2025 19:46:20 GMT",
+  "fetched_at": "2026-12-28T12:16:35Z",
+  "rows": 20990294
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2020_all_countries.zip": {
+  "bytes": 367548957,
+  "sha256": "2095da8ff74d765d355eac3126d0349c932e5187b3ee7c9fe7eb1a8888572fe3",
+  "last_modified": "Mon, 23 Jun 2025 19:46:49 GMT",
+  "fetched_at": "2026-12-28T12:17:03Z",
+  "rows": 20619331
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2021_all_countries.zip": {
+  "bytes": 359617758,
+  "sha256": "5e891d8429513f6b1d8cd549b8a12bf908d0e8192094c12184f6c7855d636dcf",
+  "last_modified": "Mon, 23 Jun 2025 19:47:16 GMT",
+  "fetched_at": "2026-12-28T12:17:29Z",
+  "rows": 20247675
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2022_all_countries.zip": {
+  "bytes": 307250332,
+  "sha256": "b6b48250dd40672209de0523ce782bb21d86d34f502bec17cba384868c4e3b29",
+  "last_modified": "Mon, 23 Jun 2025 19:47:38 GMT",
+  "fetched_at": "2026-12-28T12:17:54Z",
+  "rows": 17164365
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2023_all_countries.zip": {
+  "bytes": 385385667,
+  "sha256": "782a022159bf01fcb1310077b25b46da1d58a09045ab9fe31f2e2b98c762ae15",
+  "last_modified": "Mon, 23 Jun 2025 19:48:05 GMT",
+  "fetched_at": "2026-12-28T12:18:18Z",
+  "rows": 21750317
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2024_all_countries.zip": {
+  "bytes": 371870408,
+  "sha256": "a38653b029d03b48868272ab2cade671d8e2df4cbcbda205ba9fdeae023e66ae",
+  "last_modified": "Mon, 23 Jun 2025 19:48:25 GMT",
+  "fetched_at": "2026-12-28T12:18:46Z",
+  "rows": 20976982
+ },
+ "https://firms.modaps.eosdis.nasa.gov/data/country/zips/viirs-snpp_2025_all_countries.zip": {
+  "bytes": 327260243,
+  "sha256": "1e6f650cc956333586c2fac0ddf86a30e3b50a5550a33541fc1254a23599e6d7",
+  "last_modified": "Sat, 10 Oct 2026 13:30:45 GMT",
+  "fetched_at": "2026-12-28T12:19:12Z",
+  "rows": 18415101
+ }
+}
