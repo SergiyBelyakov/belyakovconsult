@@ -431,7 +431,7 @@ def s2(only=None):
     cat = Client.open('https://earth-search.aws.element84.com/v1')
     pts = pd.read_csv(RAW / 'case_points.csv.gz') if (RAW / 'case_points.csv.gz').exists() else case_points_direct()
     for case in CASES:
-        if only and case['id'] != only:
+        if only and only != 'all' and case['id'] != only:
             continue
         try:
             s2_case(case, cat, pts[pts['case'] == case['id']] if len(pts) else pts)
@@ -465,56 +465,114 @@ def s2_case(case, cat, pts):
     crs = f'EPSG:{epsg}'
     log('S2', case['id'], crs, W, 'x', H)
 
-    def read(items, key, w, h, tf, resampling, reflect=True):
+    def scale_offset(it, a):
+        """Масштаб і зсув відбиття. Без метаданих: 0,0001; для базової лінії обробки від 04.00 зсув −0,1,
+        якщо Earth Search його ще не врахував (earthsearch:boa_offset_applied)."""
+        rb = a.extra_fields.get('raster:bands') or []
+        sc = float((rb[0].get('scale') if rb else None) or 0.0001)
+        if rb and rb[0].get('offset') is not None:
+            return sc, float(rb[0]['offset'])
+        try:
+            pb = float(it.properties.get('s2:processing_baseline') or 0)
+        except (TypeError, ValueError):
+            pb = 0.0
+        return sc, (-0.1 if pb >= 4.0 and not it.properties.get('earthsearch:boa_offset_applied') else 0.0)
+
+    def read(items, key, w, h, tf, resampling, reflect=True, only=None):
         arr = np.zeros((h, w), np.float32); got = np.zeros((h, w), bool)
         for it in items:
             a = it.assets[key]
-            sc, off = 1.0, 0.0
-            rb = a.extra_fields.get('raster:bands') or []
-            if reflect and rb:
-                sc = float(rb[0].get('scale', 1.0) or 1.0); off = float(rb[0].get('offset', 0.0) or 0.0)
+            sc, off = scale_offset(it, a) if reflect else (1.0, 0.0)
             with rasterio.open(a.href) as src:
                 with WarpedVRT(src, crs=crs, transform=tf, width=w, height=h, resampling=resampling, src_nodata=0, nodata=0) as vrt:
                     x = vrt.read(1).astype(np.float32)
             m = (x != 0) & ~got
+            if only is not None:
+                m &= only
             arr[m] = x[m] * sc + off if reflect else x[m]
             got |= m
         return arr, got
 
-    def choose(window, prefer_late):
-        items = list(cat.search(collections=['sentinel-2-l2a'], bbox=case['bbox'], datetime=window,
-                                query={'eo:cloud_cover': {'lt': 70}}, max_items=300).items())
-        by = {}
+    def search(window):
+        """Знімки за вікном: спершу перероблена колекція 1 (однакова обробка всіх років), далі звичайна L2A.
+        Для кожної плитки й дати лишається один знімок з найновішою обробкою."""
+        for coll in ('sentinel-2-c1-l2a', 'sentinel-2-l2a'):
+            try:
+                items = list(cat.search(collections=[coll], bbox=case['bbox'], datetime=window,
+                                        query={'eo:cloud_cover': {'lt': 80}}, max_items=400).items())
+            except Exception as e:
+                log('  пошук', coll, repr(e)[:160]); items = []
+            if items:
+                break
+        best = {}
         for it in items:
-            by.setdefault(it.properties['datetime'][:10], []).append(it)
-        best = None
+            p = it.properties
+            tile = (p.get('mgrs:utm_zone'), p.get('mgrs:latitude_band'), p.get('mgrs:grid_square')) if p.get('mgrs:grid_square') else it.id.split('_')[1]
+            k = (str(tile), p['datetime'][:10])
+            v = (str(p.get('s2:processing_baseline') or ''), it.id)
+            if k not in best or v > best[k][0]:
+                best[k] = (v, it)
+        by = {}
+        for (tile, d), (_, it) in best.items():
+            by.setdefault(d, []).append(it)
+        log('  колекція', coll, 'знімків', len(items), 'після відбору', sum(len(v) for v in by.values()))
+        return by
+
+    def order_dates(window, prefer_late):
+        """Дати від найближчої до пожежі; дуже хмарні (чисто < 10%) пропускаються."""
+        by = search(window)
         f = 10
         tfl = from_origin(x0, y1, RES * f, RES * f)
-        for d in sorted(by):
+        out = []
+        for d in sorted(by, reverse=prefer_late):
             scl, got = read(by[d], 'scl', W // f, H // f, tfl, Resampling.nearest, reflect=False)
-            cov = got.mean()
-            clear = np.isin(scl, VALID_SCL + (6,)).sum() / max(1, got.size)
-            score = round(clear, 3)
-            log('  ', d, len(by[d]), 'плиток', 'покриття', round(float(cov), 3), 'чисто', score)
-            key = (score, d if prefer_late else ''.join(chr(255 - ord(c)) for c in d))
-            if best is None or key > best[0]:
-                best = (key, d)
-        if best is None:
+            clear = float(np.isin(scl, VALID_SCL).sum() / max(1, got.size))
+            log('  ', d, len(by[d]), 'плиток', 'покриття', round(float(got.mean()), 3), 'чисто', round(clear, 3))
+            if clear >= 0.10:
+                out.append((d, by[d], clear))
+        if not out:
             raise RuntimeError(f'немає знімків {window}')
-        d = best[1]
-        return d, by[d]
+        it0 = out[0][1][0]
+        a0 = it0.assets['red']
+        log('  приклад метаданих', it0.id, 'baseline', it0.properties.get('s2:processing_baseline'), 'offset_applied',
+            it0.properties.get('earthsearch:boa_offset_applied'), 'raster:bands', (a0.extra_fields.get('raster:bands') or [None])[0])
+        return out
 
-    dpre, ipre = choose(case['pre'], prefer_late=True)
-    dpost, ipost = choose(case['post'], prefer_late=False)
-    log('  обрано до', dpre, [i.id for i in ipre], 'після', dpost, [i.id for i in ipost])
+    def composite(dates, tag):
+        """Найкращий доступний піксель: кожен піксель бере перша дата (найближча до пожежі), де він без хмар."""
+        bands = {k: np.zeros((H, W), np.float32) for k in ('red', 'green', 'blue', 'nir08', 'swir22')}
+        scl_c = np.zeros((H, W), np.float32); got_c = np.zeros((H, W), bool); filled = np.zeros((H, W), bool)
+        used = []
+        for d, items, clear in dates:
+            if filled.mean() >= 0.985 or len(used) >= 6:
+                break
+            scl, got = read(items, 'scl', W, H, TF, Resampling.nearest, reflect=False)
+            okd = np.isin(scl, VALID_SCL)
+            new = okd & ~filled
+            fill_vis = got & ~got_c          # для картинки: хмари першої дати, якщо інших немає
+            if new.sum() < 0.003 * new.size and not fill_vis.any():
+                continue
+            take = new | (fill_vis & ~filled)
+            for k, rs in (('red', Resampling.average), ('green', Resampling.average), ('blue', Resampling.average),
+                          ('nir08', Resampling.bilinear), ('swir22', Resampling.bilinear)):
+                x, _ = read(items, k, W, H, TF, rs)
+                bands[k][take] = x[take]
+            scl_c[take] = scl[take]; got_c |= got
+            filled |= new
+            used.append((d, [(i.id, i.properties.get('eo:cloud_cover', 0)) for i in items], round(float(new.mean()), 4)))
+            log('   ', tag, d, 'нових чистих пікселів', round(float(new.mean()), 3), 'разом', round(float(filled.mean()), 3))
+        for k in bands:
+            band[tag, k] = bands[k]
+        band[tag, 'scl'] = scl_c; band[tag, 'got'] = got_c
+        return used
+
     band = {}
-    for tag, items in (('pre', ipre), ('post', ipost)):
-        for key, rs in (('red', Resampling.average), ('green', Resampling.average), ('blue', Resampling.average),
-                        ('nir08', Resampling.bilinear), ('swir22', Resampling.bilinear)):
-            band[tag, key], _ = read(items, key, W, H, TF, rs)
-        band[tag, 'scl'], band[tag, 'got'] = read(items, 'scl', W, H, TF, Resampling.nearest, reflect=False)
-    meta = {'pre': (dpre, [(i.id, i.properties.get('eo:cloud_cover', 0)) for i in ipre]),
-            'post': (dpost, [(i.id, i.properties.get('eo:cloud_cover', 0)) for i in ipost])}
+    upre = composite(order_dates(case['pre'], prefer_late=True), 'pre')
+    upost = composite(order_dates(case['post'], prefer_late=False), 'post')
+    dpre, dpost = upre[0][0], upost[0][0]
+    log('  до', [u[0] for u in upre], 'після', [u[0] for u in upost])
+    meta = {'pre': (dpre, [x for u in upre for x in u[1]]), 'post': (dpost, [x for u in upost for x in u[1]]),
+            'preDates': [[u[0], u[2]] for u in upre], 'postDates': [[u[0], u[2]] for u in upost]}
     finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0)
 
 
@@ -549,7 +607,6 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
     mask_det = np.zeros((H, W), bool)
     mask_det[V['row'], V['col']] = True
     burned = (dnbr >= SEV[0])
-    lab, nlab = ndimage.label(burned, structure=np.ones((3, 3)))
     if mask_det.any():
         dist, (ir, ic) = ndimage.distance_transform_edt(~mask_det, return_indices=True)
         dist = dist * RES
@@ -557,9 +614,12 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
         dayr[V['row'], V['col']] = np.maximum(V['day'], 0)   # перший день, якщо кілька в пікселі: нижче
         for rr, cc, dd in sorted(zip(V['row'], V['col'], V['day']), key=lambda t: -t[2]):
             dayr[rr, cc] = max(dd, 0)
+        # опік dNBR ≥ 0,27: цілі ділянки, яких торкається виявлення (375 м); слабкий опік 0,1-0,27 лише в межах 1 км
         near = dist <= V['buf']
-        ids = np.unique(lab[near & burned]); ids = ids[ids > 0]
-        linked = np.isin(lab, ids) & burned
+        strong = dnbr >= SEV[1]
+        lab27, _ = ndimage.label(strong, structure=np.ones((3, 3)))
+        ids = np.unique(lab27[near & strong]); ids = ids[ids > 0]
+        linked = (np.isin(lab27, ids) & strong) | (burned & ~strong & (dist <= 1000))
         nearest_day = dayr[ir, ic]
         prog = np.where(linked & (dist <= 1500), nearest_day, -1)
     else:
@@ -577,14 +637,16 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
         'id': case['id'], 'bbox': case['bbox'], 'epsg': epsg, 'res_m': RES, 'w': W, 'h': H, 'start': case['start'],
         'pre': {'date': dpre, 'items': [m[0] for m in mpre], 'cloud': [round(m[1], 2) for m in mpre]},
         'post': {'date': dpost, 'items': [m[0] for m in mpost], 'cloud': [round(m[1], 2) for m in mpost]},
+        'preDates': meta.get('preDates', [[dpre, 1]]), 'postDates': meta.get('postDates', [[dpost, 1]]),
         'valid_share': round(vfrac, 4), 'aoi_ha': round(W * H * PX_HA, 0),
         'area_ha': area, 'linked_ha': linked_area,
         'burned_ha': round(float((burned & valid).sum() * PX_HA), 1), 'burned27_ha': round(float((sev27 & valid).sum() * PX_HA), 1),
         'linked_total_ha': round(float(linked.sum() * PX_HA), 1),
         'unlinked27_ha': round(float((sev27 & ~linked & valid).sum() * PX_HA), 1),
         'viirs_n': int(len(V['day'])), 'modis_n': int(len(det['modis']['day'])),
-        'viirs_on_burned': round(float(np.mean(burned[V['row'], V['col']])) if len(V['day']) else 0, 4),
-        'modis_on_burned': round(float(np.mean(burned[det['modis']['row'], det['modis']['col']])) if len(det['modis']['day']) else 0, 4),
+        'viirs_on_burned': round(float(burned[V['row'], V['col']].sum() / max(1, valid[V['row'], V['col']].sum())) if len(V['day']) else 0, 4),
+        'viirs_on_valid': int(valid[V['row'], V['col']].sum()) if len(V['day']) else 0,
+        'modis_on_burned': round(float(burned[det['modis']['row'], det['modis']['col']].sum() / max(1, valid[det['modis']['row'], det['modis']['col']].sum())) if len(det['modis']['day']) else 0, 4),
         'burned27_near_viirs_750': round(float(((dist <= 750) & sev27 & valid).sum() / max(1, (sev27 & valid).sum())), 4),
         'viirs_daily': daily, 'growth_ha': [round(x, 1) for x in grow.tolist()],
         'viirs_first': int(V['day'].min()) if len(V['day']) else None, 'viirs_last': int(V['day'].max()) if len(V['day']) else None,
@@ -605,7 +667,9 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
 
     rgbkeys = ('red', 'green', 'blue')
     lo, hi = {}, {}
-    both = band['pre', 'got'] & band['post', 'got']
+    both = band['pre', 'got'] & band['post', 'got'] & valid
+    if both.sum() < 1000:
+        both = band['pre', 'got'] & band['post', 'got']
     for k in rgbkeys + ('nir08', 'swir22'):
         v = np.concatenate([band['pre', k][both], band['post', k][both]])
         v = v[np.isfinite(v)]
@@ -674,8 +738,7 @@ if __name__ == '__main__':
             s2(task.split(':', 1)[1] if ':' in task else None)
     finally:
         if SOURCES:
-            old = json.loads((RAW / 'sources.json').read_text(encoding='utf8')) if (RAW / 'sources.json').exists() else {}
-            old.update(SOURCES)
-            (RAW / 'sources.json').write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding='utf8')
+            name = 'sources_' + task.split(':')[0] + '.json'      # окремо за задачею: паралельні запуски не конфліктують
+            (RAW / name).write_text(json.dumps(SOURCES, ensure_ascii=False, indent=1), encoding='utf8')
         log('усього', round(time.time() - t0, 1), 'с')
         save_log(f'log_{task.replace(":", "_")}.txt')
