@@ -1,8 +1,0 @@
-GHSL спроба 1 0 200 text/html; charset=utf-8 102751 
-не zip, початок відповіді: b'<!DOCTYPE html>\n<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">\n  <head>\n    <meta charset="utf-8" />\n<meta name="description" content="This service is temporarily unavailable until 4 January." />\n<meta name="keywords" content="applied sciences" />\n<link rel="canonical" href="https://join'
-GHSL спроба 2 0 200 text/html; charset=utf-8 102751 
-не zip, початок відповіді: b'<!DOCTYPE html>\n<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">\n  <head>\n    <meta charset="utf-8" />\n<meta name="description" content="This service is temporarily unavailable until 4 January." />\n<meta name="keywords" content="applied sciences" />\n<link rel="canonical" href="https://join'
-GHSL спроба 3 0 200 text/html; charset=utf-8 102751 
-не zip, початок відповіді: b'<!DOCTYPE html>\n<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">\n  <head>\n    <meta charset="utf-8" />\n<meta name="description" content="This service is temporarily unavailable until 4 January." />\n<meta name="keywords" content="applied sciences" />\n<link rel="canonical" href="https://join'
-GHSL спроба 4 0 200 text/html; charset=utf-8 102751 
-не zip, початок відповіді: b'<!DOCTYPE html>\n<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">\n  <head>\n    <meta charset="utf-8" />\n<meta name="description" content="This service is temporarily unavailable until 4 January." />\n<meta name="keywords" content="applied sciences" />\n<link rel="canonical" href="https://join'
