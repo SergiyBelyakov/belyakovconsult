@@ -1,5 +1,202 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "ca2e32314f813006df50",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/business-intelligence/": [
+   "03f4e8c51a43dd8a4120",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dashboard/": [
+   "90f8802fb25e160aacec",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-lineage/": [
+   "26a20028d92c22b822ca",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-snapshot/": [
+   "b2d587267b5023b5b3a7",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/databricks/": [
+   "f76de4bee66e5fbf6c7a",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/dbt/": [
+   "406d5deb2c1b2008549b",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/fact-table/": [
+   "235ef93a05848bf2bdf9",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/materialization/": [
+   "27a3577b0dfa2124c605",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/microsoft-fabric/": [
+   "52bfbf5627f1c406ca84",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/power-bi/": [
+   "7a2b5020833cde18edf4",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/reporting/": [
+   "02202c29118bca3b8477",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/sql/": [
+   "c8c88ca352b55f9252d2",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/tableau-bridge/": [
+   "5df19b6efe9363b62d81",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/": [
+   "afbfe2546d4029388a1e",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/dbt-guide/": [
+   "b0eab0bcd6cc20304166",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/tableau-bi-architecture/": [
+   "0de6b18cbac3c9e8f268",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "35b0d9dd294d1d7ca9a4",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/business-intelligence/": [
+   "89cc2866afc348ce4146",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dashboard/": [
+   "82133cf9d97f5e5c20c1",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-lineage/": [
+   "75153c844f86fb82da0b",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-warehouse/": [
+   "84e8df637c642126eab6",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/databricks/": [
+   "08f9924c8288edccc3bd",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/dbt/": [
+   "03292f91a34873ac51cc",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/fact-table/": [
+   "71f2fcef54c2c3b53886",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/materialization/": [
+   "4d2a0f1d82e54361215e",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/microsoft-fabric/": [
+   "3b716e82d4ec23a3695a",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/power-bi/": [
+   "d63c366a8e270cd4ea3d",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reporting/": [
+   "231adc9bb2723c99b1d3",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/reproducibility/": [
+   "36c44866af59ba2e79c3",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/sql/": [
+   "78e0479c9288aec567f0",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/": [
+   "ec4f53e1b952c2aa1602",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/dbt-guide/": [
+   "207987407d72946b318e",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/tableau-bi-architecture/": [
+   "0cabb9f95ec234152452",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "7d413b72ca3f19a1bd18",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/business-intelligence/": [
+   "4d59e73acfcae0f0e299",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dashboard/": [
+   "733fab2b9f86c6a12d01",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-lineage/": [
+   "309b83494bfc00d08684",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-snapshot/": [
+   "b028eee6a0100c23ae7f",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-warehouse/": [
+   "0df80e4d4a5546884c3b",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/databricks/": [
+   "2ac0c9bca96ca551d115",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/dbt/": [
+   "102ec15a17672b04c7a5",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/fact-table/": [
+   "7dbdbfaf6d1cef2324f9",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/materialization/": [
+   "d21cda99c6da06d279b1",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/microsoft-fabric/": [
+   "1b563857dcde914ac36a",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/power-bi/": [
+   "2e3cc345d9e44ecc982b",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/sql/": [
+   "1006dc20d29f654e86bd",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/": [
+   "27722855d34eeceecdca",
+   "2026-12-28T12:42:20+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/dbt-guide/": [
+   "8b62c3409beb4117bb1d",
+   "2026-12-28T12:42:20+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "a708e1c152cae739cd1c",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",
