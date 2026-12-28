@@ -1,5 +1,126 @@
 {
- "pending": {},
+ "pending": {
+  "https://www.belyakovconsult.com/en/glossary/": [
+   "476ebd51b48f7a4bb8b4",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/cohort-component-method/": [
+   "9b36a694ed27aef7c56b",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-pipeline/": [
+   "bc8ae98b4fdf25a811d5",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/data-quality/": [
+   "aa1bca2907fe1a40d77a",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/digital-twin/": [
+   "677e5196ea76d0d5ff3c",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/holt-winters/": [
+   "e17cbefabb369bd0eba9",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/roc-auc/": [
+   "2b7fdf6be81bf93c815a",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/seasonality/": [
+   "02aa58ef59af11ea9cd3",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/glossary/time-series-decomposition/": [
+   "d1d4b10195b090783451",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/en/insights/etl-vs-elt/": [
+   "844e95f14bebab6f368c",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/": [
+   "68a53a6978c5110a2bc8",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/cohort-component-method/": [
+   "5783eaa3ec670bc3b5a0",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/data-pipeline/": [
+   "fc920d45c793e1914fb9",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/digital-twin/": [
+   "8bf9f98afd5e53a91348",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/holt-winters/": [
+   "db0f85e342365f3caf27",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/orphan-record/": [
+   "850708dbb7947b6e2c15",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/roc-auc/": [
+   "ae7c7a8ab4ff857ea25c",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/seasonality/": [
+   "fa156c4d72b852d1b7c4",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/glossary/time-series-decomposition/": [
+   "a9aa755bba553f2776a0",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/insights/etl-vs-elt/": [
+   "36f9d26e70d0153b0f0a",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/": [
+   "0869279c9ef368b0c9bd",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/cohort-component-method/": [
+   "5c2b57a80712e4602900",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/data-pipeline/": [
+   "68cb0b6b5c5a1b665f8b",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/digital-twin/": [
+   "44d8edcfaa2fba753755",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/duplicate-record/": [
+   "fcd2b8ea048ced21732d",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/holt-winters/": [
+   "1fc88d09f1a5abe322e4",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/roc-auc/": [
+   "514a981db1fac3ed8c98",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/seasonality/": [
+   "07e01a2446954acbcfc4",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/glossary/time-series-decomposition/": [
+   "f525eabbb4e7bb0a3438",
+   "2026-12-28T07:59:32+00:00"
+  ],
+  "https://www.belyakovconsult.com/pt/insights/etl-vs-elt/": [
+   "1688fc6f21f6ede72bad",
+   "2026-12-28T07:59:32+00:00"
+  ]
+ },
  "sent": {
   "https://www.belyakovconsult.com/en/glossary/": "908d8afe948b39d0cbed",
   "https://www.belyakovconsult.com/en/glossary/analytics-engineer/": "0e9571de23497a7ff896",

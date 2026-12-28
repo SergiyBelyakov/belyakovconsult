@@ -1390,6 +1390,15 @@
     "music": "pulse",
     "wave": "wave-7.jpg"
   },
+  "oecd-tax-wedge#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 140,
+    "look": "glass",
+    "music": "ambient",
+    "wave": "wave-1.jpg"
+  },
   "olap-cubes#1": {
     "cover": "icon",
     "frozen": true,
