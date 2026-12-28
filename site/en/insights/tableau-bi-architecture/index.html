@@ -122,7 +122,7 @@
 <li>Data and reports stay inside your perimeter. This is often the deciding argument for banks, the public sector and healthcare.</li>
 <li>One version of the truth: indicators are defined in the warehouse and the published data source.</li>
 <li>Full control over versions, refresh schedules and integration with corporate sign-in.</li>
-<li>The Enterprise edition adds Data Management (catalogue, lineage, Prep Conductor, virtual connections) and Advanced Management (activity log, Content Migration Tool).</li>
+<li>The Enterprise edition adds Data Management (catalogue, <a class="bc-term" href="/en/glossary/data-lineage/" title="A map of which sources and transformations every table, column or metric is built from.">lineage</a>, Prep Conductor, virtual connections) and Advanced Management (activity log, Content Migration Tool).</li>
 </ul>
 <p><strong>Cons</strong></p>
 <ul>
@@ -132,7 +132,7 @@
 </ul>
 <p><strong>When to choose it.</strong> Regulated sectors, requirements to keep data in your own perimeter, stable processes where accuracy and <a class="bc-term" href="/en/glossary/reproducibility/" title="The ability to get the same published figure again: from the same data as of the cut-off date, with the same calculation logic and an explanation for every change.">reproducibility</a> matter more than speed of change.</p>
 <h2>3. Tableau Cloud and a cloud warehouse</h2>
-<p><strong>What it looks like.</strong> Tableau Cloud runs as a service, with no servers to manage. Data is loaded into a <a class="bc-term" href="/en/glossary/data-warehouse/" title="A separate database where data from different systems is collected on a schedule and reconciled for analytics and reporting.">cloud warehouse</a> (Snowflake, BigQuery, Databricks, Redshift) and transformed inside it, often as code in dbt. Tableau connects live or uses extracts, and data that stays on your own servers reaches the cloud through <a class="bc-term" href="/en/glossary/tableau-bridge/" title="An intermediary application that gives Tableau Cloud access to data on your own servers, for live connections and extract refreshes.">Tableau Bridge</a>.</p>
+<p><strong>What it looks like.</strong> Tableau Cloud runs as a service, with no servers to manage. Data is loaded into a <a class="bc-term" href="/en/glossary/data-warehouse/" title="A separate database where data from different systems is collected on a schedule and reconciled for analytics and reporting.">cloud warehouse</a> (Snowflake, BigQuery, Databricks, Redshift) and transformed inside it, often as code in dbt. Tableau connects live or uses extracts, and data that stays on your own servers reaches the cloud through Tableau Bridge.</p>
 <p><strong>Pros</strong></p>
 <ul>
 <li>No Tableau servers of your own; upgrades arrive automatically.</li>

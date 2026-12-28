@@ -752,7 +752,7 @@
     term: "Знімок даних і дата зрізу"
     short: "Збережений стан даних на конкретну дату (дату зрізу), який більше не змінюється, навіть якщо джерело згодом виправили."
     why: "Без знімків звіт за минулий місяць змінюється через запізнілі записи й виправлення заднім числом, і цифра з наради вже не відтворюється."
-    aliases: ["знімок даних", "знімк* даних", "знімки даних", "дат* зрізу"]
+    aliases: ["знімок даних", "знімк* даних", "знімки даних", "дат* зрізу", "снепшот*"]
   en:
     term: "Data snapshot and cut-off date"
     short: "A saved state of data as of a specific date (the cut-off date) that no longer changes, even if the source is corrected later."
@@ -762,7 +762,7 @@
     term: "Instantâneo de dados e data de corte"
     short: "Um estado dos dados guardado numa data concreta (a data de corte) que já não muda, mesmo que a fonte seja corrigida depois."
     why: "Sem instantâneos, o relatório do mês passado muda por causa de registos tardios e correções retroativas, e o número da reunião deixa de poder ser reproduzido."
-    aliases: ["instantâneo*", "data de corte"]
+    aliases: ["instantâneo*", "data de corte", "snapshot*"]
 
 - slug: data-architecture
   service: data-architecture
@@ -2800,3 +2800,79 @@
     short: "Projeção da população por grupos etários: cada coorte avança um ano, subtraem-se os óbitos e somam-se nascimentos e migração."
     why: "Mostra não só quantas pessoas haverá, mas quantas crianças em idade escolar ou pessoas com 65 anos ou mais, para planear escolas, turmas e saúde para a composição futura da comunidade."
     aliases: ["componentes por coortes", "modelo de coortes", "modelos de coortes"]
+
+- slug: time-travel
+  service: data-architecture
+  related: [data-snapshot, lakehouse, data-warehouse]
+  uk:
+    term: "Time travel (подорож у часі) у сховищі"
+    short: "Вбудована можливість сховища прочитати таблицю такою, якою вона була в минулий момент, наприклад AT у Snowflake чи TIMESTAMP AS OF у Delta Lake."
+    why: "Рятує після помилкового завантаження, але версії живуть обмежений час, тож для звітності за минулі періоди потрібні явні знімки даних."
+    aliases: ["time travel"]
+  en:
+    term: "Time travel"
+    short: "A built-in warehouse feature for reading a table as it was at a past moment, such as AT in Snowflake or TIMESTAMP AS OF in Delta Lake."
+    why: "It rescues you after a bad load, but versions live for a limited time, so reporting on past periods needs explicit snapshots."
+    aliases: ["time travel"]
+  pt:
+    term: "Time travel no data warehouse"
+    short: "Funcionalidade do warehouse para ler uma tabela tal como estava num momento passado, por exemplo AT no Snowflake ou TIMESTAMP AS OF no Delta Lake."
+    why: "Salva depois de uma carga errada, mas as versões vivem pouco tempo, por isso os relatórios de períodos passados precisam de snapshots explícitos."
+    aliases: ["time travel"]
+
+- slug: semi-additive-measure
+  service: business-intelligence
+  related: [data-snapshot, fact-table, star-schema]
+  uk:
+    term: "Напівадитивна міра"
+    short: "Показник, який можна додавати за одними вимірами, але не за часом: залишок, баланс, кількість активних клієнтів. За часом береться значення на останню дату або середнє."
+    why: "Сума щоденних залишків за місяць дає число, якого ніколи не було. Це одна з найчастіших помилок у звітах на основі знімків даних."
+    aliases: ["напівадитивн*"]
+  en:
+    term: "Semi-additive measure"
+    short: "A measure that can be added across some dimensions but not over time: stock, balance, number of active customers. Over time you take the last value or an average."
+    why: "Summing daily stock over a month gives a number that never existed. It is one of the most common errors in snapshot-based reports."
+    aliases: ["semi-additive"]
+  pt:
+    term: "Medida semiaditiva"
+    short: "Indicador que se pode somar por algumas dimensões, mas não no tempo: stock, saldo, número de clientes ativos. No tempo usa-se o último valor ou uma média."
+    why: "Somar o stock diário de um mês dá um número que nunca existiu. É um dos erros mais comuns em relatórios baseados em snapshots."
+    aliases: ["semiaditiv*", "semi-aditiv*"]
+
+- slug: data-lineage
+  service: data-governance
+  related: [dbt, data-governance, data-quality]
+  uk:
+    term: "Походження даних (data lineage)"
+    short: "Карта того, з яких джерел і через які перетворення зібрано кожну таблицю, колонку чи показник."
+    why: "Показує, які звіти зачепить зміна в джерелі, і дає змогу пояснити аудитору чи донору, звідки взялася цифра."
+    aliases: ["походженн* даних", "data lineage", "lineage"]
+  en:
+    term: "Data lineage"
+    short: "A map of which sources and transformations every table, column or metric is built from."
+    why: "It shows which reports a change in a source will affect and lets you explain to an auditor or donor where a figure came from."
+    aliases: ["data lineage", "lineage"]
+  pt:
+    term: "Linhagem de dados (data lineage)"
+    short: "Mapa das fontes e transformações a partir das quais é construída cada tabela, coluna ou indicador."
+    why: "Mostra que relatórios uma alteração numa fonte vai afetar e permite explicar a um auditor ou doador de onde veio um número."
+    aliases: ["linhagem de dados", "data lineage"]
+
+- slug: materialization
+  service: data-architecture
+  related: [dbt, data-warehouse, elt]
+  uk:
+    term: "Матеріалізація"
+    short: "Спосіб, яким результат запиту зберігається у сховищі: подання, таблиця, інкрементна таблиця чи матеріалізоване подання."
+    why: "Від вибору залежить, наскільки швидко працюють звіти, скільки триває оновлення і скільки коштують обчислення."
+    aliases: ["матеріалізац*"]
+  en:
+    term: "Materialization"
+    short: "How a query result is stored in the warehouse: a view, a table, an incremental table or a materialized view."
+    why: "The choice decides how fast reports are, how long a refresh takes and how much compute costs."
+    aliases: ["materialization*", "materialisation*"]
+  pt:
+    term: "Materialização"
+    short: "Forma como o resultado de uma consulta é guardado no warehouse: vista, tabela, tabela incremental ou vista materializada."
+    why: "A escolha decide a rapidez dos relatórios, o tempo de atualização e o custo do cálculo."
+    aliases: ["materializaç*"]
