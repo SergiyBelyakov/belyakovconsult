@@ -1,0 +1,55 @@
+# Дані для демо геозваженої регресії (/cases/geo-regression/): супутникові знімки й відкриті шари, яких мережа сесії
+# не бачить. Що збирати, задає gwr-demo/analysis/task.txt (heat: острів тепла Києва) або ручний запуск з task.
+name: Дані демо геозваженої регресії
+
+on:
+  push:
+    branches: [geo-regression]
+    paths: ["gwr-demo/analysis/task.txt"]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "heat"
+        default: "heat"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gwr-data
+  cancel-in-progress: false
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            gwr-demo/analysis
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install numpy pandas pyarrow rasterio shapely pyproj pystac-client planetary-computer osmnx geopandas scipy requests
+      - name: Межі Natural Earth (запасні)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector /tmp/nev
+          cd /tmp/nev && git sparse-checkout set --no-cone geojson/ne_10m_admin_1_states_provinces.geojson
+      - name: Збір
+        run: |
+          TASK="${{ github.event.inputs.task }}"
+          [ -z "$TASK" ] && TASK=$(tr -d '[:space:]' < gwr-demo/analysis/task.txt)
+          echo "TASK=$TASK" >> "$GITHUB_ENV"
+          python gwr-demo/analysis/fetch_${TASK}.py
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A gwr-demo/analysis/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Демо геозваженої регресії: дані (${TASK})"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 7; done; exit 1
