@@ -1,0 +1,94 @@
+{
+ "source": "Copernicus Sentinel-5P TROPOMI L2 NO2 via Microsoft Planetary Computer (sentinel-5p-l2-netcdf)",
+ "stac": "https://planetarycomputer.microsoft.com/api/stac/v1",
+ "month": "2025-07",
+ "fetched_at": "2026-12-28T21:29:42Z",
+ "qa_min": 0.75,
+ "grid": {
+  "bbox": [
+   14.0,
+   43.5,
+   40.25,
+   55.0
+  ],
+  "res": 0.125
+ },
+ "files": 9,
+ "read": 9,
+ "failed": 0,
+ "licence": "Contains modified Copernicus Sentinel data (2025), free and open use under the Copernicus Sentinel Data legal notice",
+ "items": [
+  {
+   "id": "S5P_L2_NO2____20250701T001803_20250701T015933_39975",
+   "datetime": "2025-07-01T01:08:49+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 28084,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250701T084532_20250701T102702_39980",
+   "datetime": "2025-07-01T09:36:18+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 28650,
+   "pixels_valid": 9140
+  },
+  {
+   "id": "S5P_L2_NO2____20250701T102702_20250701T120832_39981",
+   "datetime": "2025-07-01T11:17:47.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 82489,
+   "pixels_valid": 60532
+  },
+  {
+   "id": "S5P_L2_NO2____20250701T120832_20250701T135002_39982",
+   "datetime": "2025-07-01T12:59:17.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 2224,
+   "pixels_valid": 1790
+  },
+  {
+   "id": "S5P_L2_NO2____20250702T014030_20250702T032200_39990",
+   "datetime": "2025-07-02T02:31:16.500000+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 83,
+   "pixels_valid": 0
+  },
+  {
+   "id": "S5P_L2_NO2____20250702T082630_20250702T100800_39994",
+   "datetime": "2025-07-02T09:17:16+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 16143,
+   "pixels_valid": 3203
+  },
+  {
+   "id": "S5P_L2_NO2____20250702T100800_20250702T114930_39995",
+   "datetime": "2025-07-02T10:58:46+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 85820,
+   "pixels_valid": 66246
+  },
+  {
+   "id": "S5P_L2_NO2____20250702T114930_20250702T133059_39996",
+   "datetime": "2025-07-02T12:40:15+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 10102,
+   "pixels_valid": 10092
+  },
+  {
+   "id": "S5P_L2_NO2____20250702T215828_20250702T233958_40002",
+   "datetime": "2025-07-02T22:49:15+00:00",
+   "mode": "OFFL",
+   "version": null,
+   "pixels_region": 13858,
+   "pixels_valid": 0
+  }
+ ]
+}
