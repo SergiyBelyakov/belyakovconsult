@@ -201,7 +201,7 @@ const uk = {
     casesLabel: 'Пожежі для порівняння',
     cases: {
       'chornobyl-2020': { name: 'Зона відчуження ЧАЕС', place: 'Україна, квітень 2020',
-        text: 'Весняні пожежі в Чорнобильській зоні відчуження: ліси, луки й покинуті поля на захід і південь від станції. Знімки до пожежі й після першої хвилі, коли вже почала відростати трава.' },
+        text: 'Весняні пожежі в Чорнобильській зоні відчуження: ліси, луки й покинуті поля на захід і південь від станції. Після пожежі над зоною тижнями трималися хмари, і це типова межа оптичних знімків: сірим приглушено ділянки, закриті хмарами на всіх датах, а білі плями це хмари, яких маска сцени не впізнала. Площу рахуємо лише там, де обидва знімки чисті.' },
       'evros-2023': { name: 'Еврос', place: 'Греція, серпень 2023',
         text: 'Пожежа біля Александруполіса і в лісі Дадія на північному сході Греції. Сухе гаряче літо і вітер: вогонь ішов кілька тижнів.' },
       'kangaroo-2020': { name: 'Острів Кенгуру', place: 'Австралія, грудень 2019 - січень 2020',
@@ -493,7 +493,7 @@ const en = {
     casesLabel: 'Fires to compare',
     cases: {
       'chornobyl-2020': { name: 'Chornobyl Exclusion Zone', place: 'Ukraine, April 2020',
-        text: 'Spring fires in the Chornobyl Exclusion Zone: forests, meadows and abandoned fields west and south of the plant. Images before the fire and after the first wave, when grass had begun to regrow.' },
+        text: 'Spring fires in the Chornobyl Exclusion Zone: forests, meadows and abandoned fields west and south of the plant. After the fire clouds stayed over the zone for weeks, a typical limit of optical imagery: grey marks areas covered by clouds on every date, and the white patches are clouds the scene mask did not recognise. The area is counted only where both images are clear.' },
       'evros-2023': { name: 'Evros', place: 'Greece, August 2023',
         text: 'The fire near Alexandroupoli and in the Dadia forest in north-eastern Greece. A dry, hot summer and wind: the fire ran for several weeks.' },
       'kangaroo-2020': { name: 'Kangaroo Island', place: 'Australia, December 2019 - January 2020',
