@@ -1,4 +1,5 @@
-# Святковий «золотий період» 30.12.2026..08.01.2027: ×5 публікацій (запит власника 27.11, уточнення 02.12).
+# Святковий «золотий період» 29.12.2026..08.01.2027: ×5 публікацій (запит власника 27.11, уточнення 02.12; старт з 29.12 і ролики
+# про нові ГІС-демо та Цифрову Землю в найкращий час: запит власника 29.12).
 #
 # Головне правило (02.12, EXPERIMENTS_UA.md): найбільше дають прикладні кейси аналітики на живих демо сайту,
 # прив'язані до інфоприводу (сезон, подія, новина). Тому кожен ролик: сезонний чи подієвий гачок + жива демонстрація
@@ -12,6 +13,10 @@
 #   C 17:00  слот новин: як A (з instagram-uk). Зранку того ж дня «редакція новин» може замінити гачок і текст
 #            на свіжий інфопривід; якщо доречної новини немає, іде запасний ролик з цього плану
 #   D 21:00  telegram-uk, instagram-en, threads-uk 21:15, threads-en 21:30
+#   P        піковий слот (29.12): додатковий ролик у найкращий час дня за статистикою (Threads сб 14-17, нд 8-11; Reels EN нд 15:00):
+#            сб 15:00 telegram-uk, instagram-en, threads-uk 14:30, threads-en 16:00; нд 15:00 telegram-uk, instagram-en, threads-uk 15:15, threads-en 15:30
+#   29.12 (вт): слот C зсунуто на пік Threads вівторка (17-20): threads-uk 18:30, threads-en 20:00, бо 17:30 і 19:00 зайняв ролик тижня
+#            oecd-tax-wedge; instagram-uk (Shorts UA) лише в C, бо Shorts UA 09:30 уже дає ролик тижня.
 # YouTube Shorts бере відео з instagram-en і instagram-uk (+30 хв): EN 4 і UA 2 на день (6 завантажень, у межах квоти).
 #
 # Поля одиниці: id (= slug дописів і назва сценарію), day, slot, demo (сторінка /cases/<demo>/), peg (інфопривід),
@@ -27,8 +32,14 @@
 # фінальна картка) → емоція; end це маленький перший крок (легке питання), а не «перешліть». У дописах рядок «Що зміниться: …».
 # Одиниці, зроблені до 10.12 без gain, переробляє щоденна задача виробництва (поле value: done після переробки).
 
-period: {from: 2026-12-30, to: 2027-01-08}
+period: {from: 2026-12-29, to: 2027-01-08}
 units:
+  # 29.12, вт: старт періоду (запит власника 29.12): нові ГІС-демо (Пожежі світу, Острів тепла Києва) і Цифрова Земля
+  - {id: hol-heat-kyiv, day: 2026-12-29, slot: A, demo: geo-regression, peg: "бюджети озеленення на 2027", angle: "+12,9 °C між найгарячішими й найпрохолоднішими 10% Києва: де дерева охолодять найбільше (GWR)", status: built}
+  - {id: hol-gis-cards, day: 2026-12-29, slot: K, demo: "world-fires, geo-regression", peg: "два нові ГІС-дослідження на реальних даних", angle: "карусель: пожежі планети з орбіти і острів тепла Києва", status: built}
+  - {id: hol-fires-sentinel, day: 2026-12-29, slot: B, demo: world-fires, peg: "підсумки року: пожежі з орбіти", angle: "Copernicus Sentinel-2 до і після: 90,9 тис. га опіку в Евросі", status: built}
+  - {id: hol-digital-earth, day: 2026-12-29, slot: C, demo: "galaxy (Цифрова Земля)", peg: "нове в Лабораторії даних", angle: "політ галактика → Лабораторія → Сонячна система → Земля, 4 дослідження на відкритих даних", status: built}
+  - {id: hol-fires-pulse, day: 2026-12-29, slot: D, demo: world-fires, peg: "підсумки року: 23 роки з орбіти", angle: "−16% вогню за 20 років, але перевірте прилад: дрейф орбіт MODIS і VIIRS", status: built}
   # 30.12, ср: останній робочий день перед Новим роком
   - {id: hol-route-peak, day: 2026-12-30, slot: A, demo: route-planning, peg: "останні доставки перед Новим роком", angle: "ручний план проти оптимізатора: −33% вартості дня", status: built}
   - {id: hol-lab-tour, day: 2026-12-30, slot: K, demo: "kyiv-bridges, route-planning, anomaly-detection, community-terrain, graph-analytics, executive-dashboard", peg: "6 демо, які можна спробувати на канікулах", angle: "карусель: знімок кожного демо і одне питання, на яке воно відповідає", status: built}
@@ -53,12 +64,14 @@ units:
   - {id: hol-twin-winter, day: 2027-01-02, slot: B, demo: community-twin, peg: "зима в громаді", angle: "паспорт громади з 50 показників і статусом даних", status: built}
   - {id: hol-bridges-lane, day: 2027-01-02, slot: C, demo: kyiv-bridges, peg: "перший робочий понеділок близько", angle: "реверсна смуга на мосту Патона: −20% затримки в моделі", status: built}
   - {id: hol-terrain-thaw, day: 2027-01-02, slot: D, demo: community-terrain, peg: "відлига, талі води", angle: "3D рельєф: зони затоплення і відрізані села", status: built}
+  - {id: hol-heat-whatif, day: 2027-01-02, slot: P, demo: geo-regression, peg: "вихідні, плани міста на 2027", angle: "що, якби: ті самі дерева в Дарницькому і Печерському, ×1,8", status: built}
   # 03.01, нд
   - {id: hol-fraud-audit, day: 2027-01-03, slot: A, demo: fraud-analytics, peg: "план перевірок виплат на рік", angle: "які 360 справ перевіряти: правила проти моделі", status: built}
   - {id: hol-route-cards, day: 2027-01-03, slot: K, demo: route-planning, peg: "логістика після свят", angle: "карусель: пульт диспетчера, графік машин, порівняння планів", status: built}
   - {id: hol-me-reports, day: 2027-01-03, slot: B, demo: monitoring-evaluation, peg: "річні звіти донорам", angle: "22 показники, охоплення без подвійного рахунку", status: built}
   - {id: hol-route-snow, day: 2027-01-03, slot: C, demo: route-planning, peg: "дорогу закрито (сніг, ремонт)", angle: "розріжте дорогу ножем: план перебудовується за мілісекунди", status: built}
   - {id: hol-twin-passport, day: 2027-01-03, slot: D, demo: community-twin, peg: "громада на початку року", angle: "паспорт кожного населеного пункту на карті", status: built}
+  - {id: hol-fires-calendar, day: 2027-01-03, slot: P, demo: world-fires, peg: "січень: пік вогню на північ від екватора", angle: "календар вогню: пояс пожеж переходить через екватор, сезон країни", status: built}
   # 04.01, пн: перший робочий тиждень
   - {id: hol-exec-cash, day: 2027-01-04, slot: A, demo: executive-dashboard, peg: "перший робочий понеділок", angle: "гроші осідають у дебіторці: DSO і рішення", status: built}
   - {id: hol-charts-cards, day: 2027-01-04, slot: K, demo: chart-gallery, peg: "звіти за рік", angle: "карусель: 6 графіків для річного звіту", status: built}
