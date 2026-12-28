@@ -683,7 +683,11 @@ def finish_case(case, band, meta, pts, tr, x0, y1, W, H, RES, epsg, out, t0):
             ch.append((x * 255).astype(np.uint8))
         img = np.dstack(ch)
         got = shrink(band[t, 'got'].astype(np.float32), 'mean') > 0.5
+        # пікселі, що на всіх датах композиту були під хмарами, тінню чи без даних, приглушуємо: це не попіл і не опік
+        cloudy = shrink(np.isin(band[t, 'scl'], (0, 1, 3, 8, 9, 10)).astype(np.float32), 'mean') > 0.5
+        img[cloudy] = (img[cloudy].astype(np.float32) * 0.28 + np.array([38, 44, 56], np.float32) * 0.72).astype(np.uint8)
         img[~got] = (11, 14, 20)
+        stats.setdefault('cloudy', {})[t] = round(float(cloudy.mean()), 4)
         return img
 
     Image.fromarray(rgb('pre', rgbkeys, 0.85)).save(out / 'before.webp', quality=78, method=6)
