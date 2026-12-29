@@ -189,6 +189,11 @@ def main():
         if g['code'] == GAUGE['code']:
             main_mask = c
     assert main_mask is not None, 'no Burzyn catchment'
+    # замкнені западини всередині басейну (у моделі рельєфу без поверхневого виходу) належать басейну
+    from scipy import ndimage
+    holes = ndimage.binary_fill_holes(main_mask) & ~main_mask
+    log('closed depressions inside basin km2', round(float(holes.sum()) * cell_km2, 1))
+    main_mask = main_mask | holes
 
     # HAND: висота над найближчим водотоком (канали від 5 км² водозбору)
     try:
@@ -209,7 +214,8 @@ def main():
 
     # полігон басейну (lon/lat), спрощений
     shp = [shape(s) for s, v in features.shapes(main_mask.astype('uint8'), mask=main_mask, transform=T) if v == 1]
-    poly = max(shp, key=lambda p: p.area).simplify(90)
+    from shapely.geometry import Polygon
+    poly = Polygon(max(shp, key=lambda p: p.area).exterior).simplify(90)
     poly_ll = stransform(lambda x, y, z=None: TO_LL.transform(x, y), poly)
     (OUT / 'basin.geojson').write_text(json.dumps({'type': 'Feature', 'properties': {'area_km2': round(float(main_mask.sum()) * cell_km2, 1)},
                                                    'geometry': mapping(poly_ll)}), encoding='utf8')
