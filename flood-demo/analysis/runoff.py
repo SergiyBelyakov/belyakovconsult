@@ -129,15 +129,23 @@ def models(f, area_km2, scf, cache, log=print):
             sims[name] = q
         params[name] = {'x': [round(v, 3) for v in x], 'score': round(score, 3)}
         log('calibrated', name, params[name])
-    # градієнтний бустинг (log стоку), без даних про стік у ознаках
+    # градієнтний бустинг (log стоку), без даних про стік у ознаках. На роках калібрування показуємо прогноз «залиш один
+    # рік» (модель не бачила цього року), інакше дерева просто запам'ятовують навчальні дні
     from sklearn.ensemble import HistGradientBoostingRegressor
+    def gbm():
+        return HistGradientBoostingRegressor(max_iter=300, learning_rate=0.04, max_depth=5, min_samples_leaf=60,
+                                             l2_regularization=1.0, random_state=0)
     for name, use in [('gbm', False), ('gbm_modis', True)]:
         X = gbm_features(f, scf if use else None)
         y = np.log1p(Qo)
         tr = cal & np.isfinite(y)
-        reg = HistGradientBoostingRegressor(max_iter=400, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=40,
-                                            l2_regularization=1.0, random_state=0).fit(X[tr], y[tr])
-        sims[name] = np.expm1(reg.predict(X))
+        reg = gbm().fit(X[tr], y[tr])
+        pred = np.expm1(reg.predict(X))
+        for yy in np.unique(hy[tr]):
+            m_tr = tr & (hy != yy); m_te = cal & (hy == yy)
+            pred[m_te] = np.expm1(gbm().fit(X[m_tr], y[m_tr]).predict(X[m_te]))
+        sims[name] = pred
+        imp = None
         params[name] = {'features': list(X.columns), 'n_train': int(tr.sum())}
     res = {}
     for k in ['clim', 'gr4j', 'gr4j_cn', 'gr4j_cn_modis', 'gbm', 'gbm_modis']:
