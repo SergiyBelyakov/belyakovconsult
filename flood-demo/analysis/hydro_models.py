@@ -12,7 +12,7 @@ except Exception:  # без numba працює повільніше
             return f
         return w if not a or not callable(a[0]) else a[0]
 
-NH = 20
+NH = 40
 
 
 def oudin_pet(tmean, doy, lat_deg):
@@ -134,9 +134,9 @@ def kge(o, s):
 def calibrate(P, T, E, fsol, Qobs, mask, gthr, snow=True, scf_obs=None, scf_mask=None, w_scf=0.25, seed=1, maxiter=120):
     """Калібрування differential evolution на KGE стоку (і, якщо задано, на KGE частки снігового покриву MODIS)."""
     from scipy.optimize import differential_evolution
-    bounds = [(10, 1500), (-6, 4), (10, 600), (0.5, 8)]
+    bounds = [(10, 1500), (-6, 4), (10, 1000), (0.5, 20)]
     if snow:
-        bounds += [(0.0, 1.0), (0.5, 8.0)]
+        bounds += [(0.0, 1.0), (0.5, 12.0)]
 
     def f(x):
         if snow:
