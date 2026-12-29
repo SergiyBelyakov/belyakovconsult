@@ -1,0 +1,404 @@
+GET https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/lista_stacji_hydro.csv 200 66632
+" 149180020","CHAŁUPKI","Odra (1)","00010"
+" 149180300","OLZA","Odra (1)","00015"
+" 149180010","KRZYŻANOWICE","Odra (1)","00020"
+" 150189994","RACIBÓRZ","Odra (1)","00025"
+" 150180060","RACIBÓRZ-MIEDONIA","Odra (1)","00030"
+" 150180030","KOŹLE","Odra (1)","00031"
+" 150170240","KRAPKOWICE","Odra (1)","00032"
+" 150170290","OPOLE-GROSZOWICE","Odra (1)","000324"
+" 150170230","OPOLE","Odra (1)","00033"
+" 150170130","UJŚCIE NYSY KŁODZKIEJ","Odra (1)","00034"
+" 150170090","BRZEG","Odra (1)","00035"
+" 150170040","OŁAWA","Odra (1)","00036"
+" 151170030","TRESTNO","Odra (1)","00037"
+" 151160
+  H " 149180180","WISŁA-CZARNE","Biała Wisełka (2111152)","10004"
+  H " 149209990","PIEKIEŁKO","Łososina (21472)","11640"
+  H " 150219988","WOLA RANIŻOWSKA","Łęg (2198)","12100"
+  H " 150219989","WILCZA WOLA","Łęg (2198)","12110"
+  H " 150210200","GRĘBÓW","Łęg (2198)","12115"
+  H " 150219990","KĘPIE ZALESZAŃSKIE","Łęg (2198)","12120"
+  H " 153230070","SZTABIN","Biebrza (262)","13630"
+  H " 153220260","DĘBOWO","Biebrza (262)","13640"
+  H " 153220250","STARE DOLISTOWO","Biebrza (262)","13650"
+  H " 153220170","OSOWIEC","Biebrza (262)","13660"
+  H " 153220100","BURZYN","Biebrza (262)","13670"
+  H " 153230130","HARASIMOWICZE","Sidra (26214)","13680"
+  H " 153220240","RACZKI","Netta (2622)","13700"
+  H " 153239999","AUGUSTÓW","Netta (2622)","13710"
+  H " 153220280","BIAŁOBRZEGI","Netta (2622)","13720"
+  H " 153230020","KARPOWICZE","Brzozówka (2624)","13740"
+  H " 153220110","CHEŁCHY","Jegrznia (2626)","13750"
+  H " 153220150","KUCZE","Jegrznia (2626)","13760"
+  H " 153220200","RAJGRÓD","Jegrznia (2626)","13770"
+  H " 153220220","WOŹNAWIEŚ","Jegrznia (2626)","13780"
+  H " 154220030","MAŁE WRONKI","Ełk (2628)","13790"
+  H " 153220060","EŁK","Ełk (2628)","13800"
+  H " 153220050","EŁK","Jez. Ełckie (2628939)","13801"
+  H " 153229995","OSTRYKÓŁ","Ełk (2628)","13810"
+  H " 153220080","PROSTKI","Ełk (2628)","13820"
+  H " 153220140","PRZECHODY","Ełk (2628)","13830"
+  H " 153220160","OSOWIEC","Ełk (2628)","13831"
+  H " 153220090","CZACHY","Wissa (26296)","13860"
+GET https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/hydrologia_info_ogolne.txt 200 1882
+Dane hydrologiczne są opracowywane i udostępniane w układzie lat hydrologicznych.
+Rok hydrologiczny zaczyna się 1 listopada poprzedniego roku kalendarzowego, a kończy 31 października, np. rok hydrologiczny 2016 to okres od 1.11.2015 r. do 31.10.2016 r.
+
+Wskaźnik miesiąca w roku hydrologicznym oznacza kolejny numer miesiąca w roku hydrologicznym, np. 01 oznacza listopad, 03 - styczeń, a 09 - lipiec.
+
+Struktura nazw plików:
+codz_RRRR_WW.csv
+mies_RRRR.csv
+polr_x_RRRR.csv
+zjaw_RRRR.csv
+
+gdzie:
+WW   - wskaźnik miesiąca w roku hydrologicznym
+RRRR - rok hydrologiczny
+x - rodzaj wielkości (H - stan wody, Q - przepływ, T - temperatura wody)
+
+
+Przykładowo, plik codz_2016_01.csv zawiera dane z pierwszego miesiąca w roku hydrologicznym 2016, tj. z listopada 2015 r.
+
+
+
+Pliki z danymi codziennymi i miesięcznymi, oprócz powyższego wskaźnika, zawierają również pole z informacją o miesiącu kalendarzowym.
+
+W plikach z danymi półrocznymi, np. dla roku 2016, półrocze zimowe odpowiada okresowi 1.11.2015-30.04.2016, natomiast półrocze letnie - okresowi 1.05.2016-31.10.2016.
+Daty wystąpienia ekstremów stanów wody, przepływów i temperatury wody podane są jako daty kalendarzowe.
+
+
+We wszystkich plikach z danymi pola rozdzielone są przecinkiem (,), a separatorem dziesiętnym jest kropka (.).
+
+
+Informacje o nazwach stacji:
+Oficjalna nazwa stacji 149180180 to Wisła-Czarne (Biała Wisełka) (zmiana 30.01.2018)
+Oficjalna nazwa stacji 149180200 to Wisła-Czarne (Czarna Wisełka) (zmiana 30.01.2018)
+Oficjalna nazwa stacji 152210040 to Warszawa-Nadwilanówka (zmiana 30.01.2018)
+Oficjalna nazwa stacji 153140190 to Szczecin-Podjuchy (zmiana 30.01.2018)
+Oficjalna nazwa stacji 154190040 to Nowotki (zmiana 30.01.2018)
+Oficjalna nazwa stacji 154180220 to Gdańska Głowa (zmiana 30.01.2018)
+Oficjalna nazwa stacji 154189991 to Gdańska Głowa (zmiana 30.01.2018)
+
+GET https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/UWAGA.txt 200 841
+Ze względów technicznych nastąpiły zmiany w sposobie przygotwania danych historycznych, publikowanych w katalogu "dane hydrologiczne". W związku z tym:
+
+- dane codzienne z roku hydrologicznego 2023 i 2024 opublikowane są w jednym pliku, bez podziału na miesiące,
+- układ pól w poszczególnych plikach z danymi został zachowany względem plików z danymi z poprzednich lat,
+- mogą wystąpić zmiany formatu poszczególnych pól, ze względu na inny sposób przetwarzania plików do publikowanej struktury (np. pola tekstowe nie są w cudzysłowie).
+
+Po ustąpieniu problemów technicznych pliki zostaną wygenerowane ponownie, dotychczasową metodą, w celu achowania ich spójności z publikowanymi wcześniej.
+Informacja o tym pojawi się w pliku lista_zmian_hydro.txt, a niniejszy plik UWAGA.txt zostanie usunięty z poszczególnych katalogów  danymi.
+
+
+GET https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/wykaz_stacji.csv 200 72418
+"250180460","ADAMOWICE","95414"
+"254230010","ALEKSANDRÓWKA","91908"
+"250190430","ALWERNIA","95506"
+"250210030","ANNOPOL","95751"
+"249199978","ANTAŁÓWKA"," 6522"
+"253229988","AUGUSTÓW","92838"
+"252189994","BABIAK","93420"
+"253210080","BABIĘTA","92730"
+"252159995","BABIMOST"," 3150"
+"252150270","BABIMOST"," 3152"
+"252150270","BABIMOST","93152"
+"250170410","BABORÓW","95418"
+"252179996","BACHORZEW","93301"
+"253220260","BACIUTY","92803"
+"253220350","BACZE SUCHE","92854"
+"254220080","BAKAŁARZEWO","91804"
+"250209983","BALICE","95632"
+"249220170","BALIGRÓD-MCHAWA"," 6808"
+"253199991"
+GET https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/Opis.txt 200 7133
+Katalog "dane_meteorologiczne" zawiera pliki w formacie .csv ze stacji synoptycznych (synop), klimatologicznych (klimat) i opadowych (opad).
+Dane te pogrupowane są w zależności od kroku czasowego dan
+LIST klimat ['k_d_format.txt', 'k_d_nag%c5%82%c3%b3wek.csv', 'k_d_t_format.txt', 'k_d_t_nag%c5%82%c3%b3wek.csv']
+LIST synop ['s_d_format.txt', 's_d_nag%c5%82%c3%b3wek.csv', 's_d_t_format.txt', 's_d_t_nag%c5%82%c3%b3wek.csv']
+LIST opad ['o_d_format.txt', 'o_d_nag%c5%82%c3%b3wek.csv']
+FORMAT klimat k_d_format.txt
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesiąc
+DZ     Dzień
+TMAX   Maksymalna dobowa temperatura powietrza [°C]
+WTMAX  Status pomiaru TMAX
+TMIN   Minimalna dobowa temperatura powietrza [°C]
+WTMIN  Status pomiaru TMIN
+STD    Średnia dobowa temperatura powietrza [°C]
+WSTD   Status pomiaru STD
+TMNG   Minimalna dobowa temperatura powietrza przy gruncie [°C]
+WTMNG  Status pomiaru TMNG
+SMDB   Suma dobowa opadów [mm]
+WSMDB  Status pomiaru SMDB
+ROOP   Rodzaj opadu  [S/W/ ]
+PKSN   Wysokość pokrywy śnieżnej [cm]
+WPKSN  Status pomiaru PKSN
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska
+FORMAT opad o_d_format.txt
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesiąc
+DZ     Dzień
+SMDB   Suma dobowa opadów [mm]
+WSMDB  Status pomiaru SMDB
+ROOP   Rodzaj opadu       [S/W/ ]
+PKSN   Wysokość pokrywy śnieżnej [cm]
+WPKSN  Status pomiaru PKSN
+HSS    Wysokość świeżo spadłego śniegu [cm]
+WHSS   Status pomiaru HSS
+GATS   Gatunek śniegu  [kod]
+WGATS  Status pomiaru GATS
+RPSN   Rodzaj pokrywy śnieżnej [kod]
+WRPSN  Status pomiaru RPSN
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska
+Status "Z" opad zbiorczy (suma opadu za dni z brakiem pomiaru, bez określenia kiedy on wystąpił)
+Brak zjawiska to również brak dnia w istniejącym miesiącu.
+
+Jeżeli suma dobowa opadu jest bezpośrednio poprzedzona dniem/dniami z brakiem pomiaru i policzona jest wartość sumy miesięcznej opadu, to wartość sumy dobowej jest opadem zbiorczym za dni, w których opad nie był mierzony.
+FORMAT synop s_d_format.txt
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesiąc
+DZ     Dzień
+TMAX   Maksymalna dobowa temperatura powietrza [°C]
+WTMAX  Status pomiaru TMAX
+TMIN   Minimalna dobowa temperatura powietrza [°C]
+WTMIN  Status pomiaru TMIN
+STD    Średnia dobowa temperatura powietrza [°C]
+WSTD   Status pomiaru STD
+TMNG   Minimalna dobowa temperatura powietrza przy gruncie [°C]     
+WTMNG  Status pomiaru TMNG
+SMDB   Suma dobowa opadu [mm]
+WSMDB  Status pomiaru SMDB
+ROOP   Rodzaj opadu [S/W/ ]
+PKSN   Wysokość pokrywy śnieżnej [cm]
+WPKSN  Status pomiaru PKSN
+RWSN   Równoważnik wodny śniegu [mm/cm]
+WRWSN  Status pomiaru RWSN
+USL    Usłonecznienie [godziny]
+WUSL   Status pomiaru USL
+DESZ   Czas trwania opadu deszczu [godziny]
+WDESZ  Status pomiaru DESZ
+SNEG   Czas trwania opadu śniegu [godziny]
+WSNEG  Status pomiaru SNEG
+DISN   Czas trwania opadu deszczu ze śniegiem [godziny]
+WDISN  Status pomiaru DISN
+GRAD   Czas trwania gradu [godziny]
+WGRAD  Status pomiaru GRAD
+MGLA   Czas trwania mgły [godziny]
+WMGLA  Status pomiaru MGLA
+ZMGL   Czas trwania zamglenia [godziny]
+WZMGL  Status pomiaru ZMGL
+SADZ   Czas trwania sadzi [godziny]
+WSADZ  Status pomiaru SADZ
+GOLO   Czas trwania gołoledzi [godziny]
+WGOLO  Status pomiaru GOLO
+ZMNI   Czas trwania zamieci śnieżnej niskiej [godziny]
+WZMNI  Status pomiaru ZMNI
+ZMWS   Czas trwania zamieci śnieżnej wysokiej [godziny]
+WZMWS  Status pomiaru ZMWS
+ZMET   Czas trwania zmętnienia [godziny]
+WZMET  Status pomiaru ZMET
+FF10   Czas trwania wiatru >=10m/s [godziny]
+WFF10  Status pomiaru FF10
+FF15   Czas trwania wiatru >15m/s [godziny]
+WFF15  Status pomiaru FF15
+BRZA   Czas trwania burzy [godziny]
+WBRZA  Status pomiaru BRZA
+ROSA   Czas trwania rosy [godziny]
+WROSA  Status pomiaru ROSA
+SZRO   Czas trwania szronu [godziny]
+WSZRO  Status pomiaru SZRO
+DZPS   Wystąpienie pokrywy śnieżnej  [0/1]
+WDZPS  Status pomiaru DZPS
+DZBL   Wystąpienie błyskawicy  [0/1]
+WDZBL  Status pomiaru DZBL
+SGR    Stan gruntu [Z/R]
+IZD    Izoterma dolna [cm]
+WIZD   Status pomiaru IZD
+IZG    Izoterma górna [cm]
+WIZG   Status pomiaru IZG
+AKTN   Aktynometria  [J/cm2]
+WAKTN  Status pomiaru AKTN
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska
+FORMAT synop s_d_t_format.txt
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesiąc
+DZ     Dzień
+NOS    Średnie dobowe zachmurzenie ogólne [oktanty]
+WNOS   Status pomiaru NOS
+FWS    Średnia dobowa prędkość wiatru [m/s]
+WFWS   Status pomiaru FWS
+TEMP   Średnia dobowa temperatura powietrza [°C]
+WTEMP  Status pomiaru TEMP
+CPW    Średnie dobowe ciśnienie pary wodnej [hPa]
+WCPW   Status pomiaru CPW
+WLGS   Średnia dobowa wilgotność względna [%]
+WWLGS  Status pomiaru WLGS
+PPPS   Średnie dobowe ciśnienie na poziomie stacji [hPa]
+WPPPS  Status pomiaru PPPS
+PPPM   Średnie dobowe ciśnienie na poziomie morza [hPa]
+WPPPM  Status pomiaru PPPM
+WODZ   Suma opadu dzień [mm]
+WWODZ  Status pomiaru WODZ                                 
+WONO   Suma opadu noc [mm]
+WWONO  Status pomiaru WONO
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska
+FORMAT klimat k_d_t_format.txt
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesiąc
+DZ     Dzień
+TEMP   Średnia dobowa temperatura powietrza [°C]
+WTEMP  Status pomiaru TEMP
+WLGS   Średnia dobowa wilgotność względna [%]
+WWLGS  Status pomiaru WLGS
+FWS    Średnia dobowa prędkość wiatru [m/s]
+WFWS   Status pomiaru FWS
+NOS    Średnie dobowe zachmurzenie ogólne [oktanty]
+WNOS   Status pomiaru NOS
+
+Status "8" brak pomiaru
+ZIP 2021_03_k.zip k_d_03_2021.csv 1881
+    "249180010","PSZCZYNA","2021","03","01",6.0,"",1.3,"",3.0,"",-1.4,"",.0,"9","",0,"9"
+    "249180010","PSZCZYNA","2021","03","02",12.0,"",-2.6,"",3.5,"",-5.0,"",.0,"9","",0,"9"
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","01",3.7,"",.7,"",1.8,"",.3,"",.0,"9","",15,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","02",4.2,"",1.8,"",2.6,"",1.0,"",.0,"9","",8,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","03",4.0,"",-2.1,"",.1,"",-3.4,"",.0,"9","",0,"9"
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","04",3.3,"",-1.8,"",.7,"",-3.0,"",.0,"","S",0,"9"
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","05",1.6,"",-6.5,"",-2.5,"",-7.8,"",.0,"","W",0,"9"
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","06",3.3,"",-5.4,"",-1.3,"",-6.3,"",.0,"","W",0,"9"
+ZIP 2021_03_k.zip k_d_t_03_2021.csv 1881
+    "249180010","PSZCZYNA","2021","03","01",3.0,"",.0,"8",.0,"8",7.0,""
+    "249180010","PSZCZYNA","2021","03","02",3.5,"",.0,"8",.0,"8",1.0,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","01",1.8,"",94.5,"",3.0,"",7.7,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","02",2.6,"",90.5,"",6.0,"",7.3,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","03",.1,"",96.8,"",2.3,"",5.0,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","04",.7,"",97.0,"",3.7,"",8.0,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","05",-2.5,"",90.3,"",4.3,"",2.0,""
+   * "253220070","BIEBRZA-PIEŃCZYKÓWEK","2021","03","06",-1.3,"",75.0,"",3.7,"",2.7,""
+ZIP 2021_03_o.zip o_d_03_2021.csv 10111
+    "249180020","WARSZOWICE","2021","03","04",7.7,"","S",0,"9",0,"9","","9",".",""
+    "249180020","WARSZOWICE","2021","03","05",1.0,"","S",1,"",1,"","1","","*",""
+   * "253220030","EŁK","2021","03","01",.0,"","W",0,"9",0,"9","","9",".",""
+   * "253220030","EŁK","2021","03","04",1.1,"","S",0,"9",0,"9","","9",".",""
+   * "253220030","EŁK","2021","03","05",1.0,"","S",0,"9",0,"9","","9",".",""
+   * "253220030","EŁK","2021","03","06",.1,"","W",1,"",1,"","1","","*",""
+   * "253220030","EŁK","2021","03","07",3.4,"","S",0,"9",0,"9","","9",".",""
+   * "253220030","EŁK","2021","03","08",.0,"","S",2,"",2,"","1","","*",""
+ZIP 2021_295_s.zip s_d_295_2021.csv 365
+    "353230295","BIAŁYSTOK","2021","01","01",.9,"",-.5,"",.1,"",-.3,"",.0,"","S",0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",16.4,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","",0,"9",0,"9",0,"8"
+    "353230295","BIAŁYSTOK","2021","01","02",.8,"",-1.4,"",.0,"",-1.2,"",2.9,"","S",0,"9",.0,"9",.0,"9",5.8,"",2.6,"",.0,"9",.0,"9",.0,"9",24.0,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","R",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","01",.9,"",-.5,"",.1,"",-.3,"",.0,"","S",0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",16.4,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","02",.8,"",-1.4,"",.0,"",-1.2,"",2.9,"","S",0,"9",.0,"9",.0,"9",5.8,"",2.6,"",.0,"9",.0,"9",.0,"9",24.0,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","R",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","03",1.6,"",.1,"",1.0,"",.3,"",.0,"9","",0,"9",.0,"9",.0,"9",.7,"",.0,"9",.0,"9",.0,"9",.0,"9",24.0,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","R",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","04",2.2,"",.3,"",1.3,"",.4,"",3.1,"","S",0,"9",.0,"9",.0,"9",3.9,"",.0,"9",.5,"",.0,"9",.0,"9",18.9,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","R",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","05",3.5,"",.7,"",2.3,"",.0,"",4.8,"","S",0,"9",.0,"9",.0,"9",9.7,"",3.4,"",1.3,"",.0,"9",.0,"9",24.0,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","R",0,"9",0,"9",0,"8"
+   * "353230295","BIAŁYSTOK","2021","01","06",1.2,"",-.4,"",.3,"",-.4,"",1.2,"","S",0,"",.0,"9",.0,"9",2.5,"",5.8,"",1.1,"",.0,"9",6.0,"",13.3,"",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",.0,"9",0,"",0,"","Z",1,"",0,"9",0,"8"
+ZIP 2021_295_s.zip s_d_t_295_2021.csv 365
+    "353230295","BIAŁYSTOK","2021","01","01",8.0,"",1.6,"",.1,"",6.0,"",97.0,"",991.6,"",1010.7,"",.0,"",.0,""
+    "353230295","BIAŁYSTOK","2021","01","02",8.0,"",1.5,"",.0,"",5.8,"",93.8,"",998.7,"",1017.9,"",.0,"",2.9,""
+   * "353230295","BIAŁYSTOK","2021","01","01",8.0,"",1.6,"",.1,"",6.0,"",97.0,"",991.6,"",1010.7,"",.0,"",.0,""
+   * "353230295","BIAŁYSTOK","2021","01","02",8.0,"",1.5,"",.0,"",5.8,"",93.8,"",998.7,"",1017.9,"",.0,"",2.9,""
+   * "353230295","BIAŁYSTOK","2021","01","03",8.0,"",2.5,"",1.0,"",6.5,"",99.0,"",1000.7,"",1019.8,"",.0,"",.0,""
+   * "353230295","BIAŁYSTOK","2021","01","04",8.0,"",2.5,"",1.3,"",6.7,"",99.1,"",1000.4,"",1019.5,"",.5,"",2.6,""
+   * "353230295","BIAŁYSTOK","2021","01","05",8.0,"",3.8,"",2.3,"",7.1,"",98.1,"",996.5,"",1015.5,"",4.4,"",.4,""
+   * "353230295","BIAŁYSTOK","2021","01","06",8.0,"",2.3,"",.3,"",6.1,"",97.9,"",995.2,"",1014.3,"",.6,"",.6,""
+ZIP zjaw_2021.zip zjaw_2021.csv 17233
+    " 149180020","CHAŁUPKI","Odra (1)","2021","03","18",999,"03","1",""
+    " 149180020","CHAŁUPKI","Odra (1)","2021","03","19",999,"03","1",""
+   * " 149180180","WISŁA-CZARNE","Biała Wisełka (2111152)","2021","03","20",999,"03","4",""
+   * " 153230070","SZTABIN","Biebrza (262)","2021","02","09",999,"03","1",""
+   * " 153230070","SZTABIN","Biebrza (262)","2021","03","15",999,"03","3",""
+   * " 153230070","SZTABIN","Biebrza (262)","2021","03","16",999,"03","0",""
+   * " 153230070","SZTABIN","Biebrza (262)","2021","03","17",999,"03","9",""
+   * " 153230070","SZTABIN","Biebrza (262)","2021","03","18",999,"04","0",""
+API https://danepubliczne.imgw.pl/api/data/hydro/ 200 913
+    {"id_stacji": "151140030", "stacja": "Przewoźniki", "rzeka": "Skroda", "wojewodztwo": "lubuskie", "lon": "14.8217", "lat": "51.5253", "rok_zalozenia_stacji": "1957", "rzedna_zerawodowskazu": "114.049", "kilometr_biegu_rzeki": "4.22", "stan_alarmowy": "340", "stan_ostrzegawczy": "300", "stan_wody": "237", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": null, "temperatura_wody_data_pomiaru": null, "przeplyw": "0.19", "przeplyw_data": "2026-12-29 10:10:00", "zjawisko_lodowe": "0", "zjawisko_lodowe_data_pomiaru": "2026-12-18 13:40:00", "zjawisko_zarastania": "0", "zjawisko_zar
+   * {"id_stacji": "153220170", "stacja": "Osowiec", "rzeka": "Biebrza", "wojewodztwo": "podlaskie", "lon": "22.6386", "lat": "53.4831", "rok_zalozenia_stacji": "1946", "rzedna_zerawodowskazu": "103.597", "kilometr_biegu_rzeki": "51.23", "stan_alarmowy": "430", "stan_ostrzegawczy": "400", "stan_wody": "312", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": null, "temperatura_wody_data_pomiaru": null, "przeplyw": "16.5", "przeplyw_data": "2026-12-29 09:50:00", "zjawisko_lodowe": "4
+   * {"id_stacji": "153220260", "stacja": "Dębowo", "rzeka": "Biebrza", "wojewodztwo": "podlaskie", "lon": "22.9303", "lat": "53.6097", "rok_zalozenia_stacji": "1946", "rzedna_zerawodowskazu": "108.151", "kilometr_biegu_rzeki": "84.1", "stan_alarmowy": "300", "stan_ostrzegawczy": "270", "stan_wody": "134", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": null, "temperatura_wody_data_pomiaru": null, "przeplyw": "11.7", "przeplyw_data": "2026-12-29 10:10:00", "zjawisko_lodowe": "0",
+   * {"id_stacji": "153220100", "stacja": "Burzyn", "rzeka": "Biebrza", "wojewodztwo": "podlaskie", "lon": "22.4592", "lat": "53.2742", "rok_zalozenia_stacji": "1946", "rzedna_zerawodowskazu": "98.942", "kilometr_biegu_rzeki": "7.88", "stan_alarmowy": "400", "stan_ostrzegawczy": "380", "stan_wody": "212", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": "3.7", "temperatura_wody_data_pomiaru": "2026-12-28 06:00:00", "przeplyw": "20.9", "przeplyw_data": "2026-12-29 10:10:00", "zjawi
+   * {"id_stacji": "153230070", "stacja": "Sztabin", "rzeka": "Biebrza", "wojewodztwo": "podlaskie", "lon": "23.1164", "lat": "53.6719", "rok_zalozenia_stacji": "1946", "rzedna_zerawodowskazu": "113.861", "kilometr_biegu_rzeki": "109.26", "stan_alarmowy": "290", "stan_ostrzegawczy": "270", "stan_wody": "182", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": "2.8", "temperatura_wody_data_pomiaru": "2026-12-28 06:00:00", "przeplyw": "5.17", "przeplyw_data": "2026-12-29 10:10:00", "z
+   * {"id_stacji": "153220250", "stacja": "Dolistowo stare", "rzeka": "Biebrza", "wojewodztwo": null, "lon": "22.9069", "lat": "53.5533", "rok_zalozenia_stacji": "1981", "rzedna_zerawodowskazu": "105.949", "kilometr_biegu_rzeki": "76.9", "stan_alarmowy": null, "stan_ostrzegawczy": null, "stan_wody": "279", "stan_wody_data_pomiaru": "2026-12-29 09:50:00", "temperatura_wody": null, "temperatura_wody_data_pomiaru": null, "przeplyw": "15.7", "przeplyw_data": "2026-12-29 10:10:00", "zjawisko_lodowe": "4",
+API FAIL https://danepubliczne.imgw.pl/api/data/hydro2/ Expecting value: line 1 column 1 (char 0)
+API https://danepubliczne.imgw.pl/api/data/synop/ 200 62
+    {"id_stacji": "12295", "stacja": "Białystok", "data_pomiaru": "2026-12-29", "godzina_pomiaru": "10", "temperatura": "5", "predkosc_wiatru": "3", "kierunek_wiatru": "240", "wilgotnosc_wzgledna": "86.2", "suma_opadu": "2.5", "cisnienie": "1006.5"}
+   * {"id_stacji": "12195", "stacja": "Suwałki", "data_pomiaru": "2026-12-29", "godzina_pomiaru": "10", "temperatura": "4.4", "predkosc_wiatru": "6", "kierunek_wiatru": "260", "wilgotnosc_wzgledna": "86.1", "suma_opadu": "0.5", "cisnienie": "1003.6"}
+API https://danepubliczne.imgw.pl/api/data/meteo/ 200 788
+    {"kod_stacji": "252210290", "nazwa_stacji": "RYBIENKO", "lon": "21.429167", "lat": "52.577778", "rok_zalozenia_stacji": "2014", "wysokosc_npm": "93", "temperatura_gruntu": null, "temperatura_gruntu_data": null, "temperatura_powietrza": null, "temperatura_powietrza_data": null, "wiatr_kierunek": null, "wiatr_kierunek_data": null, "wiatr_srednia_predkosc": null, "wiatr_srednia_predkosc_data": null, "wiatr_predkosc_maksymalna": null, "wiatr_predkosc_maksymalna_data": null, "wilgotnosc_wzgledna": null, "wilgotnosc_wzgledna_data": null, "wiatr_poryw_10min": null, "wiatr_poryw_10min_data": null, "op
+   * {"kod_stacji": "354220195", "nazwa_stacji": "SUWAŁKI", "lon": "22.948889", "lat": "54.130833", "rok_zalozenia_stacji": "1946", "wysokosc_npm": "184", "temperatura_gruntu": "4.1", "temperatura_gruntu_data": "2026-12-29 10:10:00", "temperatura_powietrza": "4.1", "temperatura_powietrza_data": "2026-12-29 09:40:00", "wiatr_kierunek": "262", "wiatr_kierunek_data": "2026-12-29 10:10:00", "wiatr_srednia_predkosc": "5.5", "wiatr_srednia_predkosc_data": "2026-12-29 10:10:00", "wiatr_predkosc_maksymalna":
+   * {"kod_stacji": "253220160", "nazwa_stacji": "BURZYN", "lon": "22.454167", "lat": "53.278611", "rok_zalozenia_stacji": "1949", "wysokosc_npm": "120", "temperatura_gruntu": null, "temperatura_gruntu_data": null, "temperatura_powietrza": null, "temperatura_powietrza_data": null, "wiatr_kierunek": null, "wiatr_kierunek_data": null, "wiatr_srednia_predkosc": null, "wiatr_srednia_predkosc_data": null, "wiatr_predkosc_maksymalna": null, "wiatr_predkosc_maksymalna_data": null, "wilgotnosc_wzgledna": nul
+   * {"kod_stacji": "253220070", "nazwa_stacji": "BIEBRZA", "lon": "22.578333", "lat": "53.650556", "rok_zalozenia_stacji": "1953", "wysokosc_npm": "115", "temperatura_gruntu": "5.2", "temperatura_gruntu_data": "2026-12-29 10:10:00", "temperatura_powietrza": "4.7", "temperatura_powietrza_data": "2026-12-29 09:40:00", "wiatr_kierunek": "232", "wiatr_kierunek_data": "2026-12-29 10:10:00", "wiatr_srednia_predkosc": "3.9", "wiatr_srednia_predkosc_data": "2026-12-29 10:10:00", "wiatr_predkosc_maksymalna":
+DANE MPHP 200 3
+    2167 common Mapa Podziału Hydrograficznego Polski w skali 1:10 000 (MPHP10k) 
+    3275 common Jednolite Części Wód Podziemnych w latach 2016-2021 (JCWPd) 
+    3312 common Jednolite Części Wód Podziemnych w latach 2022-2027 (JCWPd) 
+DANE podział hydrograficzny 200 3275
+    67326 common Mapa <mark>hydrograficzna</mark> 1:50 000 województwa dolnośląskiego – usługa przeglądania WMS</mark> 
+    2167 common Mapa <mark>Podziału</mark> <mark>Hydrograficznego</mark> Polski w skali 1:10 000 (MPHP10k)</mark> 
+    1458571 common Liczba dawców z <mark>podziałem</mark> na płeć</mark> 
+    28895 common Liczba żołnierzy zawodowych z <mark>podziałem</mark> na korpusy</mark> 
+    1458580 common Liczba dawców z <mark>podziałem</mark> na płeć i wiek</mark> 
+    44662 common Stan etatowy - <mark>podział</mark> na wiek i płeć</mark> 
+    35947 common Liczba żołnierzy zawodowych z <mark>podziałem</mark> na korpusy</mark> 
+    413199 common Liczba żołnierzy zawodowych z <mark>podziałem</mark> na korpusy</mark> 
+    16504 common Sprawozdanie Rb-31 - <mark>podział</mark> zysku</mark> 
+    11013 common Liczba dawców według wieku z <mark>podziałem</mark> na płeć</mark> 
+DANE zlewnie 200 4
+    2170 common Granice jednostek organizacyjnych Państwowego Gospodarstwa Wodnego Wody Polskie (PGWWP) 
+    2167 common Mapa Podziału Hydrograficznego Polski w skali 1:10 000 (MPHP10k) 
+    1410 common Państwowy Monitoring Środowiska - Zintegrowany Monitoring Środowiska Przyrodniczego 
+    1406 common Państwowy Monitoring Środowiska - monitoring środowiska morskiego Bałtyku 
+DANE Mapa Podziału Hydrograficznego 200 3857
+    67326 common <mark>Mapa</mark> <mark>hydrograficzna</mark> 1:50 000 województwa dolnośląskiego – usługa przeglądania WMS</mark> 
+    2167 common <mark>Mapa</mark> <mark>Podziału</mark> <mark>Hydrograficznego</mark> Polski w skali 1:10 000 (MPHP10k)</mark> 
+    5079 common Przeglądarka <mark>map</mark> geoportalu - archiwalne <mark>mapy</mark> topograficzne</mark> 
+    5097 common Przeglądarka <mark>map</mark> geoportalu - <mark>mapa</mark> topograficzna</mark> 
+    63022 common <mark>Mapa</mark> zbiorcza natężenia opadu</mark> 
+    2300737 common <mark>Mapy</mark> akustyczne (geojson)</mark> 
+    2300732 common <mark>Mapy</mark> akustyczne (flatgeobuf)</mark> 
+    2300738 common <mark>Mapy</mark> akustyczne (gpkg)</mark> 
+    2300735 common <mark>Mapy</mark> akustyczne (parquet)</mark> 
+    2300731 common <mark>Mapy</mark> akustyczne (parquet)</mark> 
+OVERPASS 406 <html>
+<head><title>406 Not Acceptable</title></head>
+<body>
+<center><h1>406 Not Acceptable</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+GET https://download.geonames.org/export/dump/PL.zip 200 2044854 application/zip
+GET https://www.naturalearthdata.com/ 406 226 text/html; charset=iso-8859-1
+GET https://figshare.com/ 200 None text/html
+GET https://zenodo.org/api/records?q=hydrobasins%20europe&size=5 200 None application/json
+    14534387 EU-scale maps of ecosystem services provision ['Water provisioning.zip', 'Dilution capacity.zip', 'Flood regulation on slopes.zip', 'Drought regulation.zip', 'D4.2 EU-scale maps of ecosystem services provision.pdf', 'README_Sepp_2024.txt']
+    8280786 Hydro-geomorphic unit hydrograph dataset of catchments across the Tibetan Plateau ['Hydro-geomorphic_dataset_TP_v1.zip']
+    20436899 A global basin scale dataset of dissolved organic carbon transformation rates ['Global_pr_map.zip']
+    18357115 Data archive for 'Beauty, but at what cost? Ornamental weirs fragment China's streams' ['Ornamental weir database.rar']
+    1279734 FIGURE 1 in Certain species of Plecoptera from the headwater springs of National Integration River (São Francisco), Brazil ['figure.png']
+GET https://wody.isok.gov.pl/ 200 None text/html; charset=UTF-8
+GET FAIL https://geoportal.kzgw.gov.pl/ ConnectTimeout HTTPSConnectionPool(host='geoportal.kzgw.gov.pl', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='geoportal.kzgw.gov.pl', port=443) at 0x7feaa9a7b3e0>
+GET FAIL https://mapy.geoportal.gov.pl/ ConnectTimeout HTTPSConnectionPool(host='mapy.geoportal.gov.pl', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='mapy.geoportal.gov.pl', port=443) at 0x7feaa95b52b0>
