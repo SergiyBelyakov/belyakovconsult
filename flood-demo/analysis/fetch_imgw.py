@@ -60,22 +60,34 @@ def hydro():
         names = listing(B + f'dane_hydrologiczne/dobowe/{y}/')
         urls += [(y, B + f'dane_hydrologiczne/dobowe/{y}/{n}') for n in names if n.endswith('.zip')]
     log('hydro files', len(urls))
+    # пости басейну: код річки за MPHP починається з 262 (Бебжа)
+    lst = get(B + 'dane_hydrologiczne/lista_stacji_hydro.csv').decode('cp1250', 'replace')
+    codes = set()
+    for row in csv.reader(io.StringIO(lst)):
+        if len(row) >= 3 and re.search(r'\(262\d*\)', row[2]):
+            codes.add(row[0].strip().strip('"').strip())
+    log('basin station codes', len(codes))
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda u: (u[0], u[1], get(u[1])), urls))
     for y, url, content in res:
         if not content:
             continue
         for nm, lines in zip_rows(content).items():
+            n0 = len(rows) + len(ice)
             for r in lines:
                 if len(r) < 6:
                     continue
+                code = r[0].strip().strip('"').strip()
                 m = re.search(r'\((\d+)\)', r[2])
-                if not m or not m.group(1).startswith('262'):
+                if code not in codes and not (m and m.group(1).startswith('262')):
                     continue
+                r[0] = code
                 if nm.startswith('codz'):
                     rows.append(r[:10])
                 else:
                     ice.append(r)
+            if len(rows) + len(ice) == n0:
+                log('no basin rows in', url, nm, len(lines), lines[:3])
     # опис форматів
     for n in listing(B + 'dane_hydrologiczne/dobowe/'):
         if not re.fullmatch(r'\d{4}/', n):

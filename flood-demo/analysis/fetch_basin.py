@@ -103,10 +103,10 @@ def main():
     shapes = []
     for f in rivers:
         w = f['properties']['w']
-        if w not in ('river', 'stream'):
-            continue
+        # канали теж: каналізована Нетта (Августівський канал) і Канал Рудзький несуть воду озер Августова й річки Елк
+        # до Бебжі; без них рельєф відводить ці підбасейни повз Бебжу
         g = stransform(lambda x, y, z=None: TO_UTM.transform(x, y), shape(f['geometry']))
-        shapes.append((g, 5.0 if w == 'river' else 2.0))
+        shapes.append((g, 2.0 if w == 'stream' else 5.0))
     for depth in (2.0, 5.0):
         m = features.rasterize([(g, 1) for g, d in shapes if d == depth], out_shape=(H, W), transform=T, all_touched=True, dtype='uint8')
         burn = np.maximum(burn, m * depth)
@@ -138,7 +138,7 @@ def main():
             basin_codes[p[0].strip('" ')] = (p[1], p[2])
     gauges = []
     for a in api:
-        if a.get('id_stacji') in basin_codes and a.get('lon'):
+        if a.get('id_stacji') in basin_codes and a.get('lon') and float(a['lon']) > 10:
             gauges.append({'code': a['id_stacji'], 'name': a['stacja'], 'river': a['rzeka'], 'lon': float(a['lon']), 'lat': float(a['lat']),
                            'alarm': a.get('stan_alarmowy'), 'warn': a.get('stan_ostrzegawczy'), 'zero': a.get('rzedna_zerawodowskazu'),
                            'km': a.get('kilometr_biegu_rzeki')})
@@ -209,7 +209,7 @@ def main():
     (OUT / 'rivers.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': keep}), encoding='utf8')
     log('rivers kept', len(keep))
 
-    np.savez_compressed(OUT / 'grid60.npz', transform=np.array(T)[:6], W=W, H=H, crs=CRS,
+    np.savez_compressed(OUT / 'grid60.npz', transform=np.array(T)[:6], W=W, H=H, crs=CRS, basin=main_mask,
                         dem=np.round(dem * 10).astype('int16'), hand=np.round(np.nan_to_num(hand, nan=-1) * 10).clip(-1, 32000).astype('int16'),
                         labels=labels, acc=np.log10(1 + np.asarray(acc, dtype='float64')).astype('float32'),
                         occ=np.nan_to_num(occ, nan=0).round().astype('uint8'), seas=np.nan_to_num(seas, nan=0).round().astype('uint8'), wc=wc)
