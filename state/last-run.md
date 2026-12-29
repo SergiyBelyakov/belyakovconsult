@@ -1,11 +1,18 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2026-12-29 20:03
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2026-12-29 21:09
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Threads: hol-digital-earth
-https://www.threads.com/@belyakovconsult/post/DhirYVyuE-5
+✅ Опубліковано в Instagram: hol-fires-pulse
+https://www.instagram.com/reel/Dhiy6ZfSBJA/
+```
+
+## 2
+
+```
+✅ Опубліковано в Telegram: hol-fires-pulse
+https://t.me/belyakovconsult/129
 ```
