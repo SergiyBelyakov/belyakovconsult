@@ -106,25 +106,26 @@ def main():
     shapes = []
     from shapely.geometry import box
     west = box(20.0, 50.0, 23.10, 56.0)
+    # Впалювання підібране перевіркою площ підбасейнів постів IMGW (scratchpad: exp.py): річки OSM на 5 м, струмки не
+    # впалюються (дрібна мережа з'єднує сусідні водозбори), два канали на 15 м: каналізована Нетта (Августівський канал на
+    # захід від 23,10° сх. д.; далі на схід він перетинає вододіл з Німаном) і Бистрий канал в Августові. Без них рельєф
+    # (модель поверхні з лісом) відводить озера Августова й річку Нетту повз Бебжу.
     for f in rivers:
         w = f['properties']['w']
         nm = (f['properties'].get('name') or '').lower()
         gll = shape(f['geometry'])
+        if w == 'stream':
+            continue
         if w == 'canal':
-            # лише три канали, які несуть головний стік: каналізована Нетта (Августівський канал на захід від 23,10° сх. д.,
-            # далі на схід він перетинає вододіл з Німаном), Бистрий канал в Августові і Рудзький канал (річка Елк до Бебжі).
-            # Меліоративні канали не впалюються: вони з'єднують сусідні водозбори й відводять частину басейну повз Бурзин
-            if nm not in ('kanał augustowski', 'kanał rudzki', 'kanał bystry'):
+            if nm not in ('kanał augustowski', 'kanał bystry'):
                 continue
             if nm == 'kanał augustowski':
                 gll = gll.intersection(west)
                 if gll.is_empty:
                     continue
         g = stransform(lambda x, y, z=None: TO_UTM.transform(x, y), gll)
-        # глибоке впалювання: модель Copernicus описує поверхню з деревами (до 25-30 м), тож мілке впалювання не
-        # пробиває лісові береги вузьких русел
-        shapes.append((g, 10.0 if w == 'stream' else 30.0))
-    for depth in (10.0, 30.0):
+        shapes.append((g, 15.0 if w == 'canal' else 5.0))
+    for depth in (5.0, 15.0):
         m = features.rasterize([(g, 1) for g, d in shapes if d == depth], out_shape=(H, W), transform=T, all_touched=True, dtype='uint8')
         burn = np.maximum(burn, m * depth)
     log('burned cells', int((burn > 0).sum()))
