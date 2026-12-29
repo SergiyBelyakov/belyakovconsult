@@ -110,7 +110,7 @@ export default function Water({ ctx }) {
         <p className="sf-note">{t.tsNote(sensor, fmt)}</p>
       </Panel>
 
-      <Panel title={t.qTitle(sensor)} sub={t.qSub}>
+      <Panel title={t.qTitle(sensor)} sub={t.qSub(sensor)}>
         <div className="scroll">
           <table className="data-table sf-table" style={{ minWidth: 700 }}>
             <thead><tr>{t.qCols(sensor).map((c, j) => <th key={c} className={j ? 'num' : ''}>{c}</th>)}</tr></thead>

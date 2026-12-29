@@ -23,14 +23,7 @@ export default function Overview({ ctx }) {
   const ch = useMemo(() => {
     if (!series) return null;
     const a = `${FOCAL}-01-01`, b = `${FOCAL}-05-31`;
-    const s = { dates: slice(series, 'q', a, b).dates, q: slice(series, 'q', a, b).v, scf: slice(series, 'scf', a, b).v, t: slice(series, 't', a, b).v };
-    const W = D.water?.s1;
-    if (W) {
-      const m = new Map();
-      W.dates.forEach((d, i) => { const iso = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`; const v = W.models.vv_otsu.basin[i] - W.models.vv_otsu.perm[i]; if (W.cover[i] >= 0.9) m.set(iso, Math.max(m.get(iso) || 0, v)); });
-      s.w = s.dates.map(d => (m.has(d) ? m.get(d) : null));
-    }
-    return s;
+    return { dates: slice(series, 'q', a, b).dates, q: slice(series, 'q', a, b).v, scf: slice(series, 'scf', a, b).v };
   }, [series]);
   const SW = D.maps?.swipe;
   const swBits = useBits(SW ? assetBase + 'data/flood/' + SW.bitsAfter : null);
@@ -61,11 +54,10 @@ export default function Overview({ ctx }) {
               series={[
                 { id: 'scf', label: t.sScf, v: ch.scf, color: SNOW_C, kind: 'area', axis: 'right', op: 0.25 },
                 { id: 'q', label: t.sQ, v: ch.q, color: BRAND.white, w: 2.4 },
-                ...(ch.w ? [{ id: 'w', label: t.sW, v: ch.w, color: WATER_C, kind: 'dots', fmt: v => fmt.num(v, 0) + ' ' + T.km2, r: 3.6 }] : []),
               ]}
               marks={D.meta.focalPeak ? [{ date: D.meta.focalPeak.qmaxDate, label: t.peakMark }, ...(D.meta.focalPeak.melt ? [{ date: D.meta.focalPeak.melt, label: t.meltMark, dy: 14 }] : [])] : []} />
           ) : <p className="oe-note">{T.loading}</p>}
-          <Legend items={[{ color: SNOW_C, label: t.sScf }, { color: BRAND.white, label: t.sQ, kind: 'line' }, ...(ch?.w ? [{ color: WATER_C, label: t.sW, kind: 'dot' }] : [])]} />
+          <Legend items={[{ color: SNOW_C, label: t.sScf }, { color: BRAND.white, label: t.sQ, kind: 'line' }]} />
           <p className="sf-note">{t.chNote(fmt)}</p>
         </Panel>
       </div>
@@ -82,8 +74,8 @@ export default function Overview({ ctx }) {
 
       <Panel title={t.findsTitle} sub={t.findsSub}>
         <div className="sf-finds">
-          {t.finds(fmt).map(f => (
-            <button key={f.go} type="button" className="sf-find glass" onClick={() => { go(f.go); track('find', { to: f.go }); }}>
+          {t.finds(fmt).map((f, j) => (
+            <button key={j} type="button" className="sf-find glass" onClick={() => { go(f.go); track('find', { to: f.go }); }}>
               <small>{f.kicker}</small><b>{f.big}</b><p>{f.text}</p><span>{f.link}</span>
             </button>
           ))}

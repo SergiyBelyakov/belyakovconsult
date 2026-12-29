@@ -19,10 +19,11 @@ const corrBest = Object.entries(D.snow.corr).sort((a, b) => b[1].rho_max - a[1].
 const V = D.snow.valid;
 const W1 = D.water?.s1, W2 = D.water?.s2;
 const tempAt = (W, m, i) => W.models[m].basin[i] - W.models[m].perm[i];
-// пік води весни FOCAL за радаром (VV, поріг Оцу на заплаві), лише повне покриття басейну
+// найбільше відкритої води за радаром (VV, поріг Оцу на заплаві): повне покриття басейну і менше 20% басейну під
+// снігом за MODIS (мокрий сніг радар теж бачить темним)
 const s1Peak = (() => {
   if (!W1) return null; let best = null;
-  W1.dates.forEach((d, i) => { if (W1.cover[i] < 0.9) return; const v = tempAt(W1, 'vv_otsu', i); if (!best || v > best.v) best = { v, d: ymd(d), i }; });
+  W1.dates.forEach((d, i) => { if (W1.cover[i] < 0.9 || !(W1.scf?.[i] < 0.2)) return; const v = tempAt(W1, 'vv_otsu', i); if (!best || v > best.v) best = { v, d: ymd(d), i }; });
   return best;
 })();
 const s1Min = (() => {
@@ -39,9 +40,10 @@ const s2Snow = (() => {
   return { ...best, mndwi: W2.models.mndwi.basin[i], mndwiSnow: W2.models.mndwi.on_snow[i], nir: W2.models.mndwi_nir.basin[i], rf: W2.models.rf?.basin[i], scl: W2.models.scl.basin[i], clear: W2.clear[i] };
 })();
 const s2ClearMar = W2 ? Math.max(0, ...W2.dates.map((d, i) => (d.slice(4, 6) === '03' ? W2.clear[i] : 0))) : null;
+const NV = W2?.naive, WET = W1?.wet;
 const sat = D.runoff.sat;
 const satBest = sat ? Object.entries(sat.fits).sort((a, b) => b[1].loyo_nse_log - a[1].loyo_nse_log)[0] : null;
-export const F = { bestVal, corrBest, s1Peak, s1Min, s2Snow, s2ClearMar, satBest };
+export const F = { bestVal, corrBest, s1Peak, s1Min, s2Snow, s2ClearMar, satBest, NV, WET };
 
 const GAUGE_UK = { Burzyn: 'Бурзин', Osowiec: 'Осовець', 'Dolistowo stare': 'Старе Долістово', 'Dębowo': 'Дембово', Prostki: 'Простки', 'Białobrzegi': 'Бялобжеги', Sztabin: 'Штабін' };
 const RIVER_UK = { Biebrza: 'Бебжа', 'Ełk': 'Елк', Netta: 'Нетта', Lega: 'Леґа', Jegrznia: 'Єґжня', 'Brzozówka': 'Бжозувка', Wissa: 'Вісса', Sidra: 'Сідра', Blizna: 'Блізна' };
@@ -84,7 +86,7 @@ const uk = {
     kpis: fmt => [
       ['Басейн до Бурзина', fmt.int(M.basinKm2) + ' км²', `межа за рельєфом Copernicus з руслами OpenStreetMap; середня витрата ${fmt.num(M.qMean, 1)} м³/с`],
       [`Пік весни ${M.focal}`, fmt.int(FP.qmax) + ' м³/с', `${fmt.date(FP.qmaxDate)}; сніг до ${fmt.int(FP.snowMax)} см на станціях, MODIS бачив суцільний сніг ${FP.modisDays} ${plUk(FP.modisDays, ['день', 'дні', 'днів'])}`],
-      ['Вода в долині', s1Peak ? fmt.int(s1Peak.v) + ' км²' : '·', s1Peak ? `на радарному знімку ${fmt.date(s1Peak.d)}: вода поза постійними водоймами (VV, поріг Оцу)` : 'радарні знімки Sentinel-1'],
+      ['Відкрита вода на радарі', s1Peak ? fmt.int(s1Peak.v) + ' км²' : '·', s1Peak ? `найбільше за весну без снігу, ${fmt.date(s1Peak.d)}: вода поза постійними водоймами (VV, поріг Оцу)` : 'радарні знімки Sentinel-1'],
       ['Стік зменшився', fmt.signed((RG.val.q / RG.cal.q - 1) * 100, 0) + '%', `${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)} проти ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}: на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C тепліше, днів зі снігом ${fmt.int(RG.val.snow_days)} замість ${fmt.int(RG.cal.snow_days)} на рік`],
     ],
     mapTitle: `Басейн і сніг MODIS, зима ${M.focal}`,
@@ -92,7 +94,7 @@ const uk = {
     dayLabel: 'День анімації снігу',
     frameRead: (sh, fmt) => (sh ? `сніг ${fmt.pct(sh.snow * 100, 0)} видимої частини, хмари ${fmt.pct(sh.cloud * 100, 0)}` : ''),
     legSnow: 'сніг', legCloud: 'хмари, землі не видно', legGauge: 'гідропост Бурзин', legRiver: 'річки й канали',
-    chTitle: `Весна ${M.focal}: сніг, стік і вода`, chSub: 'Частка басейну під снігом (MODIS), витрата в Бурзині (IMGW) і площа води на радарних знімках Sentinel-1.',
+    chTitle: `Весна ${M.focal}: сніг і стік`, chSub: 'Частка басейну під снігом (MODIS) і щоденна витрата в Бурзині (IMGW).',
     axSnow: 'під снігом', sScf: 'Сніг MODIS, частка басейну', sQ: 'Витрата в Бурзині', sW: 'Вода на радарі, км²',
     peakMark: 'пік стоку', meltMark: 'сніг зійшов',
     chNote: fmt => `У ${M.focal} році сніг лежав до ${fmt.date(FP.melt)} (останній день, коли MODIS бачив сніг на половині басейну), а пік витрати прийшов ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} м³/с.${s1Peak ? ` Найбільше води поза постійними водоймами радар показав ${fmt.date(s1Peak.d)}: ${fmt.int(s1Peak.v)} км².` : ''} За ${D.snow.lag.n} зим пік приходив у медіані через ${fmt.int(D.snow.lag.median)} ${plUk(D.snow.lag.median, ['день', 'дні', 'днів'])} після сходу снігу.`,
@@ -159,19 +161,23 @@ const uk = {
       ? `Хмари забирають більшість дат: у березні ${M.focal} року найкращий знімок відкрив ${fmt.pct((s2ClearMar || 0) * 100, 0)} басейну. Повінь оптика бачить уривками, тому для моніторингу потрібен радар.`
       : (s1Peak && s1Min ? `Радар бачить крізь хмари: узимку під кригою й сухим снігом води майже немає (${fmt.num(s1Min.v, 1)} км² ${fmt.date(s1Min.d)}), на піку повені ${fmt.int(s1Peak.v)} км² (${fmt.date(s1Peak.d)}).` : '')),
     qTitle: s => `Якість моделей: ${s === 's2' ? 'Sentinel-2' : 'Sentinel-1'}`,
-    qSub: 'Середнє за датами весни. Постійна вода: JRC від 90% років і клас води WorldCover. Стабільна суша: JRC 0%, HAND від 5 м, ліс або забудова. Перевірка на блоках 1 км, на яких випадковий ліс не вчився.',
+    qSub: s => (s === 's2'
+      ? 'Середнє за датами весни. Постійна вода: JRC від 90% років і клас води WorldCover, лише відкрита (без снігу на дату). Стабільна суша: JRC 0%, HAND від 5 м, будь-який покрив WorldCover, крім води й боліт, зокрема поля під снігом. Перевірка на блоках 1 км, на яких випадковий ліс не вчився.'
+      : 'Середнє за проходами весни. Постійна вода: JRC від 90% років і клас води WorldCover, зокрема під кригою. Стабільна суша: JRC 0%, HAND від 5 м, ліс або забудова. Перевірка на половині блоків 1 км.'),
     qCols: s => ['Модель', 'Знайдено постійної води', 'Хибна вода на суші', s === 's2' ? 'Частка «води» на снігу' : 'Частка води на снігу MODIS', 'Зв’язок з рівнем (ρ)', 'Згода з іншими (IoU)'],
     desc: { ndwi: 'зелений проти ближнього ІЧ (McFeeters)', mndwi: 'зелений проти SWIR (Xu); та сама формула, що й NDSI', mndwi_otsu: 'поріг Оцу на заплаві для кожної дати', awei: 'зважена сума смуг (Feyisa)',
-      scl: 'класифікація ESA у продукті L2A', mndwi_nir: 'MNDWI > 0 і NIR < 0,15: сніг відсіюється', rf: 'вчиться щодня на постійній воді JRC і стабільній суші',
+      scl: 'класифікація ESA у продукті L2A', mndwi_nir: 'MNDWI > 0 і NIR < 0,15: сніг відсіюється', rf: 'вчиться щодня на відкритій постійній воді JRC і стабільній суші',
       vv_fixed: 'поріг з літератури', vv_otsu: 'поріг Оцу на заплаві (−26 ... −14 дБ)', vh_fixed: 'крос-поляризація', change: 'падіння VV на 3 дБ щодо сухої осені' },
     qNote: (s, fmt) => (s === 's2'
       ? 'Індекси з порогом 0 знаходять постійну воду, але приймають за воду сніг і частину тіней. Класифікація ESA обережна: мало хибної води, але й тимчасову воду пропускає. Випадковий ліс і MNDWI з темним NIR тримають і воду, і сніг.'
       : 'Фіксований поріг VV і Оцу на заплаві дають схожі площі. VH чутливіший до шуму. Виявлення змін ловить і мокрий сніг, і зниження VV через рослинність, тому дає більше хибної води.'),
     traps: fmt => [
-      ['Пастка 1: сніг виглядає як вода', s2Snow ? `NDSI для Sentinel-2 рахують за тими самими смугами, що й MNDWI. ${fmt.date(s2Snow.d)} MNDWI показав ${fmt.int(s2Snow.mndwi)} км² «води», з них ${fmt.int(s2Snow.mndwiSnow)} км² на снігу. Додатковий поріг темного NIR лишив ${fmt.num(s2Snow.nir, 1)} км², випадковий ліс ${fmt.num(s2Snow.rf ?? NaN, 1)} км².` : 'Індекс снігу NDSI і індекс води MNDWI для Sentinel-2 одна формула.'],
-      ['Пастка 2: хмари саме під час повені', `Оптичні знімки відкривають басейн лише між хмарами: у березні ${M.focal} року найкращий кадр показав ${fmt.pct((s2ClearMar || 0) * 100, 0)} басейну. Радар Sentinel-1 знімає крізь хмари кожні кілька днів.`],
-      ['Пастка 3: поріг Оцу на всьому знімку', W1 ? `Коли води мало, Оцу ділить не воду й сушу, а ліс і поля: поріг по всьому басейну опиняється близько ${fmt.num(avg(W1.otsuGlobal || [NaN]), 1)} дБ. Тому поріг шукаємо лише на заплаві й у межах −26 ... −14 дБ.` : 'Поріг Оцу по всьому басейну ділить ліс і поля, а не воду й сушу.'],
-      ['Пастка 4: крига й мокрий сніг для радара', s1Min ? `Під кригою зі сніговим покривом відкритої води майже немає (${fmt.num(s1Min.v, 1)} км² ${fmt.date(s1Min.d)}), а мокрий сніг під час відлиги темнішає і може здатися водою. Модель змін найчутливіша до цього.` : 'Крига ховає воду, мокрий сніг темнішає і схожий на воду.'],
+      ['Пастка 1: сніг виглядає як вода', s2Snow ? `NDSI для Sentinel-2 рахують за тими самими смугами, що й MNDWI. ${fmt.date(s2Snow.d)} MNDWI показав ${fmt.int(s2Snow.mndwi)} км² «води», з них ${fmt.int(s2Snow.mndwiSnow)} км² на снігу. Додатковий поріг темного NIR лишив ${fmt.num(s2Snow.nir, 1)} км²${s2Snow.rf != null ? `, випадковий ліс ${fmt.num(s2Snow.rf, 1)} км²` : ''}.` : 'Індекс снігу NDSI і індекс води MNDWI для Sentinel-2 одна формула.'],
+      ['Пастка 2: модель вивчила не те', NV ? `Перша версія випадкового лісу брала за приклади води постійні водойми JRC, але ${fmt.date(ymd(NV.date))} вони були під кригою й снігом. Ліс вивчив, що сніг це вода, і показав ${fmt.int(NV.rf)} км² тимчасової «води» при ${fmt.int(NV.snow)} км² снігу. На еталонних пікселях усе виглядало добре: знайдено ${fmt.pct(NV.recall * 100, 0)} постійної води, хибної води на суші ${fmt.num(NV.fa * 100, 1)}%, бо еталон помилявся так само, як модель. ${NV.rfNew != null ? `Коли водою вважали лише відкриту воду, а сушею будь-яку стабільну сушу, зокрема поля під снігом, лишилося ${fmt.num(NV.rfNew, 1)} км².` : 'Коли водою вважали лише відкриту воду, ліс цього дня вже не вчився: відкритої води для прикладів майже не було.'}` : 'Мітки для навчання беруть з карти постійної води, але взимку вона під кригою й снігом.'],
+      ['Пастка 3: хмари саме під час повені', `Оптичні знімки відкривають басейн лише між хмарами: у березні ${M.focal} року найкращий кадр показав ${fmt.pct((s2ClearMar || 0) * 100, 0)} басейну. Радар Sentinel-1 знімає крізь хмари кожні кілька днів.`],
+      ['Пастка 4: поріг Оцу на всьому знімку', W1 ? `Коли води мало, Оцу ділить не воду й сушу, а ліс і поля: поріг по всьому басейну опиняється в середньому на ${fmt.num(avg((W1.otsuGlobal || []).filter(Number.isFinite)), 1)} дБ і дає ${fmt.int(avg((W1.otsuGlobalKm2 || []).filter(Number.isFinite)))} км² «води». Тому поріг шукаємо лише на заплаві й у межах −26 ... −14 дБ.` : 'Поріг Оцу по всьому басейну ділить ліс і поля, а не воду й сушу.'],
+      ['Пастка 5: мокрий сніг для радара', WET ? `${fmt.date(ymd(WET.date))} о ${WET.time}, коли вдень потеплішало до ${fmt.num(WET.tmax, 1)} °C, поріг Оцу показав ${fmt.int(WET.otsu)} км² «води»${WET.change != null ? `, модель змін ${fmt.int(WET.change)} км²` : ''}, хоча сніг за MODIS лежав на ${fmt.pct(WET.scf * 100, 0)} басейну. Мокрий сніг поглинає радарний сигнал так само, як гладка вода.${WET.morning ? ` Ранковий прохід ${fmt.date(ymd(WET.morning.date))} о ${WET.morning.time}, після нічного морозу до ${fmt.num(WET.morning.tmin, 1)} °C: ${fmt.num(WET.morning.otsu, 1)} км².` : ''}` : 'Мокрий сніг під час відлиги темнішає на радарі й схожий на воду.'],
+      ['Пастка 6: повінь серед трави', s1Peak && sat ? `Навіть після сходу снігу радар бачив щонайбільше ${fmt.int(s1Peak.v)} км² відкритої води поза постійними водоймами (${fmt.date(s1Peak.d)}), хоча низин до 2 м над руслом у басейні ${fmt.int(W1.zones.low)} км². Найімовірніше, вода стоїть серед осоки й очерету, де її погано бачать і оптика, і радар C-діапазону. Тому площа води на радарі слабко пов’язана з витратою: ρ = ${fmt.num(sat.fits.vv_otsu.rho, 2)} на ${fmt.int(sat.fits.vv_otsu.n)} проходах ${sat.years[0]}-${sat.years[sat.years.length - 1]} років.` : 'Вода серед осоки й очерету для оптики й радара C-діапазону майже невидима.'],
     ],
   },
   ro: {
@@ -227,8 +233,8 @@ const uk = {
       ['GitHub Actions.', 'Мережа сесії до IMGW, Planetary Computer і Geofabrik закрита, тож дані збирає workflow flood-data.yml: кожна зима MODIS, весна Sentinel і набір IMGW окремою задачею, сирі вибірки комітяться в репозиторій.'],
       ['Межа басейну.', `Рельєф Copernicus 60 м, річки OSM впалено на 5 м, каналізовану Нетту і Бистрий канал на 15 м (без них озера Августова відтікали б повз Бебжу), заповнення западин, напрямки стоку D8 (pysheds). Площа до Бурзина ${fmt.int(M.basinKm2)} км², разом із замкненими западинами всередині.`],
       ['Погода басейну.', 'Щодня середнє по клітинках 5 км: зважування оберненою відстанню до шести найближчих станцій (опади до 40 км, температура до 80 км). Потенційне випаровування за Oudin.'],
-      ['Сніг MODIS.', 'Terra і Aqua разом (сніг, якщо його бачить хоч один), хмарні дні заповнюються станом сусідніх ясних днів до трьох днів, для ряду по басейну беруться дні, коли ясно щонайменше 50%, і лінійна інтерполяція до 20 днів.'],
-      ['Вода на знімках.', 'Sentinel-2 і Sentinel-1 на сітці 20 м (UTM 34N), моделі для кожної дати; площі за зонами (постійна вода JRC, тимчасова, HAND < 2 м), перевірка на постійній воді й стабільній суші на половині блоків 1 км.'],
+      ['Сніг MODIS.', 'Terra і Aqua разом (сніг, якщо його бачить хоч один), хмарні дні заповнюються станом сусідніх ясних днів до трьох днів, для ряду по басейну беруться дні, коли ясно щонайменше 50%, і лінійна інтерполяція до 10 днів.'],
+      ['Вода на знімках.', 'Sentinel-2 і Sentinel-1 на сітці 20 м (UTM 34N), моделі для кожної дати; площі за зонами (постійна вода JRC, тимчасова, HAND < 2 м). Половина блоків 1 км шаховим порядком іде на навчання випадкового лісу, друга половина на перевірку всіх моделей: чи знаходять вони постійну воду і чи не бачать воду на стабільній суші. Задачі на кожен проміжок дат ідуть паралельно, підписи доступу до знімків оновлюються перед кожним читанням.'],
       ['Моделі стоку.', `GR4J і CemaNeige за схемою airGR (власний код), калібрування differential evolution на KGE за ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}; бустинг HistGradientBoosting на log стоку з перевіркою «залиш один рік»; перевірка ${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)}.`],
     ],
     cavTitle: 'Застереження',
@@ -238,7 +244,7 @@ const uk = {
       'Оптичні знімки в березні 2021 року відкривали лише частину басейну; площі води на неповних знімках не порівнюються з повними.',
       'Під лісом і очеретом вода невидима і для оптики, і для радара C-діапазону; площі показують відкриту воду.',
       'Метеостанцій з температурою в басейні мало, тому температура басейну згладжена.',
-      'Ряди IMGW за 2023-2024 гідрологічні роки опубліковано в іншому форматі; їх прочитано, але це попередні файли інституту.',
+      'Щоденні гідрологічні дані IMGW за 2023-2025 гідрологічні роки опубліковано одним файлом на рік замість помісячних і в інших форматах (крапка з комою, лапки навколо рядків); скрипт читає всі варіанти.',
     ],
     fTitle: 'Формули',
     formulas: [
@@ -311,7 +317,7 @@ const en = {
     kpis: fmt => [
       ['Basin above Burzyn', fmt.int(M.basinKm2) + ' km²', `boundary from Copernicus terrain with OpenStreetMap channels; mean discharge ${fmt.num(M.qMean, 1)} m³/s`],
       [`Peak of spring ${M.focal}`, fmt.int(FP.qmax) + ' m³/s', `${fmt.date(FP.qmaxDate)}; up to ${fmt.int(FP.snowMax)} cm of snow at stations, MODIS saw complete snow cover on ${FP.modisDays} days`],
-      ['Water in the valley', s1Peak ? fmt.int(s1Peak.v) + ' km²' : '·', s1Peak ? `in the radar image of ${fmt.date(s1Peak.d)}: water outside permanent water bodies (VV, Otsu threshold)` : 'Sentinel-1 radar images'],
+      ['Open water on radar', s1Peak ? fmt.int(s1Peak.v) + ' km²' : '·', s1Peak ? `the most in a snow-free spring image, ${fmt.date(s1Peak.d)}: water outside permanent water bodies (VV, Otsu threshold)` : 'Sentinel-1 radar images'],
       ['Runoff fell', fmt.signed((RG.val.q / RG.cal.q - 1) * 100, 0) + '%', `${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)} against ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}: ${fmt.num(RG.val.t - RG.cal.t, 1)} °C warmer, ${fmt.int(RG.val.snow_days)} snow days a year instead of ${fmt.int(RG.cal.snow_days)}`],
     ],
     mapTitle: `The basin and MODIS snow, winter ${M.focal}`,
@@ -319,7 +325,7 @@ const en = {
     dayLabel: 'Snow animation day',
     frameRead: (sh, fmt) => (sh ? `snow on ${fmt.pct(sh.snow * 100, 0)} of the visible part, clouds ${fmt.pct(sh.cloud * 100, 0)}` : ''),
     legSnow: 'snow', legCloud: 'clouds, ground not visible', legGauge: 'Burzyn gauge', legRiver: 'rivers and canals',
-    chTitle: `Spring ${M.focal}: snow, runoff and water`, chSub: 'Share of the basin under snow (MODIS), discharge at Burzyn (IMGW) and water area in Sentinel-1 radar images.',
+    chTitle: `Spring ${M.focal}: snow and runoff`, chSub: 'Share of the basin under snow (MODIS) and daily discharge at Burzyn (IMGW).',
     axSnow: 'under snow', sScf: 'MODIS snow, share of basin', sQ: 'Discharge at Burzyn', sW: 'Water on radar, km²',
     peakMark: 'runoff peak', meltMark: 'snow gone',
     chNote: fmt => `In ${M.focal} snow lay until ${fmt.date(FP.melt)} (the last day MODIS saw snow on half of the basin), and the discharge peak came on ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} m³/s.${s1Peak ? ` The radar showed the most water outside permanent water bodies on ${fmt.date(s1Peak.d)}: ${fmt.int(s1Peak.v)} km².` : ''} Over ${D.snow.lag.n} winters the peak came a median ${fmt.int(D.snow.lag.median)} days after the snow was gone.`,
@@ -386,19 +392,23 @@ const en = {
       ? `Clouds take most dates: in March ${M.focal} the best image revealed ${fmt.pct((s2ClearMar || 0) * 100, 0)} of the basin. Optics sees the flood in fragments, so monitoring needs radar.`
       : (s1Peak && s1Min ? `Radar sees through clouds: in winter under ice and dry snow there is almost no open water (${fmt.num(s1Min.v, 1)} km² on ${fmt.date(s1Min.d)}), at the flood peak ${fmt.int(s1Peak.v)} km² (${fmt.date(s1Peak.d)}).` : '')),
     qTitle: s => `Model quality: ${s === 's2' ? 'Sentinel-2' : 'Sentinel-1'}`,
-    qSub: 'Mean over spring dates. Permanent water: JRC in 90% of years or more and the WorldCover water class. Stable land: JRC 0%, HAND of 5 m or more, forest or built-up. Checked on 1 km blocks the random forest did not learn from.',
+    qSub: s => (s === 's2'
+      ? 'Mean over spring dates. Permanent water: JRC in 90% of years or more and the WorldCover water class, open water only (no snow on the date). Stable land: JRC 0%, HAND of 5 m or more, any WorldCover class except water and wetland, including fields under snow. Checked on 1 km blocks the random forest did not learn from.'
+      : 'Mean over spring passes. Permanent water: JRC in 90% of years or more and the WorldCover water class, including water under ice. Stable land: JRC 0%, HAND of 5 m or more, forest or built-up. Checked on half of the 1 km blocks.'),
     qCols: s => ['Model', 'Permanent water found', 'False water on land', s === 's2' ? 'Share of “water” on snow' : 'Share of water on MODIS snow', 'Link with level (ρ)', 'Agreement with others (IoU)'],
     desc: { ndwi: 'green against near infrared (McFeeters)', mndwi: 'green against SWIR (Xu); the same formula as NDSI', mndwi_otsu: 'Otsu threshold on the floodplain for each date', awei: 'weighted sum of bands (Feyisa)',
-      scl: 'ESA classification in the L2A product', mndwi_nir: 'MNDWI > 0 and NIR < 0.15: snow is filtered out', rf: 'learns every day on JRC permanent water and stable land',
+      scl: 'ESA classification in the L2A product', mndwi_nir: 'MNDWI > 0 and NIR < 0.15: snow is filtered out', rf: 'learns every day on open JRC permanent water and stable land',
       vv_fixed: 'threshold from the literature', vv_otsu: 'Otsu threshold on the floodplain (−26 ... −14 dB)', vh_fixed: 'cross-polarisation', change: 'VV drop of 3 dB against a dry autumn' },
     qNote: (s, fmt) => (s === 's2'
       ? 'Indices with a threshold of 0 find permanent water but take snow and some shadows for water. The ESA classification is cautious: little false water, but it misses temporary water too. The random forest and MNDWI with dark NIR handle both water and snow.'
       : 'The fixed VV threshold and Otsu on the floodplain give similar areas. VH is more sensitive to noise. Change detection also catches wet snow and drops in VV from vegetation, so it gives more false water.'),
     traps: fmt => [
-      ['Trap 1: snow looks like water', s2Snow ? `For Sentinel-2, NDSI is computed from the same bands as MNDWI. On ${fmt.date(s2Snow.d)} MNDWI showed ${fmt.int(s2Snow.mndwi)} km² of “water”, ${fmt.int(s2Snow.mndwiSnow)} km² of it on snow. An extra dark NIR threshold left ${fmt.num(s2Snow.nir, 1)} km², the random forest ${fmt.num(s2Snow.rf ?? NaN, 1)} km².` : 'For Sentinel-2 the NDSI snow index and the MNDWI water index are one formula.'],
-      ['Trap 2: clouds right during the flood', `Optical images reveal the basin only between clouds: in March ${M.focal} the best frame showed ${fmt.pct((s2ClearMar || 0) * 100, 0)} of the basin. Sentinel-1 radar images through clouds every few days.`],
-      ['Trap 3: an Otsu threshold over the whole image', W1 ? `When there is little water, Otsu splits forest from fields, not water from land: the threshold over the whole basin lands near ${fmt.num(avg(W1.otsuGlobal || [NaN]), 1)} dB. So the threshold is searched only on the floodplain and within −26 ... −14 dB.` : 'An Otsu threshold over the whole basin splits forest from fields, not water from land.'],
-      ['Trap 4: ice and wet snow for the radar', s1Min ? `Under snow-covered ice there is almost no open water (${fmt.num(s1Min.v, 1)} km² on ${fmt.date(s1Min.d)}), while wet snow during a thaw darkens and can pass for water. The change model is the most sensitive to this.` : 'Ice hides water, and wet snow darkens and looks like water.'],
+      ['Trap 1: snow looks like water', s2Snow ? `For Sentinel-2, NDSI is computed from the same bands as MNDWI. On ${fmt.date(s2Snow.d)} MNDWI showed ${fmt.int(s2Snow.mndwi)} km² of “water”, ${fmt.int(s2Snow.mndwiSnow)} km² of it on snow. An extra dark NIR threshold left ${fmt.num(s2Snow.nir, 1)} km²${s2Snow.rf != null ? `, the random forest ${fmt.num(s2Snow.rf, 1)} km²` : ''}.` : 'For Sentinel-2 the NDSI snow index and the MNDWI water index are one formula.'],
+      ['Trap 2: the model learned the wrong thing', NV ? `The first version of the random forest took JRC permanent water as its water examples, but on ${fmt.date(ymd(NV.date))} those lakes were under ice and snow. The forest learned that snow is water and showed ${fmt.int(NV.rf)} km² of temporary “water” with ${fmt.int(NV.snow)} km² of snow. On the reference pixels everything looked fine: ${fmt.pct(NV.recall * 100, 0)} of permanent water found, ${fmt.num(NV.fa * 100, 1)}% false water on land, because the reference was wrong in the same way as the model. ${NV.rfNew != null ? `With only open water as water and any stable land as land, including fields under snow, ${fmt.num(NV.rfNew, 1)} km² remained.` : 'With only open water as water, the forest no longer trained that day: there was almost no open water to learn from.'}` : 'Training labels come from a permanent water map, but in winter that water is under ice and snow.'],
+      ['Trap 3: clouds right during the flood', `Optical images reveal the basin only between clouds: in March ${M.focal} the best frame showed ${fmt.pct((s2ClearMar || 0) * 100, 0)} of the basin. Sentinel-1 radar images through clouds every few days.`],
+      ['Trap 4: an Otsu threshold over the whole image', W1 ? `When there is little water, Otsu splits forest from fields, not water from land: the threshold over the whole basin lands at ${fmt.num(avg((W1.otsuGlobal || []).filter(Number.isFinite)), 1)} dB on average and gives ${fmt.int(avg((W1.otsuGlobalKm2 || []).filter(Number.isFinite)))} km² of “water”. So the threshold is searched only on the floodplain and within −26 ... −14 dB.` : 'An Otsu threshold over the whole basin splits forest from fields, not water from land.'],
+      ['Trap 5: wet snow for the radar', WET ? `On ${fmt.date(ymd(WET.date))} at ${WET.time}, when the day warmed to ${fmt.num(WET.tmax, 1)} °C, the Otsu threshold showed ${fmt.int(WET.otsu)} km² of “water”${WET.change != null ? ` and the change model ${fmt.int(WET.change)} km²` : ''}, while MODIS saw snow on ${fmt.pct(WET.scf * 100, 0)} of the basin. Wet snow absorbs the radar signal just as smooth water does.${WET.morning ? ` The morning pass on ${fmt.date(ymd(WET.morning.date))} at ${WET.morning.time}, after a night frost down to ${fmt.num(WET.morning.tmin, 1)} °C: ${fmt.num(WET.morning.otsu, 1)} km².` : ''}` : 'Wet snow during a thaw darkens on radar and looks like water.'],
+      ['Trap 6: a flood among the grass', s1Peak && sat ? `Even after the snow was gone, radar saw at most ${fmt.int(s1Peak.v)} km² of open water outside permanent water bodies (${fmt.date(s1Peak.d)}), although the basin has ${fmt.int(W1.zones.low)} km² of lowland within 2 m of the channel. Most likely the water stands among sedge and reeds, where both optics and C-band radar see it poorly. So the radar water area is only weakly linked to discharge: ρ = ${fmt.num(sat.fits.vv_otsu.rho, 2)} over ${fmt.int(sat.fits.vv_otsu.n)} passes in ${sat.years[0]}-${sat.years[sat.years.length - 1]}.` : 'Water among sedge and reeds is almost invisible to optics and C-band radar.'],
     ],
   },
   ro: {
@@ -454,8 +464,8 @@ const en = {
       ['GitHub Actions.', 'The session network cannot reach IMGW, Planetary Computer or Geofabrik, so the flood-data.yml workflow collects the data: each MODIS winter, Sentinel spring and the IMGW set as a separate task, raw extracts committed to the repository.'],
       ['Basin boundary.', `Copernicus terrain at 60 m, OSM rivers burned by 5 m, the canalised Netta and the Bystry canal by 15 m (without them the Augustów lakes would drain past the Biebrza), depression filling, D8 flow directions (pysheds). Area above Burzyn ${fmt.int(M.basinKm2)} km², including closed depressions inside.`],
       ['Basin weather.', 'Each day, a mean over 5 km cells: inverse distance weighting from the six nearest stations (precipitation within 40 km, temperature within 80 km). Potential evaporation after Oudin.'],
-      ['MODIS snow.', 'Terra and Aqua together (snow if either sees it), cloudy days filled with the state of neighbouring clear days up to three days away; for the basin series, days with at least 50% clear and linear interpolation up to 20 days.'],
-      ['Water in images.', 'Sentinel-2 and Sentinel-1 on a 20 m grid (UTM 34N), models for each date; areas by zone (JRC permanent water, temporary, HAND < 2 m), checks on permanent water and stable land on half of the 1 km blocks.'],
+      ['MODIS snow.', 'Terra and Aqua together (snow if either sees it), cloudy days filled with the state of neighbouring clear days up to three days away; for the basin series, days with at least 50% clear and linear interpolation up to 10 days.'],
+      ['Water in images.', 'Sentinel-2 and Sentinel-1 on a 20 m grid (UTM 34N), models for each date; areas by zone (JRC permanent water, temporary, HAND < 2 m). Half of the 1 km blocks in a checkerboard trains the random forest, the other half checks all models: do they find permanent water, and do they avoid water on stable land. Tasks for each date range run in parallel, and image access signatures are renewed before every read.'],
       ['Runoff models.', `GR4J and CemaNeige after the airGR scheme (own code), calibrated by differential evolution on KGE for ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}; HistGradientBoosting on log runoff with leave-one-year-out checks; validation ${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)}.`],
     ],
     cavTitle: 'Caveats',
@@ -465,7 +475,7 @@ const en = {
       'Optical images in March 2021 showed only part of the basin; water areas from partial images are not compared with full ones.',
       'Under forest and reeds water is invisible to both optics and C-band radar; the areas show open water.',
       'There are few stations with temperature in the basin, so basin temperature is smoothed.',
-      'IMGW series for hydrological years 2023-2024 were published in a different format; they were read, but these are the institute’s provisional files.',
+      'IMGW daily hydrological data for hydrological years 2023-2025 are published as one file per year instead of monthly files and in other formats (semicolons, quotes around rows); the script reads every variant.',
     ],
     fTitle: 'Formulas',
     formulas: [
