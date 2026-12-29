@@ -1,0 +1,414 @@
+"""Аналіз для демо «Весняна повінь Бебжі: сніг, вода і стік у моделях на супутникових даних» (/cases/snowmelt-flood/).
+
+Вхід (raw/, збирає GitHub Actions flood-data.yml):
+  IMGW-PIB (fetch_imgw.py): щоденні рівні й витрати води постів басейну, погода, висота снігу, льодові явища, 2001-2025;
+  межа басейну до поста Бурзин (fetch_basin.py): рельєф Copernicus GLO-30, русла OSM, JRC GSW, ESA WorldCover;
+  MODIS MOD10A1/MYD10A1 (fetch_modis.py): сніговий покрив за 25 зим;
+  Sentinel-2 L2A (fetch_s2.py) і Sentinel-1 RTC (fetch_s1.py): вода в басейні навесні, моделі води.
+Три групи моделей: сніг (MODIS з двома порогами NDSI і двома супутниками, Sentinel-2, CemaNeige), вода на знімках
+(сім оптичних і чотири радарні), стік (кліматологія, GR4J, GR4J + CemaNeige, те саме з MODIS, градієнтний бустинг без і з
+MODIS, супутниковий «витратомір» за площею води Sentinel-1).
+Вихід: flood-demo/src/model/data.js, flood-demo/public/flood/ (series.json, зображення, CSV). Числа для текстів друкуються.
+Запуск: python3 flood-demo/analysis/analyze_flood.py
+"""
+import json, sys, csv, io, datetime as dt
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr, pearsonr
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from common import RAW, GAUGE, CRS
+from data_imgw import hydro, meteo, station_coords, ice
+from runoff import forcing, models, obs_q, CAL, VAL
+from snow import load_modis, scf_daily, station_validation, confusion, melt_date, winters
+from mapgeo import Frame, background
+from hydro_models import kge, nse
+
+PUB = HERE.parent / 'public' / 'flood'
+PUB.mkdir(parents=True, exist_ok=True)
+OUT_JS = HERE.parent / 'src' / 'model' / 'data.js'
+OUT_JS.parent.mkdir(parents=True, exist_ok=True)
+CACHE = HERE / '.cache'; CACHE.mkdir(exist_ok=True)
+FOCAL = 2021
+SNAPSHOT = '2026-12-29'
+
+
+def r(x, d=3):
+    try:
+        return None if x is None or not np.isfinite(x) else round(float(x), d)
+    except TypeError:
+        return x
+
+
+def iso(d):
+    return None if d is None or (isinstance(d, float) and not np.isfinite(d)) else pd.Timestamp(d).strftime('%Y-%m-%d')
+
+
+P = {}          # числа для друку наприкінці
+D = {'meta': {'snapshot': SNAPSHOT, 'focal': FOCAL, 'cal': list(CAL), 'val': list(VAL)}}
+
+# ---------------------------------------------------------------- басейн і карта
+fr = Frame()
+basin_km2 = json.loads((RAW / 'static' / 'basin.geojson').read_text())['properties']['area_km2']
+gauges = json.loads((RAW / 'static' / 'gauges.json').read_text())
+H = hydro()
+qstat = H.groupby('code').agg(q=('Q', 'mean'), nq=('Q', 'count'), h=('H', 'count')).to_dict('index')
+rivers = json.loads((RAW / 'static' / 'rivers.geojson').read_text())['features']
+from shapely.geometry import shape
+MAIN = {'Biebrza': 3, 'Ełk': 2, 'Netta': 2, 'Jegrznia': 2, 'Lega': 2, 'Brzozówka': 2, 'Sidra': 2, 'Wissa': 2, 'Rospuda': 2,
+        'Kanał Augustowski': 2, 'kanał Rudzki': 2, 'Kanał Rudzki': 2}
+riv = []
+for f in rivers:
+    nm = f['properties'].get('name') or ''
+    w = MAIN.get(nm, 1)
+    if f['properties']['w'] == 'canal' and nm not in MAIN:
+        continue
+    d = fr.path(shape(f['geometry']), tol=40)
+    if d:
+        riv.append({'n': nm, 'w': w, 'd': d})
+seen = {}
+gl = []
+for g in gauges:
+    st = qstat.get(g['code'], {})
+    if not st or st.get('nq', 0) < 1000 or g.get('area_km2', 0) < 100:
+        continue
+    x, y = fr.ll(g['lon'], g['lat'])
+    gl.append({'code': g['code'], 'name': g['name'], 'river': g['river'], 'x': x, 'y': y, 'area': round(g['area_km2']),
+               'q': r(st['q'], 2), 'qs': r(st['q'] / g['area_km2'] * 1000, 2), 'alarm': g.get('alarm'), 'warn': g.get('warn'),
+               'main': g['code'] == GAUGE['code']})
+from grid20 import AOI_LL
+ax0, ay0 = fr.ll(AOI_LL[0], AOI_LL[3]); ax1, ay1 = fr.ll(AOI_LL[2], AOI_LL[1])
+D['map'] = {'w': fr.W, 'h': fr.H, 'basin': fr.path(fr.basin_ll, tol=60), 'rivers': riv, 'gauges': gl,
+            'aoi': [ax0, ay0, ax1, ay1], 'kmPerUnit': round(1 / fr.k / 1000, 5)}
+background(fr).save(PUB / 'basin_bg.webp', quality=86)
+qs_vals = [g['qs'] for g in gl if g['area'] >= 200]
+P['basin'] = {'km2': basin_km2, 'gauges': len(gl), 'qs_range': [min(qs_vals), max(qs_vals)],
+              'qs': {g['name'] + '/' + g['river']: g['qs'] for g in gl}}
+
+# ---------------------------------------------------------------- погода і стік
+f, fmeta = forcing(CACHE)
+m = load_modis()
+scf = scf_daily(m)
+scf40 = scf_daily(m, col='gf_basin_scf40')
+R = models(f, basin_km2, scf, CACHE)
+idx = R['idx']
+q_m3s = R['q_m3s'].reindex(idx)
+k_mm = basin_km2 / 86.4                               # мм/добу → м³/с
+sims_m3s = {k: R['sims'][k] * k_mm for k in ['clim', 'gr4j', 'gr4j_cn', 'gr4j_cn_modis', 'gbm', 'gbm_modis']}
+hb = H[H.code == GAUGE['code']].set_index('date').H.reindex(idx)
+ho = H[H.code == '153220170'].set_index('date').H.reindex(idx)
+
+# щоденні ряди для графіків (листопад 2000 ... жовтень 2025)
+sel = (idx >= '2000-11-01') & (idx <= '2025-10-31')
+def arr(v, d=2):
+    return [None if not np.isfinite(x) else round(float(x), d) for x in np.asarray(v, float)[sel]]
+series = {'start': str(idx[sel][0].date()), 'n': int(sel.sum()),
+          'q': arr(q_m3s.values, 1), 'hb': arr(hb.values, 0), 'ho': arr(ho.values, 0),
+          'p': arr(f.p.values, 1), 't': arr(f.tmean.values, 1), 'snow': arr(f.snow.values, 1),
+          'scf': arr(scf.reindex(idx).values, 3), 'scf40': arr(scf40.reindex(idx).values, 3),
+          'swe': arr(R['sims']['gr4j_cn_swe'], 1), 'scfm': arr(R['sims']['gr4j_cn_scf'], 3),
+          'swe2': arr(R['sims']['gr4j_cn_modis_swe'], 1), 'scfm2': arr(R['sims']['gr4j_cn_modis_scf'], 3),
+          'sims': {k: arr(v, 1) for k, v in sims_m3s.items()}}
+(PUB / 'series.json').write_text(json.dumps(series, separators=(',', ':')), encoding='utf8')
+
+# ---------------------------------------------------------------- моделі стоку: метрики й піки
+spring = (idx.month >= 2) & (idx.month <= 5)
+Qo = R['Qo']
+cal = (idx >= CAL[0]) & (idx <= CAL[1]) & np.isfinite(Qo)
+val = (idx >= VAL[0]) & (idx <= VAL[1]) & np.isfinite(Qo)
+MODELS = ['clim', 'gr4j', 'gr4j_cn', 'gr4j_cn_modis', 'gbm', 'gbm_modis']
+peaks_cal = __import__('runoff').spring_peaks(idx, Qo, {k: R['sims'][k] for k in MODELS}, range(2003, 2014))
+peaks_val = R['peaks']
+def peak_summary(peaks):
+    out = {}
+    for k in MODELS:
+        e = [abs(p[k]['err_pct']) for p in peaks]; t = [abs(p[k]['dt_days']) for p in peaks]
+        out[k] = {'err_med': r(np.median(e), 1), 'dt_med': r(np.median(t), 1), 'dt_le7': int(sum(1 for x in t if x <= 7))}
+    return out
+runoff = {'metrics': R['res'], 'params': R['params'], 'peaks': peaks_val, 'peaksCal': peaks_cal,
+          'peakCal': peak_summary(peaks_cal), 'peakVal': peak_summary(peaks_val), 'gthr': r(R['gthr'], 1), 'qnbv': r(R['qnbv'], 1)}
+# зміна режиму: середні за періодами калібрування і перевірки
+def per(mask):
+    return {'q': r(np.nanmean(q_m3s.values[mask]), 2), 'p': r(np.nanmean(f.p.values[mask]) * 365.25, 0),
+            't': r(np.nanmean(f.tmean.values[mask]), 2), 'runoff_mm': r(np.nanmean(Qo[mask]) * 365.25, 0),
+            'snow_days': r(np.nanmean((f.snow.values[mask] >= 1)) * 365.25, 0)}
+calm = (idx >= CAL[0]) & (idx <= CAL[1]); valm = (idx >= VAL[0]) & (idx <= VAL[1])
+runoff['regime'] = {'cal': per(calm), 'val': per(valm)}
+runoff['regime']['coef_cal'] = r(runoff['regime']['cal']['runoff_mm'] / runoff['regime']['cal']['p'], 3)
+runoff['regime']['coef_val'] = r(runoff['regime']['val']['runoff_mm'] / runoff['regime']['val']['p'], 3)
+D['runoff'] = runoff
+P['runoff'] = {k: {'cal': v['cal']['kge'], 'val': v['val']['kge'], 'calS': v['cal_spring']['kge'], 'valS': v['val_spring']['kge'],
+                   'nseV': v['val']['nse'], 'nseVS': v['val_spring']['nse'], 'beta': v['val']['beta']} for k, v in R['res'].items()}
+P['peaks'] = {'cal': runoff['peakCal'], 'val': runoff['peakVal']}
+P['regime'] = runoff['regime']
+P['params'] = R['params']
+
+# ---------------------------------------------------------------- сніг
+met = meteo()
+coords = station_coords(sorted(set(zip(met.code, met.name))))
+v = station_validation(met, coords)
+valid = {f'{s}{t}': confusion(v, s, t) for s in ['terra', 'aqua', 'comb'] for t in [10, 40]}
+# заповнений хмарами «разом» за кубами 2021 і 2024 років (той самий центральний піксель станції)
+gfv = []
+for y in [2021, 2024]:
+    p = RAW / 'modis' / f'{y}_cube.npz'
+    if not p.exists():
+        continue
+    z = np.load(p)
+    days = [pd.Timestamp(dt.date.fromordinal(int(o))) for o in z['days']]
+    codes = [str(c) for c in z['st_codes']]
+    import pyproj
+    tr = pyproj.Transformer.from_crs('EPSG:4326', '+proj=sinu +lon_0=0 +x_0=0 +y_0=0 +R=6371007.181 +units=m +no_defs', always_xy=True)
+    c0, r0, Wm, Hm = z['win']; tm = z['tm']
+    snow_obs = met.dropna(subset=['snow']).groupby(['code', 'date']).snow.max()
+    api = {str(s['kod_stacji']): s for s in json.loads((RAW / 'imgw' / 'stations_api_meteo.json').read_text())}
+    for c in codes:
+        s = api.get(c)
+        if not s:
+            continue
+        sx, sy = tr.transform(float(s['lon']), float(s['lat']))
+        col = int((sx - tm[2]) / tm[0] - c0); row = int((sy - tm[5]) / tm[4] - r0)
+        if not (0 <= row < Hm and 0 <= col < Wm):
+            continue
+        for k, d in enumerate(days):
+            o = snow_obs.get((c, d))
+            if o is None or not np.isfinite(o):
+                continue
+            gfv.append((y, c, d, float(o), int(z['cube'][k, row, col])))
+gfv = pd.DataFrame(gfv, columns=['winter', 'code', 'date', 'depth', 'gf'])
+gfv['terra'] = gfv.gf; gfv['aqua'] = gfv.gf; gfv['comb'] = gfv.gf
+valid_gf = {f'gf{t}': confusion(gfv, 'comb', t) for t in [10, 40]} if len(gfv) else {}
+P['snow_valid'] = {**valid, **valid_gf}
+
+# по зимах: сніг і весняна повінь
+hy = np.where(idx.month >= 11, idx.year + 1, idx.year)
+swe = pd.Series(R['sims']['gr4j_cn_swe'], index=idx); scfm = pd.Series(R['sims']['gr4j_cn_scf'], index=idx)
+rows = []
+for y in range(2001, 2026):
+    w = (idx >= f'{y - 1}-11-01') & (idx <= f'{y}-05-31')
+    sp = (idx >= f'{y}-02-01') & (idx <= f'{y}-05-31')
+    qs = q_m3s[sp]
+    md = melt_date(scf, y); mdm = melt_date(scfm, y)
+    st_s = f.snow[w]
+    st_md = st_s[(st_s.index >= f'{y}-01-01') & (st_s >= 1)].index.max() if (st_s[(st_s.index >= f'{y}-01-01')] >= 1).any() else None
+    rows.append({'y': y, 'qmax': r(qs.max(), 1), 'qmaxDate': iso(qs.idxmax()), 'qmean': r(qs.mean(), 1),
+                 'modisDays': int((scf[(scf.index >= f'{y - 1}-11-01') & (scf.index <= f'{y}-05-31')] >= 0.5).sum()),
+                 'snowMax': r(st_s.max(), 1), 'snowDays': int((st_s >= 1).sum()), 'sweMax': r(swe[w].max(), 1),
+                 'melt': iso(md), 'meltModel': iso(mdm), 'meltStation': iso(st_md),
+                 'hmax': r(hb[sp].max(), 0), 'warnDays': int((hb[sp] >= 380).sum())})
+years = pd.DataFrame(rows)
+corr = {}
+for c in ['modisDays', 'snowMax', 'snowDays', 'sweMax']:
+    a = spearmanr(years[c], years.qmax); b = spearmanr(years[c], years.qmean)
+    corr[c] = {'rho_max': r(a.statistic, 3), 'p_max': r(a.pvalue, 4), 'rho_mean': r(b.statistic, 3), 'p_mean': r(b.pvalue, 4)}
+# CemaNeige проти MODIS: частка снігового покриву листопад-травень
+wm = idx.month.isin([11, 12, 1, 2, 3, 4, 5])
+def scf_cmp(s_model):
+    o = scf.reindex(idx).values; s = np.asarray(s_model)
+    mm = wm & np.isfinite(o)
+    out = {'r': r(np.corrcoef(o[mm], s[mm])[0, 1], 3), 'bias': r(np.mean(s[mm] - o[mm]), 3)}
+    for nm, msk in [('cal', mm & (idx >= CAL[0]) & (idx <= CAL[1])), ('val', mm & (idx >= VAL[0]) & (idx <= VAL[1]))]:
+        out[nm] = r(np.corrcoef(o[msk], s[msk])[0, 1], 3)
+    return out
+dm = []
+for rw in rows:
+    if rw['melt'] and rw['meltModel']:
+        dm.append((pd.Timestamp(rw['meltModel']) - pd.Timestamp(rw['melt'])).days)
+D['snow'] = {'valid': valid, 'validGf': valid_gf, 'years': rows, 'corr': corr,
+             'cn': scf_cmp(R['sims']['gr4j_cn_scf']), 'cnModis': scf_cmp(R['sims']['gr4j_cn_modis_scf']),
+             'meltDiffMed': r(np.median(np.abs(dm)), 1) if dm else None,
+             'clearShare': {s: r(np.nanmean(m[f'{s}_clear']), 3) for s in ['terra', 'aqua', 'comb']},
+             'clearGf': r(np.nanmean(m['gf_basin_clear']), 3), 'nStations': int(v.code.nunique()), 'nObs': int(len(v))}
+P['snow'] = {'corr': corr, 'cn': D['snow']['cn'], 'cnModis': D['snow']['cnModis'], 'meltDiffMed': D['snow']['meltDiffMed'],
+             'clear': D['snow']['clearShare'], 'clearGf': D['snow']['clearGf'], 'nst': D['snow']['nStations'], 'nobs': D['snow']['nObs']}
+
+# анімація снігу MODIS на карті басейну (зима FOCAL): стани щодня 1 січня ... 15 квітня, по 4 пікселі в байті, gzip
+import gzip, pyproj
+from rasterio import features as rfeat
+from rasterio.transform import Affine
+zc = RAW / 'modis' / f'{FOCAL}_cube.npz'
+if zc.exists():
+    z = np.load(zc)
+    days = [dt.date.fromordinal(int(o)) for o in z['days']]
+    d0 = days.index(dt.date(FOCAL, 1, 1)); d1 = days.index(dt.date(FOCAL, 4, 15)) + 1
+    FW = 250; FH = int(round(fr.H * FW / fr.W))
+    s = fr.W / FW
+    uu, vv = np.meshgrid((np.arange(FW) + 0.5) * s, (np.arange(FH) + 0.5) * s)
+    ux = fr.x0 + uu / fr.k; uy = fr.y1 - vv / fr.k
+    tr = pyproj.Transformer.from_crs(CRS, '+proj=sinu +lon_0=0 +x_0=0 +y_0=0 +R=6371007.181 +units=m +no_defs', always_xy=True)
+    sx, sy = tr.transform(ux.ravel(), uy.ravel())
+    c0, r0, Wm, Hm = z['win']; tm = z['tm']
+    col = ((sx - tm[2]) / tm[0] - c0).astype(int); row = ((sy - tm[5]) / tm[4] - r0).astype(int)
+    ok = (col >= 0) & (col < Wm) & (row >= 0) & (row < Hm)
+    Tf = Affine(1 / fr.k * s, 0, fr.x0, 0, -1 / fr.k * s, fr.y1)
+    inb = rfeat.rasterize([(fr.basin, 1)], out_shape=(FH, FW), transform=Tf, dtype='uint8').ravel().astype(bool)
+    frames = []
+    for k in range(d0, d1):
+        st = np.full(FW * FH, 3, np.uint8)
+        cs = z['cube'][k][np.clip(row, 0, Hm - 1), np.clip(col, 0, Wm - 1)]
+        st = np.where(ok & inb, np.where(cs <= 1, 0, np.where(cs == 2, 1, np.where(cs == 3, 2, 3))), 3).astype(np.uint8)
+        frames.append(st)
+    A = np.stack(frames)                                   # кадри × пікселі
+    packed = (A[:, 0::4] | (A[:, 1::4] << 2) | (A[:, 2::4] << 4) | (A[:, 3::4] << 6)).astype(np.uint8) if FW * FH % 4 == 0 else None
+    if packed is None:
+        pad = (-A.shape[1]) % 4
+        A2 = np.concatenate([A, np.full((A.shape[0], pad), 3, np.uint8)], 1)
+        packed = (A2[:, 0::4] | (A2[:, 1::4] << 2) | (A2[:, 2::4] << 4) | (A2[:, 3::4] << 6)).astype(np.uint8)
+    (PUB / f'snow{FOCAL % 100}.bin').write_bytes(packed.tobytes())
+    (PUB / f'snow{FOCAL % 100}.gz').write_bytes(gzip.compress(packed.tobytes(), 9, mtime=0))
+    shares = [{'snow': r(float((fr_ == 0).sum()) / max(1, (fr_ <= 2).sum()), 3), 'cloud': r(float((fr_ == 2).sum()) / max(1, (fr_ <= 2).sum()), 3)} for fr_ in frames]
+    D['snow']['anim'] = {'start': str(dt.date(FOCAL, 1, 1)), 'n': d1 - d0, 'w': FW, 'h': FH, 'file': f'snow{FOCAL % 100}', 'shares': shares}
+    P['anim'] = {'n': d1 - d0, 'bytes': len(packed.tobytes()), 'gz': (PUB / f'snow{FOCAL % 100}.gz').stat().st_size}
+
+# ---------------------------------------------------------------- вода на знімках
+S2M = ['ndwi', 'mndwi', 'mndwi_otsu', 'awei', 'scl', 'mndwi_nir', 'rf']
+S1M = ['vv_fixed', 'vv_otsu', 'vh_fixed', 'change']
+qd = q_m3s.copy()
+
+
+def iou_table(recs, models):
+    """Середній індекс Жаккара (перетин / об'єднання) між парами моделей на перевірних блоках."""
+    out = {}
+    for i, a in enumerate(models):
+        for b in models[i + 1:]:
+            vals = []
+            for rc in recs:
+                k = f'{a}|{b}' if f'{a}|{b}' in rc['pair'] else f'{b}|{a}'
+                if k not in rc['pair'] or a not in rc['eval_water'] or b not in rc['eval_water']:
+                    continue
+                both = rc['pair'][k]; ua = rc['eval_water'][a] + rc['eval_water'][b] - both
+                if ua > 0.5:
+                    vals.append(both / ua)
+            out[f'{a}|{b}'] = r(np.mean(vals), 3) if vals else None
+    return out
+
+
+def gauge_corr(recs, models, key_area, min_clear, clear_key):
+    out = {}
+    for mdl in models:
+        xs, ys = [], []
+        for rc in recs:
+            if rc.get(clear_key, 0) < min_clear or mdl not in rc['water']:
+                continue
+            d = pd.Timestamp(rc['date'][:4] + '-' + rc['date'][4:6] + '-' + rc['date'][6:])
+            h = hb.get(d)
+            if h is None or not np.isfinite(h):
+                continue
+            xs.append(key_area(rc['water'][mdl])); ys.append(h)
+        if len(xs) >= 5:
+            s_ = spearmanr(xs, ys)
+            out[mdl] = {'rho': r(s_.statistic, 3), 'n': len(xs)}
+    return out
+
+
+temp_area = lambda w: w['basin'] - w['perm']              # вода поза постійними водоймами JRC
+s2p = RAW / 's2' / f'{FOCAL}.json'
+if s2p.exists():
+    S2 = json.loads(s2p.read_text())
+    recs = [x for x in S2['dates'] if x['clear_frac'] >= 0.3]
+    s2 = {'dates': [x['date'] for x in recs], 'clear': [x['clear_frac'] for x in recs], 'otsu': [x['otsu'] for x in recs],
+          'snow': [x['snow']['ndsi']['basin'] for x in recs], 'snowScl': [x['snow']['scl']['basin'] for x in recs],
+          'zones': S2['zones_km2'], 'models': {}}
+    for mdl in S2M:
+        s2['models'][mdl] = {k: [x['water'].get(mdl, {}).get(k) for x in recs] for k in ['basin', 'low', 'perm', 'seas', 'never', 'on_snow']}
+        s2['models'][mdl]['recall'] = [x['ref'].get(mdl, {}).get('recall') for x in recs]
+        s2['models'][mdl]['fa'] = [x['ref'].get(mdl, {}).get('false_alarm') for x in recs]
+    s2['iou'] = iou_table(recs, S2M)
+    s2['gauge'] = gauge_corr(recs, S2M, temp_area, 0.85, 'clear_frac')
+    s2['rfImp'] = next((x['rf_importance'] for x in recs if x.get('rf_importance')), None)
+    s2['hist'] = {x['date']: x['mndwi_hist'] for x in recs}
+    D['water'] = {'s2': s2}
+    P['s2'] = {'n': len(recs), 'clear≥0.85': sum(1 for x in recs if x['clear_frac'] >= 0.85), 'gauge': s2['gauge']}
+s1p = RAW / 's1' / f'{FOCAL}.json'
+if s1p.exists():
+    S1 = json.loads(s1p.read_text())
+    recs = [x for x in S1['scenes'] if x['cover'] >= 0.6]
+    s1 = {'dates': [x['date'] for x in recs], 'orbit': [x['orbit'] for x in recs], 'pass': [x['pass'] for x in recs],
+          'platform': [x['platform'] for x in recs], 'cover': [x['cover'] for x in recs], 'otsu': [x['otsu'] for x in recs],
+          'modisSnow': [x.get('modis_snow_km2') for x in recs], 'zones': S1['zones_km2'], 'models': {}}
+    for mdl in S1M:
+        s1['models'][mdl] = {k: [x['water'].get(mdl, {}).get(k) for x in recs] for k in ['basin', 'low', 'perm', 'seas', 'never', 'on_snow', 'on_land']}
+        s1['models'][mdl]['recall'] = [x['ref'].get(mdl, {}).get('recall') for x in recs]
+        s1['models'][mdl]['fa'] = [x['ref'].get(mdl, {}).get('false_alarm') for x in recs]
+    s1['iou'] = iou_table(recs, S1M)
+    s1['gauge'] = gauge_corr(recs, S1M, temp_area, 0.9, 'cover')
+    s1['hist'] = {x['date'] + '_' + str(x['orbit']): x['vv_hist'] for x in recs}
+    D.setdefault('water', {})['s1'] = s1
+    P['s1'] = {'n': len(recs), 'gauge': s1['gauge']}
+
+# багаторічний радарний ряд (40 м) і супутниковий «витратомір»: log Q = a + b · log A (A: вода поза постійними водоймами)
+yrs = []
+for p in sorted((RAW / 's1').glob('*_y.json')):
+    J = json.loads(p.read_text())
+    for x in J['scenes']:
+        if x['cover'] < 0.9:
+            continue
+        d = pd.Timestamp(x['date'][:4] + '-' + x['date'][4:6] + '-' + x['date'][6:])
+        q = qd.get(d)
+        if q is None or not np.isfinite(q):
+            continue
+        yrs.append({'date': str(d.date()), 'y': d.year, 'orbit': x['orbit'], 'q': float(q),
+                    **{m_: temp_area(x['water'][m_]) for m_ in ['vv_fixed', 'vv_otsu', 'vh_fixed'] if m_ in x['water']}})
+if yrs:
+    Y = pd.DataFrame(yrs)
+    sat = {'n': len(Y), 'years': sorted(Y.y.unique().tolist()), 'fits': {}}
+    for mdl in ['vv_fixed', 'vv_otsu', 'vh_fixed']:
+        if mdl not in Y:
+            continue
+        ok_ = (Y[mdl] > 0.5) & (Y.q > 0)
+        Yk = Y[ok_]
+        la, lq = np.log(Yk[mdl].values), np.log(Yk.q.values)
+        pred = np.full(len(Yk), np.nan)
+        for yy in Yk.y.unique():
+            tr_ = Yk.y.values != yy
+            if tr_.sum() < 10:
+                continue
+            b, a = np.polyfit(la[tr_], lq[tr_], 1)
+            pred[~tr_] = np.exp(a + b * la[~tr_])
+        okp = np.isfinite(pred)
+        b, a = np.polyfit(la, lq, 1)
+        sat['fits'][mdl] = {'a': r(a, 4), 'b': r(b, 4), 'rho': r(spearmanr(Yk[mdl], Yk.q).statistic, 3), 'n': int(len(Yk)),
+                            'loyo_nse_log': r(nse(np.log(Yk.q.values[okp]), np.log(pred[okp])), 3),
+                            'loyo_mape': r(np.median(np.abs(pred[okp] / Yk.q.values[okp] - 1)) * 100, 1),
+                            'pts': [[r(x_, 2), r(q_, 1), int(y_)] for x_, q_, y_ in zip(Yk[mdl], Yk.q, Yk.y)]}
+    D['runoff']['sat'] = sat
+    P['sat'] = {k: {kk: vv for kk, vv in v_.items() if kk != 'pts'} for k, v_ in sat['fits'].items()}
+
+# ---------------------------------------------------------------- мета, CSV, data.js
+D['meta'].update({'basinKm2': basin_km2, 'gauge': {'code': GAUGE['code'], 'name': 'Burzyn'}, 'nP': len(fmeta['p']),
+                  'nT': len(fmeta['tmean']), 'nSnow': len(fmeta['snow']), 'qMean': r(np.nanmean(q_m3s.values), 2),
+                  'modisImages': int(sum(int(np.load(p)['nimg'][0]) for p in winters().values())), 'winters': len(winters()),
+                  'focalPeak': next((x for x in rows if x['y'] == FOCAL), None)})
+def write_csv(name, header, rows_):
+    buf = io.StringIO(); w = csv.writer(buf); w.writerow(header); w.writerows(rows_)
+    (PUB / name).write_text(buf.getvalue(), encoding='utf8')
+dd = idx[sel]
+write_csv('daily.csv', ['date', 'Q_m3s_Burzyn', 'H_cm_Burzyn', 'H_cm_Osowiec', 'P_mm', 'T_C', 'snow_cm_stations', 'snow_cover_MODIS',
+                        'SWE_mm_CemaNeige'] + [f'Q_{k}' for k in MODELS],
+          [[str(d.date())] + [series[k][i] for k in ['q', 'hb', 'ho', 'p', 't', 'snow', 'scf', 'swe']] + [series['sims'][k][i] for k in MODELS]
+           for i, d in enumerate(dd)])
+write_csv('runoff_models.csv', ['model', 'period', 'NSE', 'KGE', 'r', 'alpha', 'beta'],
+          [[k, per_, *[R['res'][k][per_][mm] for mm in ['nse', 'kge', 'r', 'alpha', 'beta']]] for k in MODELS
+           for per_ in ['cal', 'val', 'cal_spring', 'val_spring']])
+write_csv('snow_validation.csv', ['sensor_threshold', 'n_clear', 'clear_share', 'accuracy', 'omission', 'commission', 'omission_thin', 'omission_thick'],
+          [[k, v_['n'], v_['clear_share'], v_['acc'], v_['omission'], v_['commission'], v_['omission_thin'], v_['omission_thick']]
+           for k, v_ in {**valid, **valid_gf}.items()])
+write_csv('winters.csv', list(rows[0].keys()), [list(x.values()) for x in rows])
+wr = []
+for sensor, key, ms in [('S2', 's2', S2M), ('S1', 's1', S1M)]:
+    W_ = D.get('water', {}).get(key)
+    if not W_:
+        continue
+    for i, d in enumerate(W_['dates']):
+        for mdl in ms:
+            mm = W_['models'][mdl]
+            wr.append([sensor, d, mdl] + [mm[k][i] if k in mm else None for k in ['basin', 'low', 'perm', 'seas', 'never', 'on_snow', 'recall', 'fa']])
+if wr:
+    write_csv('water_models.csv', ['sensor', 'date', 'model', 'km2_basin', 'km2_hand_lt2m', 'km2_permanent', 'km2_seasonal', 'km2_never_water',
+                                   'km2_on_snow', 'recall_permanent_water', 'false_alarm_stable_land'], wr)
+OUT_JS.write_text('// Згенеровано flood-demo/analysis/analyze_flood.py. Не редагувати вручну.\nexport const D = ' +
+                  json.dumps(D, ensure_ascii=False, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + ';\n', encoding='utf8')
+print(json.dumps(P, ensure_ascii=False, indent=1, default=str))
+print('data.js', round(OUT_JS.stat().st_size / 1024), 'КБ; series.json', round((PUB / 'series.json').stat().st_size / 1024), 'КБ')
