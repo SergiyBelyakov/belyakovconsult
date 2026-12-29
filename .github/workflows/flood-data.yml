@@ -51,7 +51,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Бібліотеки
-        run: pip install "numpy<2.3" scipy requests pystac-client planetary-computer rasterio shapely pyproj pillow
+        run: pip install "numpy<2.3" scipy scikit-learn requests pystac-client planetary-computer rasterio shapely pyproj pillow
       - name: Рельєф і OSM
         if: startsWith(matrix.task, 'basin')
         run: |

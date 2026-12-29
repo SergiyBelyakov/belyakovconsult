@@ -53,7 +53,12 @@ def models(bands, scl, valid, occ, wc, hand, train_blocks, rng):
     with np.errstate(divide='ignore', invalid='ignore'):
         ndwi = (g - n) / (g + n); mndwi = (g - s1) / (g + s1); ndvi = (n - r) / (n + r)
     awei = b + 2.5 * g - 1.5 * (n + s1) - 0.25 * s2
-    t_otsu, hist, rng_h = otsu(mndwi[valid & np.isfinite(mndwi)], -1, 1)
+    # Оцу по всьому басейну (вода займає частку відсотка, тож поріг ділить інші класи) і Оцу на заплаві (HAND < 5 м,
+    # де вода бувала за JRC), обмежений діапазоном −0,3 ... 0,6: друге йде в моделі
+    fin = valid & np.isfinite(mndwi)
+    t_glob, hist, rng_h = otsu(mndwi[fin], -1, 1)
+    fp = fin & (hand < 5) & (occ > 0)
+    t_otsu = otsu(mndwi[fp], -0.3, 0.6, 90)[0] if fp.sum() > 5000 else 0.0
     out = {'ndwi': ndwi > 0, 'mndwi': mndwi > 0, 'mndwi_otsu': mndwi > t_otsu, 'awei': awei > 0, 'scl': scl == 6,
            'mndwi_nir': (mndwi > 0) & (n < 0.15)}
     snow = {'ndsi': (mndwi > 0.4) & (n > 0.11) & (g > 0.1), 'scl': scl == 11}
@@ -63,7 +68,8 @@ def models(bands, scl, valid, occ, wc, hand, train_blocks, rng):
     feats = [b, g, r, n, s1, s2, ndwi, mndwi, ndvi]
     rf_mask = np.zeros_like(valid)
     iw = np.flatnonzero(water_ref & train_blocks); il = np.flatnonzero(land_ref & train_blocks)
-    info = {'otsu': t_otsu, 'mndwi_hist': hist, 'hist_range': rng_h, 'rf_train': [int(len(iw)), int(len(il))]}
+    info = {'otsu': t_otsu, 'otsu_global': t_glob, 'otsu_global_km2': round(float(((mndwi > t_glob) & valid).sum()) * 4e-4, 2),
+            'mndwi_hist': hist, 'hist_range': rng_h, 'rf_train': [int(len(iw)), int(len(il))]}
     if len(iw) >= 300 and len(il) >= 300:
         from sklearn.ensemble import RandomForestClassifier
         iw = rng.choice(iw, min(4000, len(iw)), replace=False); il = rng.choice(il, min(8000, len(il)), replace=False)
@@ -120,7 +126,8 @@ def main():
             water_ref = valid & (occ >= 90) & (wc == 80) & ev
             land_ref = valid & (occ == 0) & (hand >= 5) & np.isin(wc, (10, 50)) & ev
             r = {'date': d, 'tiles': [i.id for i in by[d]], 'clear_frac': round(float(frac), 4), 'clear_km2': round(float(valid.sum()) * 4e-4, 2),
-                 'otsu': round(info['otsu'], 3), 'rf_train': info['rf_train'], 'rf_importance': info.get('rf_importance'),
+                 'otsu': round(info['otsu'], 3), 'otsu_global': round(info['otsu_global'], 3), 'otsu_global_km2': info['otsu_global_km2'],
+                 'rf_train': info['rf_train'], 'rf_importance': info.get('rf_importance'),
                  'mndwi_hist': info['mndwi_hist'], 'snow': {}, 'water': {}, 'ref': {}, 'pair': {}}
             for k, m in SN.items():
                 r['snow'][k] = {z: round(float((m & zm).sum()) * 4e-4, 3) for z, zm in zones.items()}

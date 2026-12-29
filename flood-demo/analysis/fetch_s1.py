@@ -126,7 +126,12 @@ def main():
             frac = valid.sum() / basin.sum()
             if frac < 0.3:
                 log(k, 'skip coverage', round(float(frac), 3)); continue
-            t_otsu, hist, hr = otsu(vvd[valid], -30, 0, 120)
+            # Оцу по всьому басейну ділить ліс і поля, а не воду й сушу (води мало); модель бере Оцу на заплаві
+            # (HAND < 5 м, де вода бувала за JRC) в діапазоні −26 ... −14 дБ
+            t_glob, hist, hr = otsu(vvd[valid], -30, 0, 120)
+            fp = valid & (hand < 5) & (occ > 0) & np.isfinite(vvd)
+            t_otsu = otsu(vvd[fp], -26, -14, 60)[0] if fp.sum() > 2000 else -18.0
+            vh_hist = otsu(vhd[valid & np.isfinite(vhd)], -35, -5, 120)[1]
             M = {'vv_fixed': vvd < -18, 'vv_otsu': vvd < t_otsu, 'vh_fixed': vhd < -24}
             if k[2] in refs:
                 M['change'] = ((vvd - refs[k[2]]) < -3) & (vvd < -15)
@@ -134,7 +139,9 @@ def main():
                 M[m] = M[m] & valid
             r = {'date': k[0], 'platform': k[1], 'orbit': k[2], 'pass': k[3], 'frames': [i.id for i in by[k]],
                  'cover': round(float(frac), 4), 'valid_km2': round(float(valid.sum()) * PX_KM2, 2), 'otsu': round(t_otsu, 2),
-                 'vv_hist': hist, 'water': {}, 'ref': {}, 'pair': {}, 'res': RES,
+                 'otsu_global': round(t_glob, 2), 'otsu_global_km2': round(float(((vvd < t_glob) & valid).sum()) * PX_KM2, 2),
+                 'vv_hist': hist, 'vh_hist': vh_hist, 'water': {}, 'ref': {}, 'pair': {}, 'res': RES,
+                 'vh_med': {z: round(float(np.nanmedian(vhd[zm & valid])), 2) for z, zm in zones.items() if (zm & valid).any()},
                  'vv_med': {z: round(float(np.nanmedian(vvd[zm & valid])), 2) for z, zm in zones.items() if (zm & valid).any()}}
             snowm = None
             if ml is not None and k[0] in ml[2]:
