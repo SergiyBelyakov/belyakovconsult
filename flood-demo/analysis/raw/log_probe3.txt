@@ -1,0 +1,5 @@
+DS 2167 200 1
+   32097 Usługa przeglądania WMS dla MPHP10k | xml | https://wody.isok.gov.pl/gpservices/KZGW/ISOK_MPHP/MapServer/WMSServer?REQUEST=GetCapabilities&SERVICE=WMS |  | None
+DS 2170 200 2
+   53970 Baza danych przestrzennych granic PGWWP | zip | https://api.dane.gov.pl/media/resources/20240119/granice_RZGW_ZZ_NW_v1.08.gdb.zip | https://api.dane.gov.pl/resources/53970,baza-danych-przestrzennych-granic-pgwwp/file | 17859626
+   32098 Usługa przeglądania WMS dla granic PGWWP | xml | https://wody.isok.gov.pl/gpservices/KZGW2/REG_ISOK_RZGW/MapServer/WMSServer?REQUEST=GetCapabilities&SERVICE=WMS |  | None
