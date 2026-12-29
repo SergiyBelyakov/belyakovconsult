@@ -101,11 +101,23 @@ def main():
     rivers = osm_rivers()
     burn = np.zeros((H, W), np.float32)
     shapes = []
+    from shapely.geometry import box
+    west = box(20.0, 50.0, 23.10, 56.0)
     for f in rivers:
         w = f['properties']['w']
-        # канали теж: каналізована Нетта (Августівський канал) і Канал Рудзький несуть воду озер Августова й річки Елк
-        # до Бебжі; без них рельєф відводить ці підбасейни повз Бебжу
-        g = stransform(lambda x, y, z=None: TO_UTM.transform(x, y), shape(f['geometry']))
+        nm = (f['properties'].get('name') or '').lower()
+        gll = shape(f['geometry'])
+        if w == 'canal':
+            # лише три канали, які несуть головний стік: каналізована Нетта (Августівський канал на захід від 23,10° сх. д.,
+            # далі на схід він перетинає вододіл з Німаном), Бистрий канал в Августові і Рудзький канал (річка Елк до Бебжі).
+            # Меліоративні канали не впалюються: вони з'єднують сусідні водозбори й відводять частину басейну повз Бурзин
+            if nm not in ('kanał augustowski', 'kanał rudzki', 'kanał bystry'):
+                continue
+            if nm == 'kanał augustowski':
+                gll = gll.intersection(west)
+                if gll.is_empty:
+                    continue
+        g = stransform(lambda x, y, z=None: TO_UTM.transform(x, y), gll)
         shapes.append((g, 2.0 if w == 'stream' else 5.0))
     for depth in (2.0, 5.0):
         m = features.rasterize([(g, 1) for g, d in shapes if d == depth], out_shape=(H, W), transform=T, all_touched=True, dtype='uint8')

@@ -34,11 +34,18 @@ def get(url, tries=4):
 
 
 def zip_rows(content):
+    # файли 2023-2024 років IMGW випустило в іншому вигляді: UTF-8 (часом з BOM) і крапка з комою замість коми
     z = zipfile.ZipFile(io.BytesIO(content))
     out = {}
     for nm in z.namelist():
-        txt = z.read(nm).decode('cp1250', 'replace')
-        out[nm] = [[c.strip() for c in row] for row in csv.reader(io.StringIO(txt)) if row]
+        raw = z.read(nm)
+        try:
+            txt = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            txt = raw.decode('cp1250', 'replace')
+        first = txt[:2000].splitlines()[0] if txt else ''
+        delim = ';' if first.count(';') > first.count(',') else ','
+        out[nm] = [[c.strip() for c in row] for row in csv.reader(io.StringIO(txt), delimiter=delim) if row]
     return out
 
 
@@ -87,7 +94,10 @@ def hydro():
                 else:
                     ice.append(r)
             if len(rows) + len(ice) == n0:
-                log('no basin rows in', url, nm, len(lines), lines[:3])
+                hits = [ln for ln in lines if any('BURZYN' in c.upper() or 'BIEBRZA' in c.upper() for c in ln[:3])]
+                log('no basin rows in', url, nm, len(lines), lines[:2], 'name hits', len(hits), hits[:3])
+            elif y >= 2023:
+                log('rows from', url, nm, len(rows) + len(ice) - n0)
     # опис форматів
     for n in listing(B + 'dane_hydrologiczne/dobowe/'):
         if not re.fullmatch(r'\d{4}/', n):
