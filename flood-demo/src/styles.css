@@ -162,6 +162,23 @@ canvas.sf-img-layer { image-rendering: pixelated; }
 .sf-warm { color: #FF8F84; }
 
 
+/* ---------- перемикачі рядів, таблиці ---------- */
+.sf-toggles { margin-bottom: 8px; }
+.sf-tg { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12px var(--body); cursor: pointer; }
+.sf-tg i { width: 16px; height: 3px; border-radius: 2px; background: var(--c); }
+.sf-tg.off { opacity: .45; }
+.sf-tg.off i { background: transparent; border-top: 2px dashed var(--c); height: 0; }
+.sf-dot { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; }
+.sf-table td small { display: block; font-size: 11px; color: var(--faint); }
+.sf-table tr.on td { background: rgba(217, 4, 41, .1); }
+.sf-table td.num, .sf-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sf-app .oe-kv span small { font-size: 11px; color: var(--muted); line-height: 1.45; }
+.sf-models { display: flex; flex-wrap: wrap; gap: 6px; }
+.sf-models button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12.5px var(--body); cursor: pointer; }
+.sf-models button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.sf-models button.on { border-color: rgba(217, 4, 41, .7); background: rgba(217, 4, 41, .2); color: #fff; }
+.sf-mapwrap { display: grid; gap: 10px; }
+
 @media (max-width: 1180px) {
   .sf-side, .sf-two { grid-template-columns: 1fr; }
   .sf-finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
