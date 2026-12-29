@@ -9,23 +9,9 @@
   "warn": "380",
   "zero": "98.942",
   "km": "7.88",
-  "area_km2": 5721.7,
+  "area_km2": 4585.6,
   "snap_m": 8,
   "label": 1
- },
- {
-  "code": "153220160",
-  "name": "Osowiec 2",
-  "river": "Ełk (Kanał Rudzki)",
-  "lon": 22.6267,
-  "lat": 53.4867,
-  "alarm": "490",
-  "warn": "460",
-  "zero": "103.591",
-  "km": "1.16",
-  "area_km2": 4793.5,
-  "snap_m": 850,
-  "label": 2
  },
  {
   "code": "153220170",
@@ -37,9 +23,9 @@
   "warn": "400",
   "zero": "103.597",
   "km": "51.23",
-  "area_km2": 4793.5,
+  "area_km2": 3534.5,
   "snap_m": 36,
-  "label": 3
+  "label": 2
  },
  {
   "code": "153220250",
@@ -51,8 +37,22 @@
   "warn": null,
   "zero": "105.949",
   "km": "76.9",
-  "area_km2": 2276.4,
+  "area_km2": 3064.9,
   "snap_m": 63,
+  "label": 3
+ },
+ {
+  "code": "153220260",
+  "name": "Dębowo",
+  "river": "Biebrza",
+  "lon": 22.9303,
+  "lat": 53.6097,
+  "alarm": "300",
+  "warn": "270",
+  "zero": "108.151",
+  "km": "84.1",
+  "area_km2": 1342.8,
+  "snap_m": 34,
   "label": 4
  },
  {
@@ -70,20 +70,6 @@
   "label": 5
  },
  {
-  "code": "153220260",
-  "name": "Dębowo",
-  "river": "Biebrza",
-  "lon": 22.9303,
-  "lat": 53.6097,
-  "alarm": "300",
-  "warn": "270",
-  "zero": "108.151",
-  "km": "84.1",
-  "area_km2": 967.5,
-  "snap_m": 82,
-  "label": 6
- },
- {
   "code": "153230070",
   "name": "Sztabin",
   "river": "Biebrza",
@@ -95,21 +81,7 @@
   "km": "109.26",
   "area_km2": 862.0,
   "snap_m": 38,
-  "label": 7
- },
- {
-  "code": "153220220",
-  "name": "Woźnawieś",
-  "river": "Lega",
-  "lon": 22.7494,
-  "lat": 53.6836,
-  "alarm": null,
-  "warn": null,
-  "zero": "112.524",
-  "km": "44.02",
-  "area_km2": 749.2,
-  "snap_m": 59,
-  "label": 8
+  "label": 6
  },
  {
   "code": "153220060",
@@ -123,35 +95,7 @@
   "km": "58.4",
   "area_km2": 665.2,
   "snap_m": 38,
-  "label": 9
- },
- {
-  "code": "153220200",
-  "name": "Rajgród",
-  "river": "Jegrznia",
-  "lon": 22.7017,
-  "lat": 53.7306,
-  "alarm": "160",
-  "warn": "140",
-  "zero": "116.022",
-  "km": "55.67",
-  "area_km2": 664.8,
-  "snap_m": 42,
-  "label": 10
- },
- {
-  "code": "153220190",
-  "name": "Rajgród 2",
-  "river": "Jez.Rajgrodzkie",
-  "lon": 22.6997,
-  "lat": 53.7328,
-  "alarm": "240",
-  "warn": "225",
-  "zero": "116.162",
-  "km": "55.96",
-  "area_km2": 661.7,
-  "snap_m": 15,
-  "label": 11
+  "label": 7
  },
  {
   "code": "153230020",
@@ -165,7 +109,7 @@
   "km": "13.41",
   "area_km2": 645.7,
   "snap_m": 40,
-  "label": 12
+  "label": 8
  },
  {
   "code": "153220150",
@@ -179,7 +123,7 @@
   "km": "71.09",
   "area_km2": 501.8,
   "snap_m": 13,
-  "label": 13
+  "label": 9
  },
  {
   "code": "153220090",
@@ -193,7 +137,7 @@
   "km": "6.28",
   "area_km2": 497.2,
   "snap_m": 41,
-  "label": 14
+  "label": 10
  },
  {
   "code": "153220290",
@@ -207,7 +151,7 @@
   "km": "3",
   "area_km2": 389.7,
   "snap_m": 74,
-  "label": 15
+  "label": 11
  },
  {
   "code": "153220110",
@@ -221,7 +165,7 @@
   "km": "89.55",
   "area_km2": 384.5,
   "snap_m": 91,
-  "label": 16
+  "label": 12
  },
  {
   "code": "153220240",
@@ -235,7 +179,7 @@
   "km": "72.48",
   "area_km2": 305.3,
   "snap_m": 6,
-  "label": 17
+  "label": 13
  },
  {
   "code": "153230130",
@@ -249,7 +193,7 @@
   "km": "7.04",
   "area_km2": 259.3,
   "snap_m": 5,
-  "label": 18
+  "label": 14
  },
  {
   "code": "154220030",
@@ -263,7 +207,35 @@
   "km": "89.33",
   "area_km2": 240.1,
   "snap_m": 32,
-  "label": 19
+  "label": 15
+ },
+ {
+  "code": "153220160",
+  "name": "Osowiec 2",
+  "river": "Ełk (Kanał Rudzki)",
+  "lon": 22.6267,
+  "lat": 53.4867,
+  "alarm": "490",
+  "warn": "460",
+  "zero": "103.591",
+  "km": "1.16",
+  "area_km2": 122.9,
+  "snap_m": 73,
+  "label": 16
+ },
+ {
+  "code": "153220220",
+  "name": "Woźnawieś",
+  "river": "Lega",
+  "lon": 22.7494,
+  "lat": 53.6836,
+  "alarm": null,
+  "warn": null,
+  "zero": "112.524",
+  "km": "44.02",
+  "area_km2": 84.4,
+  "snap_m": 59,
+  "label": 17
  },
  {
   "code": "153220050",
@@ -277,6 +249,34 @@
   "km": "50.91",
   "area_km2": 75.5,
   "snap_m": 95,
+  "label": 18
+ },
+ {
+  "code": "153220190",
+  "name": "Rajgród 2",
+  "river": "Jez.Rajgrodzkie",
+  "lon": 22.6997,
+  "lat": 53.7328,
+  "alarm": "240",
+  "warn": "225",
+  "zero": "116.162",
+  "km": "55.96",
+  "area_km2": 48.6,
+  "snap_m": 2501,
+  "label": 19
+ },
+ {
+  "code": "153220200",
+  "name": "Rajgród",
+  "river": "Jegrznia",
+  "lon": 22.7017,
+  "lat": 53.7306,
+  "alarm": "160",
+  "warn": "140",
+  "zero": "116.022",
+  "km": "55.67",
+  "area_km2": 48.6,
+  "snap_m": 2272,
   "label": 20
  },
  {
@@ -308,20 +308,6 @@
   "label": 22
  },
  {
-  "code": "153220140",
-  "name": "Przechody",
-  "river": "Ełk (Kanał.Rudzki)",
-  "lon": 22.5864,
-  "lat": 53.555,
-  "alarm": "360",
-  "warn": "330",
-  "zero": "108.018",
-  "km": "11.45",
-  "area_km2": 33.9,
-  "snap_m": 20,
-  "label": 23
- },
- {
   "code": "153220280",
   "name": "Białobrzegi",
   "river": "Netta",
@@ -331,8 +317,22 @@
   "warn": "200",
   "zero": "116.435",
   "km": "32.64",
-  "area_km2": 31.4,
-  "snap_m": 35,
+  "area_km2": 31.6,
+  "snap_m": 56,
+  "label": 23
+ },
+ {
+  "code": "153220140",
+  "name": "Przechody",
+  "river": "Ełk (Kanał.Rudzki)",
+  "lon": 22.5864,
+  "lat": 53.555,
+  "alarm": "360",
+  "warn": "330",
+  "zero": "108.018",
+  "km": "11.45",
+  "area_km2": 28.8,
+  "snap_m": 20,
   "label": 24
  },
  {
@@ -345,50 +345,8 @@
   "warn": null,
   "zero": "115.623",
   "km": "14.75",
-  "area_km2": 20.2,
-  "snap_m": 3028,
+  "area_km2": 21.0,
+  "snap_m": 931,
   "label": 25
- },
- {
-  "code": "153220120",
-  "name": "Sordachy",
-  "river": "Jez. Selmęt Wielki",
-  "lon": 0.0,
-  "lat": 0.0,
-  "alarm": null,
-  "warn": null,
-  "zero": null,
-  "km": null,
-  "area_km2": 0.0,
-  "snap_m": 6351761,
-  "label": 26
- },
- {
-  "code": "153230050",
-  "name": "Przewięź",
-  "river": "Jez. Studzieniczne",
-  "lon": 0.0,
-  "lat": 0.0,
-  "alarm": null,
-  "warn": null,
-  "zero": null,
-  "km": null,
-  "area_km2": 0.0,
-  "snap_m": 6351761,
-  "label": 27
- },
- {
-  "code": "153230040",
-  "name": "Przewięź",
-  "river": "Jez. Białe Augustowskie",
-  "lon": 0.0,
-  "lat": 0.0,
-  "alarm": null,
-  "warn": null,
-  "zero": null,
-  "km": null,
-  "area_km2": 0.0,
-  "snap_m": 6351761,
-  "label": 28
  }
 ]
