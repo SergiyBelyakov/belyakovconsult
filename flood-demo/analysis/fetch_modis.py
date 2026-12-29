@@ -46,7 +46,7 @@ def main():
     T60 = g['transform']; W60, H60 = int(g['W']), int(g['H'])
     gauges = json.loads((RAW / 'static' / 'gauges.json').read_text())
     lab = [x['label'] for x in gauges if x['code'] == GAUGE['code']][0]
-    basin60 = g['labels'] > 0
+    basin60 = g['basin'] if 'basin' in g.files else g['labels'] > 0
     # мітки: найближчий пост вище за течією; басейн Бурзина = усі мітки, чий басейн вкладений (тут усі пости басейну)
     forest60 = g['wc'] == 10
 
