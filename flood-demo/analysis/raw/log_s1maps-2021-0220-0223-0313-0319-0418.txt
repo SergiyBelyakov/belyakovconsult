@@ -1,0 +1,9 @@
+grid 5559 5652 items 175 passes 117 13 s
+reference orbit 29 5 151 s
+reference orbit 153 5 286 s
+('20210220', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -16.5 {'vv_fixed': 44.834, 'vv_otsu': 437.339, 'vh_fixed': 406.672, 'change': 1407.156} 27 s
+('20210223', 'SENTINEL-1B', 153, 'descending') cover 1.0 otsu -15.9 {'vv_fixed': 2.535, 'vv_otsu': 34.55, 'vh_fixed': 19.101, 'change': 15.747} 31 s
+('20210313', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -17.3 {'vv_fixed': 48.086, 'vv_otsu': 78.504, 'vh_fixed': 9.77, 'change': 47.886} 27 s
+('20210319', 'SENTINEL-1B', 153, 'descending') cover 1.0 otsu -18.1 {'vv_fixed': 79.976, 'vv_otsu': 76.807, 'vh_fixed': 87.879, 'change': 95.04} 30 s
+('20210418', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.5 {'vv_fixed': 108.278, 'vv_otsu': 104.434, 'vh_fixed': 15.71, 'change': 25.568} 26 s
+done 5 445 s
