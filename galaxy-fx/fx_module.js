@@ -11,11 +11,11 @@
    6 кольорокорекція: баланс білого, підйом/гамма/підсилення, розділене
      тонування, насиченість, контраст;
    7 короткі підписи Цифрової Землі у двох колонках із виносками.
-   ?fx=0 вимикає все, ?fx=refl,bloom вмикає лише названі, ?grade=ruby.
+   ?fx=0 вимикає все, ?fx=rays,bloom вмикає лише названі, ?grade=ruby.
    ========================================================================== */
 
 const FX_KEY = 'bc-galaxy-fx-test';
-const FX_LIST = ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade', 'labels'];
+const FX_LIST = ['inst', 'depth', 'bloom', 'rays', 'grade', 'labels', 'cursor'];
 const GRADES = {
   neutral: { wb: [1, 1, 1], lift: [0, 0, 0], gamma: [1, 1, 1], gain: [1, 1, 1], sat: 1, con: 1, sh: [0, 0, 0], hi: [0, 0, 0] },
   cinema: { wb: [1.015, 1.0, 0.98], lift: [-0.006, -0.003, 0.003], gamma: [1.0, 1.0, 1.03], gain: [1.04, 1.02, 0.99], sat: 1.07, con: 1.08, sh: [-0.012, 0.004, 0.02], hi: [0.024, 0.01, -0.006] },
@@ -26,7 +26,7 @@ const FX = {
   on: {}, grade: 'cinema', hold: false,
   planeY: -11, planeR: 150,
   ok: false, T: null, progs: {}, buf: {}, inst: null, nShard: 0, nMote: 0,
-  P: { inst: 0, refl: 0, depth: 0, bloom: 0, rays: 0, grade: 0 },
+  P: { inst: 0, depth: 0, bloom: 0, rays: 0, grade: 0 },
   G: null,
   F: { light: [0.5, 0.5], lightK: 0, glow: [0, 0, 0], fogNear: 60, fogFar: 300, fogCol: [0.42, 0.5, 0.72], threshold: 0.72, planeK: 0 }
 };
@@ -41,44 +41,10 @@ const FX = {
   const g = params.get('grade');
   if (g && GRADES[g]) FX.grade = g;
   FX.G = JSON.parse(JSON.stringify(GRADES[FX.on.grade ? FX.grade : 'neutral']));
-  ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade'].forEach(k => { FX.P[k] = FX.on[k] ? 1 : 0; });
+  ['inst', 'depth', 'bloom', 'rays', 'grade'].forEach(k => { FX.P[k] = FX.on[k] ? 1 : 0; });
 })();
 function fxSave() { try { localStorage.setItem(FX_KEY, JSON.stringify(Object.assign({}, FX.on, { preset: FX.grade }))); } catch (e) { /* private mode */ } }
-const fxOn = k => !!FX.on[k] && !FX.hold && (k === 'grade' || k === 'labels' || R.q.name !== 'low');
-
-SH.fxPlaneFS = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec2 vUv;
-varying vec2 vNdc;
-uniform sampler2D uRefl, uReflB;
-uniform vec3 uEye, uRight, uUp, uFwd, uGlow;
-uniform vec2 uCenter;
-uniform float uTan, uAspect, uPlaneY, uK, uRadius;
-void main() {
-  vec2 p = vNdc - uCenter;
-  vec3 dir = uFwd + uRight * (p.x * uTan * uAspect) + uUp * (p.y * uTan);
-  float h = uEye.y - uPlaneY;
-  if (h <= 0.05 || dir.y > -0.0005) { gl_FragColor = vec4(0.0); return; }
-  float t = h / -dir.y;
-  vec3 P = uEye + dir * t;
-  float dist = t * length(dir);
-  float rr = length(P.xz);
-  float fade = (1.0 - smoothstep(uRadius * 0.4, uRadius, rr)) * uK;
-  if (fade <= 0.001) { gl_FragColor = vec4(0.0); return; }
-  float cosT = clamp(-dir.y / length(dir), 0.0, 1.0);
-  float fres = 0.12 + 0.88 * pow(1.0 - cosT, 4.0);
-  float rough = smoothstep(20.0, 160.0, dist);
-  vec3 refl = mix(texture2D(uRefl, vUv).rgb, texture2D(uReflB, vUv).rgb, 0.25 + 0.75 * rough);
-  refl = refl / (1.0 + dot(refl, vec3(0.7))) * 2.1;
-  vec3 pool = uGlow * exp(-rr * rr / 1400.0);
-  float a = 0.66 * fade;
-  vec3 col = (vec3(0.0025, 0.0035, 0.006) + pool) * a + refl * fres * 1.15 * fade;
-  gl_FragColor = vec4(col, a);
-}`;
+const fxOn = k => !!FX.on[k] && !FX.hold && (k === 'grade' || k === 'labels' || k === 'cursor' || R.q.name !== 'low');
 
 SH.fxDown13FS = `
 precision mediump float;
@@ -314,7 +280,6 @@ function fxInit() {
   const gl = R.gl;
   FX.ok = false;
   try {
-    FX.progs.plane = glProgram(SH.fullVS, SH.fxPlaneFS, ['aPos']);
     FX.progs.down13 = glProgram(SH.fullVS, SH.fxDown13FS, ['aPos']);
     FX.progs.up = glProgram(SH.fullVS, SH.fxUpFS, ['aPos']);
     FX.progs.rays = glProgram(SH.fullVS, SH.fxRaysFS, ['aPos']);
@@ -360,7 +325,7 @@ function fxInit() {
 
 function fxResize(w, h) {
   const old = FX.T;
-  if (old) { old.mip.forEach(glFreeTarget); [old.refl, old.reflB, old.reflC, old.rays].forEach(glFreeTarget); }
+  if (old) { old.mip.forEach(glFreeTarget); glFreeTarget(old.rays); }
   FX.T = null;
   if (!FX.ok || !R.T) return;
   const hdr = R.T.scene.hdr, mip = [];
@@ -370,9 +335,9 @@ function fxResize(w, h) {
     if (!t) { mip.forEach(glFreeTarget); return; }
     mip.push(t); mw /= 2; mh /= 2;
   }
-  const refl = glTarget(w / 2, h / 2, hdr), reflB = glTarget(w / 4, h / 4, hdr), reflC = glTarget(w / 4, h / 4, hdr), rays = glTarget(w / 4, h / 4, hdr);
-  if (mip.length < 3 || !refl || !reflB || !reflC || !rays) { mip.forEach(glFreeTarget); [refl, reflB, reflC, rays].forEach(glFreeTarget); return; }
-  FX.T = { mip, refl, reflB, reflC, rays };
+  const rays = glTarget(w / 4, h / 4, hdr);
+  if (mip.length < 3 || !rays) { mip.forEach(glFreeTarget); glFreeTarget(rays); return; }
+  FX.T = { mip, rays };
 }
 
 function fxPass(prog, src, dst, setup) {
@@ -405,14 +370,11 @@ function fxInstAttribs(prog, perVertex, stride, idLoc) {
   return li;
 }
 
-// Два набори процедурних екземплярів одним мешем: пояс кристалів довкола галактики (видно здалеку)
-// і пояс астероїдів між Марсом і Юпітером у Цифровій Землі.
+// Процедурні екземпляри: пояс кристалів довкола галактики (видно здалеку, зблизька тане).
 function fxBelts(F) {
   const out = [];
   const gk = FX.P.inst * smoothstep(55, 115, F.focus);
   if (gk > 0.004) out.push({ k: gk, c: [0, 0, 0], u: [1, 0, 0], v: [0, 0.1197, 0.9928], n: [0, 0.9928, -0.1197], light: [0, 0, 0], r0: 63, rw: 13, h: 1.5, s: 1, speed: 0.035, time: F.time, ruby: 0.955, near: [8, 34], far: [190, 330], mirror: true });
-  const sk = FX.P.inst * smoothstep(0, 1, EFX.vis) * smoothstep(0.55, 0.95, S.form);
-  if (sk > 0.004) out.push({ k: sk * 0.9, c: SOLAR.p, u: PU, v: PV, n: PN, light: SOLAR.p, r0: 1.16, rw: 0.2, h: 0.05, s: 0.032, speed: 1.4, time: EFX.t, ruby: 2.0, near: [0.6, 2.2], far: [24, 46], mirror: false });
   return out;
 }
 function fxDrawShards(F, mirror, halfH) {
@@ -459,57 +421,6 @@ function fxDrawMotes(F) {
   gl.blendFunc(gl.ONE, gl.ONE);
   FX.inst.draw(gl.TRIANGLES, 0, 6, FX.nMote);
   FX.inst.div(li, 0);
-}
-
-function fxDrawPlane(F, X) {
-  const gl = R.gl, p = FX.progs.plane, u = p.u;
-  gl.useProgram(p.p);
-  setCam(p, F);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, X.refl.tex); gl.uniform1i(u.uRefl, 0);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, X.reflB.tex); gl.uniform1i(u.uReflB, 1);
-  gl.uniform1f(u.uPlaneY, FX.planeY);
-  gl.uniform1f(u.uRadius, FX.planeR);
-  gl.uniform1f(u.uK, FX.P.refl * FX.F.planeK);
-  gl.uniform3fv(u.uGlow, FX.F.glow);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  drawFull(p);
-  gl.activeTexture(gl.TEXTURE0);
-}
-
-// Дзеркальний прохід: та сама сцена, віддзеркалена відносно площини y = planeY, у половинній роздільності.
-// Викликається, коли програма зір уже налаштована на кадр.
-function fxReflect(F, X, st) {
-  const gl = R.gl, u = st.u;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, X.refl.fb);
-  gl.viewport(0, 0, X.refl.w, X.refl.h);
-  gl.clearColor(0, 0, 0, 1);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
-  gl.uniform1f(u.uMirror, 1);
-  gl.uniform1f(u.uDpr, R.rdpr * X.refl.w / R.rw);
-  gl.uniform2f(u.uViewport, X.refl.w, X.refl.h);
-  gl.drawArrays(gl.POINTS, R.ranges.A[0], R.ranges.A[1]);
-  gl.drawArrays(gl.POINTS, R.ranges.C[0], R.ranges.C[1]);
-  const sp = R.progs.sprite;
-  gl.useProgram(sp.p);
-  setCam(sp, F);
-  gl.uniform1f(sp.u.uMirror, 1);
-  gl.uniform1f(sp.u.uPlaneY, FX.planeY);
-  drawSprites(F.sprites.back, sp, F);
-  drawSprites(F.sprites.front, sp, F);
-  gl.uniform1f(sp.u.uMirror, 0);
-  fxDrawShards(F, true, X.refl.h / 2);
-  gl.disable(gl.BLEND);
-  fxPass(FX.progs.down13, X.refl, X.reflB, (uu, src) => gl.uniform2f(uu.uTexel, 1 / src.w, 1 / src.h));
-  for (let i = 0; i < 2; i++) {
-    fxPass(R.progs.blur, X.reflB, X.reflC, (uu, src) => gl.uniform2f(uu.uDir, 1 / src.w, 0));
-    fxPass(R.progs.blur, X.reflC, X.reflB, (uu, src) => gl.uniform2f(uu.uDir, 0, 1 / src.h));
-  }
-  gl.useProgram(st.p);
-  gl.uniform1f(u.uMirror, 0);
-  gl.uniform1f(u.uDpr, R.rdpr);
-  gl.uniform2f(u.uViewport, R.rw, R.rh);
 }
 
 // Пост-обробка тестової версії: блум (старий або піраміда), промені, кольорокорекція.
@@ -587,7 +498,7 @@ function fxPost(F, T, X) {
 // Плавні переходи ефектів, світло для променів, туман і площина: раз на кадр перед рендером.
 function fxUpdate(F, b, dt) {
   const k = S.reduced ? 1 : 1 - Math.exp(-dt * 5);
-  ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade'].forEach(key => { FX.P[key] = mix(FX.P[key], fxOn(key) ? 1 : 0, k); });
+  ['inst', 'depth', 'bloom', 'rays', 'grade'].forEach(key => { FX.P[key] = mix(FX.P[key], fxOn(key) ? 1 : 0, k); });
   const tgt = GRADES[FX.on.grade ? FX.grade : 'neutral'], G = FX.G;
   ['wb', 'lift', 'gamma', 'gain', 'sh', 'hi'].forEach(key => { for (let i = 0; i < 3; i++) G[key][i] = mix(G[key][i], tgt[key][i], k); });
   G.sat = mix(G.sat, tgt.sat, k); G.con = mix(G.con, tgt.con, k);
@@ -607,7 +518,6 @@ function fxUpdate(F, b, dt) {
   FX.F.lightK = mix(FX.F.lightK, lk, S.reduced ? 1 : 1 - Math.exp(-dt * 6));
   const core = smoothstep(0.08, 0.8, S.form) * (1 - 0.5 * F.selK);
   FX.F.glow = [0.05 * core, 0.038 * core, 0.03 * core];
-  FX.F.planeK = smoothstep(2, 9, b.eye[1] - FX.planeY) * smoothstep(0.05, 0.6, S.form) * smoothstep(60, 120, F.focus);
   FX.F.fogNear = F.focus * 0.62;
   FX.F.fogFar = F.focus * 1.75 + 12;
 }

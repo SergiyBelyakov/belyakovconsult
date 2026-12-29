@@ -73,17 +73,6 @@ function glRender(F) {
   gl.uniform3fv(u.uFogCol, FX.F.fogCol);
   gl.uniform1f(u.uEmis, X ? FX.P.bloom * 0.6 : 0);
 
-  // 2b. Planar reflection (test): mirrored pass, then the dark mirror over the sky
-  if (X && FX.P.refl > 0.004 && FX.F.planeK > 0.004) {
-    fxReflect(F, X, st);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, T.scene.fb);
-    gl.viewport(0, 0, R.rw, R.rh);
-    gl.enable(gl.BLEND);
-    fxDrawPlane(F, X);
-    gl.useProgram(st.p);
-    bindAttribs(st, R.buf.stars, starLayout, STRIDE);
-  }
-
   gl.blendFunc(gl.ONE, gl.ONE);
   gl.drawArrays(gl.POINTS, R.ranges.A[0], R.ranges.A[1]);
   // dust lanes

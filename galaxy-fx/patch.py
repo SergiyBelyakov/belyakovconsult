@@ -122,6 +122,10 @@ void main() {
     rep("""  else if (bc.type === 'topic' || bc.type === 'study') { x = bc.flip ? bc.x - 12 - pw : bc.x + 12; y = bc.y + bc.h / 2 + 10; }""",
         """  else if (bc.type === 'study' && bc.coOn && bc.co) { x = bc.side === 'L' ? bc.x + bc.co.cx + bc.w - pw : bc.x + bc.co.cx; y = bc.y + bc.co.cy + bc.h / 2 + 10; }
   else if (bc.type === 'topic' || bc.type === 'study') { x = bc.flip ? bc.x - 12 - pw : bc.x + 12; y = bc.y + bc.h / 2 + 10; }""")
+    # ---- tech cursor
+    rep("  if (bc && r.mag && bc.o > 0.3) { tx = mix(tx, bc.x, 0.3); ty = mix(ty, bc.y, 0.3); }",
+        "  if (bc && r.mag && bc.o > 0.3 && !FXC.on) { tx = mix(tx, bc.x, 0.3); ty = mix(ty, bc.y, 0.3); }")
+    rep("  cursorRing.classList.toggle('mag', !!r.mag);\n}", "  cursorRing.classList.toggle('mag', !!r.mag);\n  fxCursor(r, bc, dt);\n}")
     # ---- UI: language, boot, debug API
     rep("""  refreshBeaconTexts(); renderPanel(); buildDrawer($('#search').value);""",
         """  refreshBeaconTexts(); renderPanel(); buildDrawer($('#search').value); fxRenderUI();""")
@@ -170,6 +174,22 @@ void main() {
 .beacon.study.callout .b-tag { display: none; }
 .beacon.study.callout:hover .b-lead2 path { stroke: rgba(217, 4, 41, 0.85); }
 @media (max-width: 760px) { .fxp { width: calc(100vw - 24px); bottom: 84px; } #fxBtn + .csep, .controls #fullBtn { display: none; } .cbtn.fxbtn { padding: 0 9px; color: #FF4D6A; } .cbtn.fxbtn .fx-dot { display: none; } .dock > .filter-wrap { min-width: 0; } }
+.cursor-ring .tc { display: none; position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: square; }
+.cursor-ring.tech, .cursor-ring.tech.mag { width: 160px; height: 160px; margin: -80px 0 0 -80px; border: 0; border-radius: 0; transition: opacity 0.3s; }
+.cursor-ring.tech .tc { display: block; }
+.tc-ring { stroke: rgba(244, 246, 248, 0.72); stroke-width: 1; stroke-dasharray: 12.7 3; transition: stroke 0.25s; }
+.tc-arc { stroke: rgba(244, 246, 248, 0.3); stroke-width: 1; transition: stroke 0.25s; }
+.tc-ticks line { stroke: rgba(244, 246, 248, 0.62); stroke-width: 1; }
+.tc-dot { fill: #fff; stroke: none; }
+.tc-xy, .tc-tag { font: 500 8.5px/1 var(--fh); letter-spacing: 0.12em; fill: rgba(244, 246, 248, 0.6); stroke: none; }
+.tc-tag { font-weight: 600; fill: #FF4D6A; }
+.tc-cn { stroke: #FF2A4A; stroke-width: 1.6; }
+.tc-dia { stroke: #FF2A4A; stroke-width: 1; }
+.tc-bar { fill: var(--ruby); stroke: none; }
+.tc-pulse { stroke: rgba(217, 4, 41, 0.9); stroke-width: 1; opacity: 0; }
+.tc.locked .tc-ring { stroke: rgba(255, 77, 106, 0.85); }
+.tc.locked .tc-arc { stroke: rgba(217, 4, 41, 0.75); }
+body.tech-cursor .scene, body.tech-cursor .scene.dragging, body.tech-cursor .labels button, body.tech-cursor .labels button * { cursor: none !important; }
 
 /* ---------------- contact menu ---------------- */""")
     return s

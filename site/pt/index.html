@@ -512,6 +512,22 @@ svg { display: block; }
 .beacon.study.callout .b-tag { display: none; }
 .beacon.study.callout:hover .b-lead2 path { stroke: rgba(217, 4, 41, 0.85); }
 @media (max-width: 760px) { .fxp { width: calc(100vw - 24px); bottom: 84px; } #fxBtn + .csep, .controls #fullBtn { display: none; } .cbtn.fxbtn { padding: 0 9px; color: #FF4D6A; } .cbtn.fxbtn .fx-dot { display: none; } .dock > .filter-wrap { min-width: 0; } }
+.cursor-ring .tc { display: none; position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: square; }
+.cursor-ring.tech, .cursor-ring.tech.mag { width: 160px; height: 160px; margin: -80px 0 0 -80px; border: 0; border-radius: 0; transition: opacity 0.3s; }
+.cursor-ring.tech .tc { display: block; }
+.tc-ring { stroke: rgba(244, 246, 248, 0.72); stroke-width: 1; stroke-dasharray: 12.7 3; transition: stroke 0.25s; }
+.tc-arc { stroke: rgba(244, 246, 248, 0.3); stroke-width: 1; transition: stroke 0.25s; }
+.tc-ticks line { stroke: rgba(244, 246, 248, 0.62); stroke-width: 1; }
+.tc-dot { fill: #fff; stroke: none; }
+.tc-xy, .tc-tag { font: 500 8.5px/1 var(--fh); letter-spacing: 0.12em; fill: rgba(244, 246, 248, 0.6); stroke: none; }
+.tc-tag { font-weight: 600; fill: #FF4D6A; }
+.tc-cn { stroke: #FF2A4A; stroke-width: 1.6; }
+.tc-dia { stroke: #FF2A4A; stroke-width: 1; }
+.tc-bar { fill: var(--ruby); stroke: none; }
+.tc-pulse { stroke: rgba(217, 4, 41, 0.9); stroke-width: 1; opacity: 0; }
+.tc.locked .tc-ring { stroke: rgba(255, 77, 106, 0.85); }
+.tc.locked .tc-arc { stroke: rgba(217, 4, 41, 0.75); }
+body.tech-cursor .scene, body.tech-cursor .scene.dragging, body.tech-cursor .labels button, body.tech-cursor .labels button * { cursor: none !important; }
 
 /* ---------------- contact menu ---------------- */
 .contact-menu {
@@ -2681,17 +2697,6 @@ function glRender(F) {
   gl.uniform3fv(u.uFogCol, FX.F.fogCol);
   gl.uniform1f(u.uEmis, X ? FX.P.bloom * 0.6 : 0);
 
-  // 2b. Planar reflection (test): mirrored pass, then the dark mirror over the sky
-  if (X && FX.P.refl > 0.004 && FX.F.planeK > 0.004) {
-    fxReflect(F, X, st);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, T.scene.fb);
-    gl.viewport(0, 0, R.rw, R.rh);
-    gl.enable(gl.BLEND);
-    fxDrawPlane(F, X);
-    gl.useProgram(st.p);
-    bindAttribs(st, R.buf.stars, starLayout, STRIDE);
-  }
-
   gl.blendFunc(gl.ONE, gl.ONE);
   gl.drawArrays(gl.POINTS, R.ranges.A[0], R.ranges.A[1]);
   // dust lanes
@@ -2791,11 +2796,11 @@ function glRender(F) {
    6 кольорокорекція: баланс білого, підйом/гамма/підсилення, розділене
      тонування, насиченість, контраст;
    7 короткі підписи Цифрової Землі у двох колонках із виносками.
-   ?fx=0 вимикає все, ?fx=refl,bloom вмикає лише названі, ?grade=ruby.
+   ?fx=0 вимикає все, ?fx=rays,bloom вмикає лише названі, ?grade=ruby.
    ========================================================================== */
 
 const FX_KEY = 'bc-galaxy-fx-test';
-const FX_LIST = ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade', 'labels'];
+const FX_LIST = ['inst', 'depth', 'bloom', 'rays', 'grade', 'labels', 'cursor'];
 const GRADES = {
   neutral: { wb: [1, 1, 1], lift: [0, 0, 0], gamma: [1, 1, 1], gain: [1, 1, 1], sat: 1, con: 1, sh: [0, 0, 0], hi: [0, 0, 0] },
   cinema: { wb: [1.015, 1.0, 0.98], lift: [-0.006, -0.003, 0.003], gamma: [1.0, 1.0, 1.03], gain: [1.04, 1.02, 0.99], sat: 1.07, con: 1.08, sh: [-0.012, 0.004, 0.02], hi: [0.024, 0.01, -0.006] },
@@ -2806,7 +2811,7 @@ const FX = {
   on: {}, grade: 'cinema', hold: false,
   planeY: -11, planeR: 150,
   ok: false, T: null, progs: {}, buf: {}, inst: null, nShard: 0, nMote: 0,
-  P: { inst: 0, refl: 0, depth: 0, bloom: 0, rays: 0, grade: 0 },
+  P: { inst: 0, depth: 0, bloom: 0, rays: 0, grade: 0 },
   G: null,
   F: { light: [0.5, 0.5], lightK: 0, glow: [0, 0, 0], fogNear: 60, fogFar: 300, fogCol: [0.42, 0.5, 0.72], threshold: 0.72, planeK: 0 }
 };
@@ -2821,44 +2826,10 @@ const FX = {
   const g = params.get('grade');
   if (g && GRADES[g]) FX.grade = g;
   FX.G = JSON.parse(JSON.stringify(GRADES[FX.on.grade ? FX.grade : 'neutral']));
-  ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade'].forEach(k => { FX.P[k] = FX.on[k] ? 1 : 0; });
+  ['inst', 'depth', 'bloom', 'rays', 'grade'].forEach(k => { FX.P[k] = FX.on[k] ? 1 : 0; });
 })();
 function fxSave() { try { localStorage.setItem(FX_KEY, JSON.stringify(Object.assign({}, FX.on, { preset: FX.grade }))); } catch (e) { /* private mode */ } }
-const fxOn = k => !!FX.on[k] && !FX.hold && (k === 'grade' || k === 'labels' || R.q.name !== 'low');
-
-SH.fxPlaneFS = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec2 vUv;
-varying vec2 vNdc;
-uniform sampler2D uRefl, uReflB;
-uniform vec3 uEye, uRight, uUp, uFwd, uGlow;
-uniform vec2 uCenter;
-uniform float uTan, uAspect, uPlaneY, uK, uRadius;
-void main() {
-  vec2 p = vNdc - uCenter;
-  vec3 dir = uFwd + uRight * (p.x * uTan * uAspect) + uUp * (p.y * uTan);
-  float h = uEye.y - uPlaneY;
-  if (h <= 0.05 || dir.y > -0.0005) { gl_FragColor = vec4(0.0); return; }
-  float t = h / -dir.y;
-  vec3 P = uEye + dir * t;
-  float dist = t * length(dir);
-  float rr = length(P.xz);
-  float fade = (1.0 - smoothstep(uRadius * 0.4, uRadius, rr)) * uK;
-  if (fade <= 0.001) { gl_FragColor = vec4(0.0); return; }
-  float cosT = clamp(-dir.y / length(dir), 0.0, 1.0);
-  float fres = 0.12 + 0.88 * pow(1.0 - cosT, 4.0);
-  float rough = smoothstep(20.0, 160.0, dist);
-  vec3 refl = mix(texture2D(uRefl, vUv).rgb, texture2D(uReflB, vUv).rgb, 0.25 + 0.75 * rough);
-  refl = refl / (1.0 + dot(refl, vec3(0.7))) * 2.1;
-  vec3 pool = uGlow * exp(-rr * rr / 1400.0);
-  float a = 0.66 * fade;
-  vec3 col = (vec3(0.0025, 0.0035, 0.006) + pool) * a + refl * fres * 1.15 * fade;
-  gl_FragColor = vec4(col, a);
-}`;
+const fxOn = k => !!FX.on[k] && !FX.hold && (k === 'grade' || k === 'labels' || k === 'cursor' || R.q.name !== 'low');
 
 SH.fxDown13FS = `
 precision mediump float;
@@ -3094,7 +3065,6 @@ function fxInit() {
   const gl = R.gl;
   FX.ok = false;
   try {
-    FX.progs.plane = glProgram(SH.fullVS, SH.fxPlaneFS, ['aPos']);
     FX.progs.down13 = glProgram(SH.fullVS, SH.fxDown13FS, ['aPos']);
     FX.progs.up = glProgram(SH.fullVS, SH.fxUpFS, ['aPos']);
     FX.progs.rays = glProgram(SH.fullVS, SH.fxRaysFS, ['aPos']);
@@ -3140,7 +3110,7 @@ function fxInit() {
 
 function fxResize(w, h) {
   const old = FX.T;
-  if (old) { old.mip.forEach(glFreeTarget); [old.refl, old.reflB, old.reflC, old.rays].forEach(glFreeTarget); }
+  if (old) { old.mip.forEach(glFreeTarget); glFreeTarget(old.rays); }
   FX.T = null;
   if (!FX.ok || !R.T) return;
   const hdr = R.T.scene.hdr, mip = [];
@@ -3150,9 +3120,9 @@ function fxResize(w, h) {
     if (!t) { mip.forEach(glFreeTarget); return; }
     mip.push(t); mw /= 2; mh /= 2;
   }
-  const refl = glTarget(w / 2, h / 2, hdr), reflB = glTarget(w / 4, h / 4, hdr), reflC = glTarget(w / 4, h / 4, hdr), rays = glTarget(w / 4, h / 4, hdr);
-  if (mip.length < 3 || !refl || !reflB || !reflC || !rays) { mip.forEach(glFreeTarget); [refl, reflB, reflC, rays].forEach(glFreeTarget); return; }
-  FX.T = { mip, refl, reflB, reflC, rays };
+  const rays = glTarget(w / 4, h / 4, hdr);
+  if (mip.length < 3 || !rays) { mip.forEach(glFreeTarget); glFreeTarget(rays); return; }
+  FX.T = { mip, rays };
 }
 
 function fxPass(prog, src, dst, setup) {
@@ -3185,14 +3155,11 @@ function fxInstAttribs(prog, perVertex, stride, idLoc) {
   return li;
 }
 
-// Два набори процедурних екземплярів одним мешем: пояс кристалів довкола галактики (видно здалеку)
-// і пояс астероїдів між Марсом і Юпітером у Цифровій Землі.
+// Процедурні екземпляри: пояс кристалів довкола галактики (видно здалеку, зблизька тане).
 function fxBelts(F) {
   const out = [];
   const gk = FX.P.inst * smoothstep(55, 115, F.focus);
   if (gk > 0.004) out.push({ k: gk, c: [0, 0, 0], u: [1, 0, 0], v: [0, 0.1197, 0.9928], n: [0, 0.9928, -0.1197], light: [0, 0, 0], r0: 63, rw: 13, h: 1.5, s: 1, speed: 0.035, time: F.time, ruby: 0.955, near: [8, 34], far: [190, 330], mirror: true });
-  const sk = FX.P.inst * smoothstep(0, 1, EFX.vis) * smoothstep(0.55, 0.95, S.form);
-  if (sk > 0.004) out.push({ k: sk * 0.9, c: SOLAR.p, u: PU, v: PV, n: PN, light: SOLAR.p, r0: 1.16, rw: 0.2, h: 0.05, s: 0.032, speed: 1.4, time: EFX.t, ruby: 2.0, near: [0.6, 2.2], far: [24, 46], mirror: false });
   return out;
 }
 function fxDrawShards(F, mirror, halfH) {
@@ -3239,57 +3206,6 @@ function fxDrawMotes(F) {
   gl.blendFunc(gl.ONE, gl.ONE);
   FX.inst.draw(gl.TRIANGLES, 0, 6, FX.nMote);
   FX.inst.div(li, 0);
-}
-
-function fxDrawPlane(F, X) {
-  const gl = R.gl, p = FX.progs.plane, u = p.u;
-  gl.useProgram(p.p);
-  setCam(p, F);
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, X.refl.tex); gl.uniform1i(u.uRefl, 0);
-  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, X.reflB.tex); gl.uniform1i(u.uReflB, 1);
-  gl.uniform1f(u.uPlaneY, FX.planeY);
-  gl.uniform1f(u.uRadius, FX.planeR);
-  gl.uniform1f(u.uK, FX.P.refl * FX.F.planeK);
-  gl.uniform3fv(u.uGlow, FX.F.glow);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  drawFull(p);
-  gl.activeTexture(gl.TEXTURE0);
-}
-
-// Дзеркальний прохід: та сама сцена, віддзеркалена відносно площини y = planeY, у половинній роздільності.
-// Викликається, коли програма зір уже налаштована на кадр.
-function fxReflect(F, X, st) {
-  const gl = R.gl, u = st.u;
-  gl.bindFramebuffer(gl.FRAMEBUFFER, X.refl.fb);
-  gl.viewport(0, 0, X.refl.w, X.refl.h);
-  gl.clearColor(0, 0, 0, 1);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE);
-  gl.uniform1f(u.uMirror, 1);
-  gl.uniform1f(u.uDpr, R.rdpr * X.refl.w / R.rw);
-  gl.uniform2f(u.uViewport, X.refl.w, X.refl.h);
-  gl.drawArrays(gl.POINTS, R.ranges.A[0], R.ranges.A[1]);
-  gl.drawArrays(gl.POINTS, R.ranges.C[0], R.ranges.C[1]);
-  const sp = R.progs.sprite;
-  gl.useProgram(sp.p);
-  setCam(sp, F);
-  gl.uniform1f(sp.u.uMirror, 1);
-  gl.uniform1f(sp.u.uPlaneY, FX.planeY);
-  drawSprites(F.sprites.back, sp, F);
-  drawSprites(F.sprites.front, sp, F);
-  gl.uniform1f(sp.u.uMirror, 0);
-  fxDrawShards(F, true, X.refl.h / 2);
-  gl.disable(gl.BLEND);
-  fxPass(FX.progs.down13, X.refl, X.reflB, (uu, src) => gl.uniform2f(uu.uTexel, 1 / src.w, 1 / src.h));
-  for (let i = 0; i < 2; i++) {
-    fxPass(R.progs.blur, X.reflB, X.reflC, (uu, src) => gl.uniform2f(uu.uDir, 1 / src.w, 0));
-    fxPass(R.progs.blur, X.reflC, X.reflB, (uu, src) => gl.uniform2f(uu.uDir, 0, 1 / src.h));
-  }
-  gl.useProgram(st.p);
-  gl.uniform1f(u.uMirror, 0);
-  gl.uniform1f(u.uDpr, R.rdpr);
-  gl.uniform2f(u.uViewport, R.rw, R.rh);
 }
 
 // Пост-обробка тестової версії: блум (старий або піраміда), промені, кольорокорекція.
@@ -3367,7 +3283,7 @@ function fxPost(F, T, X) {
 // Плавні переходи ефектів, світло для променів, туман і площина: раз на кадр перед рендером.
 function fxUpdate(F, b, dt) {
   const k = S.reduced ? 1 : 1 - Math.exp(-dt * 5);
-  ['inst', 'refl', 'depth', 'bloom', 'rays', 'grade'].forEach(key => { FX.P[key] = mix(FX.P[key], fxOn(key) ? 1 : 0, k); });
+  ['inst', 'depth', 'bloom', 'rays', 'grade'].forEach(key => { FX.P[key] = mix(FX.P[key], fxOn(key) ? 1 : 0, k); });
   const tgt = GRADES[FX.on.grade ? FX.grade : 'neutral'], G = FX.G;
   ['wb', 'lift', 'gamma', 'gain', 'sh', 'hi'].forEach(key => { for (let i = 0; i < 3; i++) G[key][i] = mix(G[key][i], tgt[key][i], k); });
   G.sat = mix(G.sat, tgt.sat, k); G.con = mix(G.con, tgt.con, k);
@@ -3387,7 +3303,6 @@ function fxUpdate(F, b, dt) {
   FX.F.lightK = mix(FX.F.lightK, lk, S.reduced ? 1 : 1 - Math.exp(-dt * 6));
   const core = smoothstep(0.08, 0.8, S.form) * (1 - 0.5 * F.selK);
   FX.F.glow = [0.05 * core, 0.038 * core, 0.03 * core];
-  FX.F.planeK = smoothstep(2, 9, b.eye[1] - FX.planeY) * smoothstep(0.05, 0.6, S.form) * smoothstep(60, 120, F.focus);
   FX.F.fogNear = F.focus * 0.62;
   FX.F.fogFar = F.focus * 1.75 + 12;
 }
@@ -5655,45 +5570,45 @@ const FXT = {
     note: 'Стартова сторінка з новими ефектами. На сайті поки стара версія. Вимикайте ефекти по одному, щоб побачити різницю.',
     items: {
       inst: ['Процедурні інстанси', '{n} кристалів на орбіті ядра: форму, орбіту й обертання кожного шейдер рахує з номера'],
-      refl: ['Планарні відображення', 'Темне дзеркало під галактикою: відбиття за кутом погляду (Френель) і розмиття з відстанню'],
       depth: ['Глибина й об’єм', 'Повітряна перспектива, порошинки з боке перед камерою, сильніша глибина різкості'],
       bloom: ['Емісивний блум', 'Піраміда з 6 рівнів: світяться ядра, гарячі зорі й рубінові кристали'],
       rays: ['Об’ємне світло', 'Промені від ядра крізь пилові смуги, на рівні Землі від Сонця'],
       grade: ['Кольорокорекція', 'Баланс білого, тіні й світло, насиченість, контраст'],
-      labels: ['Підписи Цифрової Землі', 'Короткі назви у двох колонках обабіч глобуса з виносками до точок']
+      labels: ['Підписи Цифрової Землі', 'Короткі назви у двох колонках обабіч глобуса з виносками до точок'],
+      cursor: ['Технологічний курсор', 'Приціл із поділками й координатами; над розділом захоплює ціль рамкою і показує її номер']
     },
     grades: { neutral: 'Як зараз', cinema: 'Кіно', ruby: 'Рубін', arctic: 'Арктика' },
-    hold: 'Утримуйте: як зараз', all: 'Усі / жодного'
+    hold: 'Утримуйте: як зараз', all: 'Усі / жодного', lock: 'ЦІЛЬ', core: 'ЯДРО'
   },
   en: {
     btn: 'FX · test', title: 'Test version · effects',
     note: 'The start page with new effects. The live site still has the old version. Switch effects off one by one to see the difference.',
     items: {
       inst: ['Procedural instancing', '{n} crystals orbiting the core: the shader computes each one’s shape, orbit and spin from its index'],
-      refl: ['Planar reflections', 'A dark mirror under the galaxy: reflection by viewing angle (Fresnel), blurred with distance'],
       depth: ['Depth and volume', 'Aerial perspective, bokeh motes in front of the camera, stronger depth of field'],
       bloom: ['Emissive bloom', 'A 6-level pyramid: cores, hot stars and ruby crystals glow'],
       rays: ['Volumetric light', 'Rays from the core through the dust lanes, from the Sun at Earth level'],
       grade: ['Colour grading', 'White balance, shadows and highlights, saturation, contrast'],
-      labels: ['Digital Earth labels', 'Short names in two columns beside the globe with leader lines']
+      labels: ['Digital Earth labels', 'Short names in two columns beside the globe with leader lines'],
+      cursor: ['Tech cursor', 'A reticle with ticks and coordinates; over a section it locks on with a frame and shows its number']
     },
     grades: { neutral: 'As now', cinema: 'Cinema', ruby: 'Ruby', arctic: 'Arctic' },
-    hold: 'Hold: as now', all: 'All / none'
+    hold: 'Hold: as now', all: 'All / none', lock: 'TARGET', core: 'CORE'
   },
   pt: {
     btn: 'FX · teste', title: 'Versão de teste · efeitos',
     note: 'A página inicial com novos efeitos. O site ainda tem a versão antiga. Desligue os efeitos um a um para ver a diferença.',
     items: {
       inst: ['Instanciação procedural', '{n} cristais em órbita do núcleo: o shader calcula a forma, a órbita e a rotação de cada um a partir do índice'],
-      refl: ['Reflexos planares', 'Um espelho escuro sob a galáxia: reflexo pelo ângulo de visão (Fresnel), desfocado com a distância'],
       depth: ['Profundidade e volume', 'Perspetiva atmosférica, partículas com bokeh à frente da câmara, profundidade de campo mais forte'],
       bloom: ['Bloom emissivo', 'Pirâmide de 6 níveis: brilham os núcleos, as estrelas quentes e os cristais rubi'],
       rays: ['Luz volumétrica', 'Raios do núcleo através das faixas de poeira, do Sol ao nível da Terra'],
       grade: ['Correção de cor', 'Equilíbrio de brancos, sombras e realces, saturação, contraste'],
-      labels: ['Rótulos da Terra digital', 'Nomes curtos em duas colunas ao lado do globo, com linhas de chamada']
+      labels: ['Rótulos da Terra digital', 'Nomes curtos em duas colunas ao lado do globo, com linhas de chamada'],
+      cursor: ['Cursor tecnológico', 'Uma mira com marcas e coordenadas; sobre uma secção trava o alvo com uma moldura e mostra o número']
     },
     grades: { neutral: 'Como agora', cinema: 'Cinema', ruby: 'Rubi', arctic: 'Ártico' },
-    hold: 'Mantenha: como agora', all: 'Todos / nenhum'
+    hold: 'Mantenha: como agora', all: 'Todos / nenhum', lock: 'ALVO', core: 'NÚCLEO'
   }
 };
 
@@ -5738,6 +5653,95 @@ function fxBindUI() {
   hold.addEventListener('keyup', () => { FX.hold = false; });
   $('#fxAll').onclick = () => { const any = FX_LIST.some(k => FX.on[k]); FX_LIST.forEach(k => { FX.on[k] = !any; }); fxChanged(); };
   fxRenderUI();
+}
+
+// Технологічний курсор: приціл із поділками, що слідує за мишею; над розділом рамка захоплює ціль на її точці.
+const FXC = { side: -1, svg: null, on: false, spin: 0, lk: 0, lx: 0, ly: 0, txt: '', pulse: 0 };
+function fxCursorInit() {
+  const ring = $('#cursorRing');
+  if (!ring || FXC.svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const ticks = [0, 90, 180, 270].map(a => `<line x1="0" y1="-14" x2="0" y2="-19" transform="rotate(${a})"/>`).join('');
+  const fine = Array.from({ length: 24 }, (_, i) => i * 15).filter(a => a % 90).map(a => `<line x1="0" y1="-16.5" x2="0" y2="-18" transform="rotate(${a})"/>`).join('');
+  const corner = 'M-1 -1V5M-1 -1H5';
+  ring.insertAdjacentHTML('beforeend', `<svg class="tc" viewBox="-80 -80 160 160" width="160" height="160" aria-hidden="true" xmlns="${NS}">
+    <g class="tc-lock"><g class="tc-box">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path class="tc-cn" d="${corner}"/></g>`).join('')}</g>
+      <path class="tc-dia" d="M0 -3L3 0L0 3L-3 0Z"/><text class="tc-tag" x="0" y="0"></text><rect class="tc-bar" x="0" y="0" width="0" height="1.6"/></g>
+    <g class="tc-aim">
+      <circle class="tc-pulse" r="10"/>
+      <g class="tc-spin"><circle class="tc-ring" r="10"/><path class="tc-arc" d="M15.6 -15.6A22 22 0 0 1 21.2 -5.7M-15.6 15.6A22 22 0 0 1 -21.2 5.7"/></g>
+      <g class="tc-ticks">${ticks}${fine}</g>
+      <circle class="tc-dot" r="1.4"/>
+      <text class="tc-xy" x="14" y="31"></text>
+    </g>
+  </svg>`);
+  FXC.svg = ring.querySelector('.tc');
+  FXC.el = {
+    lock: FXC.svg.querySelector('.tc-lock'), box: FXC.svg.querySelector('.tc-box'), cn: FXC.svg.querySelectorAll('.tc-box > g'),
+    tag: FXC.svg.querySelector('.tc-tag'), bar: FXC.svg.querySelector('.tc-bar'), spin: FXC.svg.querySelector('.tc-spin'),
+    ticks: FXC.svg.querySelector('.tc-ticks'), xy: FXC.svg.querySelector('.tc-xy'), pulse: FXC.svg.querySelector('.tc-pulse')
+  };
+  // над підписами сцена отримує pointerleave: приціл лишається видимим і йде за мишею
+  labelsEl.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !FXC.on) return;
+    const r = UIS.ring;
+    r.tx = e.clientX; r.ty = e.clientY;
+    if (!r.on) { r.on = true; r.x = e.clientX; r.y = e.clientY; ring.classList.add('on'); }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && FXC.on && (sceneEl.contains(e.target) || labelsEl.contains(e.target))) FXC.pulse = 1;
+  });
+}
+function fxCursorTag(bc) {
+  const t = FXT[S.lang] || FXT.uk;
+  if (bc.type === 'core') return t.core;
+  const idx = bc.el.querySelector('.b-idx');
+  return t.lock + (idx && idx.textContent ? ' ' + idx.textContent : '');
+}
+function fxCursor(r, bc, dt) {
+  const ring = $('#cursorRing');
+  if (!ring) return;
+  const on = fxOn('cursor') && matchMedia('(pointer: fine)').matches;
+  if (on !== FXC.on) {
+    FXC.on = on;
+    fxCursorInit();
+    ring.classList.toggle('tech', on);
+    document.body.classList.toggle('tech-cursor', on);
+  }
+  if (!on || !FXC.svg) return;
+  const E = FXC.el, lockOn = !!(bc && r.mag && bc.o > 0.3);
+  const k = 1 - Math.exp(-dt * 9);
+  FXC.lk += ((lockOn ? 1 : 0) - FXC.lk) * k;
+  FXC.spin += dt * (S.reduced ? 0 : 0.5 + 2.6 * FXC.lk);
+  E.spin.setAttribute('transform', `rotate(${(FXC.spin * 57.2958).toFixed(1)})`);
+  // поділки розходяться під час обертання сцени і стискаються на цілі
+  const sc = (sceneEl.classList.contains('dragging') ? 1.25 : 1) * (1 - 0.18 * FXC.lk);
+  E.ticks.setAttribute('transform', `scale(${sc.toFixed(3)})`);
+  FXC.svg.classList.toggle('locked', FXC.lk > 0.5);
+  if (lockOn) {
+    FXC.lx = bc.x - r.x; FXC.ly = bc.y - r.y; FXC.side = bc.flip ? 1 : -1;
+    const tag = fxCursorTag(bc);
+    if (tag !== FXC.txt) { FXC.txt = tag; E.tag.textContent = tag; }
+  }
+  const s = 34 - 21 * FXC.lk; // напіврозмір рамки: від 34 до 13 px
+  E.lock.setAttribute('transform', `translate(${FXC.lx.toFixed(1)} ${FXC.ly.toFixed(1)})`);
+  E.lock.style.opacity = FXC.lk.toFixed(3);
+  E.cn.forEach((g, i) => g.setAttribute('transform', `rotate(${i * 90}) translate(${-s} ${-s})`));
+  // номер цілі збоку від рамки, з протилежного від підпису розділу боку (картка внизу)
+  const L = FXC.side < 0;
+  E.tag.setAttribute('text-anchor', L ? 'end' : 'start');
+  E.tag.setAttribute('x', (L ? -s - 7 : s + 7).toFixed(1)); E.tag.setAttribute('y', '-1');
+  E.bar.setAttribute('x', (L ? -s - 7 - 34 : s + 7).toFixed(1)); E.bar.setAttribute('y', '3.5');
+  E.bar.setAttribute('width', (34 * Math.min(1, FXC.lk * 1.15)).toFixed(1));
+  const W = VIEW.W || innerWidth, H = VIEW.H || innerHeight;
+  E.xy.textContent = `X ${String(Math.round(r.x / W * 1000)).padStart(3, '0')} · Y ${String(Math.round(r.y / H * 1000)).padStart(3, '0')}`;
+  E.xy.style.opacity = (1 - FXC.lk).toFixed(3);
+  if (FXC.pulse > 0) {
+    FXC.pulse = Math.max(0, FXC.pulse - dt * 2.6);
+    const p = 1 - FXC.pulse;
+    E.pulse.setAttribute('r', (10 + 26 * p).toFixed(1));
+    E.pulse.style.opacity = (FXC.pulse * 0.9).toFixed(3);
+  } else E.pulse.style.opacity = '0';
 }
 
 /* ==========================================================================
@@ -5882,11 +5886,12 @@ function updateCursor(dt) {
   if (!r.on) return;
   let tx = r.tx, ty = r.ty;
   const bc = UIS.hovered;
-  if (bc && r.mag && bc.o > 0.3) { tx = mix(tx, bc.x, 0.3); ty = mix(ty, bc.y, 0.3); }
+  if (bc && r.mag && bc.o > 0.3 && !FXC.on) { tx = mix(tx, bc.x, 0.3); ty = mix(ty, bc.y, 0.3); }
   const k = 1 - Math.exp(-dt * 20);
   r.x += (tx - r.x) * k; r.y += (ty - r.y) * k;
   cursorRing.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0)`;
   cursorRing.classList.toggle('mag', !!r.mag);
+  fxCursor(r, bc, dt);
 }
 
 function step(dt, draw = true) {
