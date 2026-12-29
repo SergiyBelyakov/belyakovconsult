@@ -1,0 +1,5 @@
+grid 5559 5652 items 175 passes 117 16 s
+reference orbit 29 5 500 s
+reference orbit 51 5 842 s
+reference orbit 58 5 906 s
+reference orbit 80 5 1210 s
