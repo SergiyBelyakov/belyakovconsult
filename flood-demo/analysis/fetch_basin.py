@@ -118,8 +118,10 @@ def main():
                 if gll.is_empty:
                     continue
         g = stransform(lambda x, y, z=None: TO_UTM.transform(x, y), gll)
-        shapes.append((g, 2.0 if w == 'stream' else 5.0))
-    for depth in (2.0, 5.0):
+        # глибоке впалювання: модель Copernicus описує поверхню з деревами (до 25-30 м), тож мілке впалювання не
+        # пробиває лісові береги вузьких русел
+        shapes.append((g, 10.0 if w == 'stream' else 30.0))
+    for depth in (10.0, 30.0):
         m = features.rasterize([(g, 1) for g, d in shapes if d == depth], out_shape=(H, W), transform=T, all_touched=True, dtype='uint8')
         burn = np.maximum(burn, m * depth)
     log('burned cells', int((burn > 0).sum()))
@@ -136,6 +138,7 @@ def main():
     t0 = time.time()
     pit = grid.fill_pits(dd); fl = grid.fill_depressions(pit); infl = grid.resolve_flats(fl)
     fdir = grid.flowdir(infl)
+    np.savez_compressed(TMP / 'fdir.npz', fdir=np.asarray(fdir).astype('int16'))
     acc = grid.accumulation(fdir)
     log('hydro conditioning', f'{time.time() - t0:.0f} s', 'max acc km2', float(acc.max()) * RES * RES / 1e6)
     cell_km2 = RES * RES / 1e6
@@ -221,6 +224,13 @@ def main():
     (OUT / 'rivers.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': keep}), encoding='utf8')
     log('rivers kept', len(keep))
 
+    # водотоки OSM у прямокутнику (для перевірки межі басейну) і напрямки стоку D8
+    allw = []
+    for f in rivers:
+        gg = shape(f['geometry']).simplify(0.0002)
+        allw.append({'type': 'Feature', 'properties': f['properties'], 'geometry': mapping(gg)})
+    (OUT / 'waterways_bbox.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': allw}), encoding='utf8')
+    np.savez_compressed(OUT / 'fdir60.npz', fdir=np.asarray(fdir).astype('int16'))
     np.savez_compressed(OUT / 'grid60.npz', transform=np.array(T)[:6], W=W, H=H, crs=CRS, basin=main_mask,
                         dem=np.round(dem * 10).astype('int16'), hand=np.round(np.nan_to_num(hand, nan=-1) * 10).clip(-1, 32000).astype('int16'),
                         labels=labels, acc=np.log10(1 + np.asarray(acc, dtype='float64')).astype('float32'),

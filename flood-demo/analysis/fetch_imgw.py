@@ -39,13 +39,24 @@ def zip_rows(content):
     out = {}
     for nm in z.namelist():
         raw = z.read(nm)
-        try:
-            txt = raw.decode('utf-8-sig')
-        except UnicodeDecodeError:
-            txt = raw.decode('cp1250', 'replace')
+        if raw.startswith(b'\xef\xbb\xbf'):
+            txt = raw.decode('utf-8-sig', 'replace')
+        else:
+            try:
+                txt = raw.decode('utf-8')
+            except UnicodeDecodeError:
+                txt = raw.decode('cp1250', 'replace')
         first = txt[:2000].splitlines()[0] if txt else ''
         delim = ';' if first.count(';') > first.count(',') else ','
-        out[nm] = [[c.strip() for c in row] for row in csv.reader(io.StringIO(txt), delimiter=delim) if row]
+        rows = []
+        for row in csv.reader(io.StringIO(txt), delimiter=delim):
+            if not row:
+                continue
+            # у файлах 2023-2024 років увесь рядок узято в лапки: розбираємо його ще раз
+            if len(row) == 1 and delim in row[0]:
+                row = next(csv.reader([row[0]], delimiter=delim))
+            rows.append([c.strip().strip('"').strip() for c in row])
+        out[nm] = rows
     return out
 
 
