@@ -109,7 +109,6 @@ canvas.sf-img-layer { image-rendering: pixelated; }
 .sf-find span { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #FF5C77; }
 
 /* ---------- карта і профіль ---------- */
-.sf-two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
 .sf-prof { display: grid; gap: 12px; }
 .sf-prof h3 { margin: 0; font: 700 18px/1.2 var(--heading); }
 .sf-prof h3 small { display: block; margin-top: 4px; font: 500 12px var(--body); color: var(--muted); }
@@ -179,6 +178,11 @@ canvas.sf-img-layer { image-rendering: pixelated; }
 .sf-models button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 .sf-models button.on { border-color: rgba(217, 4, 41, .7); background: rgba(217, 4, 41, .2); color: #fff; }
 .sf-mapwrap { display: grid; gap: 10px; }
+/* компактні таблиці поруч із зображенням і в бічних панелях */
+.sf-table.compact th, .sf-table.compact td { padding-left: 6px; padding-right: 6px; }
+.sf-table.compact td:first-child { white-space: normal; }
+/* заголовки стовпців переносяться, числа ні: таблиця якості вміщується в панель */
+.sf-app .sf-table th.num { white-space: normal; vertical-align: bottom; min-width: 76px; }
 
 @media (max-width: 1180px) {
   .sf-side, .sf-two { grid-template-columns: 1fr; }

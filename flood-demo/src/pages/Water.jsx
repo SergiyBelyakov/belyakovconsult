@@ -8,13 +8,24 @@ import { D, BRAND, S2M, S1M, WCOL, WBIT, WATER_C, SNOW_C, CLOUD_C, ymd, useBits,
 
 const W2 = D.water?.s2, W1 = D.water?.s1, MP = D.maps || {};
 const temp = (m, i) => (m.basin[i] != null && m.perm[i] != null ? m.basin[i] - m.perm[i] : null);
+// дата, з якої відкривається карта: для оптики перший ясний знімок після піку (той самий, що «після» на огляді), для
+// радара прохід, найближчий до піку витрати
+const startIdx = s => {
+  const L = (s === 's2' ? MP.s2 : MP.s1) || [];
+  if (!L.length) return 0;
+  if (s === 's2' && MP.swipe) { const k = L.findIndex(x => x.date === MP.swipe.dateAfter); if (k >= 0) return k; }
+  const pk = D.meta.focalPeak ? Date.parse(D.meta.focalPeak.qmaxDate) : 0;
+  let best = 0;
+  L.forEach((x, k) => { if (Math.abs(Date.parse(ymd(x.date)) - pk) < Math.abs(Date.parse(ymd(L[best].date)) - pk)) best = k; });
+  return best;
+};
 
 export default function Water({ ctx }) {
   const { T, fmt, series, assetBase, track } = ctx;
   const t = T.wt;
   const [sensor, setSensor] = useState(MP.s2?.length ? 's2' : 's1');
   const list = (sensor === 's2' ? MP.s2 : MP.s1) || [];
-  const [di, setDi] = useState(0);
+  const [di, setDi] = useState(() => startIdx(MP.s2?.length ? 's2' : 's1'));
   const cur = list[Math.min(di, list.length - 1)];
   const models = sensor === 's2' ? S2M : S1M;
   const [model, setModel] = useState('agree');
@@ -33,9 +44,11 @@ export default function Water({ ctx }) {
     const out = { dates: s.dates, h: s.v, m: {} };
     const thr = sensor === 's2' ? 0.6 : 0.9;
     const share = sensor === 's2' ? Wd.clear : Wd.cover;
+    // без снігу: на снігу оптичні індекси й радар бачать «воду», і такі дати показано в пастках, а не тут
+    const dry = i => (sensor === 's2' ? Wd.snow[i] < 0.2 * Wd.clear[i] * Wd.zones.basin : Wd.scf?.[i] != null && Wd.scf[i] < 0.2);
     for (const m of models) {
       const v = new Array(s.dates.length).fill(null);
-      Wd.dates.forEach((d, i) => { const j = pos.get(ymd(d)); const x = temp(Wd.models[m], i); if (j != null && share[i] >= thr && x != null) v[j] = Math.max(v[j] ?? -1, x); });
+      Wd.dates.forEach((d, i) => { const j = pos.get(ymd(d)); const x = temp(Wd.models[m], i); if (j != null && share[i] >= thr && dry(i) && x != null) v[j] = Math.max(v[j] ?? -1, x); });
       out.m[m] = v;
     }
     return out;
@@ -55,7 +68,7 @@ export default function Water({ ctx }) {
   return (
     <>
       <Panel title={t.mapTitle} sub={t.mapSub}
-        aside={<Segmented value={sensor} onChange={v => { setSensor(v); setDi(0); setModel('agree'); track('sensor', { v }); }} label={t.sensor}
+        aside={<Segmented value={sensor} onChange={v => { setSensor(v); setDi(startIdx(v)); setModel('agree'); track('sensor', { v }); }} label={t.sensor}
           options={[{ value: 's2', label: 'Sentinel-2' }, { value: 's1', label: 'Sentinel-1' }]} />}>
         <div className="sf-mapbar">
           <div className="sf-years" role="group" aria-label={t.datePick}>
@@ -75,7 +88,8 @@ export default function Water({ ctx }) {
             </div>
             <div>
               {idx >= 0 && (
-                <table className="data-table sf-table" style={{ minWidth: 0 }}>
+                <div className="scroll">
+                <table className="data-table sf-table compact" style={{ minWidth: 0 }}>
                   <thead><tr><th>{t.colModel}</th><th className="num">{t.colTemp}</th><th className="num">{t.colAll}</th></tr></thead>
                   <tbody>
                     {models.map(m => (
@@ -87,6 +101,7 @@ export default function Water({ ctx }) {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
               <p className="sf-note">{t.dateNote(sensor, Wd, idx, fmt)}</p>
             </div>
@@ -119,16 +134,16 @@ export default function Water({ ctx }) {
                 <tr key={q.m} className="plain-row">
                   <td><i className="sf-dot" style={{ background: WCOL[q.m] }} />{T.wm[q.m]}<small>{t.desc[q.m]}</small></td>
                   <td className="num">{fmt.pct(q.recall * 100, 0)}</td>
-                  <td className="num">{fmt.num(q.fa * 100, 2)}%</td>
+                  <td className="num">{q.fa * 100 < 0.005 ? '< ' + fmt.num(0.01, 2) + '%' : fmt.num(q.fa * 100, 2) + '%'}</td>
                   <td className="num">{Number.isFinite(q.snow) ? fmt.pct(q.snow * 100, 0) : '·'}</td>
-                  <td className="num">{Number.isFinite(q.rho) ? fmt.num(q.rho, 2) : '·'}</td>
+                  {sensor === 's1' && <td className="num">{Number.isFinite(q.rho) ? fmt.num(q.rho, 2) : '·'}</td>}
                   <td className="num">{fmt.num(q.iou, 2)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="oe-note">{t.qNote(sensor, fmt)}</p>
+        <p className="oe-note">{t.qNote(sensor, fmt, qual)}</p>
       </Panel>
 
       <div className="sf-two">

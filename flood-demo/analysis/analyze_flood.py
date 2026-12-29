@@ -358,6 +358,30 @@ if S2 is not None:
             s2['naive'] = {'date': x['date'], 'clear': x['clear_frac'], 'snow': x['snow']['ndsi']['basin'],
                            'rf': r(temp_area(x['water']['rf']), 1), 'recall': x['ref']['rf']['recall'],
                            'fa': x['ref']['rf']['false_alarm'], 'rfNew': r(temp_area(y['water']['rf']), 1) if y and y['water'].get('rf') else None}
+    # усі дати каталогу з часткою ясного басейну: оброблені (JSON) і пропущені через хмари (рядки «skip clear» у журналах)
+    alld = {x['date']: x['clear_frac'] for x in S2['dates']}
+    for lp in sorted(RAW.glob(f'log_s2*-{FOCAL}*.txt')):
+        for line in lp.read_text().splitlines():
+            q_ = line.split()
+            if len(q_) >= 4 and q_[1:3] == ['skip', 'clear'] and q_[0].startswith(str(FOCAL)):
+                alld.setdefault(q_[0], float(q_[3]))
+    s2['allDates'] = sorted([d_, r(c_, 3)] for d_, c_ in alld.items())
+    # випадковий ліс біля хмар: на датах із картами частка води, яку бачить лише ліс (не MNDWI з темним NIR і не Sen2Cor),
+    # не далі 200 м від хмар, тіней і пікселів без даних, проти такої ж частки всіх ясних пікселів долини
+    from scipy.ndimage import distance_transform_edt
+    sh = []
+    for p_ in sorted((RAW / 's2maps').glob(f'{FOCAL}*_aoi_bits.npz')) if (RAW / 's2maps').exists() else []:
+        z_ = np.load(p_); b_ = z_['bits']; res_ = float(z_['res'])
+        valid_ = ((b_ >> 9) & 1) == 1; inb = ((b_ >> 10) & 1) == 1
+        only = ((b_ >> 6) & 1 == 1) & ((b_ >> 5) & 1 == 0) & ((b_ >> 4) & 1 == 0) & valid_ & inb
+        if not only.any():
+            continue
+        near = distance_transform_edt(valid_) * res_ <= 200
+        v_ = valid_ & inb
+        sh.append({'date': p_.name[:8], 'onlyKm2': r(only.sum() * res_ * res_ / 1e6, 1), 'nearOnly': r(float((only & near).sum()) / only.sum(), 3),
+                   'nearAll': r(float((v_ & near).sum()) / v_.sum(), 3), 'distM': 200})
+    if sh:
+        s2['shadow'] = max(sh, key=lambda x: x['onlyKm2'])
     D['water'] = {'s2': s2}
     P['s2'] = {'n': len(recs), 'clear≥0.85': sum(1 for x in recs if x['clear_frac'] >= 0.85), 'gauge': s2['gauge']}
 # Sentinel-1: повний файл року і/або частини (задачі s1p); прохід = дата, супутник, орбіта
