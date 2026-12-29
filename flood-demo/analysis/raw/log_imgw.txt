@@ -154,3 +154,58 @@ opad rows 267292 stations 86 [('253210010', 'SIEDLISKA'), ('253210020', 'ŁĘŻA
 synop rows 38103 stations 5 [('353210280', 'MIKOŁAJKI'), ('353210285', 'OSTROŁĘKA'), ('353230295', 'BIAŁYSTOK'), ('354210185', 'KĘTRZYN'), ('354220195', 'SUWAŁKI')]
 synop_t rows 35913 stations 5 [('353210280', 'MIKOŁAJKI'), ('353210285', 'OSTROŁĘKA'), ('353230295', 'BIAŁYSTOK'), ('354210185', 'KĘTRZYN'), ('354220195', 'SUWAŁKI')]
 done 2477 files 105 s
+api meteo 788
+api hydro 913
+api synop 62
+geonames places 6683
+hydro files 292
+basin station codes 43
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2023/codz_2023.zip codz_2023.csv 10950
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2023/zjaw_2023.zip zjaw_2023.csv 797
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2024/codz_2024.zip codz_2024.csv 11227
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2024/zjaw_2024.zip zjaw_2024.csv 886
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2025/codz_2025.zip codz_2025.csv 11315
+rows from https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2025/zjaw_2025.zip zjaw_2025.csv 579
+hydro rows 291914 ice rows 43168 stations 35
+   ('153220040', 'MALINÓWKA', 'Jez. Łaśmiady (262879)')
+   ('153220050', 'EŁK', 'Jez. Ełckie (2628939)')
+   ('153220060', 'EŁK', 'Ełk (2628)')
+   ('153220080', 'PROSTKI', 'Ełk (2628)')
+   ('153220090', 'CZACHY', 'Wissa (26296)')
+   ('153220100', 'BURZYN', 'Biebrza (262)')
+   ('153220110', 'CHEŁCHY', 'Jegrznia (2626)')
+   ('153220120', 'SORDACHY', 'Jez. Selmęt Wielki (262639)')
+   ('153220140', 'PRZECHODY', 'Ełk (2628)')
+   ('153220150', 'KUCZE', 'Jegrznia (2626)')
+   ('153220160', 'OSOWIEC', 'Ełk (2628)')
+   ('153220170', 'OSOWIEC', 'Biebrza (262)')
+   ('153220190', 'RAJGRÓD', 'Jez. Rajgrodzkie (262679)')
+   ('153220200', 'RAJGRÓD', 'Jegrznia (2626)')
+   ('153220210', 'DRĘSTWO', 'Jez. Dręstwo (2626939)')
+   ('153220220', 'WOŹNAWIEŚ', 'Jegrznia (2626)')
+   ('153220240', 'RACZKI', 'Netta (2622)')
+   ('153220250', 'STARE DOLISTOWO', 'Biebrza (262)')
+   ('153220260', 'DĘBOWO', 'Biebrza (262)')
+   ('153220280', 'BIAŁOBRZEGI', 'Netta (2622)')
+   ('153220290', 'SZCZEBRA', 'Szczeberka (26224)')
+   ('153220300', 'AUGUSTÓW', 'Jez. Necko (262279)')
+   ('153220310', 'CZARNA WIEŚ', 'Kanał Kuwasy (262898)')
+   ('153220320', 'BORZYMY', 'Przepiórka (262678)')
+   ('153230020', 'KARPOWICZE', 'Brzozówka (2624)')
+   ('153230030', 'SAJENEK', 'Jez. Sajno (2622939)')
+   ('153230040', 'PRZEWIĘŹ', 'Jez. Białe Augustowskie (2622745)')
+   ('153230050', 'PRZEWIĘŹ', 'Jez. Studzieniczne (2622743)')
+   ('153230070', 'SZTABIN', 'Biebrza (262)')
+   ('153230100', 'JASTRZĘBNA', 'Jastrzębianka (262166)')
+   ('153230130', 'HARASIMOWICZE', 'Sidra (26214)')
+   ('154220020', 'BORKI', 'Jez. Litygajno (2628539)')
+   ('154220030', 'MAŁE WRONKI', 'Ełk (2628)')
+   ('154220060', 'OLECKO', 'Jez. Olecko Wielkie (2626139)')
+   ('154220070', 'WÓLKA', 'Jez. Rospuda Filipowska (262215)')
+meteo files 2104
+klimat rows 52213 stations 11 [('253210130', 'SZCZYTNO'), ('253210210', 'MYSZYNIEC'), ('253210370', 'ŚWIĘTAJNO'), ('253220070', 'BIEBRZA-PIEŃCZYKÓWEK'), ('253220180', 'MARIANOWO'), ('253220280', 'NOWY CYDZYN'), ('253220330', 'MARIANOWO II'), ('253230020', 'RÓŻANYSTOK'), ('253230160', 'SUPRAŚL'), ('254220030', 'GOŁDAP'), ('254220090', 'OLECKO')]
+klimat_t rows 51115 stations 12 [('253210130', 'SZCZYTNO'), ('253210210', 'MYSZYNIEC'), ('253210370', 'ŚWIĘTAJNO'), ('253220070', 'BIEBRZA-PIEŃCZYKÓWEK'), ('253220180', 'MARIANOWO'), ('253220280', 'NOWY CYDZYN'), ('253220330', 'MARIANOWO II'), ('253230020', 'RÓŻANYSTOK'), ('253230160', 'SUPRAŚL'), ('254220030', 'GOŁDAP'), ('254220060', 'BANIE MAZURSKIE'), ('254220090', 'OLECKO')]
+opad rows 267292 stations 86 [('253210010', 'SIEDLISKA'), ('253210020', 'ŁĘŻANY'), ('253210030', 'RYN'), ('253210040', 'MŁYNOWO'), ('253210050', 'SZYMONKA'), ('253210060', 'MARADKI'), ('253210070', 'ORZYSZ'), ('253210080', 'BABIĘTA'), ('253210090', 'SZEROKI BÓR'), ('253210110', 'PISZ'), ('253210120', 'RACIBÓR'), ('253210140', 'TUROWO'), ('253210150', 'NIEDŹWIEDZIE'), ('253210160', 'TUROŚL'), ('253210170', 'ROZOGI'), ('253210180', 'PTAKI'), ('253210190', 'LESINY WIELKIE'), ('253210220', 'DOBRYLAS'), ('253210230', 'KADZIDŁO'), ('253210240', 'CIERPIĘTA'), ('253210250', 'JEDNOROŻEC'), ('253210260', 'ZARUZIE'), ('253210270', 'KURPIE'), ('253210280', 'DOBRYLAS'), ('253210290', 'PTAKI'), ('253210310', 'OSTROŁĘKA'), ('253210320', 'GRĄDY PODMIEJSKIE'), ('253210330', 'DZBENIN'), ('253210340', 'MRĄGOWO'), ('253210350', 'TYSZKI-WĄDOŁOWO'), ('253210360', 'MIKOSZE'), ('253210370', 'ŚWIĘTAJNO'), ('253220010', 'GIŻE'), ('253220020', 'RACZKI'), ('253220030', 'EŁK'), ('253220040', 'BIAŁOBRZEGI'), ('253220050', 'DRYGAŁY'), ('253220060', 'PROSTKI'), ('253220080', 'DĘBOWO'), ('253220120', 'OSOWIEC'), ('253220130', 'RADZIŁÓW'), ('253220140', 'STAWISKI'), ('253220150', 'MOŃKI'), ('253220160', 'BURZYN'), ('253220170', 'KRYPNO KOŚCIELNE'), ('253220190', 'WIZNA'), ('253220210', 'TYKOCIN'), ('253220220', 'ZAWADY'), ('253220230', 'PODGÓRZE'), ('253220240', 'MĘŻENIN'), ('253220260', 'BACIUTY'), ('253220310', 'MOŃKI'), ('253220340', 'SOSNOWO'), ('253220350', 'BACZE SUCHE'), ('253230010', 'JASTRZĘBNA PIERWSZA'), ('253230030', 'JANÓW'), ('253230040', 'KAMIONKA'), ('253230050', 'SOKÓŁKA'), ('253230060', 'JAŁÓWKA'), ('253230070', 'SZUDZIAŁOWO'), ('253230080', 'SOCHONIE'), ('253230090', 'SUPRAŚL'), ('253230110', 'FASTY'), ('253230130', 'GRÓDEK'), ('253230140', 'ZABŁUDÓW'), ('253230170', 'NOWOSIÓŁKI'), ('253230180', 'DRAHLE'), ('253230190', 'MIKASZÓWKA'), ('253230210', 'NOWINKA'), ('253230260', 'SMOLANKA'), ('254210010', 'BARCIANY'), ('254210020', 'WĘGORZEWO'), ('254210030', 'GŁOWBITY'), ('254210040', 'PNIEWO'), ('254210050', 'PRZERWANKI'), ('254210060', 'WILKOWO'), ('254220010', 'ŻYTKIEJMY'), ('254220020', 'ŻABIN'), ('254220040', 'DUBENINKI'), ('254220050', 'SIDORY')]
+synop rows 38103 stations 5 [('353210280', 'MIKOŁAJKI'), ('353210285', 'OSTROŁĘKA'), ('353230295', 'BIAŁYSTOK'), ('354210185', 'KĘTRZYN'), ('354220195', 'SUWAŁKI')]
+synop_t rows 35913 stations 5 [('353210280', 'MIKOŁAJKI'), ('353210285', 'OSTROŁĘKA'), ('353230295', 'BIAŁYSTOK'), ('354210185', 'KĘTRZYN'), ('354220195', 'SUWAŁKI')]
+done 2477 files 133 s
