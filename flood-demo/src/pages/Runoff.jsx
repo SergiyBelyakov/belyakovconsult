@@ -28,8 +28,8 @@ export default function Runoff({ ctx }) {
   const satBest = sat ? Object.entries(sat.fits).sort((a, b) => b[1].loyo_nse_log - a[1].loyo_nse_log)[0] : null;
   return (
     <>
-      <Panel title={t.hTitle(y)} sub={inCal ? t.hSubCal : t.hSubVal}
-        aside={<div className="sf-years" role="group" aria-label={t.yearPick}>{yrs.map(v => <button key={v} type="button" className={(v === y ? 'on' : '') + (v === FOCAL ? ' focal' : '')} onClick={() => setYear(v)}>{v}</button>)}</div>}>
+      <Panel title={t.hTitle(y)} sub={inCal ? t.hSubCal : t.hSubVal}>
+        <div className="sf-years sf-years-row" role="group" aria-label={t.yearPick}>{yrs.map(v => <button key={v} type="button" className={(v === y ? 'on' : '') + (v === FOCAL ? ' focal' : '')} onClick={() => setYear(v)}>{v}</button>)}</div>
         <div className="sf-legend sf-toggles">
           <span style={{ '--c': RCOL.obs }}><i className="line" />{t.obs}</span>
           {RUNOFF.map(k => (

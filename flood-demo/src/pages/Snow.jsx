@@ -28,13 +28,14 @@ export default function Snow({ ctx }) {
   const corrRows = ['snowMax', 'sweMax', 'snowDays', 'modisDays'].map(k => ({ k, ...D.snow.corr[k] })).sort((a, b) => b.rho_max - a.rho_max);
   return (
     <>
-      <Panel title={t.wTitle(y)} sub={t.wSub}
-        aside={<div className="sf-years" role="group" aria-label={t.yearPick}>{D.snow.years.map(r => <button key={r.y} type="button" className={(r.y === y ? 'on' : '') + (r.y === FOCAL ? ' focal' : '')} onClick={() => setYear(r.y)}>{r.y}</button>)}</div>}>
+      <Panel title={t.wTitle(y)} sub={t.wSub}>
+        <div className="sf-years sf-years-row" role="group" aria-label={t.yearPick}>{D.snow.years.map(r => <button key={r.y} type="button" className={(r.y === y ? 'on' : '') + (r.y === FOCAL ? ' focal' : '')} onClick={() => setYear(r.y)}>{r.y}</button>)}</div>
         {ch ? (
           <TimeChart dates={ch.dates} height={300} fmt={fmt} label={t.wTitle(y)}
             yFmt={v => fmt.int(v)} rFmt={v => fmt.pct(v * 100, 0)} yTitle={t.axSnow} rTitle={t.axShare}
             series={[
-              { id: 'scf', label: t.sScf, v: ch.scf, color: SNOW_C, kind: 'area', axis: 'right', op: 0.28 },
+              { id: 'scf', label: t.sScf, v: ch.scf, color: SNOW_C, kind: 'area', axis: 'right', op: 0.14 },
+              { id: 'scfl', label: t.sScf, v: ch.scf, color: SNOW_C, axis: 'right', w: 1.2, op: 0.7, noTip: true },
               { id: 'scfm', label: t.sScfm, v: ch.scfm, color: BRAND.emerald, axis: 'right', w: 1.6, dash: '5 4' },
               { id: 'snow', label: t.sSnow, v: ch.snow, color: BRAND.cyan, w: 2 },
             ]}

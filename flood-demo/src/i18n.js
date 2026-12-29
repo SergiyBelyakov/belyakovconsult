@@ -81,7 +81,6 @@ const uk = {
   wm: { ndwi: 'NDWI > 0', mndwi: 'MNDWI > 0', mndwi_otsu: 'MNDWI, поріг Оцу', awei: 'AWEIsh > 0', scl: 'Клас води Sen2Cor', mndwi_nir: 'MNDWI і темний NIR', rf: 'Випадковий ліс',
     vv_fixed: 'VV < −18 дБ', vv_otsu: 'VV, поріг Оцу', vh_fixed: 'VH < −24 дБ', change: 'Зміна VV' },
   ov: {
-    startFrame: 40,
     kpis: fmt => [
       ['Басейн до Бурзина', fmt.int(M.basinKm2) + ' км²', `межа за рельєфом Copernicus з руслами OpenStreetMap; середня витрата ${fmt.num(M.qMean, 1)} м³/с`],
       [`Пік весни ${M.focal}`, fmt.int(FP.qmax) + ' м³/с', `${fmt.date(FP.qmaxDate)}; сніг до ${fmt.int(FP.snowMax)} см на станціях, MODIS бачив суцільний сніг ${FP.modisDays} ${plUk(FP.modisDays, ['день', 'дні', 'днів'])}`],
@@ -89,7 +88,7 @@ const uk = {
       ['Стік зменшився', fmt.signed((RG.val.q / RG.cal.q - 1) * 100, 0) + '%', `${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)} проти ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}: на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C тепліше, днів зі снігом ${fmt.int(RG.val.snow_days)} замість ${fmt.int(RG.cal.snow_days)} на рік`],
     ],
     mapTitle: `Басейн і сніг MODIS, зима ${M.focal}`,
-    mapSub: 'Сніговий покрив щодня з 1 січня до 15 квітня (Terra і Aqua разом, хмарні дні заповнено сусідніми ясними). Рамка показує долину, для якої є збільшені знімки.',
+    mapSub: 'Сніговий покрив щодня з 1 січня до 15 квітня: Terra і Aqua разом, під хмарами показано останній ясний стан не старший за 8 днів. Рамка показує долину, для якої є збільшені знімки.',
     dayLabel: 'День анімації снігу',
     frameRead: (sh, fmt) => (sh ? `сніг ${fmt.pct(sh.snow * 100, 0)} видимої частини, хмари ${fmt.pct(sh.cloud * 100, 0)}` : ''),
     legSnow: 'сніг', legCloud: 'хмари, землі не видно', legGauge: 'гідропост Бурзин', legRiver: 'річки й канали',
@@ -101,7 +100,11 @@ const uk = {
     swMask: 'Вода (випадковий ліс)',
     swBefore: fmt => (D.maps?.swipe ? `До: ${fmt.date(ymd(D.maps.swipe.dateBefore))}` : ''),
     swAfter: fmt => (D.maps?.swipe ? `Після: ${fmt.date(ymd(D.maps.swipe.dateAfter))}` : ''),
-    swNote: fmt => (D.maps?.swipe?.note_uk || ''),
+    swNote: fmt => {
+      const S = D.maps?.swipe; if (!S || !W2 || S.iBefore == null) return '';
+      const a = S.iBefore, b = S.iAfter;
+      return `Ліворуч ${fmt.date(ymd(S.dateBefore))}: сніг за NDSI на ${fmt.int(W2.snow[a])} км², видно ${fmt.pct(W2.clear[a] * 100, 0)} басейну. Праворуч ${fmt.date(ymd(S.dateAfter))}: випадковий ліс бачить ${fmt.num(tempAt(W2, 'rf', b), 1)} км² тимчасової води, видно ${fmt.pct(W2.clear[b] * 100, 0)} басейну.`;
+    },
     findsTitle: 'Що показали моделі', findsSub: 'кожна картка веде на сторінку з розрахунками',
     finds: fmt => [
       { go: 'snow', kicker: 'Сніг', big: fmt.pct(V.terra40.acc * 100, 0), text: `MODIS вгадує, чи лежить сніг на станції, у ${fmt.pct(V.terra40.acc * 100, 0)} ясних днів, але ясно лише в ${fmt.pct(V.terra40.clear_share * 100, 0)} зимових днів. Поріг NDSI 0,4 пропускає ${fmt.pct(V.terra40.omission_thin * 100, 0)} днів з тонким снігом.`, link: 'Сніг →' },
@@ -304,7 +307,6 @@ const en = {
   wm: { ndwi: 'NDWI > 0', mndwi: 'MNDWI > 0', mndwi_otsu: 'MNDWI, Otsu threshold', awei: 'AWEIsh > 0', scl: 'Sen2Cor water class', mndwi_nir: 'MNDWI and dark NIR', rf: 'Random forest',
     vv_fixed: 'VV < −18 dB', vv_otsu: 'VV, Otsu threshold', vh_fixed: 'VH < −24 dB', change: 'VV change' },
   ov: {
-    startFrame: 40,
     kpis: fmt => [
       ['Basin above Burzyn', fmt.int(M.basinKm2) + ' km²', `boundary from Copernicus terrain with OpenStreetMap channels; mean discharge ${fmt.num(M.qMean, 1)} m³/s`],
       [`Peak of spring ${M.focal}`, fmt.int(FP.qmax) + ' m³/s', `${fmt.date(FP.qmaxDate)}; up to ${fmt.int(FP.snowMax)} cm of snow at stations, MODIS saw complete snow cover on ${FP.modisDays} days`],
@@ -312,7 +314,7 @@ const en = {
       ['Runoff fell', fmt.signed((RG.val.q / RG.cal.q - 1) * 100, 0) + '%', `${M.val[0].slice(0, 4)}-${M.val[1].slice(0, 4)} against ${M.cal[0].slice(0, 4)}-${M.cal[1].slice(0, 4)}: ${fmt.num(RG.val.t - RG.cal.t, 1)} °C warmer, ${fmt.int(RG.val.snow_days)} snow days a year instead of ${fmt.int(RG.cal.snow_days)}`],
     ],
     mapTitle: `The basin and MODIS snow, winter ${M.focal}`,
-    mapSub: 'Snow cover every day from 1 January to 15 April (Terra and Aqua together, cloudy days filled from neighbouring clear ones). The frame shows the valley with zoomed images.',
+    mapSub: 'Snow cover every day from 1 January to 15 April: Terra and Aqua together, under clouds the last clear state no older than 8 days is shown. The frame shows the valley with zoomed images.',
     dayLabel: 'Snow animation day',
     frameRead: (sh, fmt) => (sh ? `snow on ${fmt.pct(sh.snow * 100, 0)} of the visible part, clouds ${fmt.pct(sh.cloud * 100, 0)}` : ''),
     legSnow: 'snow', legCloud: 'clouds, ground not visible', legGauge: 'Burzyn gauge', legRiver: 'rivers and canals',
@@ -324,7 +326,11 @@ const en = {
     swMask: 'Water (random forest)',
     swBefore: fmt => (D.maps?.swipe ? `Before: ${fmt.date(ymd(D.maps.swipe.dateBefore))}` : ''),
     swAfter: fmt => (D.maps?.swipe ? `After: ${fmt.date(ymd(D.maps.swipe.dateAfter))}` : ''),
-    swNote: fmt => (D.maps?.swipe?.note_en || ''),
+    swNote: fmt => {
+      const S = D.maps?.swipe; if (!S || !W2 || S.iBefore == null) return '';
+      const a = S.iBefore, b = S.iAfter;
+      return `Left, ${fmt.date(ymd(S.dateBefore))}: snow by NDSI on ${fmt.int(W2.snow[a])} km², ${fmt.pct(W2.clear[a] * 100, 0)} of the basin visible. Right, ${fmt.date(ymd(S.dateAfter))}: the random forest sees ${fmt.num(tempAt(W2, 'rf', b), 1)} km² of temporary water, ${fmt.pct(W2.clear[b] * 100, 0)} of the basin visible.`;
+    },
     findsTitle: 'What the models showed', findsSub: 'each card leads to a page with the calculations',
     finds: fmt => [
       { go: 'snow', kicker: 'Snow', big: fmt.pct(V.terra40.acc * 100, 0), text: `MODIS gets right whether snow lies at a station on ${fmt.pct(V.terra40.acc * 100, 0)} of clear days, but only ${fmt.pct(V.terra40.clear_share * 100, 0)} of winter days are clear. The NDSI 0.4 threshold misses ${fmt.pct(V.terra40.omission_thin * 100, 0)} of days with thin snow.`, link: 'Snow →' },

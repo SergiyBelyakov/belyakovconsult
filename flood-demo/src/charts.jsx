@@ -56,7 +56,7 @@ export function TimeChart({ dates, series, height = 300, yFmt, rFmt, yTitle, rTi
   };
   let tip = null;
   if (hv) {
-    const rows = series.filter(s => !s.hidden && isF(s.v[hv.i])).map(s => ({ label: s.label, value: (s.axis === 'right' ? rFmt : (s.fmt || yFmt))(s.v[hv.i]), color: s.color }));
+    const rows = series.filter(s => !s.hidden && !s.noTip && isF(s.v[hv.i])).map(s => ({ label: s.label, value: (s.axis === 'right' ? rFmt : (s.fmt || yFmt))(s.v[hv.i]), color: s.color }));
     if (rows.length) tip = { x: hv.x, y: hv.y, title: tipFmt ? tipFmt(dates[hv.i]) : fmt.date(dates[hv.i]), rows };
   }
   return (

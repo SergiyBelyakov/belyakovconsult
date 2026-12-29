@@ -88,6 +88,7 @@ canvas.sf-img-layer { image-rendering: pixelated; }
 .sf-years button { padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 500 12px var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
 .sf-years button.on { border-color: rgba(217, 4, 41, .7); background: rgba(217, 4, 41, .2); color: #fff; }
 .sf-years button.focal { border-color: rgba(34, 211, 238, .5); }
+.sf-years-row { margin: 0 0 12px; }
 .sf-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .sf-note b { color: var(--ink); }
 /* ---------- ключові числа і висновки ---------- */

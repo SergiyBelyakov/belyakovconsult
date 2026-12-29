@@ -42,9 +42,9 @@ def load_modis():
     return pd.DataFrame(rows).set_index('date').sort_index()
 
 
-def scf_daily(m, col='gf_basin_scf10', clear_col='gf_basin_clear', min_clear=0.5, max_gap=20):
-    """Ряд частки снігу на кожен день: дні, де ясно щонайменше 50% басейну, і лінійна інтерполяція між ними (до 20 днів)
-    у межах зими; з червня по жовтень снігу немає (0)."""
+def scf_daily(m, col='gf_basin_scf10', clear_col='gf_basin_clear', min_clear=0.5, max_gap=10):
+    """Ряд частки снігу на кожен день: дні, де ясно щонайменше 50% басейну, і лінійна інтерполяція між ними
+    у межах зими (до 10 днів); з червня по жовтень снігу немає (0)."""
     s = m[col].where(m[clear_col] >= min_clear)
     out = []
     for y, g in s.groupby(m.winter):

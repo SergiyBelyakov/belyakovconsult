@@ -1566,6 +1566,66 @@
         "donors",
         "learning"
       ]
+    },
+    {
+      "slug": "snowmelt-flood",
+      "dir": "flood-demo",
+      "attr": "data-sf-demo",
+      "anchor": "snowmelt-flood",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "geospatial-analysis",
+        "data-analysis",
+        "data-quality",
+        "data-architecture"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "flood-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "flood-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Весняна повінь Бебжі: моделі снігу, води й стоку на супутникових даних | Belyakov Consult",
+          "description": "Чернетка.",
+          "name": "Весняна повінь Бебжі: сніг, вода і стік у моделях",
+          "noscript": "Для роботи демо потрібен JavaScript.",
+          "kind": "Відкриті дані · Геоаналітика",
+          "teaser": "Чернетка."
+        },
+        "en": {
+          "title": "Biebrza spring flood: snow, water and runoff models on satellite data | Belyakov Consult",
+          "description": "Draft.",
+          "name": "Biebrza spring flood: snow, water and runoff models",
+          "noscript": "The demo needs JavaScript.",
+          "kind": "Open data · Geospatial analytics",
+          "teaser": "Draft."
+        }
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors",
+        "learning"
+      ]
     }
   ],
   "exhibits": [

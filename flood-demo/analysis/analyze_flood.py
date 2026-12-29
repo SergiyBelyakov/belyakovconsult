@@ -245,11 +245,19 @@ if zc.exists():
     ok = (col >= 0) & (col < Wm) & (row >= 0) & (row < Hm)
     Tf = Affine(1 / fr.k * s, 0, fr.x0, 0, -1 / fr.k * s, fr.y1)
     inb = rfeat.rasterize([(fr.basin, 1)], out_shape=(FH, FW), transform=Tf, dtype='uint8').ravel().astype(bool)
+    # для анімації хмарний піксель бере останній ясний стан, якщо він не старший за 8 днів (інакше лишається хмарою)
+    PERSIST = 8
+    cube = z['cube'][:, np.clip(row, 0, Hm - 1), np.clip(col, 0, Wm - 1)]          # дні × пікселі карти
+    last = np.full(cube.shape[1], 255, np.uint8); age = np.full(cube.shape[1], 999, np.int32)
     frames = []
-    for k in range(d0, d1):
-        st = np.full(FW * FH, 3, np.uint8)
-        cs = z['cube'][k][np.clip(row, 0, Hm - 1), np.clip(col, 0, Wm - 1)]
-        st = np.where(ok & inb, np.where(cs <= 1, 0, np.where(cs == 2, 1, np.where(cs == 3, 2, 3))), 3).astype(np.uint8)
+    for k in range(0, d1):
+        cs = cube[k]
+        clear_k = cs <= 2
+        last = np.where(clear_k, cs, last); age = np.where(clear_k, 0, age + 1)
+        if k < d0:
+            continue
+        use = np.where(clear_k, cs, np.where(age <= PERSIST, last, 3))
+        st = np.where(ok & inb, np.where(use <= 1, 0, np.where(use == 2, 1, np.where(use == 3, 2, 3))), 3).astype(np.uint8)
         frames.append(st)
     A = np.stack(frames)                                   # кадри × пікселі
     packed = (A[:, 0::4] | (A[:, 1::4] << 2) | (A[:, 2::4] << 4) | (A[:, 3::4] << 6)).astype(np.uint8) if FW * FH % 4 == 0 else None
@@ -260,7 +268,8 @@ if zc.exists():
     (PUB / f'snow{FOCAL % 100}.bin').write_bytes(packed.tobytes())
     (PUB / f'snow{FOCAL % 100}.gz').write_bytes(gzip.compress(packed.tobytes(), 9, mtime=0))
     shares = [{'snow': r(float((fr_ == 0).sum()) / max(1, (fr_ <= 2).sum()), 3), 'cloud': r(float((fr_ == 2).sum()) / max(1, (fr_ <= 2).sum()), 3)} for fr_ in frames]
-    D['snow']['anim'] = {'start': str(dt.date(FOCAL, 1, 1)), 'n': d1 - d0, 'w': FW, 'h': FH, 'file': f'snow{FOCAL % 100}', 'shares': shares}
+    D['snow']['anim'] = {'start': str(dt.date(FOCAL, 1, 1)), 'n': d1 - d0, 'w': FW, 'h': FH, 'file': f'snow{FOCAL % 100}', 'shares': shares,
+                         'persist': PERSIST, 'best': int(np.argmax([sh['snow'] * (1 - sh['cloud']) for sh in shares]))}
     P['anim'] = {'n': d1 - d0, 'bytes': len(packed.tobytes()), 'gz': (PUB / f'snow{FOCAL % 100}.gz').stat().st_size}
 
 # ---------------------------------------------------------------- вода на знімках
@@ -316,6 +325,7 @@ if s2p.exists():
         s2['models'][mdl] = {k: [x['water'].get(mdl, {}).get(k) for x in recs] for k in ['basin', 'low', 'perm', 'seas', 'never', 'on_snow']}
         s2['models'][mdl]['recall'] = [x['ref'].get(mdl, {}).get('recall') for x in recs]
         s2['models'][mdl]['fa'] = [x['ref'].get(mdl, {}).get('false_alarm') for x in recs]
+    s2['otsuGlobal'] = [x.get('otsu_global') for x in recs]; s2['otsuGlobalKm2'] = [x.get('otsu_global_km2') for x in recs]
     s2['iou'] = iou_table(recs, S2M)
     s2['gauge'] = gauge_corr(recs, S2M, temp_area, 0.85, 'clear_frac')
     s2['rfImp'] = next((x['rf_importance'] for x in recs if x.get('rf_importance')), None)
@@ -333,6 +343,7 @@ if s1p.exists():
         s1['models'][mdl] = {k: [x['water'].get(mdl, {}).get(k) for x in recs] for k in ['basin', 'low', 'perm', 'seas', 'never', 'on_snow', 'on_land']}
         s1['models'][mdl]['recall'] = [x['ref'].get(mdl, {}).get('recall') for x in recs]
         s1['models'][mdl]['fa'] = [x['ref'].get(mdl, {}).get('false_alarm') for x in recs]
+    s1['otsuGlobal'] = [x.get('otsu_global') for x in recs]; s1['otsuGlobalKm2'] = [x.get('otsu_global_km2') for x in recs]
     s1['iou'] = iou_table(recs, S1M)
     s1['gauge'] = gauge_corr(recs, S1M, temp_area, 0.9, 'cover')
     s1['hist'] = {x['date'] + '_' + str(x['orbit']): x['vv_hist'] for x in recs}
@@ -376,6 +387,60 @@ if yrs:
                             'pts': [[r(x_, 2), r(q_, 1), int(y_)] for x_, q_, y_ in zip(Yk[mdl], Yk.q, Yk.y)]}
     D['runoff']['sat'] = sat
     P['sat'] = {k: {kk: vv for kk, vv in v_.items() if kk != 'pts'} for k, v_ in sat['fits'].items()}
+
+# ---------------------------------------------------------------- карти моделей для демо
+# зображення долини (webp) і біти моделей у PNG: R = молодший байт, G = старший, A = 255 (браузер читає без втрат)
+from PIL import Image
+import shutil
+MPUB = PUB / 'maps'
+if MPUB.exists():
+    shutil.rmtree(MPUB)
+MPUB.mkdir(parents=True)
+
+
+def bits_png(npz, name):
+    b = np.load(npz)['bits'].astype(np.uint16)
+    rgba = np.dstack([(b & 255).astype(np.uint8), (b >> 8).astype(np.uint8), np.zeros(b.shape, np.uint8), np.full(b.shape, 255, np.uint8)])
+    Image.fromarray(rgba, 'RGBA').save(MPUB / name, optimize=True)
+    return b.shape
+
+
+maps = {'s2': [], 's1': []}
+for p_ in sorted((RAW / 's2maps').glob('*_aoi_bits.npz')) if (RAW / 's2maps').exists() else []:
+    d = p_.name[:8]
+    if d[:4] != str(FOCAL):
+        continue
+    h_, w_ = bits_png(p_, f's2_{d}_bits.png')
+    for k in ['tc', 'fc']:
+        shutil.copy(RAW / 's2maps' / f'{d}_aoi_{k}.webp', MPUB / f's2_{d}_{k}.webp')
+    im = Image.open(MPUB / f's2_{d}_tc.webp')
+    maps['s2'].append({'date': d, 'tc': f'maps/s2_{d}_tc.webp', 'fc': f'maps/s2_{d}_fc.webp', 'bits': f'maps/s2_{d}_bits.png', 'w': im.width, 'h': im.height})
+s1info = {}
+if s1p.exists():
+    for x in json.loads(s1p.read_text())['scenes']:
+        s1info.setdefault(x['date'], []).append(x)
+for p_ in sorted((RAW / 's1maps').glob('*_aoi_bits.npz')) if (RAW / 's1maps').exists() else []:
+    d = p_.name[:8]
+    if d[:4] != str(FOCAL):
+        continue
+    bits_png(p_, f's1_{d}_bits.png')
+    shutil.copy(RAW / 's1maps' / f'{d}_aoi_vv.webp', MPUB / f's1_{d}_vv.webp')
+    im = Image.open(MPUB / f's1_{d}_vv.webp')
+    sc = max(s1info.get(d, [{}]), key=lambda x: x.get('cover', 0))
+    maps['s1'].append({'date': d, 'orbit': sc.get('orbit'), 'vv': f'maps/s1_{d}_vv.webp', 'bits': f'maps/s1_{d}_bits.png', 'w': im.width, 'h': im.height})
+if maps['s2'] or maps['s1']:
+    W2_ = D.get('water', {}).get('s2')
+    if W2_ and len(maps['s2']) >= 2:
+        def i2(d):
+            return W2_['dates'].index(d) if d in W2_['dates'] else None
+        cand = [m_ for m_ in maps['s2'] if i2(m_['date']) is not None]
+        before = max(cand, key=lambda m_: W2_['snow'][i2(m_['date'])] or 0)
+        after = max([m_ for m_ in cand if m_['date'] > before['date']] or cand,
+                    key=lambda m_: (W2_['models']['rf']['basin'][i2(m_['date'])] or 0) - (W2_['models']['rf']['perm'][i2(m_['date'])] or 0))
+        maps['swipe'] = {'before': before['tc'], 'after': after['tc'], 'bitsAfter': after['bits'], 'w': after['w'], 'h': after['h'],
+                         'dateBefore': before['date'], 'dateAfter': after['date'], 'iBefore': i2(before['date']), 'iAfter': i2(after['date'])}
+    D['maps'] = maps
+    P['maps'] = {'s2': [m_['date'] for m_ in maps['s2']], 's1': [m_['date'] for m_ in maps['s1']], 'swipe': maps.get('swipe')}
 
 # ---------------------------------------------------------------- мета, CSV, data.js
 D['meta'].update({'basinKm2': basin_km2, 'gauge': {'code': GAUGE['code'], 'name': 'Burzyn'}, 'nP': len(fmeta['p']),

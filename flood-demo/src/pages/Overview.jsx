@@ -11,7 +11,7 @@ export default function Overview({ ctx }) {
   const { T, fmt, series, anim, assetBase, go, track } = ctx;
   const t = T.ov;
   const A = D.snow.anim;
-  const [fr, setFr] = useState(() => (A ? Math.min(A.n - 1, Math.max(0, t.startFrame)) : 0));
+  const [fr, setFr] = useState(() => (A ? A.best || 0 : 0));
   const [play, setPlay] = useState(false);
   useEffect(() => {
     if (!play || !A) return;
