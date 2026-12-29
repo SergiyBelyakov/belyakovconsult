@@ -4,3 +4,9 @@ basin px 29154 forest px 8454
 stations in window 47
 read 417 76 s
 done 2016 images 417 max scf 1.0 mean cloud after fill 0.405 76 s
+items 417
+window Window(col_off=614, row_off=1331, width=457, height=361) 361 457
+basin px 29596 forest px 8655
+stations in window 47
+read 417 56 s
+done 2016 images 417 max scf 1.0 mean cloud after fill 0.404 57 s
