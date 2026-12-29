@@ -51,7 +51,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Бібліотеки
-        run: pip install numpy scipy requests pystac-client planetary-computer rasterio shapely pyproj pillow pyshp
+        run: pip install "numpy<2.3" scipy requests pystac-client planetary-computer rasterio shapely pyproj pillow
+      - name: Рельєф і OSM
+        if: startsWith(matrix.task, 'basin')
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install pysheds
       - name: Збір
         run: |
           TASK="${{ matrix.task }}"
