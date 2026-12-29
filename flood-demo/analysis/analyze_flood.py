@@ -324,9 +324,16 @@ def gauge_corr(recs, models, key_area, min_clear, clear_key):
 
 
 temp_area = lambda w: w['basin'] - w['perm']              # вода поза постійними водоймами JRC
-s2p = RAW / 's2' / f'{FOCAL}.json'
-if s2p.exists():
-    S2 = json.loads(s2p.read_text())
+# статистика Sentinel-2: повний файл року і/або частини за проміжками дат (задачі s2p), дати без повторів
+S2 = None
+for p_ in sorted((RAW / 's2').glob(f'{FOCAL}*.json')) if (RAW / 's2').exists() else []:
+    J_ = json.loads(p_.read_text())
+    if S2 is None:
+        S2 = {**J_, 'dates': []}
+    have = {x['date'] for x in S2['dates']}
+    S2['dates'] += [x for x in J_['dates'] if x['date'] not in have]
+if S2 is not None:
+    S2['dates'].sort(key=lambda x: x['date'])
     recs = [x for x in S2['dates'] if x['clear_frac'] >= 0.3]
     s2 = {'dates': [x['date'] for x in recs], 'clear': [x['clear_frac'] for x in recs], 'otsu': [x['otsu'] for x in recs],
           'snow': [x['snow']['ndsi']['basin'] for x in recs], 'snowScl': [x['snow']['scl']['basin'] for x in recs],

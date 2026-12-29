@@ -23,6 +23,9 @@ MAPS = P[0] in ('s2maps', 's2t')
 TEST = P[0] == 's2t'                        # перевірка: дві ясні дати березня з картами
 YEAR = int(P[1])
 MAP_DATES = [f'{YEAR}{d}' for d in P[2:]] if P[0] == 's2maps' else []
+# s2p-2021-0301-0315: статистика лише для дат у проміжку (паралельні задачі), файл raw/s2/2021_0301-0315.json;
+# analyze_flood.py зливає частини з повним файлом року
+PART = (f'{YEAR}{P[2]}', f'{YEAR}{P[3]}') if P[0] == 's2p' else None
 log = log_to(RAW / f'log_{TASK}.txt')
 OUT = RAW / ('s2maps' if MAPS else 's2'); OUT.mkdir(parents=True, exist_ok=True)
 BANDS = ['B02', 'B03', 'B04', 'B08', 'B11', 'B12']
@@ -110,6 +113,9 @@ def main():
     rng = np.random.default_rng(11)
     res = []
     dates = MAP_DATES if MAPS else sorted(by)
+    if PART:
+        dates = [d for d in dates if PART[0] <= d <= PART[1]]
+        log('part', PART, 'dates', len(dates))
     if TEST:
         dates = [d for d in sorted(by) if d[4:6] == '03' and min(i.properties.get('eo:cloud_cover', 100) for i in by[d]) < 20][:2]
         log('test dates', dates)
@@ -151,7 +157,7 @@ def main():
         except Exception:
             log(d, 'FAIL', traceback.format_exc()[-1500:])
     if not MAPS:
-        (OUT / f'{YEAR}.json').write_text(json.dumps({'year': YEAR, 'grid': [list(T)[:6], W, H], 'basin_km2': round(float(basin.sum()) * 4e-4, 2),
+        (OUT / (f'{YEAR}_{P[2]}-{P[3]}.json' if PART else f'{YEAR}.json')).write_text(json.dumps({'year': YEAR, 'grid': [list(T)[:6], W, H], 'basin_km2': round(float(basin.sum()) * 4e-4, 2),
                                                      'zones_km2': {z: round(float(m.sum()) * 4e-4, 2) for z, m in zones.items()},
                                                      'dates': res}, ensure_ascii=False), encoding='utf8')
     else:
