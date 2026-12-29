@@ -25,3 +25,61 @@ grid 2779 2826 items 94 passes 56 14 s
 ('20220323', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -10.38 {'vv_fixed': 81.09, 'vv_otsu': 2796.939, 'vh_fixed': 43.386} 92 s
 ('20220325', 'SENTINEL-1A', 51, 'descending') cover 0.546 otsu -11.38 {'vv_fixed': 76.206, 'vv_otsu': 1335.222, 'vh_fixed': 0.006} 53 s
 ('20220325', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+grid 2779 2826 items 94 passes 56 9 s
+('20220203', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -18.1 {'vv_fixed': 33.987, 'vv_otsu': 33.486, 'vh_fixed': 48.579} 9 s
+('20220205', 'SENTINEL-1A', 51, 'descending') cover 0.543 otsu -16.5 {'vv_fixed': 7.205, 'vv_otsu': 24.613, 'vh_fixed': 0.01} 4 s
+('20220205', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220207', 'SENTINEL-1A', 80, 'descending') skip coverage 0.298
+('20220210', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -17.7 {'vv_fixed': 46.946, 'vv_otsu': 51.192, 'vh_fixed': 0.0} 7 s
+('20220212', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -17.1 {'vv_fixed': 57.189, 'vv_otsu': 81.533, 'vh_fixed': 23.2} 7 s
+('20220215', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -17.7 {'vv_fixed': 56.421, 'vv_otsu': 62.853, 'vh_fixed': 33.144} 8 s
+('20220217', 'SENTINEL-1A', 51, 'descending') cover 0.542 otsu -16.9 {'vv_fixed': 13.443, 'vv_otsu': 20.659, 'vh_fixed': 0.0} 4 s
+('20220217', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220219', 'SENTINEL-1A', 80, 'descending') skip coverage 0.3
+('20220222', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -15.5 {'vv_fixed': 1.192, 'vv_otsu': 20.93, 'vh_fixed': 0.0} 7 s
+('20220224', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.3 {'vv_fixed': 120.794, 'vv_otsu': 114.397, 'vh_fixed': 21.043} 7 s
+('20220301', 'SENTINEL-1A', 51, 'descending') cover 0.542 otsu -18.5 {'vv_fixed': 100.104, 'vv_otsu': 91.859, 'vh_fixed': 0.024} 4 s
+('20220301', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220303', 'SENTINEL-1A', 80, 'descending') skip coverage 0.299
+('20220306', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -17.7 {'vv_fixed': 68.664, 'vv_otsu': 74.4, 'vh_fixed': 0.003} 7 s
+('20220308', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.7 {'vv_fixed': 105.883, 'vv_otsu': 93.787, 'vh_fixed': 19.83} 7 s
+('20220311', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -18.3 {'vv_fixed': 35.282, 'vv_otsu': 30.902, 'vh_fixed': 10.84} 7 s
+('20220313', 'SENTINEL-1A', 51, 'descending') cover 0.543 otsu -18.3 {'vv_fixed': 81.235, 'vv_otsu': 77.691, 'vh_fixed': 0.0} 4 s
+('20220313', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220315', 'SENTINEL-1A', 80, 'descending') skip coverage 0.3
+('20220318', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -18.1 {'vv_fixed': 49.877, 'vv_otsu': 46.226, 'vh_fixed': 0.005} 7 s
+('20220320', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.9 {'vv_fixed': 107.72, 'vv_otsu': 97.624, 'vh_fixed': 23.462} 7 s
+('20220323', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -17.9 {'vv_fixed': 74.758, 'vv_otsu': 76.338, 'vh_fixed': 39.634} 8 s
+('20220325', 'SENTINEL-1A', 51, 'descending') cover 0.543 otsu -18.3 {'vv_fixed': 71.747, 'vv_otsu': 69.248, 'vh_fixed': 0.003} 4 s
+('20220325', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220327', 'SENTINEL-1A', 80, 'descending') skip coverage 0.3
+('20220330', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -16.9 {'vv_fixed': 18.877, 'vv_otsu': 52.674, 'vh_fixed': 0.002} 6 s
+('20220404', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -16.7 {'vv_fixed': 16.32, 'vv_otsu': 46.682, 'vh_fixed': 38.093} 8 s
+('20220406', 'SENTINEL-1A', 51, 'descending') cover 0.543 otsu -16.5 {'vv_fixed': 5.318, 'vv_otsu': 16.538, 'vh_fixed': 0.0} 4 s
+('20220406', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220408', 'SENTINEL-1A', 80, 'descending') skip coverage 0.299
+('20220411', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -17.5 {'vv_fixed': 25.667, 'vv_otsu': 33.906, 'vh_fixed': 0.0} 7 s
+('20220413', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.9 {'vv_fixed': 87.955, 'vv_otsu': 81.765, 'vh_fixed': 19.341} 7 s
+('20220416', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -17.9 {'vv_fixed': 81.28, 'vv_otsu': 82.25, 'vh_fixed': 44.136} 8 s
+('20220418', 'SENTINEL-1A', 51, 'descending') cover 0.542 otsu -18.1 {'vv_fixed': 61.205, 'vv_otsu': 59.766, 'vh_fixed': 0.0} 4 s
+('20220418', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220420', 'SENTINEL-1A', 80, 'descending') skip coverage 0.299
+('20220423', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -18.1 {'vv_fixed': 69.672, 'vv_otsu': 68.498, 'vh_fixed': 0.0} 7 s
+('20220425', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.1 {'vv_fixed': 81.245, 'vv_otsu': 80.382, 'vh_fixed': 4.693} 7 s
+('20220428', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -18.5 {'vv_fixed': 80.462, 'vv_otsu': 76.482, 'vh_fixed': 39.437} 8 s
+('20220430', 'SENTINEL-1A', 51, 'descending') cover 0.542 otsu -17.7 {'vv_fixed': 25.584, 'vv_otsu': 29.317, 'vh_fixed': 0.0} 4 s
+('20220430', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220502', 'SENTINEL-1A', 80, 'descending') skip coverage 0.299
+('20220505', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -17.7 {'vv_fixed': 63.731, 'vv_otsu': 70.459, 'vh_fixed': 0.0} 6 s
+('20220507', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.5 {'vv_fixed': 83.448, 'vv_otsu': 80.642, 'vh_fixed': 6.378} 7 s
+('20220510', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -18.3 {'vv_fixed': 77.686, 'vv_otsu': 75.706, 'vh_fixed': 37.312} 8 s
+('20220512', 'SENTINEL-1A', 51, 'descending') cover 0.543 otsu -17.9 {'vv_fixed': 54.624, 'vv_otsu': 55.875, 'vh_fixed': 0.0} 4 s
+('20220514', 'SENTINEL-1A', 80, 'descending') skip coverage 0.3
+('20220517', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -16.1 {'vv_fixed': 1.826, 'vv_otsu': 53.402, 'vh_fixed': 0.0} 7 s
+('20220519', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -18.1 {'vv_fixed': 73.242, 'vv_otsu': 72.112, 'vh_fixed': 5.502} 7 s
+('20220522', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -17.9 {'vv_fixed': 68.659, 'vv_otsu': 69.371, 'vh_fixed': 24.861} 8 s
+('20220524', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20220526', 'SENTINEL-1A', 80, 'descending') skip coverage 0.298
+('20220529', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -17.9 {'vv_fixed': 39.184, 'vv_otsu': 41.173, 'vh_fixed': 0.0} 7 s
+('20220531', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -17.3 {'vv_fixed': 55.347, 'vv_otsu': 69.262, 'vh_fixed': 2.675} 7 s
+done 37 336 s
