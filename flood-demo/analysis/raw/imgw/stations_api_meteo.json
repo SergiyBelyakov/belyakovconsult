@@ -21,7 +21,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351230497",
@@ -45,7 +45,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-11-28 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352220385",
@@ -69,7 +69,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250240010",
@@ -93,7 +93,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352230399",
@@ -116,8 +116,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": "7",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230070",
@@ -141,7 +141,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230190",
@@ -165,7 +165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190120",
@@ -213,7 +213,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190220",
@@ -237,7 +237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352190360",
@@ -261,7 +261,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200030",
@@ -285,7 +285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190160",
@@ -309,7 +309,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190310",
@@ -333,7 +333,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190030",
@@ -357,7 +357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252200080",
@@ -381,7 +381,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252210050",
@@ -405,7 +405,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230010",
@@ -429,7 +429,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230030",
@@ -453,7 +453,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230090",
@@ -477,7 +477,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230120",
@@ -501,7 +501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353210280",
@@ -525,7 +525,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354220195",
@@ -549,7 +549,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210170",
@@ -573,7 +573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210210",
@@ -596,8 +596,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210260",
@@ -621,7 +621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220080",
@@ -645,7 +645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220130",
@@ -668,8 +668,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220160",
@@ -693,7 +693,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353230295",
@@ -716,8 +716,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220120",
@@ -741,7 +741,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252210020",
@@ -765,7 +765,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220310",
@@ -813,7 +813,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230180",
@@ -837,7 +837,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210370",
@@ -861,7 +861,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353160230",
@@ -884,8 +884,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353160215",
@@ -933,7 +933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253160110",
@@ -957,7 +957,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170160",
@@ -1005,7 +1005,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252150050",
@@ -1029,7 +1029,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170210",
@@ -1053,7 +1053,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150250",
@@ -1077,7 +1077,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253160090",
@@ -1101,7 +1101,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180590",
@@ -1125,7 +1125,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160650",
@@ -1149,7 +1149,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170110",
@@ -1173,7 +1173,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170290",
@@ -1197,7 +1197,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170330",
@@ -1221,7 +1221,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170340",
@@ -1245,7 +1245,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170390",
@@ -1269,7 +1269,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180190",
@@ -1293,7 +1293,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180260",
@@ -1317,7 +1317,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180690",
@@ -1341,7 +1341,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 09:30:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210350",
@@ -1365,7 +1365,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180580",
@@ -1389,7 +1389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249201050",
@@ -1412,8 +1412,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180570",
@@ -1437,7 +1437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160950",
@@ -1461,7 +1461,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190260",
@@ -1485,7 +1485,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180270",
@@ -1509,7 +1509,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160580",
@@ -1532,8 +1532,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252210330",
@@ -1557,7 +1557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230280",
@@ -1581,7 +1581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180640",
@@ -1605,7 +1605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180710",
@@ -1629,7 +1629,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190360",
@@ -1653,7 +1653,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160920",
@@ -1677,7 +1677,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150130",
@@ -1701,7 +1701,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249191030",
@@ -1725,7 +1725,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180530",
@@ -1749,7 +1749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190960",
@@ -1773,7 +1773,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180070",
@@ -1797,7 +1797,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180280",
@@ -1845,7 +1845,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150220",
@@ -1869,7 +1869,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150240",
@@ -1917,7 +1917,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150260",
@@ -1941,7 +1941,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160070",
@@ -1989,7 +1989,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160120",
@@ -2013,7 +2013,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150110",
@@ -2060,8 +2060,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.3",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150280",
@@ -2085,7 +2085,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150360",
@@ -2109,7 +2109,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160110",
@@ -2133,7 +2133,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160150",
@@ -2157,7 +2157,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160220",
@@ -2181,7 +2181,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160290",
@@ -2205,7 +2205,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170140",
@@ -2229,7 +2229,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170210",
@@ -2253,7 +2253,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170270",
@@ -2277,7 +2277,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150210",
@@ -2301,7 +2301,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160520",
@@ -2325,7 +2325,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150170",
@@ -2349,7 +2349,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180030",
@@ -2397,7 +2397,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160410",
@@ -2421,7 +2421,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350180540",
@@ -2445,7 +2445,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351150400",
@@ -2469,7 +2469,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160220",
@@ -2493,7 +2493,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354160105",
@@ -2517,7 +2517,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354180135",
@@ -2541,7 +2541,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180010",
@@ -2565,7 +2565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180050",
@@ -2589,7 +2589,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180060",
@@ -2613,7 +2613,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180140",
@@ -2637,7 +2637,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354170120",
@@ -2661,7 +2661,7 @@
 "wiatr_poryw_10min": "16",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170790",
@@ -2685,7 +2685,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170810",
@@ -2709,7 +2709,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200290",
@@ -2733,7 +2733,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180020",
@@ -2757,7 +2757,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150350",
@@ -2781,7 +2781,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160590",
@@ -2805,7 +2805,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180380",
@@ -2829,7 +2829,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160360",
@@ -2853,7 +2853,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160320",
@@ -2877,7 +2877,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160840",
@@ -2901,7 +2901,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252150180",
@@ -2949,7 +2949,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180530",
@@ -2973,7 +2973,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160360",
@@ -2997,7 +2997,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160320",
@@ -3045,7 +3045,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180330",
@@ -3069,7 +3069,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160050",
@@ -3093,7 +3093,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170060",
@@ -3116,8 +3116,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352150300",
@@ -3141,7 +3141,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352140310",
@@ -3165,7 +3165,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150290",
@@ -3189,7 +3189,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150320",
@@ -3237,7 +3237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160160",
@@ -3260,8 +3260,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160230",
@@ -3285,7 +3285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160110",
@@ -3308,8 +3308,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251140110",
@@ -3333,7 +3333,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150070",
@@ -3357,7 +3357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253160020",
@@ -3405,7 +3405,7 @@
 "wiatr_poryw_10min": "14",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354150100",
@@ -3429,7 +3429,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354160115",
@@ -3453,7 +3453,7 @@
 "wiatr_poryw_10min": "14",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354170125",
@@ -3477,7 +3477,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160110",
@@ -3501,7 +3501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160020",
@@ -3525,7 +3525,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180260",
@@ -3549,7 +3549,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170040",
@@ -3573,7 +3573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180090",
@@ -3597,7 +3597,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254140010",
@@ -3621,7 +3621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253140010",
@@ -3645,7 +3645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150130",
@@ -3669,7 +3669,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353140205",
@@ -3693,7 +3693,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353140200",
@@ -3717,7 +3717,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253140110",
@@ -3741,7 +3741,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253140040",
@@ -3765,7 +3765,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150190",
@@ -3789,7 +3789,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353170235",
@@ -3813,7 +3813,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170060",
@@ -3837,7 +3837,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180040",
@@ -3861,7 +3861,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180060",
@@ -3909,7 +3909,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180150",
@@ -3933,7 +3933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180220",
@@ -3957,7 +3957,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353180250",
@@ -3981,7 +3981,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170140",
@@ -4005,7 +4005,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180020",
@@ -4029,7 +4029,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354180155",
@@ -4053,7 +4053,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190140",
@@ -4076,8 +4076,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252180260",
@@ -4101,7 +4101,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351180435",
@@ -4125,7 +4125,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352180345",
@@ -4149,7 +4149,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-10-14 13:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352160330",
@@ -4173,7 +4173,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351180455",
@@ -4197,7 +4197,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350190550",
@@ -4221,7 +4221,7 @@
 "wiatr_poryw_10min": "8",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190170",
@@ -4245,7 +4245,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180020",
@@ -4269,7 +4269,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180040",
@@ -4293,7 +4293,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180050",
@@ -4317,7 +4317,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180140",
@@ -4341,7 +4341,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180190",
@@ -4365,7 +4365,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180240",
@@ -4389,7 +4389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180160",
@@ -4413,7 +4413,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252180210",
@@ -4437,7 +4437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180150",
@@ -4461,7 +4461,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170180",
@@ -4485,7 +4485,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351190465",
@@ -4509,7 +4509,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170210",
@@ -4533,7 +4533,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190220",
@@ -4557,7 +4557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180330",
@@ -4581,7 +4581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180310",
@@ -4605,7 +4605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180320",
@@ -4629,7 +4629,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170330",
@@ -4653,7 +4653,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170360",
@@ -4677,7 +4677,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190210",
@@ -4700,8 +4700,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252180290",
@@ -4725,7 +4725,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170190",
@@ -4749,7 +4749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170380",
@@ -4773,7 +4773,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190190",
@@ -4797,7 +4797,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180580",
@@ -4821,7 +4821,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180350",
@@ -4845,7 +4845,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190010",
@@ -4869,7 +4869,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200220",
@@ -4893,7 +4893,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200250",
@@ -4989,7 +4989,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200150",
@@ -5013,7 +5013,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252210240",
@@ -5037,7 +5037,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350230595",
@@ -5061,7 +5061,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351210488",
@@ -5085,7 +5085,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200040",
@@ -5109,7 +5109,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210020",
@@ -5157,7 +5157,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220030",
@@ -5181,7 +5181,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190160",
@@ -5205,7 +5205,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200080",
@@ -5229,7 +5229,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200130",
@@ -5253,7 +5253,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200140",
@@ -5301,7 +5301,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "352200375",
@@ -5325,7 +5325,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190210",
@@ -5349,7 +5349,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210050",
@@ -5373,7 +5373,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200170",
@@ -5421,7 +5421,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190080",
@@ -5445,7 +5445,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200270",
@@ -5469,7 +5469,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252200150",
@@ -5517,7 +5517,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251210120",
@@ -5541,7 +5541,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210040",
@@ -5565,7 +5565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251230120",
@@ -5589,7 +5589,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190230",
@@ -5613,7 +5613,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252200120",
@@ -5637,7 +5637,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180270",
@@ -5661,7 +5661,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200220",
@@ -5685,7 +5685,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200240",
@@ -5709,7 +5709,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200260",
@@ -5733,7 +5733,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200270",
@@ -5757,7 +5757,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200280",
@@ -5805,7 +5805,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200340",
@@ -5829,7 +5829,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200350",
@@ -5853,7 +5853,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200360",
@@ -5877,7 +5877,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200370",
@@ -5900,8 +5900,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200420",
@@ -5925,7 +5925,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200450",
@@ -5973,7 +5973,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210130",
@@ -5997,7 +5997,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210160",
@@ -6021,7 +6021,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210210",
@@ -6045,7 +6045,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210220",
@@ -6069,7 +6069,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190530",
@@ -6117,7 +6117,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200230",
@@ -6141,7 +6141,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200360",
@@ -6165,7 +6165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180390",
@@ -6189,7 +6189,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180520",
@@ -6213,7 +6213,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200960",
@@ -6237,7 +6237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254220030",
@@ -6261,7 +6261,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254220060",
@@ -6285,7 +6285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353200272",
@@ -6309,7 +6309,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354210185",
@@ -6333,7 +6333,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190050",
@@ -6357,7 +6357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190080",
@@ -6381,7 +6381,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190160",
@@ -6453,7 +6453,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254200070",
@@ -6477,7 +6477,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254210020",
@@ -6501,7 +6501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254200080",
@@ -6525,7 +6525,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160560",
@@ -6549,7 +6549,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220340",
@@ -6573,7 +6573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220350",
@@ -6597,7 +6597,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220280",
@@ -6621,7 +6621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220320",
@@ -6645,7 +6645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220190",
@@ -6669,7 +6669,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220150",
@@ -6717,7 +6717,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220180",
@@ -6741,7 +6741,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210270",
@@ -6765,7 +6765,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220140",
@@ -6789,7 +6789,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220060",
@@ -6813,7 +6813,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210210",
@@ -6837,7 +6837,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210190",
@@ -6861,7 +6861,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220110",
@@ -6885,7 +6885,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190370",
@@ -6909,7 +6909,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180160",
@@ -6933,7 +6933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150330",
@@ -6957,7 +6957,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170070",
@@ -6981,7 +6981,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160350",
@@ -7005,7 +7005,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210380",
@@ -7029,7 +7029,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170020",
@@ -7053,7 +7053,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170840",
@@ -7077,7 +7077,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230230",
@@ -7101,7 +7101,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210370",
@@ -7125,7 +7125,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180750",
@@ -7149,7 +7149,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170850",
@@ -7173,7 +7173,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160970",
@@ -7197,7 +7197,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160980",
@@ -7221,7 +7221,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190970",
@@ -7245,7 +7245,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220370",
@@ -7268,8 +7268,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249201060",
@@ -7317,7 +7317,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190990",
@@ -7341,7 +7341,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160060",
@@ -7365,7 +7365,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150450",
@@ -7389,7 +7389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170280",
@@ -7413,7 +7413,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190240",
@@ -7437,7 +7437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161070",
@@ -7461,7 +7461,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160940",
@@ -7484,8 +7484,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160960",
@@ -7509,7 +7509,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190480",
@@ -7533,7 +7533,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190520",
@@ -7557,7 +7557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190620",
@@ -7581,7 +7581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200180",
@@ -7605,7 +7605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200210",
@@ -7629,7 +7629,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350190566",
@@ -7653,7 +7653,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-19 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349190625",
@@ -7677,7 +7677,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190470",
@@ -7701,7 +7701,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180180",
@@ -7749,7 +7749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200020",
@@ -7772,8 +7772,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210120",
@@ -7797,7 +7797,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349200660",
@@ -7821,7 +7821,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350190560",
@@ -7845,7 +7845,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350200570",
@@ -7869,7 +7869,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350200575",
@@ -7893,7 +7893,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 00:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350210585",
@@ -7917,7 +7917,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190220",
@@ -7965,7 +7965,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200010",
@@ -8013,7 +8013,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200130",
@@ -8036,8 +8036,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200210",
@@ -8061,7 +8061,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200230",
@@ -8085,7 +8085,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200250",
@@ -8109,7 +8109,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200280",
@@ -8133,7 +8133,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200290",
@@ -8157,7 +8157,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210070",
@@ -8181,7 +8181,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210080",
@@ -8205,7 +8205,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210090",
@@ -8229,7 +8229,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210170",
@@ -8253,7 +8253,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210230",
@@ -8276,8 +8276,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210240",
@@ -8301,7 +8301,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210170",
@@ -8325,7 +8325,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210220",
@@ -8373,7 +8373,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210240",
@@ -8397,7 +8397,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210250",
@@ -8421,7 +8421,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210260",
@@ -8445,7 +8445,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200220",
@@ -8469,7 +8469,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210180",
@@ -8493,7 +8493,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190460",
@@ -8517,7 +8517,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200440",
@@ -8541,7 +8541,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200050",
@@ -8565,7 +8565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170350",
@@ -8589,7 +8589,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190210",
@@ -8613,7 +8613,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190670",
@@ -8637,7 +8637,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200250",
@@ -8661,7 +8661,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190870",
@@ -8709,7 +8709,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200920",
@@ -8733,7 +8733,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190890",
@@ -8757,7 +8757,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "354190160",
@@ -8781,7 +8781,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190070",
@@ -8805,7 +8805,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190020",
@@ -8829,7 +8829,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254220020",
@@ -8901,7 +8901,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349210670",
@@ -8925,7 +8925,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210160",
@@ -8949,7 +8949,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210040",
@@ -8973,7 +8973,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220010",
@@ -8997,7 +8997,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220040",
@@ -9045,7 +9045,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349190650",
@@ -9093,7 +9093,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180270",
@@ -9117,7 +9117,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170440",
@@ -9141,7 +9141,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180260",
@@ -9165,7 +9165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170370",
@@ -9189,7 +9189,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150550",
@@ -9213,7 +9213,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190790",
@@ -9237,7 +9237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180740",
@@ -9260,8 +9260,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220220",
@@ -9285,7 +9285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220270",
@@ -9309,7 +9309,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230020",
@@ -9333,7 +9333,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230030",
@@ -9357,7 +9357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230060",
@@ -9381,7 +9381,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230110",
@@ -9428,8 +9428,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353210285",
@@ -9453,7 +9453,7 @@
 "wiatr_poryw_10min": "9",
 "wiatr_poryw_10min_data": "2026-11-19 11:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220070",
@@ -9477,7 +9477,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230160",
@@ -9501,7 +9501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160130",
@@ -9525,7 +9525,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160150",
@@ -9549,7 +9549,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160170",
@@ -9573,7 +9573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160190",
@@ -9597,7 +9597,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160260",
@@ -9621,7 +9621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160290",
@@ -9645,7 +9645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160450",
@@ -9669,7 +9669,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160480",
@@ -9693,7 +9693,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160490",
@@ -9717,7 +9717,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160510",
@@ -9741,7 +9741,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350170530",
@@ -9765,7 +9765,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350150500",
@@ -9789,7 +9789,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351160415",
@@ -9813,7 +9813,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351160418",
@@ -9837,7 +9837,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-11-28 12:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350150510",
@@ -9861,7 +9861,7 @@
 "wiatr_poryw_10min": "31",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351160424",
@@ -9885,7 +9885,7 @@
 "wiatr_poryw_10min": "12",
 "wiatr_poryw_10min_data": "2026-12-29 00:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160030",
@@ -9909,7 +9909,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150110",
@@ -9933,7 +9933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150080",
@@ -9957,7 +9957,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150340",
@@ -10005,7 +10005,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "351190469",
@@ -10029,7 +10029,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 09:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220050",
@@ -10052,8 +10052,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.3",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230020",
@@ -10077,7 +10077,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190140",
@@ -10125,7 +10125,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200530",
@@ -10149,7 +10149,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200550",
@@ -10173,7 +10173,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210010",
@@ -10197,7 +10197,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210070",
@@ -10221,7 +10221,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210080",
@@ -10245,7 +10245,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210090",
@@ -10269,7 +10269,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180160",
@@ -10293,7 +10293,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180210",
@@ -10317,7 +10317,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180220",
@@ -10365,7 +10365,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180240",
@@ -10389,7 +10389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190030",
@@ -10413,7 +10413,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190050",
@@ -10437,7 +10437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190090",
@@ -10485,7 +10485,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190140",
@@ -10508,8 +10508,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.4",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190170",
@@ -10533,7 +10533,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190190",
@@ -10557,7 +10557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190240",
@@ -10581,7 +10581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190280",
@@ -10605,7 +10605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190350",
@@ -10628,8 +10628,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190390",
@@ -10652,8 +10652,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190410",
@@ -10677,7 +10677,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190430",
@@ -10700,8 +10700,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190440",
@@ -10725,7 +10725,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190560",
@@ -10749,7 +10749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200930",
@@ -10773,7 +10773,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200980",
@@ -10796,8 +10796,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200990",
@@ -10821,7 +10821,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210030",
@@ -10845,7 +10845,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210110",
@@ -10869,7 +10869,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349190600",
@@ -10893,7 +10893,7 @@
 "wiatr_poryw_10min": "11",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180010",
@@ -10917,7 +10917,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190780",
@@ -10941,7 +10941,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190790",
@@ -10965,7 +10965,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190880",
@@ -10989,7 +10989,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200950",
@@ -11037,7 +11037,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190510",
@@ -11061,7 +11061,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190770",
@@ -11085,7 +11085,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180150",
@@ -11109,7 +11109,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200370",
@@ -11133,7 +11133,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200380",
@@ -11157,7 +11157,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:10:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200910",
@@ -11205,7 +11205,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190860",
@@ -11229,7 +11229,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190380",
@@ -11253,7 +11253,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249201010",
@@ -11277,7 +11277,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190820",
@@ -11301,7 +11301,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190830",
@@ -11325,7 +11325,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190840",
@@ -11349,7 +11349,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190810",
@@ -11372,8 +11372,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253200080",
@@ -11396,8 +11396,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190120",
@@ -11421,7 +11421,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190190",
@@ -11445,7 +11445,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190230",
@@ -11469,7 +11469,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250140020",
@@ -11493,7 +11493,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150420",
@@ -11517,7 +11517,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170390",
@@ -11541,7 +11541,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160910",
@@ -11565,7 +11565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170360",
@@ -11589,7 +11589,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253190380",
@@ -11613,7 +11613,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160030",
@@ -11637,7 +11637,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190250",
@@ -11661,7 +11661,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220370",
@@ -11685,7 +11685,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180660",
@@ -11709,7 +11709,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180270",
@@ -11733,7 +11733,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220360",
@@ -11757,7 +11757,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249201030",
@@ -11780,8 +11780,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.3",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251210320",
@@ -11805,7 +11805,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190530",
@@ -11829,7 +11829,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190780",
@@ -11853,7 +11853,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161030",
@@ -11877,7 +11877,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230290",
@@ -11901,7 +11901,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180110",
@@ -11925,7 +11925,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180620",
@@ -11949,7 +11949,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210420",
@@ -11973,7 +11973,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180590",
@@ -11997,7 +11997,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252220050",
@@ -12021,7 +12021,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252220120",
@@ -12045,7 +12045,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170320",
@@ -12069,7 +12069,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170340",
@@ -12093,7 +12093,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190880",
@@ -12117,7 +12117,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190060",
@@ -12141,7 +12141,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150560",
@@ -12165,7 +12165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190070",
@@ -12189,7 +12189,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190810",
@@ -12213,7 +12213,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180720",
@@ -12237,7 +12237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150430",
@@ -12261,7 +12261,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160010",
@@ -12285,7 +12285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252140210",
@@ -12309,7 +12309,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180560",
@@ -12333,7 +12333,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254230040",
@@ -12356,8 +12356,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150440",
@@ -12381,7 +12381,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170420",
@@ -12405,7 +12405,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230250",
@@ -12429,7 +12429,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253220330",
@@ -12453,7 +12453,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210350",
@@ -12477,7 +12477,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230240",
@@ -12501,7 +12501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230230",
@@ -12525,7 +12525,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210290",
@@ -12549,7 +12549,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210280",
@@ -12573,7 +12573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160170",
@@ -12597,7 +12597,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170290",
@@ -12621,7 +12621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150030",
@@ -12645,7 +12645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150130",
@@ -12669,7 +12669,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350160520",
@@ -12693,7 +12693,7 @@
 "wiatr_poryw_10min": "10",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150340",
@@ -12717,7 +12717,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160310",
@@ -12765,7 +12765,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150050",
@@ -12789,7 +12789,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 09:00:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150350",
@@ -12813,7 +12813,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190640",
@@ -12837,7 +12837,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190680",
@@ -12885,7 +12885,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200060",
@@ -12908,8 +12908,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200070",
@@ -12933,7 +12933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200110",
@@ -12956,8 +12956,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200130",
@@ -12981,7 +12981,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200140",
@@ -13004,8 +13004,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220120",
@@ -13029,7 +13029,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220070",
@@ -13053,7 +13053,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349220695",
@@ -13077,7 +13077,7 @@
 "wiatr_poryw_10min": "13",
 "wiatr_poryw_10min_data": "2026-12-29 05:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "350220580",
@@ -13101,7 +13101,7 @@
 "wiatr_poryw_10min": "14",
 "wiatr_poryw_10min_data": "2026-12-29 10:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230140",
@@ -13125,7 +13125,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230130",
@@ -13149,7 +13149,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230170",
@@ -13173,7 +13173,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220140",
@@ -13197,7 +13197,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230060",
@@ -13221,7 +13221,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220130",
@@ -13269,7 +13269,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220080",
@@ -13293,7 +13293,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230160",
@@ -13317,7 +13317,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220220",
@@ -13341,7 +13341,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251160190",
@@ -13389,7 +13389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "349200628",
@@ -13437,7 +13437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150530",
@@ -13461,7 +13461,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253140060",
@@ -13485,7 +13485,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210140",
@@ -13509,7 +13509,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210260",
@@ -13533,7 +13533,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180170",
@@ -13557,7 +13557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190150",
@@ -13581,7 +13581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200470",
@@ -13605,7 +13605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220230",
@@ -13629,7 +13629,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220310",
@@ -13653,7 +13653,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220270",
@@ -13677,7 +13677,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220220",
@@ -13701,7 +13701,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220290",
@@ -13725,7 +13725,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220240",
@@ -13749,7 +13749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220250",
@@ -13773,7 +13773,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220080",
@@ -13797,7 +13797,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180070",
@@ -13965,7 +13965,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249190230",
@@ -14349,7 +14349,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200080",
@@ -14565,7 +14565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249220130",
@@ -14685,7 +14685,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150090",
@@ -14804,8 +14804,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160630",
@@ -14828,8 +14828,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170250",
@@ -14901,7 +14901,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190150",
@@ -15021,7 +15021,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210120",
@@ -15069,7 +15069,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210330",
@@ -15093,7 +15093,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220210",
@@ -15165,7 +15165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150180",
@@ -15309,7 +15309,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251180090",
@@ -15357,7 +15357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252140160",
@@ -15645,7 +15645,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253170030",
@@ -15693,7 +15693,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180170",
@@ -15885,7 +15885,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160040",
@@ -15933,7 +15933,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160080",
@@ -15957,7 +15957,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160130",
@@ -15981,7 +15981,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160140",
@@ -16005,7 +16005,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170130",
@@ -16077,7 +16077,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180130",
@@ -16125,7 +16125,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249200320",
@@ -16173,7 +16173,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251230240",
@@ -16197,7 +16197,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251230220",
@@ -16221,7 +16221,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254220120",
@@ -16245,7 +16245,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150080",
@@ -16269,7 +16269,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252220210",
@@ -16293,7 +16293,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252150350",
@@ -16316,8 +16316,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252170410",
@@ -16365,7 +16365,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210390",
@@ -16389,7 +16389,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251220260",
@@ -16413,7 +16413,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180540",
@@ -16437,7 +16437,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170320",
@@ -16461,7 +16461,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180210",
@@ -16485,7 +16485,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170060",
@@ -16509,7 +16509,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252160370",
@@ -16533,7 +16533,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150580",
@@ -16557,7 +16557,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180680",
@@ -16581,7 +16581,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252180370",
@@ -16605,7 +16605,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180730",
@@ -16629,7 +16629,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353180255",
@@ -16653,7 +16653,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250240070",
@@ -16677,7 +16677,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230190",
@@ -16700,8 +16700,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.1",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253210410",
@@ -16724,8 +16724,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.2",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170770",
@@ -16749,7 +16749,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180450",
@@ -16773,7 +16773,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250140010",
@@ -16797,7 +16797,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180280",
@@ -16821,7 +16821,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170860",
@@ -16845,7 +16845,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150320",
@@ -16869,7 +16869,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150220",
@@ -16893,7 +16893,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250160930",
@@ -16917,7 +16917,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254150060",
@@ -16941,7 +16941,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150360",
@@ -16965,7 +16965,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150180",
@@ -16989,7 +16989,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200520",
@@ -17013,7 +17013,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180790",
@@ -17037,7 +17037,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249210390",
@@ -17061,7 +17061,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252220220",
@@ -17085,7 +17085,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170330",
@@ -17109,7 +17109,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254160150",
@@ -17133,7 +17133,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251170090",
@@ -17157,7 +17157,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190190",
@@ -17181,7 +17181,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161060",
@@ -17205,7 +17205,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150290",
@@ -17229,7 +17229,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253200290",
@@ -17253,7 +17253,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150570",
@@ -17277,7 +17277,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220020",
@@ -17301,7 +17301,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200320",
@@ -17325,7 +17325,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251220230",
@@ -17349,7 +17349,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150310",
@@ -17373,7 +17373,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253230250",
@@ -17397,7 +17397,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150590",
@@ -17421,7 +17421,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190830",
@@ -17445,7 +17445,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250210290",
@@ -17469,7 +17469,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150340",
@@ -17493,7 +17493,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220240",
@@ -17517,7 +17517,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220230",
@@ -17541,7 +17541,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161080",
@@ -17565,7 +17565,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252220230",
@@ -17589,7 +17589,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170870",
@@ -17613,7 +17613,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254190150",
@@ -17637,7 +17637,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190820",
@@ -17661,7 +17661,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249170080",
@@ -17685,7 +17685,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254170310",
@@ -17709,7 +17709,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250150540",
@@ -17733,7 +17733,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161020",
@@ -17757,7 +17757,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150470",
@@ -17781,7 +17781,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252230150",
@@ -17805,7 +17805,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252140220",
@@ -17829,7 +17829,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180030",
@@ -17853,7 +17853,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252140090",
@@ -17877,7 +17877,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150350",
@@ -17901,7 +17901,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252200350",
@@ -17925,7 +17925,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253180280",
@@ -17949,7 +17949,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161040",
@@ -17973,7 +17973,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252180380",
@@ -17997,7 +17997,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253200040",
@@ -18020,8 +18020,8 @@
 "wilgotnosc_wzgledna_data": null,
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0.2",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250220250",
@@ -18045,7 +18045,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249180640",
@@ -18093,7 +18093,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254180290",
@@ -18117,7 +18117,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161090",
@@ -18141,7 +18141,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190230",
@@ -18165,7 +18165,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252200290",
@@ -18189,7 +18189,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250230180",
@@ -18213,7 +18213,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249191020",
@@ -18237,7 +18237,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250200550",
@@ -18261,7 +18261,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180770",
@@ -18285,7 +18285,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252210320",
@@ -18309,7 +18309,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253160240",
@@ -18357,7 +18357,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190850",
@@ -18381,7 +18381,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252140070",
@@ -18405,7 +18405,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252190240",
@@ -18429,7 +18429,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251190150",
@@ -18477,7 +18477,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190920",
@@ -18501,7 +18501,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150010",
@@ -18549,7 +18549,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251220240",
@@ -18573,7 +18573,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "252150360",
@@ -18596,8 +18596,8 @@
 "wilgotnosc_wzgledna_data": "2026-12-29 10:30:00",
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
-"opad_10min": "0.1",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min": "0",
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250170880",
@@ -18621,7 +18621,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "249191040",
@@ -18669,7 +18669,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250161110",
@@ -18693,7 +18693,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253200310",
@@ -18717,7 +18717,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "254220130",
@@ -18741,7 +18741,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190930",
@@ -18765,7 +18765,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250180780",
@@ -18789,7 +18789,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "250190860",
@@ -18813,7 +18813,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "353160213",
@@ -18837,7 +18837,7 @@
 "wiatr_poryw_10min": "16",
 "wiatr_poryw_10min_data": "2026-12-29 06:00:00",
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251150460",
@@ -18861,7 +18861,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "253150370",
@@ -18885,7 +18885,7 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 },
 {
 "kod_stacji": "251200050",
@@ -18909,6 +18909,6 @@
 "wiatr_poryw_10min": null,
 "wiatr_poryw_10min_data": null,
 "opad_10min": "0",
-"opad_10min_data": "2026-12-29 10:20:00"
+"opad_10min_data": "2026-12-29 10:30:00"
 }
 ]
