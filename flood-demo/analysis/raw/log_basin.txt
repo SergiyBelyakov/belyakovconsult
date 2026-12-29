@@ -1,0 +1,41 @@
+grid60 2712 2848 | 60.00, 0.00, 538860.00|
+| 0.00,-60.00, 6037740.00|
+| 0.00, 0.00, 1.00|
+dem tiles 12
+dem 30.988993 321.67175 0.0
+osm waterways 15799 {'river': 2532, 'stream': 12185, 'canal': 1082}
+burned cells 116017
+hydro conditioning 16 s max acc km2 9601.0452
+basin gauges with coords 28 ['Harasimowicze/Sidra', 'Osowiec 2/Ełk (Kanał Rudzki)', 'Czachy/Wissa', 'Osowiec/Biebrza', 'Rajgród 2/Jez.Rajgrodzkie', 'Przechody/Ełk (Kanał.Rudzki)', 'Dębowo/Biebrza', 'Karpowicze/Brzozówka', 'Burzyn/Biebrza', 'Ełk 2/Jez. Ełckie', 'Prostki/Ełk', 'Białobrzegi/Netta', 'Ełk/Ełk', 'Rajgród/Jegrznia', 'Sztabin/Biebrza', 'Wólka/Jez. Rospuda Filipowska', 'Małe wronki/Ełk', 'Borki/Jez. Litygajno', 'Szczebra/Blizna', 'Dolistowo stare/Biebrza', 'Kucze/Lega', 'Sordachy/Jez. Selmęt Wielki', 'Chełchy/Lega', 'Przewięź/Jez. Studzieniczne', 'Przewięź/Jez. Białe Augustowskie', 'Czarna wieś/Kanał Kuwasy', 'Raczki/Netta', 'Woźnawieś/Lega']
+catchment Harasimowicze Sidra 259.3 km2, snap 5 m
+catchment Osowiec 2 Ełk (Kanał Rudzki) 4793.5 km2, snap 850 m
+catchment Czachy Wissa 497.2 km2, snap 41 m
+catchment Osowiec Biebrza 4793.5 km2, snap 36 m
+catchment Rajgród 2 Jez.Rajgrodzkie 661.7 km2, snap 15 m
+catchment Przechody Ełk (Kanał.Rudzki) 33.9 km2, snap 20 m
+catchment Dębowo Biebrza 967.5 km2, snap 82 m
+catchment Karpowicze Brzozówka 645.7 km2, snap 40 m
+catchment Burzyn Biebrza 5721.7 km2, snap 8 m
+catchment Ełk 2 Jez. Ełckie 75.5 km2, snap 95 m
+catchment Prostki Ełk 983.8 km2, snap 53 m
+catchment Białobrzegi Netta 31.4 km2, snap 35 m
+catchment Ełk Ełk 665.2 km2, snap 38 m
+catchment Rajgród Jegrznia 664.8 km2, snap 42 m
+catchment Sztabin Biebrza 862.0 km2, snap 38 m
+catchment Wólka Jez. Rospuda Filipowska 34.2 km2, snap 36 m
+catchment Małe wronki Ełk 240.1 km2, snap 32 m
+catchment Borki Jez. Litygajno 45.7 km2, snap 495 m
+catchment Szczebra Blizna 389.7 km2, snap 74 m
+catchment Dolistowo stare Biebrza 2276.4 km2, snap 63 m
+catchment Kucze Lega 501.8 km2, snap 13 m
+catchment Sordachy Jez. Selmęt Wielki 0.0 km2, snap 6351761 m
+catchment Chełchy Lega 384.5 km2, snap 91 m
+catchment Przewięź Jez. Studzieniczne 0.0 km2, snap 6351761 m
+catchment Przewięź Jez. Białe Augustowskie 0.0 km2, snap 6351761 m
+catchment Czarna wieś Kanał Kuwasy 20.2 km2, snap 3028 m
+catchment Raczki Netta 305.3 km2, snap 6 m
+catchment Woźnawieś Lega 749.2 km2, snap 59 m
+hand in basin p50/p90 [ 9.1113739  29.27926636]
+jrc occ>50 km2 in basin 103.1364 wc classes (array([10, 20, 30, 40, 50, 60, 80, 90], dtype=uint8), array([522426,      2, 507833, 479963,  21452,   1446,  32935,  23296]))
+rivers kept 308
+done basin area km2 5721.7

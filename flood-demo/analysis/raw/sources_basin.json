@@ -1,0 +1,103 @@
+{
+"fetched": "2026-12-29T10:42:30Z",
+"items": [
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N54_00_E024_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N54_00_E023_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N54_00_E022_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N54_00_E021_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N53_00_E024_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N53_00_E023_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N53_00_E022_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N53_00_E021_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N52_00_E024_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N52_00_E023_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N52_00_E022_00_DEM",
+"asset": "data"
+},
+{
+"collection": "cop-dem-glo-30",
+"id": "Copernicus_DSM_COG_10_N52_00_E021_00_DEM",
+"asset": "data"
+},
+{
+"url": "https://download.geofabrik.de/europe/poland/podlaskie-latest.osm.pbf",
+"bytes": 78382290
+},
+{
+"url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie-latest.osm.pbf",
+"bytes": 86049332
+},
+{
+"collection": "jrc-gsw",
+"id": "20E_60Nv1_3_2020",
+"asset": "occurrence"
+},
+{
+"collection": "jrc-gsw",
+"id": "20E_60Nv1_3_2020",
+"asset": "seasonality"
+},
+{
+"collection": "esa-worldcover",
+"id": "ESA_WorldCover_10m_2021_v200_N54E024",
+"asset": "map"
+},
+{
+"collection": "esa-worldcover",
+"id": "ESA_WorldCover_10m_2021_v200_N54E021",
+"asset": "map"
+},
+{
+"collection": "esa-worldcover",
+"id": "ESA_WorldCover_10m_2021_v200_N51E024",
+"asset": "map"
+},
+{
+"collection": "esa-worldcover",
+"id": "ESA_WorldCover_10m_2021_v200_N51E021",
+"asset": "map"
+}
+]
+}
