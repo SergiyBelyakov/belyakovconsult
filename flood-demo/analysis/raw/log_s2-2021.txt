@@ -1,0 +1,143 @@
+grid 5559 5652 basin km2 6280.0 10 s
+items 149 dates 57
+20210201 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210203 skip clear 0.02
+20210205 clear 0.229 otsu 0.205 {'ndwi': 234.974, 'mndwi': 1365.665, 'mndwi_otsu': 1330.018, 'awei': 1259.989, 'scl': 3.718, 'mndwi_nir': 14.41} snow 1252.483 62 s
+20210206 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210210 skip clear 0.0
+20210211 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210213 skip clear 0.003
+20210215 clear 0.245 otsu -0.045 {'ndwi': 279.55, 'mndwi': 1286.958, 'mndwi_otsu': 1293.48, 'awei': 1213.347, 'scl': 2.455, 'mndwi_nir': 5.308} snow 1194.848 55 s
+20210216 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210218 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210221 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210223 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210225 clear 0.245 otsu 0.135 {'ndwi': 1000.493, 'mndwi': 1295.14, 'mndwi_otsu': 1267.522, 'awei': 1216.766, 'scl': 0.865, 'mndwi_nir': 2.527} snow 1189.905 59 s
+20210226 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210303 skip clear 0.001
+20210305 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210307 skip clear 0.0
+20210308 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210310 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210315 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210317 skip clear 0.046
+20210318 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210320 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210322 clear 0.058 otsu -0.035 {'ndwi': 3.342, 'mndwi': 60.634, 'mndwi_otsu': 69.767, 'awei': 33.408, 'scl': 1.602, 'mndwi_nir': 12.931} snow 13.331 61 s
+20210325 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
+20210327 clear 0.24 otsu -0.425 {'ndwi': 0.538, 'mndwi': 5.263, 'mndwi_otsu': 441.715, 'awei': 3.111, 'scl': 0.017, 'mndwi_nir': 1.071} snow 1.088 61 s
+20210328 skip clear 0.007
+20210401 clear 0.071 otsu -0.165 {'ndwi': 0.0, 'mndwi': 49.719, 'mndwi_otsu': 130.226, 'awei': 10.034, 'scl': 0.002, 'mndwi_nir': 1.787} snow 4.171 40 s
+20210402 FAIL Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 113, in main
+    M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_s2.py", line 66, in models
+    from sklearn.ensemble import RandomForestClassifier
+ModuleNotFoundError: No module named 'sklearn'
+
