@@ -1,0 +1,3 @@
+grid 5559 5652 basin km2 6377.2 16 s
+items 149 dates 57
+test dates ['20210305', '20210310']
