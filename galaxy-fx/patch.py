@@ -2,6 +2,8 @@
 import re, sys, pathlib
 HERE = pathlib.Path(__file__).parent
 ROOT = pathlib.Path('/home/claude/belyakovconsult/site')
+# --prod: ефекти ввімкнено, без кнопки й панелі FX (тестового інструмента порівняння)
+PROD = '--prod' in sys.argv
 MODULE = (HERE / 'fx_module.js').read_text(encoding='utf8')
 GLRENDER = (HERE / 'glrender.js').read_text(encoding='utf8')
 UI_JS = (HERE / 'fx_ui.js').read_text(encoding='utf8')
@@ -140,10 +142,11 @@ void main() {
     k = s.index('/* ==========================================================================\n   9. MAIN')
     s = s[:k] + UI_JS + '\n' + s[k:]
     # ---- markup: button and panel
-    rep("""      <button class="cbtn" id="fullBtn" type="button""", """      <button class="cbtn fxbtn" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxPanel"><i class="fx-dot" aria-hidden="true"></i><span>FX</span></button>
+    if not PROD:
+        rep("""      <button class="cbtn" id="fullBtn" type="button""", """      <button class="cbtn fxbtn" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxPanel"><i class="fx-dot" aria-hidden="true"></i><span>FX</span></button>
       <span class="csep" aria-hidden="true"></span>
       <button class="cbtn" id="fullBtn" type="button""")
-    rep("""  <div class="settings" id="settings" role="dialog" inert>""", """  <div class="settings fxp" id="fxPanel" role="dialog" inert>
+        rep("""  <div class="settings" id="settings" role="dialog" inert>""", """  <div class="settings fxp" id="fxPanel" role="dialog" inert>
     <span class="label" id="fxTitle"></span>
     <p class="fxp-note" id="fxNote"></p>
     <div id="fxRows"></div>
@@ -173,7 +176,7 @@ void main() {
 .beacon.study.callout .b-chip { left: var(--cx, 12px); top: var(--cy, 0px); transition: border-color 0.25s, background 0.25s; }
 .beacon.study.callout .b-tag { display: none; }
 .beacon.study.callout:hover .b-lead2 path { stroke: rgba(217, 4, 41, 0.85); }
-@media (max-width: 760px) { .fxp { width: calc(100vw - 24px); bottom: 84px; } #fxBtn + .csep, .controls #fullBtn { display: none; } .cbtn.fxbtn { padding: 0 9px; color: #FF4D6A; } .cbtn.fxbtn .fx-dot { display: none; } .dock > .filter-wrap { min-width: 0; } }
+@@MOBILE@@
 .cursor-ring .tc { display: none; position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: square; }
 .cursor-ring.tech, .cursor-ring.tech.mag { width: 160px; height: 160px; margin: -80px 0 0 -80px; border: 0; border-radius: 0; transition: opacity 0.3s; }
 .cursor-ring.tech .tc { display: block; }
@@ -181,17 +184,16 @@ void main() {
 .tc-arc { stroke: rgba(244, 246, 248, 0.3); stroke-width: 1; transition: stroke 0.25s; }
 .tc-ticks line { stroke: rgba(244, 246, 248, 0.62); stroke-width: 1; }
 .tc-dot { fill: #fff; stroke: none; }
-.tc-xy, .tc-tag { font: 500 8.5px/1 var(--fh); letter-spacing: 0.12em; fill: rgba(244, 246, 248, 0.6); stroke: none; }
-.tc-tag { font-weight: 600; fill: #FF4D6A; }
+.tc-xy { font: 500 8.5px/1 var(--fh); letter-spacing: 0.12em; fill: rgba(244, 246, 248, 0.6); stroke: none; }
 .tc-cn { stroke: #FF2A4A; stroke-width: 1.6; }
 .tc-dia { stroke: #FF2A4A; stroke-width: 1; }
-.tc-bar { fill: var(--ruby); stroke: none; }
 .tc-pulse { stroke: rgba(217, 4, 41, 0.9); stroke-width: 1; opacity: 0; }
 .tc.locked .tc-ring { stroke: rgba(255, 77, 106, 0.85); }
 .tc.locked .tc-arc { stroke: rgba(217, 4, 41, 0.75); }
 body.tech-cursor .scene, body.tech-cursor .scene.dragging, body.tech-cursor .labels button, body.tech-cursor .labels button * { cursor: none !important; }
 
 /* ---------------- contact menu ---------------- */""")
+    s = s.replace('@@MOBILE@@', '' if PROD else '@media (max-width: 760px) { .fxp { width: calc(100vw - 24px); bottom: 84px; } #fxBtn + .csep, .controls #fullBtn { display: none; } .cbtn.fxbtn { padding: 0 9px; color: #FF4D6A; } .cbtn.fxbtn .fx-dot { display: none; } .dock > .filter-wrap { min-width: 0; } }')
     return s
 
 

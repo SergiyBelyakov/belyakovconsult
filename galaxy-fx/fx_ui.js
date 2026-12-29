@@ -82,10 +82,10 @@ const FXT = {
       rays: ['Об’ємне світло', 'Промені від ядра крізь пилові смуги, на рівні Землі від Сонця'],
       grade: ['Кольорокорекція', 'Баланс білого, тіні й світло, насиченість, контраст'],
       labels: ['Підписи Цифрової Землі', 'Короткі назви у двох колонках обабіч глобуса з виносками до точок'],
-      cursor: ['Технологічний курсор', 'Приціл із поділками й координатами; над розділом захоплює ціль рамкою і показує її номер']
+      cursor: ['Технологічний курсор', 'Приціл із поділками й координатами; над розділом захоплює ціль рамкою']
     },
     grades: { neutral: 'Як зараз', cinema: 'Кіно', ruby: 'Рубін', arctic: 'Арктика' },
-    hold: 'Утримуйте: як зараз', all: 'Усі / жодного', lock: 'ЦІЛЬ', core: 'ЯДРО'
+    hold: 'Утримуйте: як зараз', all: 'Усі / жодного'
   },
   en: {
     btn: 'FX · test', title: 'Test version · effects',
@@ -97,10 +97,10 @@ const FXT = {
       rays: ['Volumetric light', 'Rays from the core through the dust lanes, from the Sun at Earth level'],
       grade: ['Colour grading', 'White balance, shadows and highlights, saturation, contrast'],
       labels: ['Digital Earth labels', 'Short names in two columns beside the globe with leader lines'],
-      cursor: ['Tech cursor', 'A reticle with ticks and coordinates; over a section it locks on with a frame and shows its number']
+      cursor: ['Tech cursor', 'A reticle with ticks and coordinates; over a section it locks on with a frame']
     },
     grades: { neutral: 'As now', cinema: 'Cinema', ruby: 'Ruby', arctic: 'Arctic' },
-    hold: 'Hold: as now', all: 'All / none', lock: 'TARGET', core: 'CORE'
+    hold: 'Hold: as now', all: 'All / none'
   },
   pt: {
     btn: 'FX · teste', title: 'Versão de teste · efeitos',
@@ -112,10 +112,10 @@ const FXT = {
       rays: ['Luz volumétrica', 'Raios do núcleo através das faixas de poeira, do Sol ao nível da Terra'],
       grade: ['Correção de cor', 'Equilíbrio de brancos, sombras e realces, saturação, contraste'],
       labels: ['Rótulos da Terra digital', 'Nomes curtos em duas colunas ao lado do globo, com linhas de chamada'],
-      cursor: ['Cursor tecnológico', 'Uma mira com marcas e coordenadas; sobre uma secção trava o alvo com uma moldura e mostra o número']
+      cursor: ['Cursor tecnológico', 'Uma mira com marcas e coordenadas; sobre uma secção trava o alvo com uma moldura']
     },
     grades: { neutral: 'Como agora', cinema: 'Cinema', ruby: 'Rubi', arctic: 'Ártico' },
-    hold: 'Mantenha: como agora', all: 'Todos / nenhum', lock: 'ALVO', core: 'NÚCLEO'
+    hold: 'Mantenha: como agora', all: 'Todos / nenhum'
   }
 };
 
@@ -163,7 +163,7 @@ function fxBindUI() {
 }
 
 // Технологічний курсор: приціл із поділками, що слідує за мишею; над розділом рамка захоплює ціль на її точці.
-const FXC = { side: -1, svg: null, on: false, spin: 0, lk: 0, lx: 0, ly: 0, txt: '', pulse: 0 };
+const FXC = { svg: null, on: false, spin: 0, lk: 0, lx: 0, ly: 0, pulse: 0 };
 function fxCursorInit() {
   const ring = $('#cursorRing');
   if (!ring || FXC.svg) return;
@@ -173,7 +173,7 @@ function fxCursorInit() {
   const corner = 'M-1 -1V5M-1 -1H5';
   ring.insertAdjacentHTML('beforeend', `<svg class="tc" viewBox="-80 -80 160 160" width="160" height="160" aria-hidden="true" xmlns="${NS}">
     <g class="tc-lock"><g class="tc-box">${[0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path class="tc-cn" d="${corner}"/></g>`).join('')}</g>
-      <path class="tc-dia" d="M0 -3L3 0L0 3L-3 0Z"/><text class="tc-tag" x="0" y="0"></text><rect class="tc-bar" x="0" y="0" width="0" height="1.6"/></g>
+      <path class="tc-dia" d="M0 -3L3 0L0 3L-3 0Z"/></g>
     <g class="tc-aim">
       <circle class="tc-pulse" r="10"/>
       <g class="tc-spin"><circle class="tc-ring" r="10"/><path class="tc-arc" d="M15.6 -15.6A22 22 0 0 1 21.2 -5.7M-15.6 15.6A22 22 0 0 1 -21.2 5.7"/></g>
@@ -185,7 +185,7 @@ function fxCursorInit() {
   FXC.svg = ring.querySelector('.tc');
   FXC.el = {
     lock: FXC.svg.querySelector('.tc-lock'), box: FXC.svg.querySelector('.tc-box'), cn: FXC.svg.querySelectorAll('.tc-box > g'),
-    tag: FXC.svg.querySelector('.tc-tag'), bar: FXC.svg.querySelector('.tc-bar'), spin: FXC.svg.querySelector('.tc-spin'),
+    spin: FXC.svg.querySelector('.tc-spin'),
     ticks: FXC.svg.querySelector('.tc-ticks'), xy: FXC.svg.querySelector('.tc-xy'), pulse: FXC.svg.querySelector('.tc-pulse')
   };
   // над підписами сцена отримує pointerleave: приціл лишається видимим і йде за мишею
@@ -198,12 +198,6 @@ function fxCursorInit() {
   document.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && FXC.on && (sceneEl.contains(e.target) || labelsEl.contains(e.target))) FXC.pulse = 1;
   });
-}
-function fxCursorTag(bc) {
-  const t = FXT[S.lang] || FXT.uk;
-  if (bc.type === 'core') return t.core;
-  const idx = bc.el.querySelector('.b-idx');
-  return t.lock + (idx && idx.textContent ? ' ' + idx.textContent : '');
 }
 function fxCursor(r, bc, dt) {
   const ring = $('#cursorRing');
@@ -226,20 +220,12 @@ function fxCursor(r, bc, dt) {
   E.ticks.setAttribute('transform', `scale(${sc.toFixed(3)})`);
   FXC.svg.classList.toggle('locked', FXC.lk > 0.5);
   if (lockOn) {
-    FXC.lx = bc.x - r.x; FXC.ly = bc.y - r.y; FXC.side = bc.flip ? 1 : -1;
-    const tag = fxCursorTag(bc);
-    if (tag !== FXC.txt) { FXC.txt = tag; E.tag.textContent = tag; }
+    FXC.lx = bc.x - r.x; FXC.ly = bc.y - r.y;
   }
   const s = 34 - 21 * FXC.lk; // напіврозмір рамки: від 34 до 13 px
   E.lock.setAttribute('transform', `translate(${FXC.lx.toFixed(1)} ${FXC.ly.toFixed(1)})`);
   E.lock.style.opacity = FXC.lk.toFixed(3);
   E.cn.forEach((g, i) => g.setAttribute('transform', `rotate(${i * 90}) translate(${-s} ${-s})`));
-  // номер цілі збоку від рамки, з протилежного від підпису розділу боку (картка внизу)
-  const L = FXC.side < 0;
-  E.tag.setAttribute('text-anchor', L ? 'end' : 'start');
-  E.tag.setAttribute('x', (L ? -s - 7 : s + 7).toFixed(1)); E.tag.setAttribute('y', '-1');
-  E.bar.setAttribute('x', (L ? -s - 7 - 34 : s + 7).toFixed(1)); E.bar.setAttribute('y', '3.5');
-  E.bar.setAttribute('width', (34 * Math.min(1, FXC.lk * 1.15)).toFixed(1));
   const W = VIEW.W || innerWidth, H = VIEW.H || innerHeight;
   E.xy.textContent = `X ${String(Math.round(r.x / W * 1000)).padStart(3, '0')} · Y ${String(Math.round(r.y / H * 1000)).padStart(3, '0')}`;
   E.xy.style.opacity = (1 - FXC.lk).toFixed(3);
