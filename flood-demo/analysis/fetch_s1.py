@@ -25,6 +25,11 @@ TEST = MODE == 's1t'                        # перевірка: два про�
 if TEST:
     MODE = 's1maps'
 MAP_DATES = [f'{YEAR}{d}' for d in P[2:]] if MODE == 's1maps' else []
+# s1p-2021-0301-0315: проходи лише в проміжку дат, як s1 (20 м, модель змін), файл raw/s1/2021_0301-0315.json;
+# analyze_flood.py зливає частини з повним файлом року
+PART = (f'{YEAR}{P[2]}', f'{YEAR}{P[3]}') if MODE == 's1p' else None
+if PART:
+    MODE = 's1'
 RES = 40.0 if MODE == 's1y' else 20.0
 PX_KM2 = RES * RES / 1e6
 log = log_to(RAW / f'log_{TASK}.txt')
@@ -92,6 +97,9 @@ def main():
     if TEST:
         keys = [k for k in keys if k[0][4:6] == '03'][:2]
         log('test passes', keys)
+    if PART:
+        keys = [k for k in keys if PART[0] <= k[0] <= PART[1]]
+        log('part', PART, 'passes', len(keys))
     if MAP_DATES:
         keys = [max([k for k in keys if k[0] == d], key=lambda k: len(by[k])) for d in MAP_DATES if any(k[0] == d for k in keys)]
     refs = {}
@@ -170,7 +178,7 @@ def main():
                 save_maps(k[0], vvd, valid, M, basin, T, snowm)
         except Exception:
             log(k, 'FAIL', traceback.format_exc()[-1500:])
-    name = f'{YEAR}_y.json' if MODE == 's1y' else (f'{YEAR}_maps.json' if MODE == 's1maps' else f'{YEAR}.json')
+    name = f'{YEAR}_y.json' if MODE == 's1y' else (f'{YEAR}_maps.json' if MODE == 's1maps' else (f'{YEAR}_{P[2]}-{P[3]}.json' if PART else f'{YEAR}.json'))
     (OUT / name).write_text(json.dumps({'year': YEAR, 'res': RES, 'grid': [list(T)[:6], W, H], 'basin_km2': round(float(basin.sum()) * PX_KM2, 2),
                                        'zones_km2': {z: round(float(m.sum()) * PX_KM2, 2) for z, m in zones.items()},
                                        'ref_orbits': sorted(refs), 'scenes': res}, ensure_ascii=False), encoding='utf8')

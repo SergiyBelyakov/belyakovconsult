@@ -7,7 +7,8 @@
 Моделі води: NDWI > 0 (McFeeters), MNDWI > 0 (Xu), MNDWI > поріг Оцу, AWEIsh > 0 (Feyisa), клас води SCL (Sen2Cor),
 MNDWI > 0 і NIR < 0,15 (з відсіюванням снігу), випадковий ліс, навчений на кожній даті на постійній воді JRC і стабільній
 суші. Сніг: NDSI > 0,4, NIR > 0,11, зелений > 0,1 (NDSI Sentinel-2 = MNDWI) і клас снігу SCL.
-Оцінка: половина блоків 1 × 1 км для навчання лісу, друга половина для перевірки всіх моделей."""
+Оцінка: половина блоків 1 × 1 км для навчання лісу, друга половина для перевірки всіх моделей. Еталон води: постійна
+вода JRC без снігу на цю дату; еталон суші: стабільна суша будь-якого покриву (WorldCover 10-60), HAND від 5 м."""
 import sys, json, time, datetime as dt, traceback
 from collections import defaultdict
 import numpy as np
@@ -31,6 +32,7 @@ OUT = RAW / ('s2maps' if MAPS else 's2'); OUT.mkdir(parents=True, exist_ok=True)
 BANDS = ['B02', 'B03', 'B04', 'B08', 'B11', 'B12']
 MODELS = ['ndwi', 'mndwi', 'mndwi_otsu', 'awei', 'scl', 'mndwi_nir', 'rf']
 CLEAR = (2, 4, 5, 6, 7, 11)
+LAND = (10, 20, 30, 40, 50, 60)              # WorldCover: дерева, чагарники, трави, рілля, забудова, голий ґрунт
 
 
 def load_date(items, T, W, H):
@@ -65,9 +67,11 @@ def models(bands, scl, valid, occ, wc, hand, train_blocks, rng):
     out = {'ndwi': ndwi > 0, 'mndwi': mndwi > 0, 'mndwi_otsu': mndwi > t_otsu, 'awei': awei > 0, 'scl': scl == 6,
            'mndwi_nir': (mndwi > 0) & (n < 0.15)}
     snow = {'ndsi': (mndwi > 0.4) & (n > 0.11) & (g > 0.1), 'scl': scl == 11}
-    # випадковий ліс: навчання на блоках train_blocks
-    water_ref = valid & (occ >= 90) & (wc == 80)
-    land_ref = valid & (occ == 0) & (hand >= 5) & np.isin(wc, (10, 50))
+    # випадковий ліс: навчання на блоках train_blocks. Вода: постійна вода JRC без снігу й льоду на цю дату (узимку
+    # озера замерзлі й під снігом: з такими мітками ліс вчиться, що сніг це вода). Суша: стабільна суша будь-якого
+    # покриву, зокрема поля під снігом
+    water_ref = valid & (occ >= 90) & (wc == 80) & ~snow['ndsi']
+    land_ref = valid & (occ == 0) & (hand >= 5) & np.isin(wc, LAND)
     feats = [b, g, r, n, s1, s2, ndwi, mndwi, ndvi]
     rf_mask = np.zeros_like(valid)
     iw = np.flatnonzero(water_ref & train_blocks); il = np.flatnonzero(land_ref & train_blocks)
@@ -129,8 +133,8 @@ def main():
                 log(d, 'skip clear', round(float(frac), 3)); continue
             M, SN, info, idx = models(bands, scl, valid, occ, wc, hand, train_blocks, rng)
             ev = ~train_blocks
-            water_ref = valid & (occ >= 90) & (wc == 80) & ev
-            land_ref = valid & (occ == 0) & (hand >= 5) & np.isin(wc, (10, 50)) & ev
+            water_ref = valid & (occ >= 90) & (wc == 80) & ~SN['ndsi'] & ev
+            land_ref = valid & (occ == 0) & (hand >= 5) & np.isin(wc, LAND) & ev
             r = {'date': d, 'tiles': [i.id for i in by[d]], 'clear_frac': round(float(frac), 4), 'clear_km2': round(float(valid.sum()) * 4e-4, 2),
                  'otsu': round(info['otsu'], 3), 'otsu_global': round(info['otsu_global'], 3), 'otsu_global_km2': info['otsu_global_km2'],
                  'rf_train': info['rf_train'], 'rf_importance': info.get('rf_importance'),

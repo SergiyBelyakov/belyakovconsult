@@ -43,6 +43,10 @@ def warp(href, T, W, H, resampling=Resampling.nearest, dtype=None, nodata=0, ovr
     """Перепроєктувати растр на сітку. ovr: рівень огляду COG (0 = удвічі грубіше, 1 = вчетверо), щоб не читати повну
     роздільність, коли сітка грубша за знімок."""
     kw = {'OVERVIEW_LEVEL': ovr} if ovr is not None else {}
+    if 'blob.core.windows.net' in href:
+        # підпис із пошуку спливає приблизно за 45 хв: підписуємо заново з кешу токенів, який сам оновлюється
+        import planetary_computer as pcs
+        href = pcs.sign_url(href.split('?')[0])
     try:
         src0 = rasterio.open(href, **kw)
     except Exception:

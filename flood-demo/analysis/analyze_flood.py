@@ -347,11 +347,31 @@ if S2 is not None:
     s2['gauge'] = gauge_corr(recs, S2M, temp_area, 0.85, 'clear_frac')
     s2['rfImp'] = next((x['rf_importance'] for x in recs if x.get('rf_importance')), None)
     s2['hist'] = {x['date']: x['mndwi_hist'] for x in recs}
+    # перша версія лісу (мітки води: постійна вода JRC разом із замерзлими озерами під снігом, суша: ліс і забудова):
+    # на найсніжнішій ясній даті вона назвала водою більшу частину снігу; ряд лишено в raw/s2_naive для пастки
+    pn = RAW / 's2_naive' / f'{FOCAL}.json'
+    if pn.exists():
+        NV = [x for x in json.loads(pn.read_text())['dates'] if x['clear_frac'] >= 0.5 and x['water'].get('rf')]
+        if NV:
+            x = max(NV, key=lambda x: x['snow']['ndsi']['basin'])
+            y = next((z for z in recs if z['date'] == x['date']), None)
+            s2['naive'] = {'date': x['date'], 'clear': x['clear_frac'], 'snow': x['snow']['ndsi']['basin'],
+                           'rf': r(temp_area(x['water']['rf']), 1), 'recall': x['ref']['rf']['recall'],
+                           'fa': x['ref']['rf']['false_alarm'], 'rfNew': r(temp_area(y['water']['rf']), 1) if y and y['water'].get('rf') else None}
     D['water'] = {'s2': s2}
     P['s2'] = {'n': len(recs), 'clear≥0.85': sum(1 for x in recs if x['clear_frac'] >= 0.85), 'gauge': s2['gauge']}
-s1p = RAW / 's1' / f'{FOCAL}.json'
-if s1p.exists():
-    S1 = json.loads(s1p.read_text())
+# Sentinel-1: повний файл року і/або частини (задачі s1p); прохід = дата, супутник, орбіта
+S1 = None
+for p_ in sorted((RAW / 's1').glob(f'{FOCAL}*.json')) if (RAW / 's1').exists() else []:
+    if p_.name.endswith('_y.json'):
+        continue
+    J_ = json.loads(p_.read_text())
+    if S1 is None:
+        S1 = {**J_, 'scenes': []}
+    have = {(x['date'], x['platform'], x['orbit']) for x in S1['scenes']}
+    S1['scenes'] += [x for x in J_['scenes'] if (x['date'], x['platform'], x['orbit']) not in have]
+if S1 is not None:
+    S1['scenes'].sort(key=lambda x: (x['date'], x['orbit']))
     recs = [x for x in S1['scenes'] if x['cover'] >= 0.6]
     s1 = {'dates': [x['date'] for x in recs], 'orbit': [x['orbit'] for x in recs], 'pass': [x['pass'] for x in recs],
           'platform': [x['platform'] for x in recs], 'cover': [x['cover'] for x in recs], 'otsu': [x['otsu'] for x in recs],
@@ -433,9 +453,8 @@ for p_ in sorted((RAW / 's2maps').glob('*_aoi_bits.npz')) if (RAW / 's2maps').ex
     im = Image.open(MPUB / f's2_{d}_tc.webp')
     maps['s2'].append({'date': d, 'tc': f'maps/s2_{d}_tc.webp', 'fc': f'maps/s2_{d}_fc.webp', 'bits': f'maps/s2_{d}_bits.png', 'w': im.width, 'h': im.height})
 s1info = {}
-if s1p.exists():
-    for x in json.loads(s1p.read_text())['scenes']:
-        s1info.setdefault(x['date'], []).append(x)
+for x in (S1['scenes'] if S1 is not None else []):
+    s1info.setdefault(x['date'], []).append(x)
 for p_ in sorted((RAW / 's1maps').glob('*_aoi_bits.npz')) if (RAW / 's1maps').exists() else []:
     d = p_.name[:8]
     if d[:4] != str(FOCAL):
@@ -452,7 +471,11 @@ if maps['s2'] or maps['s1']:
             return W2_['dates'].index(d) if d in W2_['dates'] else None
         cand = [m_ for m_ in maps['s2'] if i2(m_['date']) is not None]
         before = max(cand, key=lambda m_: W2_['snow'][i2(m_['date'])] or 0)
-        after = max([m_ for m_ in cand if m_['date'] > before['date']] or cand,
+        # після: перший ясний (від половини басейну) знімок після весняного піку витрати
+        fpk = next((x for x in rows if x['y'] == FOCAL), None)
+        qpk = str(fpk['qmaxDate']).replace('-', '')[:8] if fpk and fpk.get('qmaxDate') else before['date']
+        late = [m_ for m_ in cand if m_['date'] > max(before['date'], qpk) and W2_['clear'][i2(m_['date'])] >= 0.5]
+        after = min(late, key=lambda m_: m_['date']) if late else max([m_ for m_ in cand if m_['date'] > before['date']] or cand,
                     key=lambda m_: (W2_['models']['rf']['basin'][i2(m_['date'])] or 0) - (W2_['models']['rf']['perm'][i2(m_['date'])] or 0))
         maps['swipe'] = {'before': before['tc'], 'after': after['tc'], 'bitsAfter': after['bits'], 'w': after['w'], 'h': after['h'],
                          'dateBefore': before['date'], 'dateAfter': after['date'], 'iBefore': i2(before['date']), 'iAfter': i2(after['date'])}
