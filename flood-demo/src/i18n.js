@@ -327,7 +327,7 @@ const en = {
     method: fmt => 'Where the data come from, how the basin boundary and series were built, model and metric formulas, caveats. All series can be downloaded as CSV, and code for reading radar images is below.',
   },
   aoiLabel: 'Valley: zoomed images',
-  gaugeName: g => g.name,
+  gaugeName: g => g.name.replace(/(^|\s)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase()),
   swipeLabel: 'Before and after slider position',
   wm: { ndwi: 'NDWI > 0', mndwi: 'MNDWI > 0', mndwi_otsu: 'MNDWI, Otsu threshold', awei: 'AWEIsh > 0', scl: 'Sen2Cor water class', mndwi_nir: 'MNDWI and dark NIR', rf: 'Random forest',
     vv_fixed: 'VV < −18 dB', vv_otsu: 'VV, Otsu threshold', vh_fixed: 'VH < −24 dB', change: 'VV change' },

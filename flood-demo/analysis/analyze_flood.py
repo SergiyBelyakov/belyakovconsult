@@ -485,6 +485,11 @@ if MPUB.exists():
 MPUB.mkdir(parents=True)
 
 
+def webp_small(src, dst, q=74):
+    # знімки для сторінки: та сама ширина, менша якість стиснення (кожна дата вантажиться окремо)
+    Image.open(src).save(dst, quality=q, method=6)
+
+
 def bits_png(npz, name):
     b = np.load(npz)['bits'].astype(np.uint16)
     rgba = np.dstack([(b & 255).astype(np.uint8), (b >> 8).astype(np.uint8), np.zeros(b.shape, np.uint8), np.full(b.shape, 255, np.uint8)])
@@ -499,7 +504,7 @@ for p_ in sorted((RAW / 's2maps').glob('*_aoi_bits.npz')) if (RAW / 's2maps').ex
         continue
     h_, w_ = bits_png(p_, f's2_{d}_bits.png')
     for k in ['tc', 'fc']:
-        shutil.copy(RAW / 's2maps' / f'{d}_aoi_{k}.webp', MPUB / f's2_{d}_{k}.webp')
+        webp_small(RAW / 's2maps' / f'{d}_aoi_{k}.webp', MPUB / f's2_{d}_{k}.webp')
     im = Image.open(MPUB / f's2_{d}_tc.webp')
     maps['s2'].append({'date': d, 'tc': f'maps/s2_{d}_tc.webp', 'fc': f'maps/s2_{d}_fc.webp', 'bits': f'maps/s2_{d}_bits.png', 'w': im.width, 'h': im.height})
 s1info = {}
@@ -510,7 +515,7 @@ for p_ in sorted((RAW / 's1maps').glob('*_aoi_bits.npz')) if (RAW / 's1maps').ex
     if d[:4] != str(FOCAL):
         continue
     bits_png(p_, f's1_{d}_bits.png')
-    shutil.copy(RAW / 's1maps' / f'{d}_aoi_vv.webp', MPUB / f's1_{d}_vv.webp')
+    webp_small(RAW / 's1maps' / f'{d}_aoi_vv.webp', MPUB / f's1_{d}_vv.webp')
     im = Image.open(MPUB / f's1_{d}_vv.webp')
     sc = max(s1info.get(d, [{}]), key=lambda x: x.get('cover', 0))
     maps['s1'].append({'date': d, 'orbit': sc.get('orbit'), 'vv': f'maps/s1_{d}_vv.webp', 'bits': f'maps/s1_{d}_bits.png', 'w': im.width, 'h': im.height})

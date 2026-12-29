@@ -1605,19 +1605,19 @@
       "lang": {
         "uk": {
           "title": "Весняна повінь Бебжі: моделі снігу, води й стоку на супутникових даних | Belyakov Consult",
-          "description": "Чернетка.",
+          "description": "Інтерактивне дослідження весняної повені на річці Бебжа (Польща) за 25 зим на відкритих даних: сніг MODIS проти 28 станцій IMGW і моделі CemaNeige, сім оптичних (Sentinel-2) і чотири радарні (Sentinel-1) моделі води на знімках весни 2021 року, шість моделей щоденного стоку від кліматології до GR4J зі сніговим модулем і градієнтного бустингу, пастки супутникового аналізу, методика, CSV і код.",
           "name": "Весняна повінь Бебжі: сніг, вода і стік у моделях",
-          "noscript": "Для роботи демо потрібен JavaScript.",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує, як сніг у басейні річки Бебжа стає весняною повінню, що з цього бачать супутники MODIS, Sentinel-2 і Sentinel-1 і які моделі снігу, води й стоку працюють на відкритих даних.",
           "kind": "Відкриті дані · Геоаналітика",
-          "teaser": "Чернетка."
+          "teaser": "Пік повені приходить у медіані через 12 днів після сходу снігу: MODIS, Sentinel-2, радар Sentinel-1 і дані IMGW за 25 зим, 11 моделей води на знімках, 6 моделей стоку і пастки супутникових карт."
         },
         "en": {
           "title": "Biebrza spring flood: snow, water and runoff models on satellite data | Belyakov Consult",
-          "description": "Draft.",
+          "description": "An interactive study of the spring flood on the Biebrza river (Poland) over 25 winters of open data: MODIS snow against 28 IMGW stations and the CemaNeige model, seven optical (Sentinel-2) and four radar (Sentinel-1) water models on spring 2021 images, six daily runoff models from climatology to GR4J with a snow module and gradient boosting, the traps of satellite analysis, methods, CSV and code.",
           "name": "Biebrza spring flood: snow, water and runoff models",
-          "noscript": "The demo needs JavaScript.",
+          "noscript": "The demo needs JavaScript. It shows how snow in the Biebrza basin becomes the spring flood, what the MODIS, Sentinel-2 and Sentinel-1 satellites see of it, and which snow, water and runoff models work on open data.",
           "kind": "Open data · Geospatial analytics",
-          "teaser": "Draft."
+          "teaser": "The flood peaks a median 12 days after the snow is gone: MODIS, Sentinel-2, Sentinel-1 radar and IMGW data over 25 winters, 11 water models on images, 6 runoff models and the traps of satellite maps."
         }
       },
       "audiences": [
