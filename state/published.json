@@ -1851,6 +1851,12 @@
     "status": "published",
     "url": "https://t.me/belyakovconsult/127"
   },
+  "hol-fires-sentinel/threads-en": {
+    "at": "2026-12-29 14:58",
+    "id": "17899086189434135",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhiIt7MzbIL"
+  },
   "hol-fires-sentinel/youtube-en": {
     "at": "2026-12-29 13:33",
     "id": "j0d1qgDhzHw",
@@ -1859,11 +1865,10 @@
     "url": "https://youtube.com/shorts/j0d1qgDhzHw"
   },
   "hol-heat-kyiv/instagram-en": {
-    "at": "2026-12-29 14:49",
-    "auth_error": true,
-    "error": "Instagram (профіль): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Saturday, 26-Dec-26 23:34:02 PST. The current time is Tuesday, 29-Dec-26 04:49:03 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"A3LbATBontfB84rxEpljTbI\"}}",
-    "publish_at": "2026-12-29 09:00",
-    "status": "retry"
+    "at": "2026-12-29 14:58",
+    "id": "17985692931149154",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DhiIdpSggCx/"
   },
   "hol-heat-kyiv/telegram-uk": {
     "at": "2026-12-29 09:04",
@@ -1871,12 +1876,17 @@
     "status": "published",
     "url": "https://t.me/belyakovconsult/125"
   },
+  "hol-heat-kyiv/threads-en": {
+    "at": "2026-12-29 14:58",
+    "id": "18516068203100560",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhiIon9TMB5"
+  },
   "hol-heat-kyiv/threads-uk": {
-    "at": "2026-12-29 14:49",
-    "auth_error": true,
-    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Tuesday, 29-Dec-26 04:49:03 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A3rf--VJSqsyAMvjFnyd08V\"}}",
-    "publish_at": "2026-12-29 09:15",
-    "status": "retry"
+    "at": "2026-12-29 14:58",
+    "id": "18120561008030564",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhiIj0YAUY3"
   },
   "hol-heat-kyiv/youtube-en": {
     "at": "2026-12-29 09:34",
