@@ -1,0 +1,24 @@
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesi¹c
+DZ     Dzieñ
+SMDB   Suma dobowa opadów [mm]
+WSMDB  Status pomiaru SMDB
+ROOP   Rodzaj opadu       [S/W/ ]
+PKSN   Wysokoœæ pokrywy œnie¿nej [cm]
+WPKSN  Status pomiaru PKSN
+HSS    Wysokoœæ œwie¿o spad³ego œniegu [cm]
+WHSS   Status pomiaru HSS
+GATS   Gatunek œniegu  [kod]
+WGATS  Status pomiaru GATS
+RPSN   Rodzaj pokrywy œnie¿nej [kod]
+WRPSN  Status pomiaru RPSN
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska
+Status "Z" opad zbiorczy (suma opadu za dni z brakiem pomiaru, bez okreœlenia kiedy on wyst¹pi³)
+Brak zjawiska to równie¿ brak dnia w istniej¹cym miesi¹cu.
+
+Je¿eli suma dobowa opadu jest bezpoœrednio poprzedzona dniem/dniami z brakiem pomiaru i policzona jest wartoœæ sumy miesiêcznej opadu, to wartoœæ sumy dobowej jest opadem zbiorczym za dni, w których opad nie by³ mierzony.

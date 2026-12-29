@@ -1,0 +1,22 @@
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesi¹c
+DZ     Dzieñ
+TMAX   Maksymalna dobowa temperatura powietrza [°C]
+WTMAX  Status pomiaru TMAX
+TMIN   Minimalna dobowa temperatura powietrza [°C]
+WTMIN  Status pomiaru TMIN
+STD    Œrednia dobowa temperatura powietrza [°C]
+WSTD   Status pomiaru STD
+TMNG   Minimalna dobowa temperatura powietrza przy gruncie [°C]
+WTMNG  Status pomiaru TMNG
+SMDB   Suma dobowa opadów [mm]
+WSMDB  Status pomiaru SMDB
+ROOP   Rodzaj opadu  [S/W/ ]
+PKSN   Wysokoœæ pokrywy œnie¿nej [cm]
+WPKSN  Status pomiaru PKSN
+
+Status "8" brak pomiaru
+Status "9" brak zjawiska

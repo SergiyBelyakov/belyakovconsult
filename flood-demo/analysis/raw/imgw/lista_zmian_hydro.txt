@@ -1,0 +1,369 @@
+Nowe wersje plików:
+
+1. 2018.01.05
+- mies_1982
+- polr_H_1982
+
+zmiany dla stacji Nowosielce na Pielnicy
+
+2. 2018.01.08
+- mies z lat: 1987, 1988, 1989, 1991, 1992, 1993, 1994, 1995, 1997, 1998, 2000, 2001, 2002, 2003, 2009, 2010, 2011 i 2013;
+- polr Q z lat: 1987, 1988, 1989, 1991, 1992, 1993, 1994, 1995, 1997, 2000, 2001, 2002, 2003, 2009 i 2010.
+
+3. 2018.01.11
+- codz_2011
+- mies_2011
+- zjaw_2011
+- polr_2011
+
+zmiany dla stacji Ruda Jastkowska
+
+4. 2018.02.05
+- mies_2001
+- codz_09_2001
+- polr_Q_2001
+
+- dane z roku 1980 - uzupe³nienia stanów wody
+
+5. 2018.02.12
+- dane z lat: 1992, 1993, 1997, 2001, 2002, 2003, 2004, 2009
+zmiany H i Q dla stacji Witowice (151220040)
+
+6. 2018.02.19
+- dane z lat: 1994, 1995, 1996, 1998, 1999, 2000
+zmiany H i Q dla stacji Witowice (151220040).
+
+- dane z roku 1992
+zmiany dla stacji Imio³ki (152170050).
+
+7. 2018.04.16
+- dane z lat: 2012-2016
+zmiany dla stacji:
+- Szamotu³y 152160080, rok 2016
+- Zawady 152210160, lata 2015 i 2016,
+- Kucze 153220150, lata 2012, 2013 i 2014.
+
+8. 2018.04.23
+Dodano dane z roku hydrologicznego 2017, z wyj¹tkiem przep³ywów, które bêd¹ dodane po zakoñczeniu ich kontroli.
+
+9. 2018.07.12
+- aktualizacja danych z roku 2017, w tym dodano przep³ywy,
+- 2015 - aktualizacja danych ze stacji Prze³azy (152150060),
+- 2014 - aktualizacja danych ze stacji Szczerców (151190020).
+
+10. 2018.09.04
+- aktualizacja danych z lat 1980, 2010-2016.
+
+11. 2018.10.26
+- aktualizacja danych z roku 1996 dla stacji Dêbowo i Sztabin.
+
+12. 2018.12.14
+- aktualizacja danych z lat 1980, 2010-2013, 2015-2017.
+
+13. 2019.01.23
+- aktualizacja danych z roku 2017 ze stacji Kleszczówek (154220100) i Zb¹szyñ (152150220) na Obrze.
+
+14. 2019.04.17
+Aktualizacja danych z lat 2012-2017:
+- Zebrzydowice 2013-2017,
+- Koprzywnica, Gieczno, Or³ów Drewniany, Krzak, Parczew, Jawor, ¯agañ (Bóbr), Skorogoszcz, ¯agañ (Czerna Wielka), Dobroszów Wielki, I³owa, Jelenia Góra (Kamienna), Wilkanów z roku 2017,
+- Skorogoszcz i Jelenia Góra (Kamienna) 2016,
+- Jelenia Góra (Kamienna) z 2015,
+- I³owa 2012-2014.
+
+15. 2019.07.24
+Dodano dane z roku hydrologicznego 2018.
+
+16. 2019.08.27
+Aktualizacja danych ze stacji Nowe Drezdenko (Noteæ).
+
+17. 2019.09.13
+Aktualizacja danych ze stacji Dynów (San) i Nêdza (Sumina).
+
+18. 2019.11.08
+Aktualizacja danych ze stacji:
+- Pu³awy (Wis³ok) 149210150, rok 2018, Q,
+- Jagodniki (Wis³a) 150200130, rok 2018, H i Q,
+- £odygowice (¯ylica) 149190070, lata 2014, 2015 i 2016, H i Q.
+
+19. 2019.12.17
+- Aktualizacja H miesiêczne 1983 ze stacji: Klusek i Golub-Dobrzyñ
+- Dodane H codzienne, miesiêczne, pó³roczne i zjawiska lodowe ze stacji: 10322-10490.
+
+20. 2020.02.10
+- Rydzyna 151160160, aktualizacja stanów wody z rh 2015.
+
+21. 2020.04.23
+Dodano dane z roku hydrologicznego 2019, z wyj¹tkiem przep³ywów, które bêd¹ dodane po zakoñczeniu ich kontroli.
+
+22. 2020.05.13
+Uzupe³nienie miesiêcznych ekstremów H dla stacji Turawa.
+
+23. 2020.05.20
+Aktualizacja danych ze stacji Wielimie, Poznañ-Kiekrz i Muszyna.
+
+24. 2020.05.22
+Stacja Sikory 153160050 - aktualizacja danych o temperaturze wody IX.2019
+
+25. 2020.05.27
+- Sikory 153160050 - aktualizacja œredniej miesiêcznej temperatury wody IX.2019
+- Radzyñ 151160030 - dodana temperatura wody w roku 2018
+- Lutomiersk 151190040 - aktualizacja danych z lat 2005-2009
+
+26. 2020.06.04
+G³ucho³azy - aktualizacja temperatury wody w dn. 23.08.1997 r.
+
+27. 2020.06.23
+Aktualizacja stanów wody z roku 2019 z 6 stacji:
+- 151150190 Lubiatów,
+- 152140280 Przyjezierze Las,
+- 151160260 S³awa Œl¹ska,
+- 152150170 Smolno Wielkie,
+- 152140080 Maczków,
+- 152160090 Koœcian.
+
+28. 2020.07.20
+Aktualizacja Q 2017 i 2018 ze stacji Krzywa Góra (150170210) na Budkowiczance.
+
+29. 2020.08.03
+Aktualizacja Q 2016 ze stacji:
+- 152170060 Nowa Wieœ Podgórna,
+- 152170080 Pyzdry,
+- 152180050 S³awsk,
+- 152170010 Œrem.
+
+30. 2020.08.21
+- dodano przep³ywy z roku hydrologicznego 2019,
+- dodano temperaturê wody ze stacji z dorzecza Odry z lat 1985, 1986.
+
+31. 2020.10.22
+Aktualizacja przep³ywów ze stacji Tczew w latach 2012-2019.
+
+32. 2020.11.04
+Aktualizacja Rocznika Hydrologicznego 2019 ze wzglêdu na zmiany w tabelach Q dla stacji Tczew (pkt. 31)
+
+33. 2021.02.04
+- dodano stany wody z roku 1980 dla 22 stacji (10510-10710)
+- aktualizacja H i Q z lat 2016-2018 ze stacji Lubiatów (151150190) i Smolno Wielkie (152150170).
+
+34. 2021.03.18
+Aktualizacja przep³ywów:
+- S¹dów (152140110): 1998, 2011;
+- Balice (150190310): 2019;
+- Klusek (152190060): 2019.
+
+Aktualizacja stanów wody:
+- Augustów (Jez. Necko): 1981,
+- Dêbowo 1983,
+- B¹gart 1984.
+
+Aktualizacja pojedyñczych wartoœci gruboœci pokrywy lodowej i rodzaju zjawiska lodowego w latach hydrologicznych:
+- 1981: wodowskaz Augustów (Jez. Necko),
+- 1983: wodowskaz Dêbowo,
+- 1984: wodowskazy: Œwidnik, Prabuty,
+- 1986: wodowskaz Zator,
+- 1987: wodowskazy: Przeworno, Tr¹bczyn, Lubieszewo, Borowo, DŸwirzyno, Tychówko, Gardna Wielka, Soœnica
+- 1988: wodowskaz Przemyœl,
+- 1991: wodowskaz Charzykowy,
+- 1994: wodowskaz Nisko,
+- 1999: wodowskazy: Zapa³ów, Sztabin,
+- 2003: wodowskazy: Jugowice, M³yniska,
+- 2004: wodowskazy: Struga, Sêpólno Krajeñskie, Wola Sêkowa,
+- 2005: wodowskaz Unieœcie,
+- 2006: wodowskazy: Skoczów, Nowe Kaczkowo,
+- 2015: wodowskaz Izbica.
+
+35. 2021.03.31
+Aktualizacja pojedyñczych wartoœci gruboœci pokrywy lodowej, rodzaju zjawiska lodowego, zarastania  i/lub formatu kodu zjawisk lodowych w latach hydrologicznych:
+- 1976: S³owików
+- 1987: Nietków
+- 1988: Bia³a Nyska, Mirsk (Kwisa)
+- 1990: Mirsk, Ko³o (Wis³a), Sandomierz, Zawichost, Jaros³aw
+- 2002: Koœcian, Sochaczew
+- 2008: Klusek
+- 2009: Klusek, Nakielno, Sierpc, Skrwilno
+- 2010: Mika
+- 2011: Zembrów
+- 2012: Klembów, Stargard Szczeciñski
+- 2014: Stargard Szczeciñski.
+
+Korekta b³êdnego formatu zarastania w latach hydrologicznych:
+- 2007: Gdañsk-Sobieszewo
+- 2009: Ujso³y
+- 2016: Morzyca.
+
+36. 2021.05.05
+Aktualizacja stanów wody 2014:
+- Bia³a Nyska,
+
+Aktualizacja przep³ywów 2019:
+- S³owików,
+- Rogo¿ek,
+- Lesiów,
+- Parczew,
+- W³oc³awek,
+- Che³mno,
+- Grudzi¹dz,
+- Krupski M³yn,
+- Rybnik-Stodo³y.
+
+37. 2021.06.23
+Dodano stany wody i temperaturê wody z roku hydrologicznego 2020.
+
+38. 2021.06.30
+Dodano Rocznik Hydrologiczny 2020.
+
+39. 2021.07.02
+Aktualizacja Rocznika Hydrologicznego - korekta wykrytych b³êdów literowych.
+
+40. 2021.08.11
+Dodano przep³ywy z roku hydrologicznego 2020.
+
+41. 2021.11.03
+Aktualizacja przep³ywów z lat 2010-2019:
+- Zborowice (150170010),
+
+Aktualizacja przep³ywów i stanów wody z 2013 roku:
+- Lenartowice (150180070).
+
+42. 2021.12.01
+Aktualizacja przep³ywów i stanów wody z 2013 roku:
+- Lenartowice (150180070).
+
+43. 2021.12.31
+Dodano stany wody z roku 1980 dla 39 stacji (10720-11140).
+
+44. 2022.03.15
+Aktualizacja przep³ywów z 2020 roku:
+- Rybnik-Gotartowice (150180280).
+
+45. 2022.04.11
+Usuniêcie nieprawid³owych wartoœci przep³ywów z 2019 roku:
+- Las (150190360).
+
+Aktualizacja przep³ywów z lat 2004-2008:
+- Olza (149180300).
+
+46. 2022.08.10
+Korekta codziennych stanów wody stacja Rypin (153190060), wrzesieñ 1984.
+
+47. 2022.08.11
+Dodano stany wody, temperaturê wody i przep³yw z roku hydrologicznego 2021.
+
+48. 2022.11.10
+Dodano temperaturê wody ze stacji z dorzecza Odry z roku 1984 oraz z dorzecza Wis³y z lat 1984-1986.
+
+49. 2022.11.22
+Uzupe³niono dane o zjawiskach lodowych i zarastaniu z 2001 roku oraz poprawiono te dane z 1957 roku.
+
+50. 2023.02.08
+Aktualizacja stanów wody na stacji Borów (150160280) oraz temperatury wody na stacji Gêbice (152180010) z roku hydrologicznego 2021.
+Aktualizacja stanów wody na stacji DŸwirzyno (154150020) z lat hydrologicznych 1994 i 2018.
+
+51. 2023.02.09
+Korekta codziennych stanów wody na stacjach:
+- Bukowo Morskie (154160050) listopad 1981 (rok hydrologiczny 1982),
+- I³awa (153190080) wrzesieñ 1982 (rok hydrologiczny 1982),
+- Izbica (154170090) maj 1983 (rok hydrologiczny 1983),
+- Prabuty (153190030) czerwiec 1984 (rok hydrologiczny 1984).
+
+52. 2023.04.26
+Aktualizacja przep³ywów na stacjach:
+- Bia³obrzezie (150160250) z lat 2020 i 2021,
+- Bogdaj (151170060) z lat 2020 i 2021,
+- Borów (150160280) z lat 2020 i 2021,
+- Chwaliszów (150160030) z roku 2021,
+- D¹browa Boles³awiecka (151150140) z roku 2020,
+- Gryfów Œl¹ski (151150110) z roku 2020,
+- Kanclerzowice (151160220) z lat 2020 i 2021,
+- Kopice (150170100) z roku 2020,
+- Korzeñsko (151160200) z lat 2019, 2020 i 2021,
+- £¹ki (151170040) z lat 2020 i 2021,
+- £ozy (151150090) z roku 2020,
+- Odolanów (151170070) z lat 2020 i 2021,
+- Odolanów (151170080) z lat 2020 i 2021,
+- O³awa (150170030) z lat 2020 i 2021,
+- Osetno (151160140) z lat 2020 i 2021,
+- Rzeszotary (151160080) z roku 2021,
+- Œlêza (151160230) z lat 2020 i 2021,
+- Wojanów (150150100) z roku 2021,
+- Zborowice (150170010) z roku 2020,
+- Tchórzew (151220080) z roku 2021,
+- Siemieñ (151220110) z roku 2021.
+
+53. 2023.06.27
+Dodano stany wody i temperaturê wody z roku hydrologicznego 2022.
+
+54. 2023.06.30
+Aktualizacja stanów wody na stacjach:
+- Szypry (153200090) z lat 2011-2021,
+- Radzyñ (151160030) z lat 2017-2021,
+- Ujœcie (153160170) z roku 2016.
+Aktualizacja przep³ywów na stacji Œlêza (151160230) z roku 2021.
+Aktualizacja temperatury wody na stacji Bobry (151190060) z lat 2020-2021.
+
+55. 2023.08.25
+Dodano stany wody, temperaturê wody i przep³yw z roku hydrologicznego 2022.
+
+56. 2023.08.29
+Aktualizacja przep³ywów na stacji:
+- Widawa (151180150) z roku 2016,
+- Maczków (152140080) z lat 2017-2019,
+- S¹dów (152140110) z lat 2017 i 2020,
+- Skwierzyna (152150110) z roku 2017,
+- Drawno (153150100) z lat 2017-2018.
+Aktualizacja stanów wody na stacjach:
+- Drawno (153150100) z roku 2017.
+
+57. 2023.09.29
+Aktualizacja temperatury wody na stacji Strêkowa Góra (153220130) z 2022 roku.
+
+58. 2024.04.24
+- Aktualizacja stanów wody na stacji Obrowo (154170230) z 2022 roku.
+- Aktualizacja przep³ywów na stacji ¯agañ na rzece Czerna Wielka (151150070) z 2022 roku.
+
+59. 2024.05.02
+Aktualizacja wartoœci natê¿enia przep³ywu na stacji Mierzêcin (152150180) z 1994 roku. 
+Zmieniona zosta³a wartoœæ natê¿enia przep³ywu z dnia 22 lutego 1994 roku.
+
+60. 2024.08.23
+Dodano stany wody, temperaturê wody, przep³ywy i zjawiska lodowe z roku hydrologicznego 2023.
+
+61. 2024.12.05
+Pliki z roku hydrologicznego 2023 - korekta kodowania plików na ANSI oraz korekta uk³adu pól w plikach z danymi pó³rocznymi, bez zmiany danych w plikach.
+
+62. 2024.12.11
+Pliki z roku hydrologicznego 2023 - korekta uk³adu pól w plikach z danymi dobowymi, bez zmiany danych w plikach.
+
+63. 2025.05.19
+Poprawa kolejnoœci kolumn z danymi o stanach wody i przep³ywach w danych miesiêcznych z rh 2023 (mies_2023).
+
+64. 2025.07.09
+Dodano stany wody i temperaturê wody z roku hydrologicznego 2024.
+
+65. 2025.08.28
+Dodano stany wody, temperaturê wody, przep³ywy i zjawiska lodowe z roku hydrologicznego 2024.
+
+66. 2025.09.11
+Poprawiono plik z danymi miesiêcznymi za 2024 rok hydrologiczny.
+
+67. 2026.05.25
+Wycofanie z publikacji danych o przep³ywach ze stacji Rac³awice Œl¹skie (150170180) z 1997, ze wzglêdu na ich niepewnoœæ.
+
+68. 2026.07.02
+Wycofanie z publikacji danych o przep³ywach ze stacji L¹dek Zdrój (150160230) i ¯elazno (150160200) oraz danych o stanach wody i przep³ywach ze stacji K³odzko (150160180) z 1997, ze wzglêdu na ich niepewnoœæ.
+
+69. 2026.07.27
+Usuniêcie nag³ówków z plików csv, które by³y zmieniane w punkcie 68 (bez zmian w samych danych wobec stanu z dnia 2026.07.02).
+
+70. 2026.08.31
+Dodano stany wody, temperaturê wody, przep³ywy i zjawiska lodowe z roku hydrologicznego 2025.
+
+71. 2026.09.21
+- Aktualizacja stanów wody na stacji Gi¿ycko (154210090) z 1982 roku.
+
+72. 2026.12.18
+- Aktualizacja miesiêcznych stanów wody na stacji Skwierzyna (152150110) z 2025 roku.
+
+
+

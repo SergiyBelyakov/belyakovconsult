@@ -1,0 +1,86 @@
+Katalog "dane_meteorologiczne" zawiera pliki w formacie .csv ze stacji synoptycznych (synop), klimatologicznych (klimat) i opadowych (opad).
+Dane te pogrupowane s¹ w zale¿noœci od kroku czasowego danych na dane miesiêczne (m), dobowe (d) i terminowe (t).
+W katalogu znajduj¹ siê dane zweryfikowane, mo¿liwe jest jednak wprowadzanie poprawek, szczególnie dla roku bie¿¹cego. W takiej sytuacji plik .csv zostaje podmieniony na now¹ wersjê i dodawana jest odpowiednia informacja w pliku (lista_zmian.txt).
+
+W katalogu g³ównym znajduj¹ siê:
+- wykaz stacji meteorologicznych zawieraj¹cy kod stacji, nazwê stacji i kod piêcioznakowy stacji,
+- mapy zawartoœci danych dla poszczególnych typów stacji (oznaczone kodem piêcioznakowym).
+  W mapach litery S,K,O oznaczaj¹ dane dla roku pomiarowego, a N oznacza, ¿e rok pomiarowy jest niepe³ny. Metadane na mapach (wspó³rzêdne geograficzne i nazwa rzeki) mog¹ byæ podane w przybli¿eniu. Oficjalne metadane stacji dostêpne s¹ w Wydziale Inspekcji Sieci Hydrologiczno-Meteorologicznej.
+- katalogi z danymi pomiarowymi (dobowe, miesiêczne, terminowe).
+  Katalogi te s¹ podzielone na podkatalogi dla typów stacji, a te na podkatalogi dla poszczególnych lat.
+W katalogach dla typów stacji znajduj¹ siê pliki tekstowe opisuj¹ce zawartoœæ plików z danymi (pliki "format"), pliki .csv z nag³ówkami kolumn pomocne przy podziale danych (pliki "nag³ówek") oraz katalogi dla poszczególnych lat zawieraj¹ce pliki .csv z danymi spakowane do formatu .zip.
+Pliki "nag³ówek" skopiowane jako pierwsza linia do pliku z danymi przed jego podzia³em na kolumny mog¹ byæ pomocne przy identyfikacji pomiarów po podzieleniu pliku.
+
+Terminy publikowania danych ze stacji meteorologicznych: 
+- dane ze stacji synoptycznych publikowane s¹ na stronie oko³o 5-go dnia roboczego po zakoñczeniu miesi¹ca, z którego pochodz¹ (np. dane ze stycznia 2021 r. by³y dostêpne w lutym 2021 r.).
+- dane ze stacji klimatologicznych i opadowych z obserwatorem rycza³towym publikowane s¹ oko³o 10-go dnia roboczego drugiego miesi¹ca po miesi¹cu, z którego pochodz¹, np. dane ze stycznia 2021 r. by³y dostêpne ok. 12 marca 2021 r.
+
+
+Zasada grupowania danych w plikach:
+- w roku bie¿¹cym:
+	- pliki zawieraj¹ce dane ze wszystkich stacji danego typu z jednego miesi¹ca:
+		- dane terminowe ze wszystkich rodzajów stacji,
+		- dane dobowe ze wszystkich rodzajów stacji,
+	- pliki zawieraj¹ce dane ze wszystkich stacji danego typu z jednego roku:
+		- dane miesiêczne ze wszystkich rodzajów stacji,
+- w latach od 2001 do roku poprzedzaj¹cego rok bie¿¹cy:
+	- analogicznie jak w roku bie¿¹cym:
+		- dane opadowe dobowe,
+		- dane klimatologiczne dobowe i terminowe,
+		- dane miesiêczne ze wszystkich stacji,
+	- pliki zawieraj¹ce dane z jednej stacji z jednego roku:
+		- dane terminowe i dobowe ze stacji synoptycznych,
+- dane wczeœniejsze ni¿ rok 2001 grupowane s¹ w katalogach po piêæ lat:
+	- pliki zawieraj¹ce dane z jednego roku ze wszystkich stacji danego typu:
+		- dane klimatologiczne dobowe i terminowe,
+		- dane opadowe dobowe,
+	- pliki zawieraj¹ce dane z piêciu lat z jednej stacji:
+		- dane synoptyczne dobowe i terminowe,
+	- pliki zawieraj¹ce dane z piêciu lat ze wszystkich stacji danego typu:
+		- dane miesiêczne ze wszystkich rodzajów stacji.
+
+Statusy danych pomiarowych, informacja ogólna:
+spacja - pomiar "wartoœæ"
+8 - brak pomiaru
+9 - brak zjawiska
+
+Jednostki pomiarowe i kody:
+Jednostki pomiarowe podane s¹ w opisach plików.
+W przypadku, gdy podany jest [kod], to pole jest kodowane wed³ug klucza stosowanego w depeszach synoptycznych.
+Pole "stan gruntu" kodowane Z/R oznacza Zamarzniêty/Rozmarzniêty.
+WskaŸnik wentylacji W/N to Wentylowany/Niewentylowany.
+WskaŸnik lodu L/W to Lód/Woda.
+Rodzaj opadu S/W/„ ” (spacja) to Œnieg/Woda/Stacja nie podaje rodzaju opadu.
+Rodzaj pokrywy œnie¿nej na stacjach opadowych */sl(œl)/pl(p³)/prz(pr) to pokrywa/œlad/p³aty/przerywana.
+Wyst¹pienie zjawiska 0/1 to Nie/Tak.
+Czêœæ zasad kodowania dla synoptycznych danych terminowych zapisana jest w opisie pliku.
+
+UWAGA
+1) Dane psychrometryczne dla terminów 01,02,04,05,07,08,10,11,13,14,16,17,19,20,22,23 dla lat poni¿ej roku 1994 s¹ w¹tpliwej jakoœci.
+2) Dla pola "Us³onecznienie" (USLN) do marca 2015 pomiar jest zapisany na koniec godziny czasu miejscowego s³onecznego (zapis na godzinê 12:00 to okres 11-12).
+Po tej dacie us³onecznienie godzinowe zapisywane jest wed³ug miejscowego czasu s³onecznego na pocz¹tek godziny (np. zapis na godzinê 12:00 to okres 12-13).
+3) Do roku 2010 w tabelach bazodanowych czêœæ pomiarów ma status "8" brak pomiaru (np. temperatury gruntu, temperatury ekstremalne za 12 godzin, informacje o pokrywie œnie¿nej dla stacji synoptycznych i opadowych).
+Nie zawsze oznacza to, ¿e na stacjach nie by³y prowadzone pomiary tych parametrów. Mo¿e to oznaczaæ, ¿e dane te nie zosta³y wprowadzone do CBDH i s¹ one dostêpne w innej formie, tzn. w formie plików dostêpnych w Wydziale Baz Danych lub na wykazach/dziennikach papierowych w Archiwum PSHM.
+Analogiczna sytuacja ma miejsce w przypadku braku 24 terminów dla stacji synoptycznych do roku 1994, tzn. brakuj¹ce terminy mog¹ byæ dostêpne w innej formie.
+4) Separatorem kolumn w plikach z danymi jest "," (przecinek), a separatorem dziesiêtnym "." (kropka), co przy podziale pliku za pomoc¹ MS Excel z polsk¹ lokalizacj¹ mo¿e powodowaæ problemy z w³aœciw¹ identyfikacj¹ zawartoœci kolumn. U¿ywaj¹c MS Excel do przegl¹dania plików nale¿y wzi¹æ to pod uwagê i dostosowaæ plik do polskiej lokalizacji (zamiana przecinka na œrednik i kropki na przecinek, przy czym wa¿ne jest zachowanie tej kolejnoœci zmian, lub dostosowanie ustawieñ Excela do formatu pliku).
+
+Errata:
+Stacja Katowice-Muchowiec do 31.12.2018 to stacja Katowice.
+Stacja £ódŸ-Lublinek do 31.12.2018 to stacja £ódŸ, od 21.07.2023 powrót do nazwy £ódŸ.
+Stacja Poznañ-£awica do 31.12.2018 to stacja Poznañ.
+Stacja Warszawa-Okêcie do 31.12.2018 to stacja Warszawa, od 21.07.2023 powrót do nazwy Warszawa.
+Stacja Wroc³aw-Strachowice do 31.12.2018 to stacja Wroc³aw.
+Stacja Elbl¹g-Milejewo do 31.03.2013 to stacja Elbl¹g w innej lokalizacji, system nie pozwala przechowywaæ podwójnej nazwy stacji dla tego samego kodu.
+Stacja Resko-Smólsko do 31.12.2014 to stacja Resko, nast¹pi³a zmiana lokalizacji stacji z zachowaniem kodu.
+Stacja Ko³obrzeg-DŸwirzyno do 8.04.2018 to stacja Ko³obrzeg, nast¹pi³a zmiana lokalizacji stacji z zachowaniem kodu.
+Stacja Ceber od 26.07.2023 to stacja Ceber-Kozie Do³y, nast¹pi³a zmiana lokalizacji stacji. W plikach "klimat" zachowano stary kod i nazwê, w plikach opad od 01.05.2025 z nowym kodem i nazw¹.
+Oficjalna nazwa stacji Wojnowice k/G³ubczyc to Wojnowice.
+Oficjalna nazwa stacji Go³czowice k/Olkusza to Go³czowice. 
+Oficjalna nazwa stacji Ciê¿kowice k/Katowic to Ciê¿kowice.
+Oficjalna nazwa stacji Dobra k/Ko³a to Dobra.
+Oficjalna nazwa stacji Gi¿yn k/Gorzowa to Gi¿yn.
+Oficjalna nazwa stacji Jab³onna k/Poznania to Jab³onna.
+Oficjalna nazwa stacji Brodnica k/Poznania to Brodnica.
+Oficjalna nazwa stacji Jab³onka k/Konina to Jab³onka.
+Oficjalna nazwa stacji Korzeniewo k/Kwidzynia to Korzeniewo.
+

@@ -1,0 +1,16 @@
+
+NSP    Kod stacji
+POST   Nazwa stacji
+ROK    Rok
+MC     Miesi¹c
+DZ     Dzieñ
+TEMP   Œrednia dobowa temperatura powietrza [°C]
+WTEMP  Status pomiaru TEMP
+WLGS   Œrednia dobowa wilgotnoœæ wzglêdna [%]
+WWLGS  Status pomiaru WLGS
+FWS    Œrednia dobowa prêdkoœæ wiatru [m/s]
+WFWS   Status pomiaru FWS
+NOS    Œrednie dobowe zachmurzenie ogólne [oktanty]
+WNOS   Status pomiaru NOS
+
+Status "8" brak pomiaru
