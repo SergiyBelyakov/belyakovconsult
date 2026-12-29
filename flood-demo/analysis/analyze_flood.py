@@ -217,11 +217,21 @@ dm = []
 for rw in rows:
     if rw['melt'] and rw['meltModel']:
         dm.append((pd.Timestamp(rw['meltModel']) - pd.Timestamp(rw['melt'])).days)
-D['snow'] = {'valid': valid, 'validGf': valid_gf, 'years': rows, 'corr': corr,
+# затримка піку після сходу снігу (MODIS): роки, де пік прийшов не раніше ніж за 10 днів до сходу
+lags = []
+for rw in rows:
+    if rw['melt'] and rw['qmaxDate']:
+        lg = (pd.Timestamp(rw['qmaxDate']) - pd.Timestamp(rw['melt'])).days
+        rw['lag'] = lg
+        if lg >= -10:
+            lags.append(lg)
+D_lag = {'median': r(np.median(lags), 1) if lags else None, 'n': len(lags), 'within14': int(sum(1 for x in lags if 0 <= x <= 14))}
+D['snow'] = {'valid': valid, 'validGf': valid_gf, 'years': rows, 'corr': corr, 'lag': D_lag,
              'cn': scf_cmp(R['sims']['gr4j_cn_scf']), 'cnModis': scf_cmp(R['sims']['gr4j_cn_modis_scf']),
              'meltDiffMed': r(np.median(np.abs(dm)), 1) if dm else None,
              'clearShare': {s: r(np.nanmean(m[f'{s}_clear']), 3) for s in ['terra', 'aqua', 'comb']},
              'clearGf': r(np.nanmean(m['gf_basin_clear']), 3), 'nStations': int(v.code.nunique()), 'nObs': int(len(v))}
+P['lag'] = D_lag
 P['snow'] = {'corr': corr, 'cn': D['snow']['cn'], 'cnModis': D['snow']['cnModis'], 'meltDiffMed': D['snow']['meltDiffMed'],
              'clear': D['snow']['clearShare'], 'clearGf': D['snow']['clearGf'], 'nst': D['snow']['nStations'], 'nobs': D['snow']['nObs']}
 
