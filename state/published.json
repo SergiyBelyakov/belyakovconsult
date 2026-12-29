@@ -1846,9 +1846,9 @@
     "url": "https://youtube.com/shorts/O3UG7FDV7wU"
   },
   "hol-heat-kyiv/instagram-en": {
-    "at": "2026-12-29 09:48",
+    "at": "2026-12-29 10:03",
     "auth_error": true,
-    "error": "Instagram (профіль): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Saturday, 26-Dec-26 23:34:02 PST. The current time is Monday, 28-Dec-26 23:49:00 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"ALyx1pFIV0UpERDYU200jac\"}}",
+    "error": "Instagram (профіль): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Saturday, 26-Dec-26 23:34:02 PST. The current time is Tuesday, 29-Dec-26 00:03:45 PST.\",\"type\":\"OAuthException\",\"code\":190,\"error_subcode\":0,\"fbtrace_id\":\"AZnt4IixDmHVn3Gkph1tiXA\"}}",
     "publish_at": "2026-12-29 09:00",
     "status": "retry"
   },
@@ -1859,9 +1859,9 @@
     "url": "https://t.me/belyakovconsult/125"
   },
   "hol-heat-kyiv/threads-uk": {
-    "at": "2026-12-29 09:48",
+    "at": "2026-12-29 10:03",
     "auth_error": true,
-    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Monday, 28-Dec-26 23:49:00 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A69pJrgSFh9JGLTjHkgLMtO\"}}",
+    "error": "Threads (контейнер): HTTP 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Thursday, 24-Dec-26 14:10:51 PST. The current time is Tuesday, 29-Dec-26 00:03:46 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A2_5qNTz2QxVpmrrFd_RO5d\"}}",
     "publish_at": "2026-12-29 09:15",
     "status": "retry"
   },
@@ -3689,6 +3689,19 @@
     "at": "2026-12-28 23:38",
     "publish_at": "2026-12-28 22:00",
     "status": "skipped-late"
+  },
+  "oecd-tax-wedge/telegram-uk": {
+    "at": "2026-12-29 10:03",
+    "id": 126,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/126"
+  },
+  "oecd-tax-wedge/youtube-uk": {
+    "at": "2026-12-29 10:03",
+    "id": "RTdFhrfQ4hU",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/RTdFhrfQ4hU"
   },
   "olap-cubes/instagram-en": {
     "at": "2026-12-06 17:04",
