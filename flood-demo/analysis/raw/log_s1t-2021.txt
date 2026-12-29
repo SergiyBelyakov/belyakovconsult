@@ -1,0 +1,2 @@
+grid 5559 5652 items 175 passes 117 17 s
+test passes [('20210301', 'SENTINEL-1A', 153, 'descending'), ('20210302', 'SENTINEL-1B', 80, 'descending')]
