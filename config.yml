@@ -303,6 +303,7 @@ post_links:
   fires: /cases/world-fires/
   heat: /cases/geo-regression/
   air: /cases/air-quality/
+  flood: /cases/snowmelt-flood/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

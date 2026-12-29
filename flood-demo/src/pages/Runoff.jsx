@@ -94,9 +94,10 @@ export default function Runoff({ ctx }) {
 
       <div className="sf-side">
         <Panel title={t.dTitle} sub={t.dSub}>
-          <div className="oe-kv">
-            {t.dKv(fmt).map(([k, a, b]) => <span key={k}><em>{k}</em><b>{a} → {b}</b></span>)}
-          </div>
+          <table className="data-table sf-table" style={{ minWidth: 0 }}>
+            <thead><tr><th>{t.dCols[0]}</th><th className="num">{t.dCols[1]}</th><th className="num">{t.dCols[2]}</th></tr></thead>
+            <tbody>{t.dKv(fmt).map(([k, a, b]) => <tr key={k} className="plain-row"><td>{k}</td><td className="num">{a}</td><td className="num">{b}</td></tr>)}</tbody>
+          </table>
           <p className="oe-note">{t.dNote(fmt)}</p>
         </Panel>
         <Panel title={t.pTitle} sub={t.pSub}>
