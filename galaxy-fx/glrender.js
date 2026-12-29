@@ -71,7 +71,7 @@ function glRender(F) {
   gl.uniform1f(u.uFogNear, FX.F.fogNear);
   gl.uniform1f(u.uFogFar, FX.F.fogFar);
   gl.uniform3fv(u.uFogCol, FX.F.fogCol);
-  gl.uniform1f(u.uEmis, X ? FX.P.bloom * 0.9 : 0);
+  gl.uniform1f(u.uEmis, X ? FX.P.bloom * 0.6 : 0);
 
   // 2b. Planar reflection (test): mirrored pass, then the dark mirror over the sky
   if (X && FX.P.refl > 0.004 && FX.F.planeK > 0.004) {
