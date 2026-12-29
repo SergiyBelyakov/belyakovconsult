@@ -1,16 +1,16 @@
 {
-"fetched": "2026-12-29T10:41:39Z",
+"fetched": "2026-12-29T10:47:33Z",
 "licence": "IMGW-PIB open data: Źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej - Państwowy Instytut Badawczy",
 "files": [
 {
 "url": "https://danepubliczne.imgw.pl/api/data/meteo/",
 "bytes": 522296,
-"sha256": "5e02729677510adc"
+"sha256": "5ea5283f99feb6a3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/api/data/hydro/",
-"bytes": 554358,
-"sha256": "d5211461e8495e0d"
+"bytes": 554359,
+"sha256": "045c7138fdc7c371"
 },
 {
 "url": "https://danepubliczne.imgw.pl/api/data/synop/",
@@ -148,14 +148,44 @@
 "sha256": "bbf42d006be5b065"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_01.zip",
-"bytes": 151873,
-"sha256": "e7c833b40a64e5bc"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/lista_stacji_hydro.csv",
+"bytes": 66632,
+"sha256": "4b401f44942b59ac"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_09.zip",
-"bytes": 180780,
-"sha256": "91dcdc5312fe2917"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_05.zip",
+"bytes": 169351,
+"sha256": "64b927bbe6166906"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_03.zip",
+"bytes": 164299,
+"sha256": "250362cc260435a3"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_07.zip",
+"bytes": 172999,
+"sha256": "6ba2b2aa2c1c9fb3"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_06.zip",
+"bytes": 167083,
+"sha256": "c6f6be111883454f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_08.zip",
+"bytes": 164354,
+"sha256": "7215acd622514705"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_02.zip",
+"bytes": 152496,
+"sha256": "a19f4eaacfae6005"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_04.zip",
+"bytes": 149058,
+"sha256": "3f3b946c7b3f67fb"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_10.zip",
@@ -178,31 +208,6 @@
 "sha256": "4b6275a5bccc2578"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_04.zip",
-"bytes": 149058,
-"sha256": "3f3b946c7b3f67fb"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_02.zip",
-"bytes": 152496,
-"sha256": "a19f4eaacfae6005"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_06.zip",
-"bytes": 167083,
-"sha256": "c6f6be111883454f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_08.zip",
-"bytes": 164354,
-"sha256": "7215acd622514705"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_03.zip",
-"bytes": 164299,
-"sha256": "250362cc260435a3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_01.zip",
 "bytes": 155044,
 "sha256": "8c3caaafdf2bcab3"
@@ -211,6 +216,16 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_02.zip",
 "bytes": 153518,
 "sha256": "22d20a456c50c0a7"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_09.zip",
+"bytes": 180780,
+"sha256": "91dcdc5312fe2917"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_03.zip",
+"bytes": 168759,
+"sha256": "f000cf6f0ab81d82"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_04.zip",
@@ -223,16 +238,6 @@
 "sha256": "de9ae83735235a8a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_07.zip",
-"bytes": 172999,
-"sha256": "6ba2b2aa2c1c9fb3"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_05.zip",
-"bytes": 169351,
-"sha256": "64b927bbe6166906"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_06.zip",
 "bytes": 158727,
 "sha256": "8369b12ce5298953"
@@ -243,9 +248,9 @@
 "sha256": "d578161b935f204d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_03.zip",
-"bytes": 168759,
-"sha256": "f000cf6f0ab81d82"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2001/codz_2001_01.zip",
+"bytes": 151873,
+"sha256": "e7c833b40a64e5bc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_08.zip",
@@ -263,6 +268,16 @@
 "sha256": "2963ff261200ed58"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_11.zip",
+"bytes": 155608,
+"sha256": "711332e8a7baa094"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_12.zip",
+"bytes": 172162,
+"sha256": "2dcf5510836c25c1"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/zjaw_2002.zip",
 "bytes": 120506,
 "sha256": "d3bf8d4f0d761285"
@@ -271,11 +286,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2003/codz_2003_01.zip",
 "bytes": 158743,
 "sha256": "47f3b9e94bde227e"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2003/codz_2003_02.zip",
-"bytes": 157334,
-"sha256": "b63c72758e586177"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2003/codz_2003_03.zip",
@@ -318,11 +328,6 @@
 "sha256": "3c8e03b11c0eddbc"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_12.zip",
-"bytes": 172162,
-"sha256": "2dcf5510836c25c1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2003/codz_2003_11.zip",
 "bytes": 142257,
 "sha256": "3777c0049025ee32"
@@ -348,14 +353,14 @@
 "sha256": "712446bed788a631"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2002/codz_2002_11.zip",
-"bytes": 155608,
-"sha256": "711332e8a7baa094"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_03.zip",
 "bytes": 136311,
 "sha256": "da67316c7a520cdf"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_04.zip",
+"bytes": 143325,
+"sha256": "745b89b455a3505e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_05.zip",
@@ -373,19 +378,14 @@
 "sha256": "e398c2fca4e5c538"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_08.zip",
-"bytes": 136401,
-"sha256": "7fd07dbd336e433e"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_09.zip",
 "bytes": 138081,
 "sha256": "4f25b79bacfad3be"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_04.zip",
-"bytes": 143325,
-"sha256": "745b89b455a3505e"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_10.zip",
+"bytes": 138010,
+"sha256": "333623289bc7144c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_11.zip",
@@ -418,6 +418,11 @@
 "sha256": "78561dffe58ef99c"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2005/codz_2005_04.zip",
+"bytes": 126419,
+"sha256": "5f9775306789b748"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2005/codz_2005_05.zip",
 "bytes": 155155,
 "sha256": "6f2a22c849b4fd96"
@@ -448,16 +453,6 @@
 "sha256": "39ba63a6bf7ffbf5"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_10.zip",
-"bytes": 138010,
-"sha256": "333623289bc7144c"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2005/codz_2005_04.zip",
-"bytes": 126419,
-"sha256": "5f9775306789b748"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2005/codz_2005_11.zip",
 "bytes": 130271,
 "sha256": "46417bed7259371f"
@@ -468,14 +463,14 @@
 "sha256": "6c5c3793c2f06161"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2004/codz_2004_08.zip",
+"bytes": 136401,
+"sha256": "7fd07dbd336e433e"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2005/zjaw_2005.zip",
 "bytes": 123169,
 "sha256": "0e1998439f9d9236"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_01.zip",
-"bytes": 126030,
-"sha256": "f0dee8afa6080c17"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_02.zip",
@@ -483,9 +478,24 @@
 "sha256": "fd8bea649bfd41e1"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2003/codz_2003_02.zip",
+"bytes": 157334,
+"sha256": "b63c72758e586177"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_03.zip",
+"bytes": 139820,
+"sha256": "04c8ff4d95c6abfc"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_04.zip",
 "bytes": 124000,
 "sha256": "20ab3b6d81411fad"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_05.zip",
+"bytes": 143987,
+"sha256": "4f5e0fa640e7c34e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_06.zip",
@@ -503,11 +513,6 @@
 "sha256": "cd82448263cb2bda"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_09.zip",
-"bytes": 141614,
-"sha256": "fd1d652cc1aeefb5"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_10.zip",
 "bytes": 149317,
 "sha256": "82cf99fb64fdf9b4"
@@ -516,11 +521,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_11.zip",
 "bytes": 139428,
 "sha256": "649e4390dc54edbb"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_05.zip",
-"bytes": 143987,
-"sha256": "4f5e0fa640e7c34e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_12.zip",
@@ -538,14 +538,14 @@
 "sha256": "38ce6af46e62542c"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_01.zip",
+"bytes": 126030,
+"sha256": "f0dee8afa6080c17"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_02.zip",
 "bytes": 134243,
 "sha256": "9f24f7efce7d7262"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_03.zip",
-"bytes": 139820,
-"sha256": "04c8ff4d95c6abfc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_03.zip",
@@ -558,14 +558,19 @@
 "sha256": "71915fbc0120ad84"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_06.zip",
-"bytes": 142170,
-"sha256": "fcb3ac01119e0104"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_05.zip",
+"bytes": 155359,
+"sha256": "11bc7366ff71bd8f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_07.zip",
 "bytes": 146500,
 "sha256": "2132eb37f1bfa8d9"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_06.zip",
+"bytes": 142170,
+"sha256": "fcb3ac01119e0104"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_08.zip",
@@ -583,14 +588,14 @@
 "sha256": "e2efe0982be880bf"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_10.zip",
+"bytes": 144860,
+"sha256": "31d1a8ce881b5eec"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_12.zip",
 "bytes": 143433,
 "sha256": "25ca6b85cd5544f3"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_05.zip",
-"bytes": 155359,
-"sha256": "11bc7366ff71bd8f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/zjaw_2007.zip",
@@ -623,6 +628,11 @@
 "sha256": "f838fe9d17784bea"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_06.zip",
+"bytes": 148635,
+"sha256": "19ab5a13eacc1e06"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_07.zip",
 "bytes": 154877,
 "sha256": "2952893145e6f6d1"
@@ -638,11 +648,6 @@
 "sha256": "d66b47d1f59a8c75"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2007/codz_2007_10.zip",
-"bytes": 144860,
-"sha256": "31d1a8ce881b5eec"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_10.zip",
 "bytes": 146382,
 "sha256": "6ff410e13677b586"
@@ -653,19 +658,14 @@
 "sha256": "14c65830bf1a8eb1"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_12.zip",
-"bytes": 145908,
-"sha256": "344c0d7af147e6af"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_06.zip",
-"bytes": 148635,
-"sha256": "19ab5a13eacc1e06"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/zjaw_2008.zip",
 "bytes": 81138,
 "sha256": "3dbc87b0b0d9d599"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2008/codz_2008_12.zip",
+"bytes": 145908,
+"sha256": "344c0d7af147e6af"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_01.zip",
@@ -676,6 +676,16 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_02.zip",
 "bytes": 173807,
 "sha256": "ea28985f7bc3935e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_03.zip",
+"bytes": 173238,
+"sha256": "d71e07fcc0035d9d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2006/codz_2006_09.zip",
+"bytes": 141614,
+"sha256": "fd1d652cc1aeefb5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_04.zip",
@@ -698,6 +708,11 @@
 "sha256": "8716291a034a604b"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_07.zip",
+"bytes": 169155,
+"sha256": "87b354896b32f329"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_09.zip",
 "bytes": 188336,
 "sha256": "6f5f1e68a31b29eb"
@@ -706,16 +721,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_10.zip",
 "bytes": 172532,
 "sha256": "95a55be89ff6f0fd"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_11.zip",
-"bytes": 158581,
-"sha256": "144b6144b62e297f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_12.zip",
-"bytes": 183895,
-"sha256": "7169e81a5c3857fc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/zjaw_2009.zip",
@@ -733,29 +738,19 @@
 "sha256": "4e8b73d26e51e52a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_03.zip",
-"bytes": 168310,
-"sha256": "bbe25d10b51183f9"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_03.zip",
-"bytes": 173238,
-"sha256": "d71e07fcc0035d9d"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_04.zip",
 "bytes": 150512,
 "sha256": "034c3e04c2f332ef"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_05.zip",
-"bytes": 187199,
-"sha256": "5955d0a97bafb2f5"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_03.zip",
+"bytes": 168310,
+"sha256": "bbe25d10b51183f9"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_07.zip",
-"bytes": 169155,
-"sha256": "87b354896b32f329"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_12.zip",
+"bytes": 183895,
+"sha256": "7169e81a5c3857fc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_06.zip",
@@ -778,6 +773,11 @@
 "sha256": "d2a2a6b4e132c048"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_05.zip",
+"bytes": 187199,
+"sha256": "5955d0a97bafb2f5"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_11.zip",
 "bytes": 182018,
 "sha256": "846d7e57dfbe3c4d"
@@ -788,6 +788,11 @@
 "sha256": "36ac17f45efd144e"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/zjaw_2010.zip",
+"bytes": 142839,
+"sha256": "340c869010461322"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/codz_2011_01.zip",
 "bytes": 164731,
 "sha256": "37108baccbb00c02"
@@ -796,6 +801,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/codz_2011_02.zip",
 "bytes": 168024,
 "sha256": "ba068a3de1430587"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_10.zip",
+"bytes": 184273,
+"sha256": "0c636245a7b1f00a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/codz_2011_03.zip",
@@ -818,11 +828,6 @@
 "sha256": "c95830f45e72a704"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/zjaw_2010.zip",
-"bytes": 142839,
-"sha256": "340c869010461322"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/codz_2011_07.zip",
 "bytes": 167910,
 "sha256": "267ef036385ca8f7"
@@ -843,11 +848,6 @@
 "sha256": "6fc36dd65bbbeec3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2010/codz_2010_10.zip",
-"bytes": 184273,
-"sha256": "0c636245a7b1f00a"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/codz_2011_11.zip",
 "bytes": 150315,
 "sha256": "4d34776fa8f453da"
@@ -858,14 +858,14 @@
 "sha256": "aabf6f071d80f053"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/zjaw_2011.zip",
+"bytes": 143231,
+"sha256": "a11ec4df1521299f"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_01.zip",
 "bytes": 138227,
 "sha256": "f6d25c8cef5c932f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_03.zip",
-"bytes": 165668,
-"sha256": "f4d917dfba9d01b5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_02.zip",
@@ -878,14 +878,24 @@
 "sha256": "9f27dfe021607d58"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_03.zip",
+"bytes": 165668,
+"sha256": "f4d917dfba9d01b5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2009/codz_2009_11.zip",
+"bytes": 158581,
+"sha256": "144b6144b62e297f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_05.zip",
+"bytes": 167409,
+"sha256": "e59900e8db3f61fb"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_06.zip",
 "bytes": 163885,
 "sha256": "f8e86c7961eb150a"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2011/zjaw_2011.zip",
-"bytes": 143231,
-"sha256": "a11ec4df1521299f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_07.zip",
@@ -913,9 +923,9 @@
 "sha256": "4ee6a1ffe5418e38"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_12.zip",
-"bytes": 160260,
-"sha256": "392c11441f1481a0"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/zjaw_2012.zip",
+"bytes": 114204,
+"sha256": "4d8aa9c71bca9ec3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_01.zip",
@@ -943,19 +953,9 @@
 "sha256": "25eef3d1123973d0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_05.zip",
-"bytes": 167409,
-"sha256": "e59900e8db3f61fb"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_06.zip",
 "bytes": 175850,
 "sha256": "91ae6aabb1a06a96"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/zjaw_2012.zip",
-"bytes": 114204,
-"sha256": "4d8aa9c71bca9ec3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_07.zip",
@@ -968,14 +968,14 @@
 "sha256": "31a5ebf3d7fad2de"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_10.zip",
-"bytes": 156954,
-"sha256": "cc65e319306e1c94"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_09.zip",
 "bytes": 172963,
 "sha256": "fccc267cddf5f614"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_10.zip",
+"bytes": 156954,
+"sha256": "cc65e319306e1c94"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_11.zip",
@@ -983,9 +983,19 @@
 "sha256": "52fbd8c39abee196"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_12.zip",
+"bytes": 155663,
+"sha256": "7a059ebc8ff7c37c"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/zjaw_2013.zip",
 "bytes": 119763,
 "sha256": "8a2244df74ea3890"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_01.zip",
+"bytes": 155329,
+"sha256": "2a8ff35df71628c2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_02.zip",
@@ -1018,11 +1028,6 @@
 "sha256": "456cc66551d74de6"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_01.zip",
-"bytes": 155329,
-"sha256": "2a8ff35df71628c2"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_08.zip",
 "bytes": 160975,
 "sha256": "0b1764d75b8c09da"
@@ -1038,29 +1043,29 @@
 "sha256": "cd2e091ce10fe069"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_12.zip",
-"bytes": 161241,
-"sha256": "857109c76acd8c66"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_11.zip",
 "bytes": 158145,
 "sha256": "1739cd75afc8af8a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2013/codz_2013_12.zip",
-"bytes": 155663,
-"sha256": "7a059ebc8ff7c37c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/codz_2014_12.zip",
+"bytes": 161241,
+"sha256": "857109c76acd8c66"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_02.zip",
-"bytes": 159815,
-"sha256": "3998315553afaa0b"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/zjaw_2014.zip",
+"bytes": 89233,
+"sha256": "c987dab442304446"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_01.zip",
 "bytes": 148332,
 "sha256": "e476e90beeb89234"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2012/codz_2012_12.zip",
+"bytes": 160260,
+"sha256": "392c11441f1481a0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_03.zip",
@@ -1083,19 +1088,9 @@
 "sha256": "7e9c7408957bf855"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2014/zjaw_2014.zip",
-"bytes": 89233,
-"sha256": "c987dab442304446"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_08.zip",
 "bytes": 145770,
 "sha256": "63cb549d0d82c6fd"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_09.zip",
-"bytes": 142882,
-"sha256": "5f8e2b709b147d1a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_10.zip",
@@ -1118,9 +1113,19 @@
 "sha256": "c4826f594c188c7d"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_01.zip",
+"bytes": 148312,
+"sha256": "81fed8a5531c6e20"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_02.zip",
 "bytes": 148280,
 "sha256": "53f36861129be1c5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_02.zip",
+"bytes": 159815,
+"sha256": "3998315553afaa0b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_03.zip",
@@ -1138,6 +1143,11 @@
 "sha256": "ad06841961a244f6"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_07.zip",
+"bytes": 154491,
+"sha256": "0765c9ba0b9af5c1"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_06.zip",
 "bytes": 150906,
 "sha256": "65e6130cee78b8d6"
@@ -1148,24 +1158,14 @@
 "sha256": "6458d43e5c2b0677"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_07.zip",
-"bytes": 154491,
-"sha256": "0765c9ba0b9af5c1"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_01.zip",
-"bytes": 148312,
-"sha256": "81fed8a5531c6e20"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_08.zip",
+"bytes": 148656,
+"sha256": "e24e993128b6f79f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_09.zip",
 "bytes": 158611,
 "sha256": "f6919904b5896351"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_08.zip",
-"bytes": 148656,
-"sha256": "e24e993128b6f79f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_10.zip",
@@ -1178,19 +1178,24 @@
 "sha256": "084d690b2a22e450"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2015/codz_2015_09.zip",
+"bytes": 142882,
+"sha256": "5f8e2b709b147d1a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_01.zip",
+"bytes": 155820,
+"sha256": "5e569de9036e679c"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/zjaw_2016.zip",
 "bytes": 68846,
 "sha256": "39a9897aef14c286"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_12.zip",
-"bytes": 162037,
-"sha256": "c42eb34563bb5f5e"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_04.zip",
-"bytes": 147191,
-"sha256": "3afabedbcd0a744c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_02.zip",
+"bytes": 163913,
+"sha256": "f085eb7507f45fe6"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_03.zip",
@@ -1198,14 +1203,19 @@
 "sha256": "f0c814005979bc53"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_04.zip",
+"bytes": 147191,
+"sha256": "3afabedbcd0a744c"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_05.zip",
 "bytes": 163451,
 "sha256": "ea9988bd2c0b397d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_06.zip",
-"bytes": 154945,
-"sha256": "b8aa77b5afabebf8"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2016/codz_2016_12.zip",
+"bytes": 162037,
+"sha256": "c42eb34563bb5f5e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_07.zip",
@@ -1218,19 +1228,14 @@
 "sha256": "f64ac5e019994ed6"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_02.zip",
-"bytes": 163913,
-"sha256": "f085eb7507f45fe6"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_09.zip",
+"bytes": 155823,
+"sha256": "f539a0b87a2328e8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_10.zip",
 "bytes": 152392,
 "sha256": "58a110a5dcf92884"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_09.zip",
-"bytes": 155823,
-"sha256": "f539a0b87a2328e8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_11.zip",
@@ -1253,39 +1258,9 @@
 "sha256": "2938b71179605b52"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_01.zip",
-"bytes": 155820,
-"sha256": "5e569de9036e679c"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_05.zip",
-"bytes": 158946,
-"sha256": "1edc28a56ad1b7c2"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_03.zip",
 "bytes": 163080,
 "sha256": "073a457712a8c03f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_04.zip",
-"bytes": 147310,
-"sha256": "55eb1659e0754ba8"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_06.zip",
-"bytes": 158108,
-"sha256": "c30995800cca357b"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_08.zip",
-"bytes": 149727,
-"sha256": "bdc1f1ff926cd777"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_07.zip",
-"bytes": 160651,
-"sha256": "e11e7aa1efbaf564"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_02.zip",
@@ -1293,9 +1268,44 @@
 "sha256": "2c5506fd7e4552cf"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_04.zip",
+"bytes": 147310,
+"sha256": "55eb1659e0754ba8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_05.zip",
+"bytes": 158946,
+"sha256": "1edc28a56ad1b7c2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_06.zip",
+"bytes": 158108,
+"sha256": "c30995800cca357b"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_07.zip",
+"bytes": 160651,
+"sha256": "e11e7aa1efbaf564"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_08.zip",
+"bytes": 149727,
+"sha256": "bdc1f1ff926cd777"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_09.zip",
+"bytes": 160992,
+"sha256": "4db1c2e386a1f79d"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_10.zip",
 "bytes": 150249,
 "sha256": "e69cc1724ba7ca7e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_11.zip",
+"bytes": 141242,
+"sha256": "b8ddc79ab11556c8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_12.zip",
@@ -1308,11 +1318,6 @@
 "sha256": "6bc8f0d228715866"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_11.zip",
-"bytes": 141242,
-"sha256": "b8ddc79ab11556c8"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_01.zip",
 "bytes": 141150,
 "sha256": "8ee30846e29c4161"
@@ -1321,6 +1326,26 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_02.zip",
 "bytes": 158363,
 "sha256": "430f4f1accfcc1e6"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2017/codz_2017_06.zip",
+"bytes": 154945,
+"sha256": "b8aa77b5afabebf8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_03.zip",
+"bytes": 162623,
+"sha256": "0f667eedd4a30abc"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_04.zip",
+"bytes": 146587,
+"sha256": "63e816d59df09807"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_05.zip",
+"bytes": 159299,
+"sha256": "947215c23733fe1e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_06.zip",
@@ -1333,24 +1358,14 @@
 "sha256": "548fb8863ddb8e70"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_05.zip",
-"bytes": 159299,
-"sha256": "947215c23733fe1e"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_08.zip",
+"bytes": 157792,
+"sha256": "7cee5bef4893fd99"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_04.zip",
-"bytes": 146587,
-"sha256": "63e816d59df09807"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2018/codz_2018_09.zip",
-"bytes": 160992,
-"sha256": "4db1c2e386a1f79d"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_03.zip",
-"bytes": 162623,
-"sha256": "0f667eedd4a30abc"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_09.zip",
+"bytes": 144042,
+"sha256": "e129c988e7e67654"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_11.zip",
@@ -1358,9 +1373,9 @@
 "sha256": "7d79d18ae8a2549d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_10.zip",
-"bytes": 147760,
-"sha256": "8014faac9c7b5c1d"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/zjaw_2019.zip",
+"bytes": 62979,
+"sha256": "e824d3250798ee7d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_12.zip",
@@ -1368,14 +1383,14 @@
 "sha256": "7b47ffe110ca7476"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_08.zip",
-"bytes": 157792,
-"sha256": "7cee5bef4893fd99"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_01.zip",
+"bytes": 147620,
+"sha256": "e945aa3cb87c71b4"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/zjaw_2019.zip",
-"bytes": 62979,
-"sha256": "e824d3250798ee7d"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_02.zip",
+"bytes": 147421,
+"sha256": "0246a2c50d5b9f48"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_03.zip",
@@ -1388,34 +1403,24 @@
 "sha256": "4ee1e86fe66ed7e8"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_06.zip",
-"bytes": 141905,
-"sha256": "639941e28fa84b6f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_09.zip",
-"bytes": 144042,
-"sha256": "e129c988e7e67654"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_05.zip",
 "bytes": 156352,
 "sha256": "4434862ed2695ec8"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_07.zip",
-"bytes": 155806,
-"sha256": "d631599f2195b2f4"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_02.zip",
-"bytes": 147421,
-"sha256": "0246a2c50d5b9f48"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_06.zip",
+"bytes": 141905,
+"sha256": "639941e28fa84b6f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_08.zip",
 "bytes": 164151,
 "sha256": "496a2ced1c50a661"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_07.zip",
+"bytes": 155806,
+"sha256": "d631599f2195b2f4"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_09.zip",
@@ -1428,14 +1433,14 @@
 "sha256": "0eb4f44b1782bba5"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_01.zip",
-"bytes": 147620,
-"sha256": "e945aa3cb87c71b4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_11.zip",
 "bytes": 152158,
 "sha256": "168a9fa49f6fc8c4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2019/codz_2019_10.zip",
+"bytes": 147760,
+"sha256": "8014faac9c7b5c1d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/zjaw_2020.zip",
@@ -1446,6 +1451,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2020/codz_2020_12.zip",
 "bytes": 168994,
 "sha256": "afa523f56c26060f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_01.zip",
+"bytes": 151400,
+"sha256": "443c99e0cdd66413"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_02.zip",
@@ -1463,9 +1473,9 @@
 "sha256": "57814a1e2197d7d3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_06.zip",
-"bytes": 155739,
-"sha256": "022252327ae8b359"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_05.zip",
+"bytes": 159912,
+"sha256": "c26ce8cdf2448d8f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_07.zip",
@@ -1478,24 +1488,19 @@
 "sha256": "8b88b7c51d46270b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_01.zip",
-"bytes": 151400,
-"sha256": "443c99e0cdd66413"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_09.zip",
 "bytes": 160331,
 "sha256": "d73b5743e5e9b5b0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_10.zip",
-"bytes": 162920,
-"sha256": "3f8aa973759a7dec"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_11.zip",
 "bytes": 158356,
 "sha256": "638d585168f3f4d0"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_10.zip",
+"bytes": 162920,
+"sha256": "3f8aa973759a7dec"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_12.zip",
@@ -1513,6 +1518,11 @@
 "sha256": "4b9a400cd83f0685"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_02.zip",
+"bytes": 157201,
+"sha256": "f035fce4136fe11d"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_03.zip",
 "bytes": 162776,
 "sha256": "c77cf31899bcc6ae"
@@ -1528,11 +1538,6 @@
 "sha256": "a3d7df847c0f3c23"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_05.zip",
-"bytes": 159912,
-"sha256": "c26ce8cdf2448d8f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_06.zip",
 "bytes": 156139,
 "sha256": "021d43f2f142100c"
@@ -1543,19 +1548,14 @@
 "sha256": "726b77809315dc23"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2021/codz_2021_06.zip",
+"bytes": 155739,
+"sha256": "022252327ae8b359"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_08.zip",
 "bytes": 151887,
 "sha256": "983e8d68504d53e0"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_02.zip",
-"bytes": 157201,
-"sha256": "f035fce4136fe11d"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_09.zip",
-"bytes": 152577,
-"sha256": "d8433eac64f6d3a9"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_10.zip",
@@ -1563,9 +1563,19 @@
 "sha256": "ca7d5c604441b264"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_09.zip",
+"bytes": 152577,
+"sha256": "d8433eac64f6d3a9"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_11.zip",
 "bytes": 150755,
 "sha256": "c950fa0fa0b17025"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_12.zip",
+"bytes": 150558,
+"sha256": "f2f45cbcfcfe174f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/zjaw_2022.zip",
@@ -1588,16 +1598,6 @@
 "sha256": "e766764b0f8c3c1a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2022/codz_2022_12.zip",
-"bytes": 150558,
-"sha256": "f2f45cbcfcfe174f"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2025/codz_2025.zip",
-"bytes": 1889346,
-"sha256": "f2715eeb1622388c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2023/codz_2023.zip",
 "bytes": 1547863,
 "sha256": "39899eb8c299f76c"
@@ -1606,6 +1606,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2024/codz_2024.zip",
 "bytes": 1753371,
 "sha256": "c40ebcda7a6b7ee3"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/2025/codz_2025.zip",
+"bytes": 1889346,
+"sha256": "f2715eeb1622388c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_hydrologiczne/dobowe/",
@@ -1818,29 +1823,14 @@
 "sha256": "64d73821ca581c09"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_03_k.zip",
-"bytes": 102160,
-"sha256": "e8deebc8c3ee8f7c"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_05_k.zip",
-"bytes": 100218,
-"sha256": "2557aad3779409d0"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_06_k.zip",
 "bytes": 98256,
 "sha256": "90e27d4da810a972"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_07_k.zip",
-"bytes": 101578,
-"sha256": "d3428a020a893105"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_04_k.zip",
-"bytes": 98420,
-"sha256": "a68659d1a14145d4"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_03_k.zip",
+"bytes": 102160,
+"sha256": "e8deebc8c3ee8f7c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_08_k.zip",
@@ -1848,14 +1838,24 @@
 "sha256": "49240c2c591d7e1f"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_04_k.zip",
+"bytes": 98420,
+"sha256": "a68659d1a14145d4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_05_k.zip",
+"bytes": 100218,
+"sha256": "2557aad3779409d0"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2001/2001_07_k.zip",
+"bytes": 101578,
+"sha256": "d3428a020a893105"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_02_o.zip",
 "bytes": 76197,
 "sha256": "29945acd4f326b99"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_05_o.zip",
-"bytes": 58673,
-"sha256": "079621c874f201e9"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_01_o.zip",
@@ -1863,9 +1863,14 @@
 "sha256": "998ca2a09804806f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_03_o.zip",
-"bytes": 87386,
-"sha256": "b600ef1c8dd4165e"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_05_o.zip",
+"bytes": 58673,
+"sha256": "079621c874f201e9"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_08_o.zip",
+"bytes": 67480,
+"sha256": "b0bd24a03189e2fc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_09_o.zip",
@@ -1873,14 +1878,19 @@
 "sha256": "e59272bb50771eb0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_04_o.zip",
-"bytes": 89360,
-"sha256": "f42eaa2c1464c2fa"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_03_o.zip",
+"bytes": 87386,
+"sha256": "b600ef1c8dd4165e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_10_o.zip",
 "bytes": 59350,
 "sha256": "4a69f69680b79e30"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_04_o.zip",
+"bytes": 89360,
+"sha256": "f42eaa2c1464c2fa"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_06_o.zip",
@@ -1893,19 +1903,9 @@
 "sha256": "5cc565cd1e0e46c9"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_08_o.zip",
-"bytes": 67480,
-"sha256": "b0bd24a03189e2fc"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_11_o.zip",
-"bytes": 95546,
-"sha256": "ef39cd1ad6fff10d"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_12_o.zip",
-"bytes": 104587,
-"sha256": "67df6a62e56c5d76"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_100_s.zip",
+"bytes": 12946,
+"sha256": "79c404e1fe0b894a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_105_s.zip",
@@ -1913,14 +1913,14 @@
 "sha256": "dd76f0f776841a8f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_100_s.zip",
-"bytes": 12946,
-"sha256": "79c404e1fe0b894a"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_115_s.zip",
 "bytes": 14851,
 "sha256": "8fb1d4cbe719ecb8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_11_o.zip",
+"bytes": 95546,
+"sha256": "ef39cd1ad6fff10d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_120_s.zip",
@@ -1973,6 +1973,11 @@
 "sha256": "b702ca9957fecbc0"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2001/2001_12_o.zip",
+"bytes": 104587,
+"sha256": "67df6a62e56c5d76"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_230_s.zip",
 "bytes": 16032,
 "sha256": "790b98e32b855929"
@@ -1983,11 +1988,6 @@
 "sha256": "33461fe4b10a6f0d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_270_s.zip",
-"bytes": 16057,
-"sha256": "e9001328fa3c9221"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_250_s.zip",
 "bytes": 15558,
 "sha256": "406810e2ae32a850"
@@ -1996,6 +1996,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_272_s.zip",
 "bytes": 14911,
 "sha256": "d41a2aa5d37b25c0"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_270_s.zip",
+"bytes": 16057,
+"sha256": "e9001328fa3c9221"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_280_s.zip",
@@ -2023,14 +2028,14 @@
 "sha256": "4eff75c249a772f7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_360_s.zip",
-"bytes": 16027,
-"sha256": "85a76fc76862adb1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_345_s.zip",
 "bytes": 15656,
 "sha256": "254763f7a29178be"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_360_s.zip",
+"bytes": 16027,
+"sha256": "85a76fc76862adb1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_375_s.zip",
@@ -2063,14 +2068,14 @@
 "sha256": "ecad9d4ed6558058"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_435_s.zip",
-"bytes": 15780,
-"sha256": "13071d081d4cca1f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_424_s.zip",
 "bytes": 15874,
 "sha256": "c7e779a5c4e35827"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_435_s.zip",
+"bytes": 15780,
+"sha256": "13071d081d4cca1f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2001/2001_455_s.zip",
@@ -2198,6 +2203,11 @@
 "sha256": "1f2328302d38ec68"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2002/2002_02_k.zip",
+"bytes": 91236,
+"sha256": "1aede0abba22b173"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2002/2002_03_k.zip",
 "bytes": 98764,
 "sha256": "30d8fdbd863f47dc"
@@ -2233,11 +2243,6 @@
 "sha256": "53ed7c38f629086f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2002/2002_02_k.zip",
-"bytes": 91236,
-"sha256": "1aede0abba22b173"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2002/2002_10_k.zip",
 "bytes": 97764,
 "sha256": "0a0437a67029fc29"
@@ -2251,6 +2256,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2002/2002_12_k.zip",
 "bytes": 100216,
 "sha256": "899b8b25b42f8e4f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2002/2002_01_o.zip",
+"bytes": 83704,
+"sha256": "d2124966a2a87762"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2002/2002_02_o.zip",
@@ -2318,24 +2328,19 @@
 "sha256": "b10761b1822fb1e0"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_125_s.zip",
+"bytes": 13198,
+"sha256": "c100818031bc2344"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_115_s.zip",
 "bytes": 14771,
 "sha256": "3119a31d3b4f0e04"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2002/2002_01_o.zip",
-"bytes": 83704,
-"sha256": "d2124966a2a87762"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_120_s.zip",
 "bytes": 15461,
 "sha256": "3823ee560faf6085"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_125_s.zip",
-"bytes": 13198,
-"sha256": "c100818031bc2344"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_135_s.zip",
@@ -2388,6 +2393,11 @@
 "sha256": "fbf9e48c84ae9a78"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_250_s.zip",
+"bytes": 15353,
+"sha256": "7621903e9445f490"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_270_s.zip",
 "bytes": 15970,
 "sha256": "4b4f7ca09b15cfcf"
@@ -2396,11 +2406,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_272_s.zip",
 "bytes": 14790,
 "sha256": "1c60037d679b29d1"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_250_s.zip",
-"bytes": 15353,
-"sha256": "7621903e9445f490"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_280_s.zip",
@@ -2528,16 +2533,6 @@
 "sha256": "6563aca01fc4fd39"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_540_s.zip",
-"bytes": 16182,
-"sha256": "34283deb79383d70"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_550_s.zip",
-"bytes": 13922,
-"sha256": "ed8f3c67b4c10a5c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_560_s.zip",
 "bytes": 15951,
 "sha256": "f7822d14b3cab846"
@@ -2546,6 +2541,16 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_566_s.zip",
 "bytes": 16152,
 "sha256": "8c7759cd3c1075ac"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_540_s.zip",
+"bytes": 16182,
+"sha256": "34283deb79383d70"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_550_s.zip",
+"bytes": 13922,
+"sha256": "ed8f3c67b4c10a5c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2002/2002_570_s.zip",
@@ -2608,14 +2613,14 @@
 "sha256": "71a8a2251bc95da6"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_03_k.zip",
-"bytes": 98593,
-"sha256": "a0d445322ba5bf55"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_04_k.zip",
 "bytes": 97363,
 "sha256": "316069155c2a86a9"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_03_k.zip",
+"bytes": 98593,
+"sha256": "a0d445322ba5bf55"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_05_k.zip",
@@ -2623,14 +2628,14 @@
 "sha256": "165fc0a32e4637dd"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_06_k.zip",
-"bytes": 94611,
-"sha256": "5ccd7188d8b95a3c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_07_k.zip",
 "bytes": 98300,
 "sha256": "cee47021f13cecfa"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_06_k.zip",
+"bytes": 94611,
+"sha256": "5ccd7188d8b95a3c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2003/2003_08_k.zip",
@@ -2658,14 +2663,19 @@
 "sha256": "8527ed51b242d7fe"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_02_o.zip",
+"bytes": 46577,
+"sha256": "36b4ca71ab8743dc"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_01_o.zip",
 "bytes": 95872,
 "sha256": "4f0466a570c0e100"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_02_o.zip",
-"bytes": 46577,
-"sha256": "36b4ca71ab8743dc"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_04_o.zip",
+"bytes": 72925,
+"sha256": "9e09adc2f9ee7075"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_03_o.zip",
@@ -2676,11 +2686,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_05_o.zip",
 "bytes": 68542,
 "sha256": "d19427c7923a24b8"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_04_o.zip",
-"bytes": 72925,
-"sha256": "9e09adc2f9ee7075"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_06_o.zip",
@@ -2703,6 +2708,11 @@
 "sha256": "6e7ffe41e56fc703"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_12_o.zip",
+"bytes": 85819,
+"sha256": "e0e27c1b4595be92"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_10_o.zip",
 "bytes": 91007,
 "sha256": "e50795608fd4827f"
@@ -2711,11 +2721,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_11_o.zip",
 "bytes": 56254,
 "sha256": "c0676f4b248ead53"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2003/2003_12_o.zip",
-"bytes": 85819,
-"sha256": "e0e27c1b4595be92"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_100_s.zip",
@@ -2868,14 +2873,14 @@
 "sha256": "54d4a3d9bafafc98"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_424_s.zip",
-"bytes": 15527,
-"sha256": "51e9c0875de4f6aa"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_418_s.zip",
 "bytes": 15963,
 "sha256": "2b30bca8445233e5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_424_s.zip",
+"bytes": 15527,
+"sha256": "51e9c0875de4f6aa"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_435_s.zip",
@@ -2918,14 +2923,14 @@
 "sha256": "77dddd9fa88d4287"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_510_s.zip",
-"bytes": 17312,
-"sha256": "5fb9293153e3a0a6"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_520_s.zip",
 "bytes": 16188,
 "sha256": "d4590593b206bb53"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_510_s.zip",
+"bytes": 17312,
+"sha256": "5fb9293153e3a0a6"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2003/2003_530_s.zip",
@@ -3013,11 +3018,6 @@
 "sha256": "508dbcb5d9a01da6"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2004/2004_03_k.zip",
-"bytes": 104318,
-"sha256": "d3672531cdff5f43"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2004/2004_04_k.zip",
 "bytes": 95105,
 "sha256": "7242563a109ef917"
@@ -3083,6 +3083,11 @@
 "sha256": "2d53a6bf2c6e36a5"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2004/2004_03_k.zip",
+"bytes": 104318,
+"sha256": "d3672531cdff5f43"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2004/2004_05_o.zip",
 "bytes": 86394,
 "sha256": "ec364358f528fe07"
@@ -3143,14 +3148,14 @@
 "sha256": "ea44eaa81c157aec"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_125_s.zip",
-"bytes": 13241,
-"sha256": "2692733b08c4b30f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_135_s.zip",
 "bytes": 15041,
 "sha256": "e4262a7273ee3932"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_125_s.zip",
+"bytes": 13241,
+"sha256": "2692733b08c4b30f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_140_s.zip",
@@ -3198,14 +3203,14 @@
 "sha256": "7a88c0e875b8ab09"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_270_s.zip",
-"bytes": 16114,
-"sha256": "9f639286a33ef9ae"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_250_s.zip",
 "bytes": 15635,
 "sha256": "7139d2d061c0f6d0"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_270_s.zip",
+"bytes": 16114,
+"sha256": "9f639286a33ef9ae"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_272_s.zip",
@@ -3223,14 +3228,14 @@
 "sha256": "bf4f163ae60fa6e1"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_310_s.zip",
-"bytes": 15071,
-"sha256": "77802d8d264da844"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_300_s.zip",
 "bytes": 15866,
 "sha256": "01b59443abd70443"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_310_s.zip",
+"bytes": 15071,
+"sha256": "77802d8d264da844"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_330_s.zip",
@@ -3258,14 +3263,14 @@
 "sha256": "1170fed575b81d59"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_399_s.zip",
-"bytes": 16094,
-"sha256": "2ed93edd87efaa1b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_400_s.zip",
 "bytes": 16003,
 "sha256": "1f51045736523935"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_399_s.zip",
+"bytes": 16094,
+"sha256": "2ed93edd87efaa1b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_415_s.zip",
@@ -3313,14 +3318,14 @@
 "sha256": "9b41215801d60fec"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_497_s.zip",
-"bytes": 16167,
-"sha256": "d3fb1b86e159cba3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_500_s.zip",
 "bytes": 16048,
 "sha256": "b376974d7403dbfc"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_497_s.zip",
+"bytes": 16167,
+"sha256": "d3fb1b86e159cba3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_510_s.zip",
@@ -3358,14 +3363,14 @@
 "sha256": "15bbfa6cb151d3e0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_570_s.zip",
-"bytes": 16782,
-"sha256": "e9317eaf42404674"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_575_s.zip",
 "bytes": 15839,
 "sha256": "199d6a2b8b74f0ff"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_570_s.zip",
+"bytes": 16782,
+"sha256": "e9317eaf42404674"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_580_s.zip",
@@ -3388,11 +3393,6 @@
 "sha256": "77b4c15c4432e939"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_650_s.zip",
-"bytes": 17911,
-"sha256": "c2011068f00fbddf"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_660_s.zip",
 "bytes": 16222,
 "sha256": "cdc4208a09602268"
@@ -3401,6 +3401,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_670_s.zip",
 "bytes": 16563,
 "sha256": "6574a08136208113"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_650_s.zip",
+"bytes": 17911,
+"sha256": "c2011068f00fbddf"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2004/2004_690_s.zip",
@@ -3438,14 +3443,14 @@
 "sha256": "9b54ec94f03873e2"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2005/2005_07_k.zip",
-"bytes": 102172,
-"sha256": "a7448718eee18385"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2005/2005_08_k.zip",
 "bytes": 100205,
 "sha256": "c9e69cb03645362e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2005/2005_07_k.zip",
+"bytes": 102172,
+"sha256": "a7448718eee18385"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2005/2005_09_k.zip",
@@ -3503,11 +3508,6 @@
 "sha256": "462585092a9cc11b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_08_o.zip",
-"bytes": 66281,
-"sha256": "7f6436cc8b424c0f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_09_o.zip",
 "bytes": 44672,
 "sha256": "0ff64d6f74dd2055"
@@ -3518,24 +3518,24 @@
 "sha256": "43d9f33612b7b592"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_08_o.zip",
+"bytes": 66281,
+"sha256": "7f6436cc8b424c0f"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_11_o.zip",
 "bytes": 79522,
 "sha256": "ae7cfcee522d3827"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_12_o.zip",
-"bytes": 120346,
-"sha256": "8ca075899906775b"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_105_s.zip",
+"bytes": 16014,
+"sha256": "cb564c1136af78be"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_100_s.zip",
 "bytes": 12996,
 "sha256": "133566ba85d87b8a"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_105_s.zip",
-"bytes": 16014,
-"sha256": "cb564c1136af78be"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_115_s.zip",
@@ -3568,6 +3568,11 @@
 "sha256": "9bfb427ec05e3a9f"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2005/2005_12_o.zip",
+"bytes": 120346,
+"sha256": "8ca075899906775b"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_185_s.zip",
 "bytes": 15553,
 "sha256": "f5cf5af09e32342a"
@@ -3598,11 +3603,6 @@
 "sha256": "1337cc72745fdc1b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_235_s.zip",
-"bytes": 15977,
-"sha256": "dd0c8d82fea4ba1c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_250_s.zip",
 "bytes": 15307,
 "sha256": "2e69ac5c06894cc5"
@@ -3611,6 +3611,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_270_s.zip",
 "bytes": 15812,
 "sha256": "e48a557fd0464654"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_235_s.zip",
+"bytes": 15977,
+"sha256": "dd0c8d82fea4ba1c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_272_s.zip",
@@ -3628,14 +3633,14 @@
 "sha256": "70078e99e70e2e65"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_300_s.zip",
-"bytes": 15810,
-"sha256": "7e1f35a71acb73a2"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_310_s.zip",
 "bytes": 15104,
 "sha256": "a817e1a03f12a147"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_300_s.zip",
+"bytes": 15810,
+"sha256": "7e1f35a71acb73a2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_330_s.zip",
@@ -3653,29 +3658,19 @@
 "sha256": "1d4ee69f611b03c7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_385_s.zip",
-"bytes": 16111,
-"sha256": "8e57ef54ad4a3141"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_375_s.zip",
 "bytes": 15387,
 "sha256": "1f9d6e29b03c2e27"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_385_s.zip",
+"bytes": 16111,
+"sha256": "8e57ef54ad4a3141"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_399_s.zip",
 "bytes": 16099,
 "sha256": "33ea974103487fb6"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_400_s.zip",
-"bytes": 15974,
-"sha256": "360ac1c990327248"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_415_s.zip",
-"bytes": 15801,
-"sha256": "132e2cf3caacfa84"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_418_s.zip",
@@ -3686,6 +3681,16 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_424_s.zip",
 "bytes": 15877,
 "sha256": "012c1db5503103a4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_400_s.zip",
+"bytes": 15974,
+"sha256": "360ac1c990327248"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_415_s.zip",
+"bytes": 15801,
+"sha256": "132e2cf3caacfa84"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2005/2005_435_s.zip",
@@ -3908,14 +3913,14 @@
 "sha256": "7365bd2ca6e8a0dd"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2006/2006_08_o.zip",
-"bytes": 114583,
-"sha256": "af227e60aec5d4c5"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2006/2006_09_o.zip",
 "bytes": 44101,
 "sha256": "526f58108ceb92d1"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2006/2006_08_o.zip",
+"bytes": 114583,
+"sha256": "af227e60aec5d4c5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2006/2006_10_o.zip",
@@ -4018,14 +4023,14 @@
 "sha256": "b8f3e66851735c2c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_272_s.zip",
-"bytes": 15011,
-"sha256": "1eb49fd34c9e32e2"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_280_s.zip",
 "bytes": 15872,
 "sha256": "1e8e32525113516e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_272_s.zip",
+"bytes": 15011,
+"sha256": "1eb49fd34c9e32e2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_295_s.zip",
@@ -4088,14 +4093,14 @@
 "sha256": "247830a06ea60b2b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_424_s.zip",
-"bytes": 15967,
-"sha256": "9cd6b88441656e60"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_435_s.zip",
 "bytes": 15817,
 "sha256": "5ac69184967e6c50"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_424_s.zip",
+"bytes": 15967,
+"sha256": "9cd6b88441656e60"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2006/2006_455_s.zip",
@@ -4298,14 +4303,14 @@
 "sha256": "977d657cbf0cfed4"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_05_o.zip",
-"bytes": 76858,
-"sha256": "f2ba8c095960311b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_06_o.zip",
 "bytes": 84033,
 "sha256": "f39d9a216ca5142c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_05_o.zip",
+"bytes": 76858,
+"sha256": "f2ba8c095960311b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_07_o.zip",
@@ -4333,14 +4338,14 @@
 "sha256": "a95926483f7a7c4b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_12_o.zip",
-"bytes": 70440,
-"sha256": "bc7446112f99395f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_100_s.zip",
 "bytes": 12816,
 "sha256": "a76d145192ef4fe4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2007/2007_12_o.zip",
+"bytes": 70440,
+"sha256": "bc7446112f99395f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_105_s.zip",
@@ -4408,11 +4413,6 @@
 "sha256": "cdee934dc2dc4023"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_235_s.zip",
-"bytes": 15895,
-"sha256": "db3621fb6df75dfa"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_250_s.zip",
 "bytes": 15344,
 "sha256": "dce25d19d4c50b1f"
@@ -4421,6 +4421,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_270_s.zip",
 "bytes": 15715,
 "sha256": "71fbdf3d0dd462f1"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_235_s.zip",
+"bytes": 15895,
+"sha256": "db3621fb6df75dfa"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_272_s.zip",
@@ -4583,11 +4588,6 @@
 "sha256": "fd0ae51b8730d5ff"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_580_s.zip",
-"bytes": 15729,
-"sha256": "0a0176debc41ce45"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_585_s.zip",
 "bytes": 15840,
 "sha256": "63db9d45d3f9db10"
@@ -4596,6 +4596,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_600_s.zip",
 "bytes": 15368,
 "sha256": "3ba5b9bb7dc77213"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_580_s.zip",
+"bytes": 15729,
+"sha256": "0a0176debc41ce45"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2007/2007_625_s.zip",
@@ -4628,24 +4633,24 @@
 "sha256": "ce04b624fc37a77e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_03_k.zip",
-"bytes": 100567,
-"sha256": "a69cc32b1b09e5a1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_02_k.zip",
 "bytes": 91864,
 "sha256": "fd78c053fd285f9c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_04_k.zip",
-"bytes": 95169,
-"sha256": "d30eb711b8abd47f"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_03_k.zip",
+"bytes": 100567,
+"sha256": "a69cc32b1b09e5a1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_05_k.zip",
 "bytes": 98686,
 "sha256": "755a8c69d6419faf"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_04_k.zip",
+"bytes": 95169,
+"sha256": "d30eb711b8abd47f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_06_k.zip",
@@ -4658,24 +4663,24 @@
 "sha256": "5a74809e5a5783b5"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_08_k.zip",
-"bytes": 99522,
-"sha256": "b8952ecb96aaba9a"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_09_k.zip",
 "bytes": 95782,
 "sha256": "930fb83c785ff85f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_11_k.zip",
-"bytes": 96905,
-"sha256": "4adff5c507cefeff"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_08_k.zip",
+"bytes": 99522,
+"sha256": "b8952ecb96aaba9a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_10_k.zip",
 "bytes": 97419,
 "sha256": "477cf3bbabddde4b"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_11_k.zip",
+"bytes": 96905,
+"sha256": "4adff5c507cefeff"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2008/2008_12_k.zip",
@@ -4703,24 +4708,19 @@
 "sha256": "de98d27930261cba"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_05_o.zip",
-"bytes": 62708,
-"sha256": "9cd15c492c502ea6"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_06_o.zip",
 "bytes": 57086,
 "sha256": "b903937d4348b4e7"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_05_o.zip",
+"bytes": 62708,
+"sha256": "9cd15c492c502ea6"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_07_o.zip",
 "bytes": 82153,
 "sha256": "80a18abd4d53cbf8"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_08_o.zip",
-"bytes": 78239,
-"sha256": "4dbaa117a02b0e38"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_09_o.zip",
@@ -4756,6 +4756,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_115_s.zip",
 "bytes": 14527,
 "sha256": "a720e54d83df3926"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2008/2008_08_o.zip",
+"bytes": 78239,
+"sha256": "4dbaa117a02b0e38"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_120_s.zip",
@@ -4868,14 +4873,14 @@
 "sha256": "492cb7eb1facdc5f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_385_s.zip",
-"bytes": 15983,
-"sha256": "00660d9841394432"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_375_s.zip",
 "bytes": 15239,
 "sha256": "74c0b6a8702b86f1"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_385_s.zip",
+"bytes": 15983,
+"sha256": "00660d9841394432"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2008/2008_399_s.zip",
@@ -5043,14 +5048,14 @@
 "sha256": "7781832a0864696a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_03_k.zip",
-"bytes": 100543,
-"sha256": "92ef6258322974d5"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_04_k.zip",
 "bytes": 90660,
 "sha256": "3d49d97ee936a579"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_03_k.zip",
+"bytes": 100543,
+"sha256": "92ef6258322974d5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_05_k.zip",
@@ -5068,24 +5073,24 @@
 "sha256": "e4d433c1e591d898"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_08_k.zip",
-"bytes": 95238,
-"sha256": "5967f07e888ad1c5"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_09_k.zip",
 "bytes": 92141,
 "sha256": "2527dd2865e0a543"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_11_k.zip",
-"bytes": 91628,
-"sha256": "c77d2030f709444a"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_08_k.zip",
+"bytes": 95238,
+"sha256": "5967f07e888ad1c5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_10_k.zip",
 "bytes": 97919,
 "sha256": "c18c128cd701b719"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_11_k.zip",
+"bytes": 91628,
+"sha256": "c77d2030f709444a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2009/2009_12_k.zip",
@@ -5118,14 +5123,14 @@
 "sha256": "1f82bd5ff630dc40"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_07_o.zip",
-"bytes": 89699,
-"sha256": "2df12817ca40f0be"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_06_o.zip",
 "bytes": 113824,
 "sha256": "e3d708b9f6bffbbe"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_07_o.zip",
+"bytes": 89699,
+"sha256": "2df12817ca40f0be"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_08_o.zip",
@@ -5143,14 +5148,14 @@
 "sha256": "99a46f15e4129e7d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_11_o.zip",
-"bytes": 81494,
-"sha256": "bb53088fd259c306"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_12_o.zip",
 "bytes": 98921,
 "sha256": "2b3bedcc870254ca"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2009/2009_11_o.zip",
+"bytes": 81494,
+"sha256": "bb53088fd259c306"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_100_s.zip",
@@ -5233,14 +5238,14 @@
 "sha256": "42d6917800fb9f64"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_270_s.zip",
-"bytes": 15870,
-"sha256": "661c8f0ae8eeac6f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_272_s.zip",
 "bytes": 15061,
 "sha256": "3d21a2133c2f6b0a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_270_s.zip",
+"bytes": 15870,
+"sha256": "661c8f0ae8eeac6f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_280_s.zip",
@@ -5308,24 +5313,24 @@
 "sha256": "c9f1c604add5d400"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_418_s.zip",
-"bytes": 16015,
-"sha256": "cc9c6644f00421aa"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_424_s.zip",
 "bytes": 16059,
 "sha256": "b9b586ee9e0641e0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_435_s.zip",
-"bytes": 15814,
-"sha256": "664b4d12a38dcec7"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_418_s.zip",
+"bytes": 16015,
+"sha256": "cc9c6644f00421aa"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_455_s.zip",
 "bytes": 16106,
 "sha256": "8dd2d74048372d49"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_435_s.zip",
+"bytes": 15814,
+"sha256": "664b4d12a38dcec7"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_465_s.zip",
@@ -5358,14 +5363,14 @@
 "sha256": "985e86f72ba3538f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_520_s.zip",
-"bytes": 16423,
-"sha256": "0742e3d91eeeb646"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_510_s.zip",
 "bytes": 17039,
 "sha256": "caac9a22178abcc2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_520_s.zip",
+"bytes": 16423,
+"sha256": "0742e3d91eeeb646"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_530_s.zip",
@@ -5393,14 +5398,14 @@
 "sha256": "0778aeb0c7c86fc7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_570_s.zip",
-"bytes": 16534,
-"sha256": "b83b3aa1a815dde4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_575_s.zip",
 "bytes": 15710,
 "sha256": "c6651426453a0c6d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_570_s.zip",
+"bytes": 16534,
+"sha256": "b83b3aa1a815dde4"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2009/2009_580_s.zip",
@@ -5523,11 +5528,6 @@
 "sha256": "e351be7b4b9125ce"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2010/2010_05_o.zip",
-"bytes": 117722,
-"sha256": "39fa0b80ee83296c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2010/2010_06_o.zip",
 "bytes": 58155,
 "sha256": "15a74d63a3899156"
@@ -5563,14 +5563,19 @@
 "sha256": "c7d7a5cd5a8f7cef"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_105_s.zip",
-"bytes": 15869,
-"sha256": "128a91c1349e75dc"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2010/2010_05_o.zip",
+"bytes": 117722,
+"sha256": "39fa0b80ee83296c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_100_s.zip",
 "bytes": 13014,
 "sha256": "453285dd54886ef2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_105_s.zip",
+"bytes": 15869,
+"sha256": "128a91c1349e75dc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_115_s.zip",
@@ -5598,14 +5603,14 @@
 "sha256": "517e9c554466bbcc"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_160_s.zip",
-"bytes": 16109,
-"sha256": "673691e6b9d38bcc"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_185_s.zip",
 "bytes": 16219,
 "sha256": "bd4796b0747a2ff1"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_160_s.zip",
+"bytes": 16109,
+"sha256": "673691e6b9d38bcc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_195_s.zip",
@@ -5638,11 +5643,6 @@
 "sha256": "72d9fb449719724c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_250_s.zip",
-"bytes": 15807,
-"sha256": "e4075551d2dc30a1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_272_s.zip",
 "bytes": 15375,
 "sha256": "385e645efb2baabc"
@@ -5656,6 +5656,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_280_s.zip",
 "bytes": 16176,
 "sha256": "536aac75d404583e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_250_s.zip",
+"bytes": 15807,
+"sha256": "e4075551d2dc30a1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_295_s.zip",
@@ -5683,14 +5688,14 @@
 "sha256": "b5bd00f606f2bc4b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_360_s.zip",
-"bytes": 16328,
-"sha256": "226a5670c14531f3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_375_s.zip",
 "bytes": 15860,
 "sha256": "bc386fe1b9de935e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_360_s.zip",
+"bytes": 16328,
+"sha256": "226a5670c14531f3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_385_s.zip",
@@ -5713,24 +5718,24 @@
 "sha256": "910f386a30967b14"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_415_s.zip",
-"bytes": 16048,
-"sha256": "18cfb2365c215be4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_418_s.zip",
 "bytes": 16415,
 "sha256": "cf61b6c08d56589f"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_435_s.zip",
-"bytes": 16368,
-"sha256": "dce4dbb4b6794c33"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_424_s.zip",
 "bytes": 16212,
 "sha256": "17e5a4b4e6751b65"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_415_s.zip",
+"bytes": 16048,
+"sha256": "18cfb2365c215be4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_435_s.zip",
+"bytes": 16368,
+"sha256": "dce4dbb4b6794c33"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_455_s.zip",
@@ -5763,14 +5768,14 @@
 "sha256": "758851c5a6bc05cd"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_500_s.zip",
-"bytes": 16198,
-"sha256": "2f3dd79173c19a8c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_510_s.zip",
 "bytes": 17759,
 "sha256": "fa3610bc065de09d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_500_s.zip",
+"bytes": 16198,
+"sha256": "2f3dd79173c19a8c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_520_s.zip",
@@ -5838,14 +5843,14 @@
 "sha256": "11f0d4d0498a57a3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_670_s.zip",
-"bytes": 16572,
-"sha256": "3260feec8cc5ccdb"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_660_s.zip",
 "bytes": 16534,
 "sha256": "a3640ba6fb3f6366"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_670_s.zip",
+"bytes": 16572,
+"sha256": "3260feec8cc5ccdb"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2010/2010_690_s.zip",
@@ -5913,14 +5918,14 @@
 "sha256": "2e518785a9818aa4"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_02_o.zip",
-"bytes": 121738,
-"sha256": "faca2bed336aedaa"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_01_o.zip",
 "bytes": 188052,
 "sha256": "8f16986512cc8126"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_02_o.zip",
+"bytes": 121738,
+"sha256": "faca2bed336aedaa"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_03_o.zip",
@@ -5928,14 +5933,14 @@
 "sha256": "67c998afc6e22b9a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_05_o.zip",
-"bytes": 66961,
-"sha256": "ff0fcba372fcae39"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_04_o.zip",
 "bytes": 59456,
 "sha256": "3cc474f849417373"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_05_o.zip",
+"bytes": 66961,
+"sha256": "ff0fcba372fcae39"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2011/2011_06_o.zip",
@@ -6003,24 +6008,24 @@
 "sha256": "b2858fdc1cec431e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_160_s.zip",
-"bytes": 16062,
-"sha256": "dba081267f4b54a4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_140_s.zip",
 "bytes": 14839,
 "sha256": "1d0d5ababf5d3278"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_185_s.zip",
-"bytes": 16164,
-"sha256": "8ebec0c30199805e"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_160_s.zip",
+"bytes": 16062,
+"sha256": "dba081267f4b54a4"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_195_s.zip",
 "bytes": 16240,
 "sha256": "7dc011be8023f454"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_185_s.zip",
+"bytes": 16164,
+"sha256": "8ebec0c30199805e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_200_s.zip",
@@ -6043,11 +6048,6 @@
 "sha256": "53cb3850915e3376"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_270_s.zip",
-"bytes": 16035,
-"sha256": "6c303a81426e44f8"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_235_s.zip",
 "bytes": 15932,
 "sha256": "36227278b2d532d7"
@@ -6056,6 +6056,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_250_s.zip",
 "bytes": 15449,
 "sha256": "d767fe781ff143f0"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_270_s.zip",
+"bytes": 16035,
+"sha256": "6c303a81426e44f8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_272_s.zip",
@@ -6083,9 +6088,9 @@
 "sha256": "37355a9a1a48db86"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_345_s.zip",
-"bytes": 15880,
-"sha256": "de8c8d43746bbc05"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_330_s.zip",
+"bytes": 15298,
+"sha256": "d4de963f0f96c24c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_360_s.zip",
@@ -6093,9 +6098,9 @@
 "sha256": "2c0909cd7048b223"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_330_s.zip",
-"bytes": 15298,
-"sha256": "d4de963f0f96c24c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_345_s.zip",
+"bytes": 15880,
+"sha256": "de8c8d43746bbc05"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_375_s.zip",
@@ -6213,14 +6218,14 @@
 "sha256": "b04db3f34de08ede"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_580_s.zip",
-"bytes": 15944,
-"sha256": "64db2882e085c340"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_575_s.zip",
 "bytes": 15749,
 "sha256": "0d51cf035405628e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_580_s.zip",
+"bytes": 15944,
+"sha256": "64db2882e085c340"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2011/2011_585_s.zip",
@@ -6263,14 +6268,14 @@
 "sha256": "6cc8ca746c45a962"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_02_k.zip",
-"bytes": 99974,
-"sha256": "20c3ecd5e5e17e96"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_03_k.zip",
 "bytes": 97453,
 "sha256": "f1267b8c9a690683"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_02_k.zip",
+"bytes": 99974,
+"sha256": "20c3ecd5e5e17e96"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_04_k.zip",
@@ -6283,24 +6288,24 @@
 "sha256": "d07eaefadb352e67"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_06_k.zip",
-"bytes": 96897,
-"sha256": "6f8bfe6016ce24d3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_07_k.zip",
 "bytes": 99873,
 "sha256": "b287894d4dd617c9"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_08_k.zip",
-"bytes": 97241,
-"sha256": "c0223c9eb645d0d9"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_06_k.zip",
+"bytes": 96897,
+"sha256": "6f8bfe6016ce24d3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_09_k.zip",
 "bytes": 92442,
 "sha256": "4e286e6355165db8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_08_k.zip",
+"bytes": 97241,
+"sha256": "c0223c9eb645d0d9"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2012/2012_10_k.zip",
@@ -6323,14 +6328,14 @@
 "sha256": "a20fde9d5b9bcede"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_02_o.zip",
-"bytes": 174215,
-"sha256": "5ac9aa02b4678e7c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_03_o.zip",
 "bytes": 63418,
 "sha256": "701eec47ed7e66c4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_02_o.zip",
+"bytes": 174215,
+"sha256": "5ac9aa02b4678e7c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_04_o.zip",
@@ -6338,14 +6343,14 @@
 "sha256": "e11ca027521c7f63"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_05_o.zip",
-"bytes": 57175,
-"sha256": "6a0a9ca0fba766cb"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_06_o.zip",
 "bytes": 89208,
 "sha256": "913c36b73ffded75"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_05_o.zip",
+"bytes": 57175,
+"sha256": "6a0a9ca0fba766cb"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2012/2012_07_o.zip",
@@ -6478,14 +6483,14 @@
 "sha256": "837edc9260539cc0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_310_s.zip",
-"bytes": 15285,
-"sha256": "ae767950f39c9755"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_300_s.zip",
 "bytes": 16384,
 "sha256": "2187b43473d6794c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_310_s.zip",
+"bytes": 15285,
+"sha256": "ae767950f39c9755"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_330_s.zip",
@@ -6558,14 +6563,14 @@
 "sha256": "b21529882b7cf9fa"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_495_s.zip",
-"bytes": 16457,
-"sha256": "e2c1e32fd3cad378"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_488_s.zip",
 "bytes": 16365,
 "sha256": "6a4180fcb64c9fe3"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_495_s.zip",
+"bytes": 16457,
+"sha256": "e2c1e32fd3cad378"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_497_s.zip",
@@ -6588,14 +6593,14 @@
 "sha256": "9b2342157bb352ee"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_540_s.zip",
-"bytes": 16412,
-"sha256": "e63bb253f2fd4175"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_530_s.zip",
 "bytes": 16077,
 "sha256": "047d7c9c7ea02815"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_540_s.zip",
+"bytes": 16412,
+"sha256": "e63bb253f2fd4175"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_550_s.zip",
@@ -6608,14 +6613,14 @@
 "sha256": "747235221758cad7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_566_s.zip",
-"bytes": 15719,
-"sha256": "177a6cc19945e34d"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_570_s.zip",
 "bytes": 16948,
 "sha256": "1f52f8f52840a3a2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_566_s.zip",
+"bytes": 15719,
+"sha256": "177a6cc19945e34d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_575_s.zip",
@@ -6628,11 +6633,6 @@
 "sha256": "9d351d8f8951b466"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_585_s.zip",
-"bytes": 16337,
-"sha256": "f4914237c5c2bdd3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_600_s.zip",
 "bytes": 16069,
 "sha256": "29a61f1244517886"
@@ -6641,6 +6641,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_625_s.zip",
 "bytes": 18112,
 "sha256": "a5e98cf0bb050a7a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_585_s.zip",
+"bytes": 16337,
+"sha256": "f4914237c5c2bdd3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2012/2012_650_s.zip",
@@ -6693,14 +6698,14 @@
 "sha256": "2c04b612ddf5a80a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2013/2013_07_k.zip",
-"bytes": 94857,
-"sha256": "5a5d379fa05d4ba3"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2013/2013_08_k.zip",
 "bytes": 95173,
 "sha256": "24c2767b1c7695dc"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2013/2013_07_k.zip",
+"bytes": 94857,
+"sha256": "5a5d379fa05d4ba3"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2013/2013_09_k.zip",
@@ -6723,11 +6728,6 @@
 "sha256": "755c63bf92247498"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_01_o.zip",
-"bytes": 191319,
-"sha256": "ac396475e23e4365"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_03_o.zip",
 "bytes": 171473,
 "sha256": "b178a561414dd143"
@@ -6736,11 +6736,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_04_o.zip",
 "bytes": 105574,
 "sha256": "425965c0b561087b"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_05_o.zip",
-"bytes": 83433,
-"sha256": "47bbbf01ef8e8340"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_06_o.zip",
@@ -6753,19 +6748,29 @@
 "sha256": "1635595f2a04753e"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_05_o.zip",
+"bytes": 83433,
+"sha256": "47bbbf01ef8e8340"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_08_o.zip",
 "bytes": 54458,
 "sha256": "d337010ef2b4091d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_09_o.zip",
-"bytes": 89193,
-"sha256": "5d144934ee1c7a6e"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_01_o.zip",
+"bytes": 191319,
+"sha256": "ac396475e23e4365"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_02_o.zip",
 "bytes": 165170,
 "sha256": "426cddd42b536a69"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_09_o.zip",
+"bytes": 89193,
+"sha256": "5d144934ee1c7a6e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2013/2013_10_o.zip",
@@ -6798,14 +6803,14 @@
 "sha256": "ef8107d7d7ea1da2"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_120_s.zip",
-"bytes": 15746,
-"sha256": "a34c7d7e31896a4c"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_125_s.zip",
 "bytes": 10215,
 "sha256": "9bfd24a3b3d95f9c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_120_s.zip",
+"bytes": 15746,
+"sha256": "a34c7d7e31896a4c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_135_s.zip",
@@ -6948,6 +6953,11 @@
 "sha256": "ce7671ea96567131"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_465_s.zip",
+"bytes": 17348,
+"sha256": "59663295be7c318d"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_455_s.zip",
 "bytes": 16063,
 "sha256": "af0dfa281a8616a5"
@@ -6956,11 +6966,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_469_s.zip",
 "bytes": 16368,
 "sha256": "5f418e602c544463"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_465_s.zip",
-"bytes": 17348,
-"sha256": "59663295be7c318d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_488_s.zip",
@@ -7063,14 +7068,14 @@
 "sha256": "6b32c0ffe0fa4d30"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_690_s.zip",
-"bytes": 16334,
-"sha256": "dff4ddf71256f41e"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2014/2014_01_k.zip",
 "bytes": 98791,
 "sha256": "a7597ce6326d6ec9"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2013/2013_690_s.zip",
+"bytes": 16334,
+"sha256": "dff4ddf71256f41e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2014/2014_02_k.zip",
@@ -7153,11 +7158,6 @@
 "sha256": "403a7782ba2879f9"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2014/2014_06_o.zip",
-"bytes": 72438,
-"sha256": "0d559388aba0ef14"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2014/2014_07_o.zip",
 "bytes": 71873,
 "sha256": "9fca5f0b0bdac11d"
@@ -7166,6 +7166,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2014/2014_08_o.zip",
 "bytes": 91755,
 "sha256": "80614dbdad54b5da"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2014/2014_06_o.zip",
+"bytes": 72438,
+"sha256": "0d559388aba0ef14"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2014/2014_09_o.zip",
@@ -7268,11 +7273,6 @@
 "sha256": "da56fb12446cfc7e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_270_s.zip",
-"bytes": 16048,
-"sha256": "c60c95450642ff29"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_272_s.zip",
 "bytes": 14154,
 "sha256": "7b2317707e058c5d"
@@ -7281,6 +7281,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_280_s.zip",
 "bytes": 15773,
 "sha256": "2d54d65988c045d5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_270_s.zip",
+"bytes": 16048,
+"sha256": "c60c95450642ff29"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_295_s.zip",
@@ -7308,14 +7313,14 @@
 "sha256": "52996748e5916728"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_360_s.zip",
-"bytes": 14957,
-"sha256": "1549e9c693036ea4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_375_s.zip",
 "bytes": 15437,
 "sha256": "afc18288d180fd3c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_360_s.zip",
+"bytes": 14957,
+"sha256": "1549e9c693036ea4"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2014/2014_385_s.zip",
@@ -7543,14 +7548,14 @@
 "sha256": "3447b7351528025b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_04_o.zip",
-"bytes": 54943,
-"sha256": "0fd0816b1c2125a0"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_03_o.zip",
 "bytes": 64243,
 "sha256": "3878f4de3bb308d5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_04_o.zip",
+"bytes": 54943,
+"sha256": "0fd0816b1c2125a0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_05_o.zip",
@@ -7573,24 +7578,24 @@
 "sha256": "6809fa526e9c93b1"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_09_o.zip",
-"bytes": 51726,
-"sha256": "3d67efef241492c9"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_10_o.zip",
 "bytes": 45893,
 "sha256": "fc8d83f5780b90ce"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_12_o.zip",
-"bytes": 59741,
-"sha256": "cab1a13a91dc55c0"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_09_o.zip",
+"bytes": 51726,
+"sha256": "3d67efef241492c9"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_11_o.zip",
 "bytes": 77165,
 "sha256": "f9cdd1ac552250e4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2015/2015_12_o.zip",
+"bytes": 59741,
+"sha256": "cab1a13a91dc55c0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_100_s.zip",
@@ -7603,14 +7608,14 @@
 "sha256": "d328934e6aced3b0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_115_s.zip",
-"bytes": 15088,
-"sha256": "7bb84a658079db18"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_120_s.zip",
 "bytes": 15641,
 "sha256": "790052a30b097970"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_115_s.zip",
+"bytes": 15088,
+"sha256": "7bb84a658079db18"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_125_s.zip",
@@ -7648,14 +7653,14 @@
 "sha256": "00e9ca5bbe5f03ee"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_205_s.zip",
-"bytes": 15217,
-"sha256": "8071c02ef7a9e7fd"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_230_s.zip",
 "bytes": 12526,
 "sha256": "7c0d9c1eac67d5b2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_205_s.zip",
+"bytes": 15217,
+"sha256": "8071c02ef7a9e7fd"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_235_s.zip",
@@ -7663,14 +7668,14 @@
 "sha256": "150d5f8c5d6fa234"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_270_s.zip",
-"bytes": 15837,
-"sha256": "ae43d28ae034cde8"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_250_s.zip",
 "bytes": 15231,
 "sha256": "30d353a2e2029d09"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_270_s.zip",
+"bytes": 15837,
+"sha256": "ae43d28ae034cde8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_272_s.zip",
@@ -7693,14 +7698,14 @@
 "sha256": "c25fb6cc4e886ed0"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_310_s.zip",
-"bytes": 13384,
-"sha256": "18ec52987264a52b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_330_s.zip",
 "bytes": 15197,
 "sha256": "8668e575e5f1118e"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_310_s.zip",
+"bytes": 13384,
+"sha256": "18ec52987264a52b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_345_s.zip",
@@ -7718,9 +7723,9 @@
 "sha256": "fe237093993a9603"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_385_s.zip",
-"bytes": 15899,
-"sha256": "2b1392a4196a8b4c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_400_s.zip",
+"bytes": 15657,
+"sha256": "9dbfa116e0a47f52"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_399_s.zip",
@@ -7728,14 +7733,14 @@
 "sha256": "705530464e13e435"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_400_s.zip",
-"bytes": 15657,
-"sha256": "9dbfa116e0a47f52"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_415_s.zip",
 "bytes": 12519,
 "sha256": "2c059b027995091f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_385_s.zip",
+"bytes": 15899,
+"sha256": "2b1392a4196a8b4c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_418_s.zip",
@@ -7763,6 +7768,11 @@
 "sha256": "e9d30f52a6ac5226"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_495_s.zip",
+"bytes": 16005,
+"sha256": "44f7dd4782c48349"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_469_s.zip",
 "bytes": 13137,
 "sha256": "18efc0af77f4cc6e"
@@ -7771,11 +7781,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_488_s.zip",
 "bytes": 15923,
 "sha256": "e4a074a6f3ee006e"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_495_s.zip",
-"bytes": 16005,
-"sha256": "44f7dd4782c48349"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_497_s.zip",
@@ -7838,14 +7843,14 @@
 "sha256": "51391665b3ad9d67"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_595_s.zip",
-"bytes": 9814,
-"sha256": "cef5485cf1943e19"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_585_s.zip",
 "bytes": 12563,
 "sha256": "5a0a4b412541a24f"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_595_s.zip",
+"bytes": 9814,
+"sha256": "cef5485cf1943e19"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_600_s.zip",
@@ -7858,14 +7863,14 @@
 "sha256": "e37d4f43f1b5d97e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_650_s.zip",
-"bytes": 16910,
-"sha256": "3e1ca79e84ebf25e"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_660_s.zip",
 "bytes": 12908,
 "sha256": "e2a1884c6e76fe25"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_650_s.zip",
+"bytes": 16910,
+"sha256": "3e1ca79e84ebf25e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2015/2015_670_s.zip",
@@ -7878,14 +7883,14 @@
 "sha256": "7d7d4ba7a90ba0e7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_02_k.zip",
-"bytes": 45353,
-"sha256": "8f89fef174830396"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_01_k.zip",
 "bytes": 50603,
 "sha256": "741fea5ce654488a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_02_k.zip",
+"bytes": 45353,
+"sha256": "8f89fef174830396"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_03_k.zip",
@@ -7933,14 +7938,14 @@
 "sha256": "13ecca974fef6643"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_12_k.zip",
-"bytes": 46445,
-"sha256": "9e1309da47dee4dc"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2016/2016_01_o.zip",
 "bytes": 106840,
 "sha256": "13dbcedc4993c97c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2016/2016_12_k.zip",
+"bytes": 46445,
+"sha256": "9e1309da47dee4dc"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2016/2016_02_o.zip",
@@ -8063,14 +8068,14 @@
 "sha256": "796a959f47157b29"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_235_s.zip",
-"bytes": 15904,
-"sha256": "4bcb454ab86fc720"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_250_s.zip",
 "bytes": 15628,
 "sha256": "3680b1355c1be833"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_235_s.zip",
+"bytes": 15904,
+"sha256": "4bcb454ab86fc720"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_270_s.zip",
@@ -8128,19 +8133,14 @@
 "sha256": "931fafe96c7ec970"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_399_s.zip",
-"bytes": 16260,
-"sha256": "dedd12f66171efd4"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_400_s.zip",
 "bytes": 16025,
 "sha256": "a580c34bde92ef06"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_415_s.zip",
-"bytes": 13114,
-"sha256": "e52b5d72f963f55c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_399_s.zip",
+"bytes": 16260,
+"sha256": "dedd12f66171efd4"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_418_s.zip",
@@ -8148,14 +8148,19 @@
 "sha256": "9fc61fcf901d6c45"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_424_s.zip",
-"bytes": 16081,
-"sha256": "ba763ac15ee2d887"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_415_s.zip",
+"bytes": 13114,
+"sha256": "e52b5d72f963f55c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_435_s.zip",
 "bytes": 15921,
 "sha256": "b6b3e8220aabc9a4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_424_s.zip",
+"bytes": 16081,
+"sha256": "ba763ac15ee2d887"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_455_s.zip",
@@ -8178,14 +8183,14 @@
 "sha256": "7b92860f410c4708"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_497_s.zip",
-"bytes": 16071,
-"sha256": "b4ea71e4748f4ef2"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_495_s.zip",
 "bytes": 16172,
 "sha256": "ef5e6afd2e537921"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_497_s.zip",
+"bytes": 16071,
+"sha256": "b4ea71e4748f4ef2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_500_s.zip",
@@ -8218,11 +8223,6 @@
 "sha256": "4f793a7b924a037a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_566_s.zip",
-"bytes": 15456,
-"sha256": "734f8eec7d32da0a"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_560_s.zip",
 "bytes": 16199,
 "sha256": "7c9abd1bc53b3e2c"
@@ -8231,6 +8231,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_570_s.zip",
 "bytes": 16730,
 "sha256": "c4f173dfb9e51777"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_566_s.zip",
+"bytes": 15456,
+"sha256": "734f8eec7d32da0a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2016/2016_575_s.zip",
@@ -8343,14 +8348,14 @@
 "sha256": "60065f2b4a8f73d3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_02_o.zip",
-"bytes": 85887,
-"sha256": "516c53495683cca0"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_01_o.zip",
 "bytes": 110347,
 "sha256": "9884f1501f8b2611"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_02_o.zip",
+"bytes": 85887,
+"sha256": "516c53495683cca0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_03_o.zip",
@@ -8383,14 +8388,14 @@
 "sha256": "5a62973a2aba3efe"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_10_o.zip",
-"bytes": 65517,
-"sha256": "be244fd3a9591ddb"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_09_o.zip",
 "bytes": 55282,
 "sha256": "b8db4b29f60a0af5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_10_o.zip",
+"bytes": 65517,
+"sha256": "be244fd3a9591ddb"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2017/2017_11_o.zip",
@@ -8423,14 +8428,14 @@
 "sha256": "16b40440c906d616"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_135_s.zip",
-"bytes": 15024,
-"sha256": "c5b00885eb0234a6"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_125_s.zip",
 "bytes": 12820,
 "sha256": "7847bf4014cdbdbe"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_135_s.zip",
+"bytes": 15024,
+"sha256": "c5b00885eb0234a6"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_155_s.zip",
@@ -8533,14 +8538,14 @@
 "sha256": "f0b48cc341153496"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_399_s.zip",
-"bytes": 15956,
-"sha256": "392dbadbe73c3bae"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_400_s.zip",
 "bytes": 16093,
 "sha256": "6849e38eab0f5163"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_399_s.zip",
+"bytes": 15956,
+"sha256": "392dbadbe73c3bae"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_415_s.zip",
@@ -8598,14 +8603,14 @@
 "sha256": "ab647baaaa7a4fb2"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_520_s.zip",
-"bytes": 16494,
-"sha256": "f26bc687442ff026"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_510_s.zip",
 "bytes": 16979,
 "sha256": "9ee239f62165f764"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_520_s.zip",
+"bytes": 16494,
+"sha256": "f26bc687442ff026"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_530_s.zip",
@@ -8613,14 +8618,14 @@
 "sha256": "f16cb11e06e72c36"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_550_s.zip",
-"bytes": 13127,
-"sha256": "b85e5102e8491c7e"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_540_s.zip",
 "bytes": 14373,
 "sha256": "bfa5486eb463ab9a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_550_s.zip",
+"bytes": 13127,
+"sha256": "b85e5102e8491c7e"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2017/2017_560_s.zip",
@@ -8713,14 +8718,14 @@
 "sha256": "31c1792ce344db6a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2018/2018_06_k.zip",
-"bytes": 43918,
-"sha256": "e301da46b5d70af9"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2018/2018_07_k.zip",
 "bytes": 45161,
 "sha256": "f6bd8b0f16a78d05"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2018/2018_06_k.zip",
+"bytes": 43918,
+"sha256": "e301da46b5d70af9"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2018/2018_08_k.zip",
@@ -8743,29 +8748,19 @@
 "sha256": "7bd7b07d76db479d"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_01_o.zip",
-"bytes": 82951,
-"sha256": "224435abb59167b1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2018/2018_12_k.zip",
 "bytes": 44691,
 "sha256": "8841b5a4bab6a73f"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_01_o.zip",
+"bytes": 82951,
+"sha256": "224435abb59167b1"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_02_o.zip",
 "bytes": 69447,
 "sha256": "665e8d274e576be5"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_03_o.zip",
-"bytes": 68936,
-"sha256": "34f8a617bbdcb503"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_04_o.zip",
-"bytes": 35701,
-"sha256": "e1d7f556523d790f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_05_o.zip",
@@ -8788,14 +8783,14 @@
 "sha256": "481b7b28cc4f7065"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_09_o.zip",
-"bytes": 33706,
-"sha256": "be5826d7e58e772f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_10_o.zip",
 "bytes": 37740,
 "sha256": "a0264a297478fea8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_09_o.zip",
+"bytes": 33706,
+"sha256": "be5826d7e58e772f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_11_o.zip",
@@ -8806,6 +8801,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_12_o.zip",
 "bytes": 98921,
 "sha256": "a170769ecdb89911"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_03_o.zip",
+"bytes": 68936,
+"sha256": "34f8a617bbdcb503"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_100_s.zip",
@@ -8833,14 +8833,14 @@
 "sha256": "3ec6b414539fea9c"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2018/2018_04_o.zip",
+"bytes": 35701,
+"sha256": "e1d7f556523d790f"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_135_s.zip",
 "bytes": 14931,
 "sha256": "e9d3b20e1ccbab42"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_160_s.zip",
-"bytes": 16367,
-"sha256": "a784375e5844f48b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_155_s.zip",
@@ -8848,14 +8848,14 @@
 "sha256": "572ce89e917a7ed8"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_160_s.zip",
+"bytes": 16367,
+"sha256": "a784375e5844f48b"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_185_s.zip",
 "bytes": 13269,
 "sha256": "b61b96d0b1dfb9e5"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_200_s.zip",
-"bytes": 15058,
-"sha256": "605dc04601712822"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_195_s.zip",
@@ -8866,6 +8866,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_205_s.zip",
 "bytes": 15016,
 "sha256": "6d4dbbee21bac341"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_200_s.zip",
+"bytes": 15058,
+"sha256": "605dc04601712822"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_210_s.zip",
@@ -8918,14 +8923,14 @@
 "sha256": "1a4d4f4202f4d939"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_345_s.zip",
-"bytes": 12713,
-"sha256": "9cb480ac7122d3e0"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_330_s.zip",
 "bytes": 15349,
 "sha256": "26d39faba6238c47"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_345_s.zip",
+"bytes": 12713,
+"sha256": "9cb480ac7122d3e0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_360_s.zip",
@@ -8933,14 +8938,14 @@
 "sha256": "512d9683532a2ea3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_385_s.zip",
-"bytes": 16235,
-"sha256": "2d088cb626146d79"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_375_s.zip",
 "bytes": 15365,
 "sha256": "fee5cc7edad7ad2c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_385_s.zip",
+"bytes": 16235,
+"sha256": "2d088cb626146d79"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_399_s.zip",
@@ -8988,14 +8993,14 @@
 "sha256": "73d621bba71beaf2"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_488_s.zip",
-"bytes": 16180,
-"sha256": "37d7e98a46cfb37f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_495_s.zip",
 "bytes": 16119,
 "sha256": "44d7b25b138b3253"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_488_s.zip",
+"bytes": 16180,
+"sha256": "37d7e98a46cfb37f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_497_s.zip",
@@ -9023,24 +9028,24 @@
 "sha256": "325ae7e4767b1d6b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_540_s.zip",
-"bytes": 16123,
-"sha256": "de369685beb4b888"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_550_s.zip",
 "bytes": 12688,
 "sha256": "d5f2c2060086bfdc"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_560_s.zip",
-"bytes": 15808,
-"sha256": "c1e22aa984873d5c"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_540_s.zip",
+"bytes": 16123,
+"sha256": "de369685beb4b888"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_566_s.zip",
 "bytes": 15129,
 "sha256": "ab43fc0e2a7f010b"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_560_s.zip",
+"bytes": 15808,
+"sha256": "c1e22aa984873d5c"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_570_s.zip",
@@ -9058,19 +9063,14 @@
 "sha256": "463a0ea58ed30871"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_595_s.zip",
-"bytes": 12296,
-"sha256": "e63dfb46a4f79239"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_585_s.zip",
 "bytes": 13108,
 "sha256": "b0b9687199fb17d3"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_600_s.zip",
-"bytes": 16272,
-"sha256": "12d545cab400c713"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_595_s.zip",
+"bytes": 12296,
+"sha256": "e63dfb46a4f79239"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_625_s.zip",
@@ -9078,14 +9078,19 @@
 "sha256": "3529e053d31a36c1"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_650_s.zip",
-"bytes": 16441,
-"sha256": "8dc386b6e53543fe"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_660_s.zip",
 "bytes": 12941,
 "sha256": "bbe94801e5662c40"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_600_s.zip",
+"bytes": 16272,
+"sha256": "12d545cab400c713"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_650_s.zip",
+"bytes": 16441,
+"sha256": "8dc386b6e53543fe"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2018/2018_670_s.zip",
@@ -9098,14 +9103,14 @@
 "sha256": "74cf24b6b0c66faa"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2019/2019_02_k.zip",
-"bytes": 39156,
-"sha256": "e4a59dd27647cc36"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2019/2019_01_k.zip",
 "bytes": 45760,
 "sha256": "53e8ae820413bffd"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2019/2019_02_k.zip",
+"bytes": 39156,
+"sha256": "e4a59dd27647cc36"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2019/2019_03_k.zip",
@@ -9278,14 +9283,14 @@
 "sha256": "6c5778dfe3e808de"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2019/2019_230_s.zip",
-"bytes": 13158,
-"sha256": "bd3225573fb282bd"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2019/2019_210_s.zip",
 "bytes": 12775,
 "sha256": "9e340bf7ca1eccaf"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2019/2019_230_s.zip",
+"bytes": 13158,
+"sha256": "bd3225573fb282bd"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2019/2019_235_s.zip",
@@ -9588,14 +9593,14 @@
 "sha256": "15c3c69a62c02eaa"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2020/2020_04_o.zip",
-"bytes": 21117,
-"sha256": "e3116a7fc720f6b7"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2020/2020_05_o.zip",
 "bytes": 56953,
 "sha256": "4fceb22ed9fe7410"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2020/2020_04_o.zip",
+"bytes": 21117,
+"sha256": "e3116a7fc720f6b7"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2020/2020_06_o.zip",
@@ -9638,9 +9643,9 @@
 "sha256": "33311404639c7ce9"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_105_s.zip",
-"bytes": 15119,
-"sha256": "47ebf54708630695"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_120_s.zip",
+"bytes": 15348,
+"sha256": "746c3f1ed99f5824"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_115_s.zip",
@@ -9648,9 +9653,9 @@
 "sha256": "b9bfbc53cdaabf8b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_120_s.zip",
-"bytes": 15348,
-"sha256": "746c3f1ed99f5824"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_105_s.zip",
+"bytes": 15119,
+"sha256": "47ebf54708630695"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_125_s.zip",
@@ -9763,6 +9768,11 @@
 "sha256": "f3450962dc1cc435"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_400_s.zip",
+"bytes": 15224,
+"sha256": "3db0c0a4f5975397"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_385_s.zip",
 "bytes": 15888,
 "sha256": "08e715a7c558b297"
@@ -9771,11 +9781,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_399_s.zip",
 "bytes": 15869,
 "sha256": "2085d09b435dd517"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_400_s.zip",
-"bytes": 15224,
-"sha256": "3db0c0a4f5975397"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_415_s.zip",
@@ -9808,6 +9813,11 @@
 "sha256": "19218ca110b5daed"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_495_s.zip",
+"bytes": 15602,
+"sha256": "d1f12e310d4df79d"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_469_s.zip",
 "bytes": 14812,
 "sha256": "fcc78783b73d2bdf"
@@ -9816,11 +9826,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_488_s.zip",
 "bytes": 15839,
 "sha256": "a1b9d3ec12be134e"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_495_s.zip",
-"bytes": 15602,
-"sha256": "d1f12e310d4df79d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_497_s.zip",
@@ -9838,14 +9843,14 @@
 "sha256": "254c908a4f6b2116"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_520_s.zip",
-"bytes": 16057,
-"sha256": "b04d1deff8965b35"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_530_s.zip",
 "bytes": 15505,
 "sha256": "8c1db8827a2f5077"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_520_s.zip",
+"bytes": 16057,
+"sha256": "b04d1deff8965b35"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_540_s.zip",
@@ -9893,14 +9898,14 @@
 "sha256": "e0ebb283ee8bd95e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_625_s.zip",
-"bytes": 15684,
-"sha256": "07f002ac4177f55b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_600_s.zip",
 "bytes": 16312,
 "sha256": "e8f094043e2482f5"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_625_s.zip",
+"bytes": 15684,
+"sha256": "07f002ac4177f55b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_628_s.zip",
@@ -9923,14 +9928,19 @@
 "sha256": "f18c30246174c305"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_01_k.zip",
+"bytes": 41518,
+"sha256": "c6da8b363afb1970"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2020/2020_690_s.zip",
 "bytes": 16038,
 "sha256": "368d7de2d0dfe1a4"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_01_k.zip",
-"bytes": 41518,
-"sha256": "c6da8b363afb1970"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_04_k.zip",
+"bytes": 38444,
+"sha256": "8c971fc989bb4744"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_02_k.zip",
@@ -9941,11 +9951,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_03_k.zip",
 "bytes": 40716,
 "sha256": "e86d04c2f37859c0"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_04_k.zip",
-"bytes": 38444,
-"sha256": "8c971fc989bb4744"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2021/2021_05_k.zip",
@@ -10018,6 +10023,11 @@
 "sha256": "5a7f836e2680171a"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2021/2021_09_o.zip",
+"bytes": 35516,
+"sha256": "d79d472e8f4cece1"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2021/2021_07_o.zip",
 "bytes": 43617,
 "sha256": "6005c4d52403aa4f"
@@ -10026,11 +10036,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2021/2021_08_o.zip",
 "bytes": 61967,
 "sha256": "fdf17ac18ae5519c"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2021/2021_09_o.zip",
-"bytes": 35516,
-"sha256": "d79d472e8f4cece1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2021/2021_10_o.zip",
@@ -10063,6 +10068,11 @@
 "sha256": "05e07559bf22b974"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_135_s.zip",
+"bytes": 14837,
+"sha256": "9ff5058f921c34d0"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_120_s.zip",
 "bytes": 15685,
 "sha256": "db567950033966cd"
@@ -10076,11 +10086,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_155_s.zip",
 "bytes": 14608,
 "sha256": "5099569a8b58def9"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_135_s.zip",
-"bytes": 14837,
-"sha256": "9ff5058f921c34d0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_160_s.zip",
@@ -10128,14 +10133,14 @@
 "sha256": "4e04f2a7bdc5c209"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_270_s.zip",
-"bytes": 16317,
-"sha256": "cba10a03be8e8213"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_272_s.zip",
 "bytes": 12456,
 "sha256": "5d177a74fcbf957d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_270_s.zip",
+"bytes": 16317,
+"sha256": "cba10a03be8e8213"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_280_s.zip",
@@ -10203,14 +10208,14 @@
 "sha256": "174961fb5524f83b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_455_s.zip",
-"bytes": 13308,
-"sha256": "837e3c23085ca4c6"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_435_s.zip",
 "bytes": 15649,
 "sha256": "60fe39f8559b87d4"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_455_s.zip",
+"bytes": 13308,
+"sha256": "837e3c23085ca4c6"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_465_s.zip",
@@ -10243,14 +10248,14 @@
 "sha256": "e7923e74c23f9616"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_520_s.zip",
-"bytes": 13425,
-"sha256": "d61323fcd5caaeda"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_510_s.zip",
 "bytes": 16763,
 "sha256": "ceb1210c622cf204"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_520_s.zip",
+"bytes": 13425,
+"sha256": "d61323fcd5caaeda"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_530_s.zip",
@@ -10288,6 +10293,11 @@
 "sha256": "10821a4dc5c39699"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_580_s.zip",
+"bytes": 15282,
+"sha256": "3fb6538d9b0fd1f0"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_595_s.zip",
 "bytes": 12522,
 "sha256": "982cac6b4e244af4"
@@ -10296,11 +10306,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_585_s.zip",
 "bytes": 13132,
 "sha256": "feffec0790f3c87a"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_580_s.zip",
-"bytes": 15282,
-"sha256": "3fb6538d9b0fd1f0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_600_s.zip",
@@ -10318,14 +10323,14 @@
 "sha256": "e7a88358bd957fac"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_660_s.zip",
-"bytes": 13147,
-"sha256": "8e9bf181f26acd99"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_650_s.zip",
 "bytes": 16545,
 "sha256": "75679591b57a5418"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_660_s.zip",
+"bytes": 13147,
+"sha256": "8e9bf181f26acd99"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2021/2021_670_s.zip",
@@ -10458,14 +10463,14 @@
 "sha256": "1938d37e37b69db6"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_100_s.zip",
-"bytes": 13829,
-"sha256": "d894b26b59a7ba67"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_105_s.zip",
 "bytes": 13721,
 "sha256": "069a9c85b79ad450"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_100_s.zip",
+"bytes": 13829,
+"sha256": "d894b26b59a7ba67"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_115_s.zip",
@@ -10668,14 +10673,14 @@
 "sha256": "6804728c50008695"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_540_s.zip",
-"bytes": 13715,
-"sha256": "3bb87e566ec68e7a"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_550_s.zip",
 "bytes": 13823,
 "sha256": "6fd9fc281562715d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_540_s.zip",
+"bytes": 13715,
+"sha256": "3bb87e566ec68e7a"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_560_s.zip",
@@ -10728,14 +10733,14 @@
 "sha256": "e2518e4e63fcf10e"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_660_s.zip",
-"bytes": 13375,
-"sha256": "313e54de52fbb93b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_650_s.zip",
 "bytes": 16868,
 "sha256": "33d45abd0f8d4e98"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_660_s.zip",
+"bytes": 13375,
+"sha256": "313e54de52fbb93b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2022/2022_670_s.zip",
@@ -10788,16 +10793,6 @@
 "sha256": "3e2287a337034736"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_09_k.zip",
-"bytes": 29048,
-"sha256": "46bed038345574f2"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_10_k.zip",
-"bytes": 34734,
-"sha256": "f43bc3b469ca1429"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_11_k.zip",
 "bytes": 33966,
 "sha256": "fd7824e4a43769a6"
@@ -10806,6 +10801,16 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_12_k.zip",
 "bytes": 32381,
 "sha256": "0ce88e6ea00c4284"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_09_k.zip",
+"bytes": 29048,
+"sha256": "46bed038345574f2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2023/2023_10_k.zip",
+"bytes": 34734,
+"sha256": "f43bc3b469ca1429"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2023/2023_01_o.zip",
@@ -10883,14 +10888,14 @@
 "sha256": "35aa6de640a2e73c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_120_s.zip",
-"bytes": 15466,
-"sha256": "31d0ce00ba94d9d0"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_125_s.zip",
 "bytes": 12845,
 "sha256": "d10483d269a611e2"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_120_s.zip",
+"bytes": 15466,
+"sha256": "31d0ce00ba94d9d0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_135_s.zip",
@@ -10918,14 +10923,14 @@
 "sha256": "8884ea019493d835"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_200_s.zip",
-"bytes": 13073,
-"sha256": "66804396a5b622a8"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_205_s.zip",
 "bytes": 12922,
 "sha256": "ef5edaa17d5d0fa7"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_200_s.zip",
+"bytes": 13073,
+"sha256": "66804396a5b622a8"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_210_s.zip",
@@ -10963,14 +10968,14 @@
 "sha256": "6844852ef59a2179"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_295_s.zip",
-"bytes": 13375,
-"sha256": "4949bf4bd16ee94f"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_310_s.zip",
 "bytes": 13236,
 "sha256": "ad5ef0d40144d4d8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_295_s.zip",
+"bytes": 13375,
+"sha256": "4949bf4bd16ee94f"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_300_s.zip",
@@ -11088,6 +11093,11 @@
 "sha256": "ed17ff1e0bc2cdc1"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_566_s.zip",
+"bytes": 15256,
+"sha256": "6b7bf14db8984eb5"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_550_s.zip",
 "bytes": 13410,
 "sha256": "be5b881f179db682"
@@ -11096,11 +11106,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_560_s.zip",
 "bytes": 13490,
 "sha256": "817bfe70e01afe91"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_566_s.zip",
-"bytes": 15256,
-"sha256": "6b7bf14db8984eb5"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2023/2023_570_s.zip",
@@ -11173,14 +11178,14 @@
 "sha256": "daf23c60d787ec83"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2024/2024_03_k.zip",
-"bytes": 32301,
-"sha256": "dffd130f35bac8ef"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2024/2024_04_k.zip",
 "bytes": 31896,
 "sha256": "f5abb78d9675619b"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2024/2024_03_k.zip",
+"bytes": 32301,
+"sha256": "dffd130f35bac8ef"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/klimat/2024/2024_05_k.zip",
@@ -11313,14 +11318,14 @@
 "sha256": "71c021ffcbc7258b"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_160_s.zip",
-"bytes": 9897,
-"sha256": "e85a7e536453f19b"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_155_s.zip",
 "bytes": 9638,
 "sha256": "0f6ac6734d08f633"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_160_s.zip",
+"bytes": 9897,
+"sha256": "e85a7e536453f19b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_185_s.zip",
@@ -11393,6 +11398,11 @@
 "sha256": "074c4b81ecb019de"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_330_s.zip",
+"bytes": 11471,
+"sha256": "b18fbf70d6f08b66"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_345_s.zip",
 "bytes": 9157,
 "sha256": "c368de5c08344295"
@@ -11401,11 +11411,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_360_s.zip",
 "bytes": 9490,
 "sha256": "3fe19e6f9821ea71"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_330_s.zip",
-"bytes": 11471,
-"sha256": "b18fbf70d6f08b66"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_375_s.zip",
@@ -11433,14 +11438,14 @@
 "sha256": "af5f513217421560"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_424_s.zip",
-"bytes": 12304,
-"sha256": "384f401d1abfa6b1"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_418_s.zip",
 "bytes": 9931,
 "sha256": "379ae356e2346061"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_424_s.zip",
+"bytes": 12304,
+"sha256": "384f401d1abfa6b1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2024/2024_435_s.zip",
@@ -11653,6 +11658,11 @@
 "sha256": "1ecdadefcc35b454"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_06_o.zip",
+"bytes": 71961,
+"sha256": "4fdb319649df98c0"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_04_o.zip",
 "bytes": 69633,
 "sha256": "4a4616bc680b53b0"
@@ -11661,11 +11671,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_05_o.zip",
 "bytes": 74216,
 "sha256": "5d0175358518c581"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_06_o.zip",
-"bytes": 71961,
-"sha256": "4fdb319649df98c0"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_07_o.zip",
@@ -11683,19 +11688,14 @@
 "sha256": "86762613c38bbcc2"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_11_o.zip",
-"bytes": 83183,
-"sha256": "06922de101558a04"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_10_o.zip",
 "bytes": 76272,
 "sha256": "8310cd4c10c43d41"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_12_o.zip",
-"bytes": 80733,
-"sha256": "427e9f96fe5636ec"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_11_o.zip",
+"bytes": 83183,
+"sha256": "06922de101558a04"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_100_s.zip",
@@ -11703,14 +11703,19 @@
 "sha256": "928e365ca7c394fb"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_115_s.zip",
+"bytes": 5686,
+"sha256": "c90c6ead0ac24b0d"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_105_s.zip",
 "bytes": 5954,
 "sha256": "a0ec43eb276c29dd"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_115_s.zip",
-"bytes": 5686,
-"sha256": "c90c6ead0ac24b0d"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/2025/2025_12_o.zip",
+"bytes": 80733,
+"sha256": "427e9f96fe5636ec"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_120_s.zip",
@@ -11723,14 +11728,19 @@
 "sha256": "6af8f000a4fe4d63"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_135_s.zip",
+"bytes": 5693,
+"sha256": "d241d0003b9bbe45"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_155_s.zip",
 "bytes": 5956,
 "sha256": "190614d286802736"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_135_s.zip",
-"bytes": 5693,
-"sha256": "d241d0003b9bbe45"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_185_s.zip",
+"bytes": 6054,
+"sha256": "c5a4e478426bedb2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_160_s.zip",
@@ -11738,9 +11748,9 @@
 "sha256": "e87686b7b4c74fd7"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_185_s.zip",
-"bytes": 6054,
-"sha256": "c5a4e478426bedb2"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_205_s.zip",
+"bytes": 5949,
+"sha256": "a05ad8fcc37b557b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_195_s.zip",
@@ -11751,11 +11761,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_200_s.zip",
 "bytes": 5973,
 "sha256": "de40d065039dc055"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_205_s.zip",
-"bytes": 5949,
-"sha256": "a05ad8fcc37b557b"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_210_s.zip",
@@ -11788,6 +11793,11 @@
 "sha256": "dd9a51ab8e65accd"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_300_s.zip",
+"bytes": 5939,
+"sha256": "ff0ac5c1d9b5e4c2"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_280_s.zip",
 "bytes": 6058,
 "sha256": "93dc7aed8e46170c"
@@ -11796,11 +11806,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_295_s.zip",
 "bytes": 6156,
 "sha256": "5c9ad682b7985c9d"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_300_s.zip",
-"bytes": 5939,
-"sha256": "ff0ac5c1d9b5e4c2"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_310_s.zip",
@@ -11818,14 +11823,14 @@
 "sha256": "6c7cba2753c6706c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_360_s.zip",
-"bytes": 5963,
-"sha256": "4e78d49b8c00f33d"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_375_s.zip",
 "bytes": 7780,
 "sha256": "5d35b90ed920615a"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_360_s.zip",
+"bytes": 5963,
+"sha256": "4e78d49b8c00f33d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_385_s.zip",
@@ -11863,14 +11868,19 @@
 "sha256": "5734f886a6f4feea"
 },
 {
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_465_s.zip",
+"bytes": 8232,
+"sha256": "be84e1a048bb97b1"
+},
+{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_455_s.zip",
 "bytes": 6010,
 "sha256": "e70a0865a2f0589c"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_465_s.zip",
-"bytes": 8232,
-"sha256": "be84e1a048bb97b1"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_495_s.zip",
+"bytes": 6144,
+"sha256": "2f5a0094ccc09ef1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_469_s.zip",
@@ -11881,11 +11891,6 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_488_s.zip",
 "bytes": 6125,
 "sha256": "1af8baba2677b4d8"
-},
-{
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_495_s.zip",
-"bytes": 6144,
-"sha256": "2f5a0094ccc09ef1"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_497_s.zip",
@@ -11958,14 +11963,14 @@
 "sha256": "09a68736e6b56692"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_625_s.zip",
-"bytes": 6494,
-"sha256": "7d0e7137c95dc033"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_600_s.zip",
 "bytes": 6287,
 "sha256": "b243f28aa7b9baa8"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_625_s.zip",
+"bytes": 6494,
+"sha256": "7d0e7137c95dc033"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/2025/2025_628_s.zip",
@@ -12023,11 +12028,6 @@
 "sha256": "524e9d530cc4a444"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/1996_2000/2000_o.zip",
-"bytes": 848361,
-"sha256": "477e39b7e265846d"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_140_s.zip",
 "bytes": 69185,
 "sha256": "3211f3d29cf06741"
@@ -12043,14 +12043,14 @@
 "sha256": "b7a1f6e012f5f315"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_195_s.zip",
-"bytes": 74877,
-"sha256": "e414b379df12aa35"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_200_s.zip",
 "bytes": 67704,
 "sha256": "8274b89da70b102c"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_195_s.zip",
+"bytes": 74877,
+"sha256": "e414b379df12aa35"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_205_s.zip",
@@ -12078,24 +12078,24 @@
 "sha256": "0b144faa85a8e34a"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_235_s.zip",
-"bytes": 75068,
-"sha256": "de13eb45bacfab23"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_250_s.zip",
 "bytes": 74645,
 "sha256": "d0e4b0665ef63d65"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_270_s.zip",
-"bytes": 77242,
-"sha256": "8393139c695e6103"
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_235_s.zip",
+"bytes": 75068,
+"sha256": "de13eb45bacfab23"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_272_s.zip",
 "bytes": 72013,
 "sha256": "bef2ea75bcde962b"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_270_s.zip",
+"bytes": 77242,
+"sha256": "8393139c695e6103"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_280_s.zip",
@@ -12113,14 +12113,14 @@
 "sha256": "6055bb575136d3ef"
 },
 {
-"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_300_s.zip",
-"bytes": 76592,
-"sha256": "ecb1ab62675e4e72"
-},
-{
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_310_s.zip",
 "bytes": 57125,
 "sha256": "8462c32f16d0a70d"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_300_s.zip",
+"bytes": 76592,
+"sha256": "ecb1ab62675e4e72"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_330_s.zip",
@@ -12276,6 +12276,11 @@
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_600_s.zip",
 "bytes": 75684,
 "sha256": "872955e14dc4e6ed"
+},
+{
+"url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/opad/1996_2000/2000_o.zip",
+"bytes": 848361,
+"sha256": "477e39b7e265846d"
 },
 {
 "url": "https://danepubliczne.imgw.pl/data/dane_pomiarowo_obserwacyjne/dane_meteorologiczne/dobowe/synop/1996_2000/1996_2000_625_s.zip",
