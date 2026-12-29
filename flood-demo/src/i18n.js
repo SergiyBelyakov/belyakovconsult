@@ -14,6 +14,15 @@ const FP = M.focalPeak;
 const yrs = D.snow.years;
 const snowOld = yrs.filter(r => r.y <= 2013), snowNew = yrs.filter(r => r.y >= 2014);
 const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+// найбільший пік після зими зі снігом нижче медіани (за висотою на станціях)
+const lowSnowFlood = (() => {
+  const v = yrs.map(r => r.snowMax).filter(Number.isFinite).sort((a, b) => a - b); if (!v.length) return null;
+  const med = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+  const qs = yrs.map(r => r.qmax).filter(Number.isFinite).sort((a, b) => a - b);
+  const qmed = qs.length % 2 ? qs[(qs.length - 1) / 2] : (qs[qs.length / 2 - 1] + qs[qs.length / 2]) / 2;
+  const c = yrs.filter(r => r.snowMax < med && r.qmax > qmed).sort((a, b) => b.qmax - a.qmax);
+  return c.length ? { ...c[0], n: c.length, med, qmed } : null;
+})();
 const bestVal = RUNOFF.filter(k => k !== 'clim').reduce((b, k) => (RM[k].val.kge > RM[b].val.kge ? k : b), 'gr4j');
 const corrBest = Object.entries(D.snow.corr).sort((a, b) => b[1].rho_max - a[1].rho_max)[0];
 const V = D.snow.valid;
@@ -146,7 +155,7 @@ const uk = {
     cX: 'висота снігу, см', cY: 'пік витрати, м³/с', cOld: `зими до 2013`, cNew: 'зими з 2014',
     rTitle: 'Що краще підказує пік', rSub: 'Рангова кореляція Спірмена з піком витрати, 25 зим (рубіновий: p < 0,05).',
     pred: { snowMax: 'Висота снігу (станції)', sweMax: 'Запас води в снігу (модель)', snowDays: 'Дні зі снігом (станції)', modisDays: 'Дні суцільного снігу (MODIS)' },
-    rNote: (fmt, rows) => `Найтісніше з піком пов’язана ознака «${uk.sn.pred[rows[0].k].toLowerCase()}» (ρ = ${fmt.num(rows[0].rho_max, 2)}). Дні суцільного снігу за MODIS дають ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: супутник добре бачить, чи є сніг, але не скільки в ньому води. Великі повені бувають і після малосніжних зим, коли ґрунт уже насичений дощами.`,
+    rNote: (fmt, rows) => `Найтісніше з піком пов’язана ознака «${uk.sn.pred[rows[0].k].toLowerCase()}» (ρ = ${fmt.num(rows[0].rho_max, 2)}). Дні суцільного снігу за MODIS дають ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: супутник добре бачить, чи є сніг, але не скільки в ньому води. ${lowSnowFlood ? `Але великі повені бувають і після малосніжних зим: ${lowSnowFlood.n} ${plUk(lowSnowFlood.n, ['зима', 'зими', 'зим'])} зі снігом нижче медіани мали пік вище медіани, найбільший ${fmt.int(lowSnowFlood.qmax)} м³/с у ${lowSnowFlood.y} році після снігу до ${fmt.int(lowSnowFlood.snowMax)} см.` : ''}`,
     mTitle: 'Модель снігу CemaNeige проти MODIS',
     mSub: 'Частка снігового покриву моделі порівнюється з MODIS з листопада по травень.',
     mKv: fmt => [
@@ -218,9 +227,10 @@ const uk = {
       ['Опади', fmt.int(RG.cal.p) + ' мм', fmt.int(RG.val.p) + ' мм'],
       ['Температура', fmt.num(RG.cal.t, 1) + ' °C', fmt.num(RG.val.t, 1) + ' °C'],
       ['Днів зі снігом на рік', fmt.int(RG.cal.snow_days), fmt.int(RG.val.snow_days)],
+      ['Потенційне випаровування (Oudin)', fmt.int(RG.cal.pet) + ' мм', fmt.int(RG.val.pet) + ' мм'],
       ['Частка опадів у стоці', fmt.num(RG.coef_cal, 2), fmt.num(RG.coef_val, 2)],
     ],
-    dNote: fmt => `Опадів стало менше на ${fmt.int((1 - RG.val.p / RG.cal.p) * 100)}%, а стоку на ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%: тепліше на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C, снігу вдвічі менше, більше води випаровується. Модель, навчена на минулому десятилітті, тут переоцінює повені. Для прогнозів її треба перекалібровувати на свіжих роках.`,
+    dNote: fmt => `Опадів стало менше на ${fmt.int((1 - RG.val.p / RG.cal.p) * 100)}%, а стоку на ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%: тепліше на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C, днів зі снігом на ${fmt.int((1 - RG.val.snow_days / RG.cal.snow_days) * 100)}% менше, потенційне випаровування за Oudin більше на ${fmt.int((RG.val.pet / RG.cal.pet - 1) * 100)}%. Моделі, навчені на минулому десятилітті, тут переоцінюють стік. Для прогнозів їх треба перекалібровувати на свіжих роках.`,
     pTitle: 'Параметри GR4J і CemaNeige', pSub: 'Підібрані differential evolution на KGE стоку',
     pKv: fmt => {
       const a = D.runoff.params.gr4j_cn.x, b = D.runoff.params.gr4j_cn_modis.x;
@@ -231,7 +241,7 @@ const uk = {
     sTitle: 'Супутниковий витратомір', sSub: fmt => `Площа тимчасової води на радарних знімках Sentinel-1 проти витрати в Бурзині в той самий день, весни ${sat ? sat.years[0] + '-' + sat.years[sat.years.length - 1] : ''}.`,
     sX: 'вода на знімку, км²', sY: 'витрата, м³/с',
     sFit: (f, fmt) => `ρ зі стоком; похибка «залиш рік» ${fmt.int(f.loyo_mape)}% (медіана), ${f.n} знімків`,
-    sNote: (fmt, k, f) => `Витратомір із супутника тут не спрацював. Найкраща радарна модель («${uk.wm[k]}») пов’язана зі стоком лише на ρ = ${fmt.num(f.rho, 2)}, а коли рік не брав участі в підборі кривої, медіанна похибка витрати ${fmt.int(f.loyo_mape)}% і крива не краща за середнє (NSE логарифмів ${fmt.num(f.loyo_nse_log, 2)}). Повінь Бебжі розливається під осокою й очеретом, де радар C-діапазону не бачить відкритої води, а взимку воду ховає крига. Радар корисний для карти розливу, але не замінить гідропост.`,
+    sNote: (fmt, k, f) => `Витратомір із супутника тут не спрацював. Найкраща радарна модель («${uk.wm[k]}») пов’язана зі стоком лише на ρ = ${fmt.num(f.rho, 2)}, а коли рік не брав участі в підборі кривої, медіанна похибка витрати ${fmt.int(f.loyo_mape)}% і крива не краща за середнє (NSE логарифмів ${fmt.num(f.loyo_nse_log, 2)}). Найімовірніше, повінь Бебжі розливається серед осоки й очерету, де радар C-діапазону не бачить відкритої води, а взимку воду ховає крига. Радар корисний для карти розливу, але не замінить гідропост.`,
   },
   m: {
     srcTitle: 'Джерела даних', srcSub: 'Усі відкриті, з вільним використанням за умови посилання',
@@ -382,7 +392,7 @@ const en = {
     cX: 'snow depth, cm', cY: 'peak discharge, m³/s', cOld: 'winters to 2013', cNew: 'winters from 2014',
     rTitle: 'What hints at the peak best', rSub: 'Spearman rank correlation with peak discharge, 25 winters (ruby: p < 0.05).',
     pred: { snowMax: 'Snow depth (stations)', sweMax: 'Water in the snowpack (model)', snowDays: 'Snow days (stations)', modisDays: 'Days of full snow cover (MODIS)' },
-    rNote: (fmt, rows) => `The peak is most closely tied to ${en.sn.pred[rows[0].k].toLowerCase()} (ρ = ${fmt.num(rows[0].rho_max, 2)}). Days of full snow cover from MODIS give ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: the satellite sees well whether there is snow, but not how much water it holds. Large floods also follow winters with little snow when the soil is already soaked by rain.`,
+    rNote: (fmt, rows) => `The peak is most closely tied to ${en.sn.pred[rows[0].k].toLowerCase()} (ρ = ${fmt.num(rows[0].rho_max, 2)}). Days of full snow cover from MODIS give ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: the satellite sees well whether there is snow, but not how much water it holds. ${lowSnowFlood ? `But large floods also follow winters with little snow: ${lowSnowFlood.n} winters with snow below the median had a peak above the median, the largest ${fmt.int(lowSnowFlood.qmax)} m³/s in ${lowSnowFlood.y} after snow of up to ${fmt.int(lowSnowFlood.snowMax)} cm.` : ''}`,
     mTitle: 'CemaNeige snow model against MODIS',
     mSub: 'The model’s snow cover fraction is compared with MODIS from November to May.',
     mKv: fmt => [
@@ -454,9 +464,10 @@ const en = {
       ['Precipitation', fmt.int(RG.cal.p) + ' mm', fmt.int(RG.val.p) + ' mm'],
       ['Temperature', fmt.num(RG.cal.t, 1) + ' °C', fmt.num(RG.val.t, 1) + ' °C'],
       ['Snow days a year', fmt.int(RG.cal.snow_days), fmt.int(RG.val.snow_days)],
+      ['Potential evaporation (Oudin)', fmt.int(RG.cal.pet) + ' mm', fmt.int(RG.val.pet) + ' mm'],
       ['Share of precipitation in runoff', fmt.num(RG.coef_cal, 2), fmt.num(RG.coef_val, 2)],
     ],
-    dNote: fmt => `Precipitation fell by ${fmt.int((1 - RG.val.p / RG.cal.p) * 100)}%, runoff by ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%: ${fmt.num(RG.val.t - RG.cal.t, 1)} °C warmer, half the snow, more water evaporates. A model trained on the previous decade overestimates floods here. For forecasts it has to be recalibrated on recent years.`,
+    dNote: fmt => `Precipitation fell by ${fmt.int((1 - RG.val.p / RG.cal.p) * 100)}%, runoff by ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%: ${fmt.num(RG.val.t - RG.cal.t, 1)} °C warmer, ${fmt.int((1 - RG.val.snow_days / RG.cal.snow_days) * 100)}% fewer snow days, Oudin potential evaporation ${fmt.int((RG.val.pet / RG.cal.pet - 1) * 100)}% higher. Models trained on the previous decade overestimate runoff here. For forecasts they have to be recalibrated on recent years.`,
     pTitle: 'GR4J and CemaNeige parameters', pSub: 'Tuned by differential evolution on runoff KGE',
     pKv: fmt => {
       const a = D.runoff.params.gr4j_cn.x, b = D.runoff.params.gr4j_cn_modis.x;
@@ -467,7 +478,7 @@ const en = {
     sTitle: 'A satellite gauge', sSub: fmt => `Temporary water area in Sentinel-1 radar images against discharge at Burzyn on the same day, springs ${sat ? sat.years[0] + '-' + sat.years[sat.years.length - 1] : ''}.`,
     sX: 'water in the image, km²', sY: 'discharge, m³/s',
     sFit: (f, fmt) => `ρ with runoff; leave-one-year-out error ${fmt.int(f.loyo_mape)}% (median), ${f.n} images`,
-    sNote: (fmt, k, f) => `A gauge from space did not work here. The best radar model (“${en.wm[k]}”) is linked to runoff by only ρ = ${fmt.num(f.rho, 2)}, and when the year took no part in fitting the curve, the median discharge error is ${fmt.int(f.loyo_mape)}% and the curve is no better than the mean (NSE of logs ${fmt.num(f.loyo_nse_log, 2)}). The Biebrza flood spreads under sedge and reeds, where C-band radar sees no open water, and in winter ice hides the water. Radar is useful for mapping the flood, but it will not replace a gauge.`,
+    sNote: (fmt, k, f) => `A gauge from space did not work here. The best radar model (“${en.wm[k]}”) is linked to runoff by only ρ = ${fmt.num(f.rho, 2)}, and when the year took no part in fitting the curve, the median discharge error is ${fmt.int(f.loyo_mape)}% and the curve is no better than the mean (NSE of logs ${fmt.num(f.loyo_nse_log, 2)}). Most likely the Biebrza flood spreads among sedge and reeds, where C-band radar sees no open water, and in winter ice hides the water. Radar is useful for mapping the flood, but it will not replace a gauge.`,
   },
   m: {
     srcTitle: 'Data sources', srcSub: 'All open, free to use with attribution',

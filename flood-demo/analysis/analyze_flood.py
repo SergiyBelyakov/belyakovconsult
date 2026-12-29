@@ -24,7 +24,7 @@ from data_imgw import hydro, meteo, station_coords, ice
 from runoff import forcing, models, obs_q, CAL, VAL
 from snow import load_modis, scf_daily, station_validation, confusion, melt_date, winters
 from mapgeo import Frame, background
-from hydro_models import kge, nse
+from hydro_models import oudin_pet, kge, nse
 
 PUB = HERE.parent / 'public' / 'flood'
 PUB.mkdir(parents=True, exist_ok=True)
@@ -134,7 +134,8 @@ runoff = {'metrics': R['res'], 'params': R['params'], 'peaks': peaks_val, 'peaks
 def per(mask):
     return {'q': r(np.nanmean(q_m3s.values[mask]), 2), 'p': r(np.nanmean(f.p.values[mask]) * 365.25, 0),
             't': r(np.nanmean(f.tmean.values[mask]), 2), 'runoff_mm': r(np.nanmean(Qo[mask]) * 365.25, 0),
-            'snow_days': r(np.nanmean((f.snow.values[mask] >= 1)) * 365.25, 0)}
+            'snow_days': r(np.nanmean((f.snow.values[mask] >= 1)) * 365.25, 0),
+            'pet': r(np.nanmean(oudin_pet(f.tmean.values[mask], idx.dayofyear.values[mask], 53.55)) * 365.25, 0)}
 calm = (idx >= CAL[0]) & (idx <= CAL[1]); valm = (idx >= VAL[0]) & (idx <= VAL[1])
 runoff['regime'] = {'cal': per(calm), 'val': per(valm)}
 runoff['regime']['coef_cal'] = r(runoff['regime']['cal']['runoff_mm'] / runoff['regime']['cal']['p'], 3)

@@ -1,6 +1,6 @@
 ---
 title: "When the spring water comes: what satellites can tell, and what they cannot"
-description: "The spring flood on the Biebrza: how many days lie between snow melt and the peak, why optical images see snow as water, why radar mistakes wet snow for a flood, and why a runoff model must be checked on new years."
+description: "The Biebrza spring flood: days from snow melt to the peak, why images see snow as water and why radar mistakes wet snow for a flood."
 date: 2027-05-24
 draft: true
 services: [geospatial-analysis, data-analysis, data-quality]
