@@ -61,13 +61,16 @@ def osm_rivers():
     """Річки й струмки з витягів Geofabrik для Підляського і Вармінсько-Мазурського воєводств."""
     feats = []
     for reg in ['podlaskie', 'warminsko-mazurskie']:
-        url = f'https://download.geofabrik.de/europe/poland/{reg}-latest.osm.pbf'
         pbf = TMP / f'{reg}.osm.pbf'
-        for i in range(3):
-            r = subprocess.run(['curl', '-4', '-sSfL', '--retry', '3', '-o', str(pbf), url])
-            if r.returncode == 0:
+        # Geofabrik, запасне дзеркало OSM France (як у демо якості повітря)
+        for url in [f'https://download.geofabrik.de/europe/poland/{reg}-latest.osm.pbf',
+                    f'http://download.openstreetmap.fr/extracts/europe/poland/{reg}.osm.pbf'] * 2:
+            r = subprocess.run(['curl', '-4', '-L', '-sS', '--fail', '--retry', '4', '--retry-all-errors', '--connect-timeout', '30',
+                                '-o', str(pbf), url])
+            if r.returncode == 0 and pbf.exists() and pbf.stat().st_size > 1e6:
                 break
-            time.sleep(10)
+            log('download failed', url, r.returncode)
+            time.sleep(15)
         SOURCES.append({'url': url, 'bytes': pbf.stat().st_size})
         flt = TMP / f'{reg}.water.osm.pbf'
         subprocess.run(['osmium', 'tags-filter', '-O', '-o', str(flt), str(pbf), 'w/waterway=river,stream,canal'], check=True)
