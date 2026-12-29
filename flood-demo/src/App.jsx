@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGS, STRINGS } from './i18n.js';
-import { makeFmt } from '../../fires-demo/src/format.js';
+import { makeFmt } from './format.js';
 import { Icon } from '../../dashboard/src/icons.jsx';
 import { Button, Segmented, Toast } from '../../dashboard/src/ui.jsx';
 import { LeadModal } from '../../dashboard/src/lead.jsx';

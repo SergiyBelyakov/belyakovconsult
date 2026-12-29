@@ -72,10 +72,11 @@ seen = {}
 gl = []
 for g in gauges:
     st = qstat.get(g['code'], {})
-    if not st or st.get('nq', 0) < 1000 or g.get('area_km2', 0) < 100:
-        continue
+    if not st or st.get('nq', 0) < 1000 or g.get('area_km2', 0) < 100 or g.get('snap_m', 0) > 500:
+        continue                                      # Осовець 2 (Рудзький канал) прилипає до Бебжі: його водозбір хибний
     x, y = fr.ll(g['lon'], g['lat'])
-    gl.append({'code': g['code'], 'name': g['name'], 'river': g['river'], 'x': x, 'y': y, 'area': round(g['area_km2']),
+    gl.append({'code': g['code'], 'name': g['name'], 'river': g['river'], 'x': x, 'y': y,
+               'area': round(basin_km2) if g['code'] == GAUGE['code'] else round(g['area_km2']),
                'q': r(st['q'], 2), 'qs': r(st['q'] / g['area_km2'] * 1000, 2), 'alarm': g.get('alarm'), 'warn': g.get('warn'),
                'main': g['code'] == GAUGE['code']})
 from grid20 import AOI_LL
