@@ -115,3 +115,22 @@ hand in basin p50/p90 [ 8.96854019 28.75093842]
 jrc occ>50 km2 in basin 73.026 wc classes (array([10, 20, 30, 40, 50, 60, 80, 90], dtype=uint8), array([481488,      2, 480222, 465281,  17732,   1284,  23039,  22148]))
 rivers kept 347
 done basin area km2 5368.3
+grid60 2712 2848 | 60.00, 0.00, 538860.00|
+| 0.00,-60.00, 6037740.00|
+| 0.00, 0.00, 1.00|
+dem tiles 12
+dem 30.988993 321.67175 0.0
+Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_basin.py", line 246, in <module>
+    main()
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_basin.py", line 101, in main
+    rivers = osm_rivers()
+             ^^^^^^^^^^^^
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_basin.py", line 71, in osm_rivers
+    SOURCES.append({'url': url, 'bytes': pbf.stat().st_size})
+                                         ^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/basin/podlaskie.osm.pbf'
+
