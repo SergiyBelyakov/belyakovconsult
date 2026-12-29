@@ -1,33 +1,5 @@
 [
  {
-  "code": "153220100",
-  "name": "Burzyn",
-  "river": "Biebrza",
-  "lon": 22.4592,
-  "lat": 53.2742,
-  "alarm": "400",
-  "warn": "380",
-  "zero": "98.942",
-  "km": "7.88",
-  "area_km2": 5368.3,
-  "snap_m": 8,
-  "label": 1
- },
- {
-  "code": "153220170",
-  "name": "Osowiec",
-  "river": "Biebrza",
-  "lon": 22.6386,
-  "lat": 53.4831,
-  "alarm": "430",
-  "warn": "400",
-  "zero": "103.597",
-  "km": "51.23",
-  "area_km2": 4315.7,
-  "snap_m": 36,
-  "label": 2
- },
- {
   "code": "153220250",
   "name": "Dolistowo stare",
   "river": "Biebrza",
@@ -37,9 +9,9 @@
   "warn": null,
   "zero": "105.949",
   "km": "76.9",
-  "area_km2": 3064.7,
+  "area_km2": 3095.8,
   "snap_m": 63,
-  "label": 3
+  "label": 1
  },
  {
   "code": "153220260",
@@ -51,9 +23,9 @@
   "warn": "270",
   "zero": "108.151",
   "km": "84.1",
-  "area_km2": 1342.6,
+  "area_km2": 1375.5,
   "snap_m": 34,
-  "label": 4
+  "label": 2
  },
  {
   "code": "153220080",
@@ -65,9 +37,23 @@
   "warn": "190",
   "zero": "114.009",
   "km": "33.22",
-  "area_km2": 983.8,
+  "area_km2": 1025.2,
   "snap_m": 53,
-  "label": 5
+  "label": 3
+ },
+ {
+  "code": "153220280",
+  "name": "Białobrzegi",
+  "river": "Netta",
+  "lon": 22.9664,
+  "lat": 53.8042,
+  "alarm": "240",
+  "warn": "200",
+  "zero": "116.435",
+  "km": "32.64",
+  "area_km2": 975.0,
+  "snap_m": 113,
+  "label": 4
  },
  {
   "code": "153230070",
@@ -81,7 +67,7 @@
   "km": "109.26",
   "area_km2": 862.0,
   "snap_m": 38,
-  "label": 6
+  "label": 5
  },
  {
   "code": "153220220",
@@ -93,9 +79,9 @@
   "warn": null,
   "zero": "112.524",
   "km": "44.02",
-  "area_km2": 749.2,
+  "area_km2": 735.7,
   "snap_m": 59,
-  "label": 7
+  "label": 6
  },
  {
   "code": "153220060",
@@ -107,9 +93,9 @@
   "warn": "200",
   "zero": "119.807",
   "km": "58.4",
-  "area_km2": 665.2,
+  "area_km2": 706.6,
   "snap_m": 38,
-  "label": 8
+  "label": 7
  },
  {
   "code": "153220200",
@@ -121,9 +107,9 @@
   "warn": "140",
   "zero": "116.022",
   "km": "55.67",
-  "area_km2": 664.8,
+  "area_km2": 651.3,
   "snap_m": 42,
-  "label": 9
+  "label": 8
  },
  {
   "code": "153220190",
@@ -135,9 +121,9 @@
   "warn": "225",
   "zero": "116.162",
   "km": "55.96",
-  "area_km2": 661.7,
+  "area_km2": 648.2,
   "snap_m": 15,
-  "label": 10
+  "label": 9
  },
  {
   "code": "153230020",
@@ -149,9 +135,9 @@
   "warn": "290",
   "zero": "111.732",
   "km": "13.41",
-  "area_km2": 645.7,
+  "area_km2": 643.9,
   "snap_m": 40,
-  "label": 11
+  "label": 10
  },
  {
   "code": "153220150",
@@ -163,23 +149,9 @@
   "warn": null,
   "zero": "117.834",
   "km": "71.09",
-  "area_km2": 501.8,
+  "area_km2": 578.8,
   "snap_m": 13,
-  "label": 12
- },
- {
-  "code": "153220090",
-  "name": "Czachy",
-  "river": "Wissa",
-  "lon": 22.4461,
-  "lat": 53.3781,
-  "alarm": "360",
-  "warn": "320",
-  "zero": "102.111",
-  "km": "6.28",
-  "area_km2": 497.2,
-  "snap_m": 41,
-  "label": 13
+  "label": 11
  },
  {
   "code": "153220290",
@@ -191,9 +163,9 @@
   "warn": null,
   "zero": "121.795",
   "km": "3",
-  "area_km2": 389.7,
+  "area_km2": 398.5,
   "snap_m": 74,
-  "label": 14
+  "label": 12
  },
  {
   "code": "153220110",
@@ -205,9 +177,9 @@
   "warn": null,
   "zero": "121.848",
   "km": "89.55",
-  "area_km2": 384.5,
-  "snap_m": 91,
-  "label": 15
+  "area_km2": 385.0,
+  "snap_m": 36,
+  "label": 13
  },
  {
   "code": "153220240",
@@ -219,9 +191,23 @@
   "warn": null,
   "zero": "145.038",
   "km": "72.48",
-  "area_km2": 305.3,
+  "area_km2": 297.4,
   "snap_m": 6,
-  "label": 16
+  "label": 14
+ },
+ {
+  "code": "154220030",
+  "name": "Małe wronki",
+  "river": "Ełk",
+  "lon": 22.2219,
+  "lat": 54.0217,
+  "alarm": null,
+  "warn": null,
+  "zero": "128.307",
+  "km": "89.33",
+  "area_km2": 282.3,
+  "snap_m": 32,
+  "label": 15
  },
  {
   "code": "153230130",
@@ -235,35 +221,21 @@
   "km": "7.04",
   "area_km2": 259.3,
   "snap_m": 5,
-  "label": 17
+  "label": 16
  },
  {
-  "code": "154220030",
-  "name": "Małe wronki",
-  "river": "Ełk",
-  "lon": 22.2219,
-  "lat": 54.0217,
+  "code": "154220020",
+  "name": "Borki",
+  "river": "Jez. Litygajno",
+  "lon": 22.1714,
+  "lat": 54.1,
   "alarm": null,
   "warn": null,
-  "zero": "128.307",
-  "km": "89.33",
-  "area_km2": 240.1,
-  "snap_m": 32,
-  "label": 18
- },
- {
-  "code": "153220160",
-  "name": "Osowiec 2",
-  "river": "Ełk (Kanał Rudzki)",
-  "lon": 22.6267,
-  "lat": 53.4867,
-  "alarm": "490",
-  "warn": "460",
-  "zero": "103.591",
-  "km": "1.16",
-  "area_km2": 124.5,
-  "snap_m": 73,
-  "label": 19
+  "zero": "131.445",
+  "km": "96.2",
+  "area_km2": 224.5,
+  "snap_m": 202,
+  "label": 17
  },
  {
   "code": "153220050",
@@ -276,21 +248,49 @@
   "zero": "118.591",
   "km": "50.91",
   "area_km2": 75.5,
-  "snap_m": 95,
+  "snap_m": 67,
+  "label": 18
+ },
+ {
+  "code": "153220100",
+  "name": "Burzyn",
+  "river": "Biebrza",
+  "lon": 22.4592,
+  "lat": 53.2742,
+  "alarm": "400",
+  "warn": "380",
+  "zero": "98.942",
+  "km": "7.88",
+  "area_km2": 43.1,
+  "snap_m": 367,
+  "label": 19
+ },
+ {
+  "code": "153220160",
+  "name": "Osowiec 2",
+  "river": "Ełk (Kanał Rudzki)",
+  "lon": 22.6267,
+  "lat": 53.4867,
+  "alarm": "490",
+  "warn": "460",
+  "zero": "103.591",
+  "km": "1.16",
+  "area_km2": 37.3,
+  "snap_m": 903,
   "label": 20
  },
  {
-  "code": "154220020",
-  "name": "Borki",
-  "river": "Jez. Litygajno",
-  "lon": 22.1714,
-  "lat": 54.1,
-  "alarm": null,
-  "warn": null,
-  "zero": "131.445",
-  "km": "96.2",
-  "area_km2": 45.7,
-  "snap_m": 495,
+  "code": "153220170",
+  "name": "Osowiec",
+  "river": "Biebrza",
+  "lon": 22.6386,
+  "lat": 53.4831,
+  "alarm": "430",
+  "warn": "400",
+  "zero": "103.597",
+  "km": "51.23",
+  "area_km2": 37.3,
+  "snap_m": 1734,
   "label": 21
  },
  {
@@ -322,17 +322,17 @@
   "label": 23
  },
  {
-  "code": "153220280",
-  "name": "Białobrzegi",
-  "river": "Netta",
-  "lon": 22.9664,
-  "lat": 53.8042,
-  "alarm": "240",
-  "warn": "200",
-  "zero": "116.435",
-  "km": "32.64",
-  "area_km2": 31.3,
-  "snap_m": 113,
+  "code": "153220090",
+  "name": "Czachy",
+  "river": "Wissa",
+  "lon": 22.4461,
+  "lat": 53.3781,
+  "alarm": "360",
+  "warn": "320",
+  "zero": "102.111",
+  "km": "6.28",
+  "area_km2": 25.5,
+  "snap_m": 336,
   "label": 24
  },
  {
