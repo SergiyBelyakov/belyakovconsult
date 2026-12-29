@@ -1,0 +1,23 @@
+grid 2779 2826 items 175 passes 117 14 s
+('20210202', 'SENTINEL-1B', 29, 'ascending') cover 0.998 otsu -10.88 {'vv_fixed': 35.168, 'vv_otsu': 2342.384, 'vh_fixed': 61.235} 106 s
+('20210203', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -10.62 {'vv_fixed': 2.216, 'vv_otsu': 2562.035, 'vh_fixed': 0.005} 156 s
+('20210204', 'SENTINEL-1B', 51, 'descending') skip coverage 0.152
+('20210204', 'SENTINEL-1B', 58, 'ascending') skip coverage 0.0
+('20210205', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -10.12 {'vv_fixed': 4.296, 'vv_otsu': 2226.832, 'vh_fixed': 0.474} 109 s
+('20210206', 'SENTINEL-1B', 80, 'descending') skip coverage 0.299
+('20210208', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -11.12 {'vv_fixed': 19.739, 'vv_otsu': 2488.774, 'vh_fixed': 48.293} 107 s
+('20210209', 'SENTINEL-1B', 131, 'ascending') cover 1.0 otsu -10.38 {'vv_fixed': 0.738, 'vv_otsu': 2257.579, 'vh_fixed': 0.051} 110 s
+('20210210', 'SENTINEL-1A', 51, 'descending') cover 0.545 otsu -10.12 {'vv_fixed': 0.19, 'vv_otsu': 1285.08, 'vh_fixed': 0.002} 67 s
+('20210210', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
+('20210211', 'SENTINEL-1B', 153, 'descending') cover 1.0 otsu -10.62 {'vv_fixed': 3.789, 'vv_otsu': 2275.469, 'vh_fixed': 22.123} 160 s
+('20210212', 'SENTINEL-1A', 80, 'descending') cover 0.3 otsu -11.12 {'vv_fixed': 0.87, 'vv_otsu': 681.47, 'vh_fixed': 0.056} 62 s
+('20210214', 'SENTINEL-1B', 29, 'ascending') cover 0.998 otsu -10.88 {'vv_fixed': 1.446, 'vv_otsu': 2693.248, 'vh_fixed': 44.888} 124 s
+('20210215', 'SENTINEL-1A', 131, 'ascending') cover 1.0 otsu -10.62 {'vv_fixed': 0.003, 'vv_otsu': 2119.482, 'vh_fixed': 0.002} 120 s
+('20210216', 'SENTINEL-1B', 51, 'descending') skip coverage 0.152
+('20210216', 'SENTINEL-1B', 58, 'ascending') skip coverage 0.0
+('20210217', 'SENTINEL-1A', 153, 'descending') cover 1.0 otsu -10.62 {'vv_fixed': 1.211, 'vv_otsu': 2285.939, 'vh_fixed': 0.222} 100 s
+('20210218', 'SENTINEL-1B', 80, 'descending') skip coverage 0.299
+('20210220', 'SENTINEL-1A', 29, 'ascending') cover 0.998 otsu -12.12 {'vv_fixed': 19.075, 'vv_otsu': 3489.23, 'vh_fixed': 284.768} 106 s
+('20210221', 'SENTINEL-1B', 131, 'ascending') cover 1.0 otsu -11.62 {'vv_fixed': 2.784, 'vv_otsu': 3531.71, 'vh_fixed': 2.696} 121 s
+('20210222', 'SENTINEL-1A', 51, 'descending') cover 0.547 otsu -10.12 {'vv_fixed': 0.005, 'vv_otsu': 1162.392, 'vh_fixed': 0.0} 62 s
+('20210222', 'SENTINEL-1A', 58, 'ascending') skip coverage 0.0
