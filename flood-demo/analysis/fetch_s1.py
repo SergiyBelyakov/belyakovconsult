@@ -21,6 +21,9 @@ from grid20 import grid, bbox_ll, warp, statics, otsu, aoi_window
 TASK = sys.argv[1] if len(sys.argv) > 1 else 's1-2021'
 P = TASK.split('-')
 MODE = P[0]; YEAR = int(P[1])
+TEST = MODE == 's1t'                        # перевірка: два проходи березня з картами
+if TEST:
+    MODE = 's1maps'
 MAP_DATES = [f'{YEAR}{d}' for d in P[2:]] if MODE == 's1maps' else []
 RES = 40.0 if MODE == 's1y' else 20.0
 PX_KM2 = RES * RES / 1e6
@@ -31,9 +34,10 @@ MODELS = ['vv_fixed', 'vv_otsu', 'vh_fixed', 'change']
 
 def mosaic(items, T, W, H):
     vv = np.zeros((H, W), np.float32); vh = np.zeros((H, W), np.float32)
+    lvl = 1 if RES >= 40 else 0                         # огляд COG: 20 м (рівень 0) або 40 м (рівень 1) замість 10 м
     for it in items:
-        a = warp(it.assets['vv'].href, T, W, H, Resampling.average, 'float32', -32768)
-        b = warp(it.assets['vh'].href, T, W, H, Resampling.average, 'float32', -32768)
+        a = warp(it.assets['vv'].href, T, W, H, Resampling.average, 'float32', -32768, ovr=lvl)
+        b = warp(it.assets['vh'].href, T, W, H, Resampling.average, 'float32', -32768, ovr=lvl)
         m = (a > 0) & (vv <= 0)
         vv[m] = a[m]; vh[m] = b[m]
     valid = vv > 0
@@ -84,11 +88,17 @@ def main():
     items = list(cat.search(collections=['sentinel-1-rtc'], bbox=bb, datetime=f'{YEAR}-02-01/{YEAR}-05-31').items())
     by = group(items)
     log('grid', W, H, 'items', len(items), 'passes', len(by), f'{time.time() - t0:.0f} s')
+    keys = sorted(by)
+    if TEST:
+        keys = [k for k in keys if k[0][4:6] == '03'][:2]
+        log('test passes', keys)
+    if MAP_DATES:
+        keys = [max([k for k in keys if k[0] == d], key=lambda k: len(by[k])) for d in MAP_DATES if any(k[0] == d for k in keys)]
     refs = {}
     if MODE in ('s1', 's1maps'):
         ritems = list(cat.search(collections=['sentinel-1-rtc'], bbox=bb, datetime=f'{YEAR - 1}-08-01/{YEAR - 1}-10-31').items())
         rby = group(ritems)
-        orbits = sorted({k[2] for k in by})
+        orbits = sorted({k[2] for k in keys})
         for orb in orbits:
             ks = sorted([k for k in rby if k[2] == orb])
             ks = [ks[i] for i in np.linspace(0, len(ks) - 1, min(5, len(ks))).round().astype(int)] if ks else []
@@ -108,9 +118,6 @@ def main():
     water_ref = (occ >= 90) & (wc == 80) & ev
     land_ref = (occ == 0) & (hand >= 5) & np.isin(wc, (10, 50)) & ev
     res = []
-    keys = sorted(by)
-    if MAP_DATES:
-        keys = [max([k for k in keys if k[0] == d], key=lambda k: len(by[k])) for d in MAP_DATES if any(k[0] == d for k in keys)]
     for k in keys:
         try:
             t1 = time.time()

@@ -410,5 +410,6 @@ if wr:
                                    'km2_on_snow', 'recall_permanent_water', 'false_alarm_stable_land'], wr)
 OUT_JS.write_text('// Згенеровано flood-demo/analysis/analyze_flood.py. Не редагувати вручну.\nexport const D = ' +
                   json.dumps(D, ensure_ascii=False, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o)) + ';\n', encoding='utf8')
+(CACHE / 'numbers.json').write_text(json.dumps(P, ensure_ascii=False, indent=1, default=str), encoding='utf8')
 print(json.dumps(P, ensure_ascii=False, indent=1, default=str))
 print('data.js', round(OUT_JS.stat().st_size / 1024), 'КБ; series.json', round((PUB / 'series.json').stat().st_size / 1024), 'КБ')

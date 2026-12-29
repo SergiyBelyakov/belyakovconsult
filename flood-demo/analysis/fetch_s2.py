@@ -19,9 +19,10 @@ from grid20 import grid, bbox_ll, warp, statics, otsu
 
 TASK = sys.argv[1] if len(sys.argv) > 1 else 's2-2021'
 P = TASK.split('-')
-MAPS = P[0] == 's2maps'
+MAPS = P[0] in ('s2maps', 's2t')
+TEST = P[0] == 's2t'                        # перевірка: дві ясні дати березня з картами
 YEAR = int(P[1])
-MAP_DATES = [f'{YEAR}{d}' for d in P[2:]] if MAPS else []
+MAP_DATES = [f'{YEAR}{d}' for d in P[2:]] if P[0] == 's2maps' else []
 log = log_to(RAW / f'log_{TASK}.txt')
 OUT = RAW / ('s2maps' if MAPS else 's2'); OUT.mkdir(parents=True, exist_ok=True)
 BANDS = ['B02', 'B03', 'B04', 'B08', 'B11', 'B12']
@@ -41,7 +42,8 @@ def load_date(items, T, W, H):
             continue
         scl[need] = s[need]
         for b in BANDS:
-            a = warp(it.assets[b].href, T, W, H, Resampling.average, 'float32', 0)
+            # смуги 10 м читаються з огляду 20 м (рівень 0), смуги 20 м повністю
+            a = warp(it.assets[b].href, T, W, H, Resampling.average, 'float32', 0, ovr=0 if b in ('B02', 'B03', 'B04', 'B08') else None)
             bands[b][need] = (a[need] - off) / 10000.0
     return bands, scl
 
@@ -102,6 +104,9 @@ def main():
     rng = np.random.default_rng(11)
     res = []
     dates = MAP_DATES if MAPS else sorted(by)
+    if TEST:
+        dates = [d for d in sorted(by) if d[4:6] == '03' and min(i.properties.get('eo:cloud_cover', 100) for i in by[d]) < 20][:2]
+        log('test dates', dates)
     for d in dates:
         try:
             t1 = time.time()

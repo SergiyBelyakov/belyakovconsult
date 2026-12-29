@@ -39,8 +39,15 @@ def bbox_ll(T, W, H):
     return (min(lo), min(la), max(lo), max(la))
 
 
-def warp(href, T, W, H, resampling=Resampling.nearest, dtype=None, nodata=0):
-    with rasterio.open(href) as src:
+def warp(href, T, W, H, resampling=Resampling.nearest, dtype=None, nodata=0, ovr=None):
+    """Перепроєктувати растр на сітку. ovr: рівень огляду COG (0 = удвічі грубіше, 1 = вчетверо), щоб не читати повну
+    роздільність, коли сітка грубша за знімок."""
+    kw = {'OVERVIEW_LEVEL': ovr} if ovr is not None else {}
+    try:
+        src0 = rasterio.open(href, **kw)
+    except Exception:
+        src0 = rasterio.open(href)
+    with src0 as src:
         with WarpedVRT(src, crs=CRS, transform=T, width=W, height=H, resampling=resampling,
                        src_nodata=src.nodata if src.nodata is not None else nodata, nodata=nodata) as vrt:
             a = vrt.read(1)
