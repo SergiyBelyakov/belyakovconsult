@@ -210,3 +210,42 @@ hand in basin p50/p90 [ 9.21283722 29.51963348]
 jrc occ>50 km2 in basin 116.7876 wc classes (array([10, 20, 30, 40, 50, 60, 80, 90], dtype=uint8), array([584923,      2, 555117, 518937,  22625,   1769,  37507,  23564]))
 rivers kept 399
 done basin area km2 6280.0
+grid60 2712 2848 | 60.00, 0.00, 538860.00|
+| 0.00,-60.00, 6037740.00|
+| 0.00, 0.00, 1.00|
+dem tiles 12
+dem 30.988993 321.67175 0.0
+osm waterways 15799 {'river': 2532, 'stream': 12185, 'canal': 1082}
+burned cells 59984
+hydro conditioning 18 s max acc km2 10168.9344
+basin gauges with coords 25 ['Harasimowicze/Sidra', 'Osowiec 2/Ełk (Kanał Rudzki)', 'Czachy/Wissa', 'Osowiec/Biebrza', 'Rajgród 2/Jez.Rajgrodzkie', 'Przechody/Ełk (Kanał.Rudzki)', 'Dębowo/Biebrza', 'Karpowicze/Brzozówka', 'Burzyn/Biebrza', 'Ełk 2/Jez. Ełckie', 'Prostki/Ełk', 'Białobrzegi/Netta', 'Ełk/Ełk', 'Rajgród/Jegrznia', 'Sztabin/Biebrza', 'Wólka/Jez. Rospuda Filipowska', 'Małe wronki/Ełk', 'Borki/Jez. Litygajno', 'Szczebra/Blizna', 'Dolistowo stare/Biebrza', 'Kucze/Lega', 'Chełchy/Lega', 'Czarna wieś/Kanał Kuwasy', 'Raczki/Netta', 'Woźnawieś/Lega']
+catchment Harasimowicze Sidra 259.3 km2, snap 5 m
+catchment Osowiec 2 Ełk (Kanał Rudzki) 5553.4 km2, snap 850 m
+catchment Czachy Wissa 442.8 km2, snap 41 m
+catchment Osowiec Biebrza 5553.4 km2, snap 36 m
+catchment Rajgród 2 Jez.Rajgrodzkie 609.4 km2, snap 15 m
+catchment Przechody Ełk (Kanał.Rudzki) 33.9 km2, snap 20 m
+catchment Dębowo Biebrza 2338.0 km2, snap 34 m
+catchment Karpowicze Brzozówka 645.7 km2, snap 40 m
+catchment Burzyn Biebrza 6280.0 km2, snap 8 m
+catchment Ełk 2 Jez. Ełckie 75.5 km2, snap 95 m
+catchment Prostki Ełk 983.8 km2, snap 53 m
+catchment Białobrzegi Netta 974.7 km2, snap 143 m
+catchment Ełk Ełk 665.2 km2, snap 38 m
+catchment Rajgród Jegrznia 612.5 km2, snap 42 m
+catchment Sztabin Biebrza 857.8 km2, snap 38 m
+catchment Wólka Jez. Rospuda Filipowska 34.2 km2, snap 36 m
+catchment Małe wronki Ełk 240.1 km2, snap 32 m
+catchment Borki Jez. Litygajno 45.7 km2, snap 495 m
+catchment Szczebra Blizna 389.7 km2, snap 74 m
+catchment Dolistowo stare Biebrza 3092.5 km2, snap 63 m
+catchment Kucze Lega 449.6 km2, snap 13 m
+catchment Chełchy Lega 255.6 km2, snap 91 m
+catchment Czarna wieś Kanał Kuwasy 20.2 km2, snap 3028 m
+catchment Raczki Netta 305.3 km2, snap 6 m
+catchment Woźnawieś Lega 696.9 km2, snap 59 m
+closed depressions inside basin km2 97.6
+hand in basin p50/p90 [ 9.18345642 29.49923706]
+jrc occ>50 km2 in basin 116.88839999999999 wc classes (array([10, 20, 30, 40, 50, 60, 80, 90], dtype=uint8), array([598128,      2, 562313, 524839,  22836,   1773,  37537,  24121]))
+rivers kept 399
+done basin area km2 6377.6
