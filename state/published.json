@@ -2039,11 +2039,10 @@
     "url": "https://t.me/belyakovconsult/131"
   },
   "hol-sales-gifts/threads-en": {
-    "at": "2026-12-30 13:36",
-    "attempts": 1,
-    "error": "Threads (статус): HTTP 400 {\"error\":{\"message\":\"Unsupported get request. Object with ID '17919101868486999' does not exist, cannot be loaded due to missing permissions, or does not support this operation\",\"type\":\"THApiException\",\"code\":100,\"error_subcode\":33,\"fbtrace_id\":\"A2R7JuzbsRdPItqmFtkGlqd\"}}",
-    "publish_at": "2026-12-30 13:30",
-    "status": "retry"
+    "at": "2026-12-30 13:49",
+    "id": "18158397133536887",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhklSiQhbV8"
   },
   "hol-sales-gifts/threads-uk": {
     "at": "2026-12-30 13:19",
