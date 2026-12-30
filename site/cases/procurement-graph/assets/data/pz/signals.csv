@@ -1,0 +1,145 @@
+signal,buyer,supplier,supplier_b,detail,value_uah
+single_bid_open_1m,B1082,S6577,,"cpv 45, month 4",600000000.0
+single_bid_open_1m,B776,S4567,,"cpv 09, month 12",344000000.0
+single_bid_open_1m,B90,S2511,,"cpv 45, month 3",145000000.0
+single_bid_open_1m,B1534,S2511,,"cpv 45, month 2",112000000.0
+single_bid_open_1m,B545,S2240,,"cpv 45, month 12",71700000.0
+single_bid_open_1m,B804,S6610,,"cpv 09, month 2",56700000.0
+single_bid_open_1m,B911,S6677,,"cpv 34, month 5",44400000.0
+single_bid_open_1m,B528,S6174,,"cpv 38, month 10",35000000.0
+single_bid_open_1m,B776,S2280,,"cpv 03, month 1",34600000.0
+single_bid_open_1m,B195,S4234,,"cpv 50, month 12",34000000.0
+single_bid_open_1m,B90,S986,,"cpv 45, month 3",33000000.0
+single_bid_open_1m,B52,S134,,"cpv 45, month 9",31800000.0
+single_bid_open_1m,B1374,S632,,"cpv 45, month 3",30800000.0
+single_bid_open_1m,B911,S2398,,"cpv 34, month 1",30100000.0
+single_bid_open_1m,B569,S3051,,"cpv 45, month 6",28900000.0
+single_bid_open_1m,B52,S134,,"cpv 45, month 6",28800000.0
+single_bid_open_1m,B52,S134,,"cpv 45, month 4",28500000.0
+single_bid_open_1m,B1987,S2511,,"cpv 45, month 3",27100000.0
+single_bid_open_1m,B1575,S6098,,"cpv 45, month 11",26900000.0
+single_bid_open_1m,B1659,S3593,,"cpv 33, month 6",26200000.0
+single_bid_open_1m,B195,S5891,,"cpv 50, month 12",24700000.0
+single_bid_open_1m,B911,S6677,,"cpv 34, month 6",24200000.0
+single_bid_open_1m,B804,S5503,,"cpv 09, month 3",20200000.0
+single_bid_open_1m,B776,S3970,,"cpv 09, month 10",19400000.0
+single_bid_open_1m,B1626,S134,,"cpv 45, month 6",18600000.0
+winner_not_lowest,B1438,S2574,,"ratio 1.014, rejected 1",154000000.0
+winner_not_lowest,B281,S2011,,"ratio 1.271, rejected 1",43200000.0
+winner_not_lowest,B414,S6252,,"ratio 1.081, rejected 2",43000000.0
+winner_not_lowest,B911,S6677,,"ratio 1.083, rejected 1",39400000.0
+winner_not_lowest,B911,S5916,,"ratio 1.394, rejected 1",34200000.0
+winner_not_lowest,B776,S3970,,"ratio 1.024, rejected 2",32600000.0
+winner_not_lowest,B654,S2744,,"ratio 1.017, rejected 2",32100000.0
+winner_not_lowest,B2064,S-1,,"ratio 1.044, rejected 1",25600000.0
+winner_not_lowest,B1996,S2021,,"ratio 1.069, rejected 1",24700000.0
+winner_not_lowest,B1222,S4984,,"ratio 1.021, rejected 1",24200000.0
+winner_not_lowest,B706,S5185,,"ratio 1.133, rejected 1",19600000.0
+winner_not_lowest,B911,S1634,,"ratio 1.083, rejected 1",18600000.0
+winner_not_lowest,B1332,S888,,"ratio 1.164, rejected 1",16900000.0
+winner_not_lowest,B586,S-1,,"ratio 1.009, rejected 1",16800000.0
+winner_not_lowest,B1659,S5185,,"ratio 1.13, rejected 2",16500000.0
+winner_not_lowest,B1374,S4046,,"ratio 1.578, rejected 1",14900000.0
+winner_not_lowest,B146,S5185,,"ratio 1.2, rejected 3",14400000.0
+winner_not_lowest,B911,S1909,,"ratio 1.009, rejected 1",13100000.0
+winner_not_lowest,B1289,S2532,,"ratio 1.399, rejected 4",12500000.0
+winner_not_lowest,B1186,S6610,,"ratio 1.037, rejected 1",10900000.0
+winner_not_lowest,B1186,S2388,,"ratio 1.005, rejected 1",9980000.0
+winner_not_lowest,B1222,S4984,,"ratio 1.333, rejected 2",9530000.0
+winner_not_lowest,B990,S1333,,"ratio 1.077, rejected 1",9460000.0
+winner_not_lowest,B1203,S2023,,"ratio 1.256, rejected 3",8990000.0
+winner_not_lowest,B1222,S639,,"ratio 1.229, rejected 2",8920000.0
+repeat_single_bid,B52,S134,,3 lots,89100000.0
+repeat_single_bid,B1186,S5896,,4 lots,57550000.0
+repeat_single_bid,B569,S3051,,3 lots,47440000.0
+repeat_single_bid,B195,S5405,,4 lots,45400000.0
+repeat_single_bid,B359,S373,,4 lots,38650000.0
+repeat_single_bid,B1271,S5223,,35 lots,29817900.0
+repeat_single_bid,B1659,S3593,,3 lots,29449000.0
+repeat_single_bid,B569,S4402,,8 lots,28020000.0
+repeat_single_bid,B1222,S639,,5 lots,27450000.0
+repeat_single_bid,B1186,S6610,,3 lots,25430000.0
+repeat_single_bid,B1659,S2338,,6 lots,22501000.0
+repeat_single_bid,B390,S639,,21 lots,21254000.0
+repeat_single_bid,B281,S250,,4 lots,20560000.0
+repeat_single_bid,B1222,S2940,,3 lots,18210000.0
+repeat_single_bid,B1390,S1947,,5 lots,16560000.0
+repeat_single_bid,B1996,S6059,,4 lots,15550000.0
+repeat_single_bid,B281,S6507,,8 lots,15509000.0
+repeat_single_bid,B1997,S5084,,3 lots,14430000.0
+repeat_single_bid,B359,S5173,,4 lots,14040000.0
+repeat_single_bid,B73,S373,,3 lots,13880000.0
+repeat_single_bid,B654,S4559,,3 lots,13847000.0
+repeat_single_bid,B938,S4692,,12 lots,12534000.0
+repeat_single_bid,B1659,S6696,,4 lots,12435000.0
+repeat_single_bid,B203,S6699,,3 lots,12340000.0
+repeat_single_bid,B776,S6098,,4 lots,12210000.0
+possible_splitting,B1649,S1291,,"cpv 4523, 2025-08, 15 contracts under 200000",2923000.0
+possible_splitting,B1130,S2252,,"cpv 4523, 2025-05, 11 contracts under 200000",2180000.0
+possible_splitting,B1546,S3890,,"cpv 4523, 2025-02, 10 contracts under 200000",1910000.0
+possible_splitting,B1546,S3890,,"cpv 4523, 2025-04, 8 contracts under 200000",1539000.0
+possible_splitting,B531,S1934,,"cpv 4523, 2025-05, 7 contracts under 200000",1294000.0
+possible_splitting,B1374,S1915,,"cpv 4530, 2025-05, 8 contracts under 200000",1266000.0
+possible_splitting,B1697,S3707,,"cpv 4523, 2025-03, 7 contracts under 200000",1255000.0
+possible_splitting,B208,S3305,,"cpv 4523, 2025-11, 7 contracts under 200000",1234000.0
+possible_splitting,B486,S1291,,"cpv 4523, 2025-07, 8 contracts under 200000",1210000.0
+possible_splitting,B1929,S2704,,"cpv 4531, 2025-06, 8 contracts under 200000",1210000.0
+possible_splitting,B1312,S3291,,"cpv 4523, 2025-03, 6 contracts under 200000",1194000.0
+possible_splitting,B1130,S3880,,"cpv 4523, 2025-08, 6 contracts under 200000",1192000.0
+possible_splitting,B743,S1086,,"cpv 4523, 2025-07, 7 contracts under 200000",1187000.0
+possible_splitting,B401,S2706,,"cpv 4523, 2025-12, 6 contracts under 200000",1058000.0
+possible_splitting,B1374,S1915,,"cpv 4530, 2025-01, 6 contracts under 200000",1056000.0
+possible_splitting,B531,S2067,,"cpv 4523, 2025-04, 5 contracts under 200000",951000.0
+possible_splitting,B401,S3880,,"cpv 4523, 2025-09, 5 contracts under 200000",897000.0
+possible_splitting,B1929,S2704,,"cpv 4531, 2025-08, 6 contracts under 200000",863000.0
+possible_splitting,B630,S1070,,"cpv 4523, 2025-08, 5 contracts under 200000",846000.0
+possible_splitting,B208,S3305,,"cpv 4523, 2025-07, 4 contracts under 200000",796000.0
+possible_splitting,B208,S3305,,"cpv 4523, 2025-05, 5 contracts under 200000",765000.0
+possible_splitting,B1203,S551,,"cpv 5023, 2025-03, 5 contracts under 200000",679000.0
+possible_splitting,B1390,S3880,,"cpv 4523, 2025-10, 4 contracts under 200000",658000.0
+possible_splitting,B1903,S887,,"cpv 4523, 2025-10, 4 contracts under 200000",646000.0
+possible_splitting,B866,S3568,,"cpv 7653, 2025-12, 3 contracts under 200000",597000.0
+always_together,,S1805,S6664,"13 joint lots, wins 12:0",
+always_together,,S3492,S3828,"9 joint lots, wins 0:9",
+always_together,,S3828,S5126,"9 joint lots, wins 9:0",
+always_together,,S472,S3828,"7 joint lots, wins 0:7",
+always_together,,S1513,S6362,"7 joint lots, wins 0:6",
+always_together,,S3389,S4768,"7 joint lots, wins 6:0",
+always_together,,S4717,S5334,"6 joint lots, wins 0:5",
+always_together,,S907,S3618,"6 joint lots, wins 5:0",
+always_together,,S825,S5035,"5 joint lots, wins 5:0",
+always_together,,S158,S2202,"5 joint lots, wins 0:4",
+always_together,,S2614,S4603,"4 joint lots, wins 0:3",
+always_together,,S2217,S4778,"4 joint lots, wins 4:0",
+always_together,,S2147,S5045,"4 joint lots, wins 0:4",
+always_together,,S2147,S5075,"4 joint lots, wins 0:3",
+always_together,,S2947,S5968,"4 joint lots, wins 4:0",
+always_together,,S3406,S5706,"4 joint lots, wins 0:3",
+always_together,,S2202,S5907,"4 joint lots, wins 3:0",
+always_together,,S2202,S6286,"4 joint lots, wins 4:0",
+always_together,,S1194,S6435,"4 joint lots, wins 3:0",
+rotation,,S377,S3389,"76 joint lots, wins 18:48",
+rotation,,S117,S2340,"65 joint lots, wins 13:40",
+rotation,,S2340,S4235,"29 joint lots, wins 22:2",
+rotation,,S10,S4121,"26 joint lots, wins 12:12",
+rotation,,S2237,S6031,"25 joint lots, wins 16:5",
+rotation,,S4601,S6309,"20 joint lots, wins 6:11",
+rotation,,S89,S543,"19 joint lots, wins 15:4",
+rotation,,S2253,S5706,"17 joint lots, wins 12:4",
+rotation,,S907,S1258,"16 joint lots, wins 7:7",
+rotation,,S639,S3876,"16 joint lots, wins 8:6",
+rotation,,S1252,S5334,"13 joint lots, wins 5:8",
+rotation,,S7,S6538,"11 joint lots, wins 5:4",
+rotation,,S409,S6031,"11 joint lots, wins 7:2",
+rotation,,S1632,S4077,"11 joint lots, wins 6:3",
+rotation,,S2338,S3272,"11 joint lots, wins 6:3",
+rotation,,S487,S6108,"11 joint lots, wins 3:6",
+rotation,,S377,S906,"10 joint lots, wins 7:3",
+rotation,,S3401,S3987,"10 joint lots, wins 4:5",
+rotation,,S1013,S2744,"10 joint lots, wins 2:7",
+rotation,,S448,S2190,"10 joint lots, wins 3:5",
+rotation,,S3055,S3364,"8 joint lots, wins 2:5",
+rotation,,S1272,S4077,"8 joint lots, wins 5:2",
+rotation,,S4469,S6042,"8 joint lots, wins 2:6",
+rotation,,S179,S439,"8 joint lots, wins 2:5",
+rotation,,S240,S5553,"7 joint lots, wins 2:4",

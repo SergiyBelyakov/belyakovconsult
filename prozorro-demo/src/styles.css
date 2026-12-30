@@ -1,0 +1,151 @@
+/* Belyakov Consult · закупівлі області на знеособлених даних Prozorro: дашборд, інтегрований з графами.
+   Основа: стилі демо весняної повені (через них «Дані ОЕСР» і «Продажі та маржа»), тож класи sf-* і oe-* для карток,
+   кроків, приміток і файлів доступні тут. Власні класи мають префікс pz-. Ruby лише для обраного й головних чисел. */
+@import "../../flood-demo/src/styles.css";
+
+/* ---------- заставка в шапці ---------- */
+.pz-art { width: 300px; height: 170px; margin-left: auto; flex: none; }
+.pz-art svg { width: 100%; height: 100%; overflow: visible; }
+.pz-art-e { stroke: rgba(148, 163, 184, .35); stroke-width: 1.2; stroke-dasharray: 6 8; animation: pz-flow 4s linear infinite; }
+.pz-art-e.hot { stroke: rgba(217, 4, 41, .75); stroke-width: 1.6; }
+.pz-art-b { fill: #22D3EE; filter: drop-shadow(0 0 6px rgba(34, 211, 238, .6)); }
+.pz-art-b.main { fill: #D90429; filter: drop-shadow(0 0 10px rgba(217, 4, 41, .8)); animation: pz-pulse 2.6s ease-in-out infinite; transform-origin: 128px 70px; }
+.pz-art-s { fill: #A8B0BC; animation: pz-blink 3.4s ease-in-out infinite; }
+@keyframes pz-flow { from { stroke-dashoffset: 56; } to { stroke-dashoffset: 0; } }
+@keyframes pz-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+@keyframes pz-blink { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pz-art-e, .pz-art-b.main, .pz-art-s { animation: none; } }
+
+/* ---------- фільтри ---------- */
+.pz-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; margin-bottom: 10px; position: sticky; top: 8px; z-index: 5; }
+.pz-filters .select select { max-width: 260px; }
+.pz-months { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); }
+.pz-reset { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid rgba(217, 4, 41, .45); border-radius: var(--r-ctl); background: rgba(217, 4, 41, .12); color: #FFB3C0; font: 600 12.5px var(--body); cursor: pointer; }
+.pz-reset:hover { background: rgba(217, 4, 41, .22); }
+.pz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.pz-chip { --c: #D90429; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 12px; border: 1px solid var(--c); border-radius: 999px; background: rgba(217, 4, 41, .10); color: var(--ink); font: 600 12.5px var(--body); cursor: pointer; }
+.pz-chip svg { opacity: .8; }
+.pz-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pz-kpis .sf-kpi b { font-size: clamp(22px, 2.2vw, 32px); }
+@media (min-width: 1680px) { .pz-kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pz-kpis .sf-kpi b { font-size: clamp(22px, 1.6vw, 30px); } }
+
+/* ---------- граф і бічна панель ---------- */
+.pz-main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; margin-bottom: 14px; }
+.pz-side { display: grid; gap: 14px; align-content: start; }
+.pz-graph-wrap { position: relative; }
+.pz-graph { position: relative; width: 100%; border-radius: var(--r); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, rgba(34, 211, 238, .06), rgba(7, 10, 16, 0) 60%), #070A10; }
+.pz-graph canvas { display: block; cursor: grab; touch-action: pan-y; }
+.pz-graph canvas:active { cursor: grabbing; }
+.pz-zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
+.pz-zoom button { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: rgba(12, 16, 23, .8); color: var(--ink); cursor: pointer; }
+.pz-zoom button:hover { border-color: rgba(217, 4, 41, .6); }
+.pz-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.pz-legend > span, .pz-lg-cm { display: inline-flex; align-items: center; gap: 6px; }
+.pz-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.pz-legend i.pz-lg-b { background: #A8B0BC; }
+.pz-legend i.pz-lg-s, .pz-legend i.pz-lg-dia { border-radius: 1px; transform: rotate(45deg) scale(.85); }
+.pz-legend i.pz-lg-s { background: #A8B0BC; }
+.pz-legend i.pz-lg-line { width: 16px; height: 2px; border-radius: 1px; }
+.pz-lg-cm { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 500 12px var(--body); cursor: pointer; }
+.pz-lg-cm:hover { color: var(--ink); border-color: var(--line-3); }
+.pz-lg-cm.on { color: #fff; border-color: #D90429; background: rgba(217, 4, 41, .14); }
+.pz-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.pz-note b { color: var(--ink); }
+.pz-p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.pz-h4 { margin: 14px 0 8px; font: 700 12px/1.3 var(--heading); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.pz-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
+.pz-card .panel-head h3 { font-variant-numeric: tabular-nums; }
+.pz-x { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line-2); border-radius: var(--r-ctl); background: transparent; color: var(--muted); cursor: pointer; }
+.pz-x:hover { color: #fff; border-color: rgba(217, 4, 41, .6); }
+.pz-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pz-mini > div { display: grid; gap: 3px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: rgba(255, 255, 255, .02); min-width: 0; }
+.pz-mini em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.pz-mini b { font: 800 19px/1.1 var(--heading); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pz-mini small { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+.pz-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 0; border: 0; background: none; color: #FF5C77; font: 600 12.5px var(--body); cursor: pointer; }
+
+/* ---------- смуги ---------- */
+.pz-bars { display: grid; gap: 4px; }
+.pz-bar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(60px, 1fr) auto; align-items: center; gap: 10px; padding: 5px 6px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--ink); font: inherit; text-align: left; }
+.pz-bars.compact .pz-bar { grid-template-columns: minmax(0, 1fr) minmax(50px, .8fr) auto; padding: 4px 4px; }
+.pz-bar.pick { cursor: pointer; }
+.pz-bar.pick:hover { border-color: var(--line-2); background: rgba(255, 255, 255, .03); }
+.pz-bar.on { border-color: rgba(217, 4, 41, .6); background: rgba(217, 4, 41, .10); }
+.pz-bar-l { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 12.5px; color: var(--muted); }
+.pz-bar-l span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pz-bar.on .pz-bar-l, .pz-bar.pick:hover .pz-bar-l { color: var(--ink); }
+.pz-bar-l i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.pz-bar-t { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .05); overflow: hidden; }
+.pz-bar-t i { display: block; height: 100%; border-radius: 4px; transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+.pz-bar-v { display: grid; justify-items: end; font: 600 12.5px var(--body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pz-bar-v small { font-size: 10.5px; font-weight: 500; color: var(--faint); }
+
+/* ---------- графіки ---------- */
+.pz-chart { position: relative; width: 100%; }
+.pz-chart svg { display: block; overflow: visible; }
+.pz-grid { stroke: rgba(255, 255, 255, .07); }
+.pz-zero { stroke: rgba(255, 255, 255, .35); stroke-dasharray: 3 3; }
+.pz-tick { font: 500 10.5px var(--body); fill: var(--faint); font-variant-numeric: tabular-nums; }
+.pz-lab { font: 500 12px var(--body); fill: var(--muted); }
+.pz-val { font: 600 12px var(--body); fill: var(--ink); font-variant-numeric: tabular-nums; }
+.pz-axis-t { font: 600 10.5px var(--body); fill: var(--faint); letter-spacing: .04em; }
+.pz-flat { margin: 0; gap: 18px; }
+.pz-flat > * { min-width: 0; }
+
+/* ---------- таблиці ---------- */
+.pz-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.pz-table th, .pz-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pz-table th { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
+.pz-table td.num, .pz-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pz-table td small { display: block; font-size: 11px; color: var(--faint); }
+.pz-table tbody tr { cursor: pointer; transition: background .15s; }
+.pz-table tbody tr:hover { background: rgba(255, 255, 255, .03); }
+.pz-table tbody tr.on { background: rgba(217, 4, 41, .10); }
+.pz-cellbar { display: inline-block; width: 48px; height: 6px; margin-right: 8px; border-radius: 3px; background: rgba(255, 255, 255, .06); overflow: hidden; vertical-align: 1px; }
+.pz-cellbar i { display: block; height: 100%; }
+
+/* ---------- пари й приклади ---------- */
+.pz-pairs { display: grid; gap: 6px; }
+.pz-pair { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: rgba(255, 255, 255, .02); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pz-pair:hover { border-color: rgba(217, 4, 41, .5); }
+.pz-pair.static { cursor: default; }
+.pz-pair.static:hover { border-color: var(--line); }
+.pz-pair b { font: 700 12.5px var(--body); font-variant-numeric: tabular-nums; }
+.pz-pair span { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.pz-pair small { font-size: 11px; color: #FFB020; }
+.pz-ex-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pz-ex-who button { padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 255, 255, .03); color: var(--ink); font: 700 12px var(--body); cursor: pointer; font-variant-numeric: tabular-nums; }
+.pz-ex-who button:hover { border-color: #D90429; color: #fff; }
+.pz-ex-who svg { color: var(--faint); }
+
+/* ---------- сигнали ---------- */
+.pz-signals { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.pz-sig { display: grid; gap: 6px; align-content: start; padding: 14px 12px; border-radius: var(--r); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .2s, transform .2s; }
+.pz-sig:hover { border-color: rgba(217, 4, 41, .45); transform: translateY(-1px); }
+.pz-sig.on { border-color: #D90429; background: linear-gradient(135deg, rgba(217, 4, 41, .2), rgba(9, 13, 20, .6) 60%), rgba(12, 16, 23, .6); }
+.pz-sig small { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); line-height: 1.35; }
+.pz-sig b { font: 800 26px/1 var(--heading); color: #fff; font-variant-numeric: tabular-nums; }
+.pz-sig span { font-size: 12px; line-height: 1.45; color: var(--muted); }
+.pz-bunch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; }
+.pz-bunch-one { min-width: 0; }
+.pz-law { margin: -4px 0 8px; font-size: 12px; }
+
+@media (max-width: 1280px) {
+  .pz-signals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1180px) {
+  .pz-main { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .pz-art { display: none; }
+  .pz-filters { position: static; padding: 8px; }
+  .pz-filters .select, .pz-filters .select select { max-width: 100%; }
+  .pz-filters .segmented { width: 100%; }
+  .pz-filters .segmented button { flex: 1; }
+  .pz-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-signals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-bunch { grid-template-columns: 1fr; }
+  .pz-mini b { font-size: 17px; }
+  .pz-bar { grid-template-columns: minmax(0, 1fr) minmax(40px, .6fr) auto; gap: 8px; }
+}

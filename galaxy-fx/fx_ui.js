@@ -6,7 +6,8 @@ const STUDY_SHORT = {
   'kyiv-bridges': T('Мости Києва', 'Kyiv bridges', 'Pontes de Kyiv'),
   'geo-regression': T('Острів тепла', 'Heat island', 'Ilha de calor'),
   'air-quality': T('Повітря', 'Air quality', 'Qualidade do ar'),
-  'snowmelt-flood': T('Повінь Бебжі', 'Biebrza flood', 'Cheia do Biebrza')
+  'snowmelt-flood': T('Повінь Бебжі', 'Biebrza flood', 'Cheia do Biebrza'),
+  'procurement-graph': T('Закупівлі', 'Procurement', 'Contratação')
 };
 
 // Підписи досліджень у двох колонках обабіч глобуса: точка → вихід за край атмосфери → підпис.

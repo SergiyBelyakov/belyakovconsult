@@ -1009,6 +1009,7 @@ const LINKS = {
   'geo-regression': { path: '/cases/geo-regression/', langs: 'uk en', kind: 'demo', t: T('Острів тепла Києва', 'Kyiv heat island', 'Kyiv heat island') },
   'air-quality': { path: '/cases/air-quality/', langs: 'uk en', kind: 'demo', t: T('Повітря України і сусідів', 'Air over Ukraine and its neighbours', 'Air over Ukraine and its neighbours') },
   'snowmelt-flood': { path: '/cases/snowmelt-flood/', langs: 'uk en', kind: 'demo', t: T('Весняна повінь Бебжі', 'Biebrza spring flood', 'Biebrza spring flood') },
+  'procurement-graph': { path: '/cases/procurement-graph/', langs: 'uk en', kind: 'demo', t: T('Закупівлі області: графи', 'Regional procurement: graphs', 'Regional procurement: graphs') },
   'oecd-research': { path: '/cases/oecd-research/', langs: 'uk en', kind: 'demo', t: T('Дані ОЕСР: 9 питань', 'OECD data: 9 questions', 'OECD data: 9 questions') },
   'world-bank-research': { path: '/cases/world-bank-research/', langs: 'uk en', kind: 'demo', t: T('Дослідження на даних Світового банку', 'World Bank open data research', 'World Bank open data research') },
   'laser-kitty': { path: '/cases/laser-kitty/', langs: 'uk en', kind: 'game', t: T('Лазерне кошеня проти багів даних', 'Laser Kitty vs the Data Bugs', 'Laser Kitty vs the Data Bugs') },
@@ -4976,7 +4977,11 @@ const STUDIES = [
   { key: 'snowmelt-flood', lat: 53.5, lon: 22.7,
     name: T('Весняна повінь Бебжі', 'Biebrza spring flood', 'Cheia de primavera do Biebrza'),
     src: T('MODIS · Copernicus Sentinel-1/2 · IMGW', 'MODIS · Copernicus Sentinel-1/2 · IMGW', 'MODIS · Copernicus Sentinel-1/2 · IMGW'),
-    fact: T('Пік повені в медіані через 12 днів після сходу снігу; 11 моделей води й 6 моделей стоку', 'The flood peaks a median 12 days after the snow is gone; 11 water and 6 runoff models', 'O pico da cheia chega, em mediana, 12 dias depois de a neve desaparecer; 11 modelos de água e 6 de escoamento') }
+    fact: T('Пік повені в медіані через 12 днів після сходу снігу; 11 моделей води й 6 моделей стоку', 'The flood peaks a median 12 days after the snow is gone; 11 water and 6 runoff models', 'O pico da cheia chega, em mediana, 12 dias depois de a neve desaparecer; 11 modelos de água e 6 de escoamento') },
+  { key: 'procurement-graph', lat: 49.23, lon: 28.47,
+    name: T('Закупівлі Вінниччини', 'Vinnytsia region procurement', 'Contratação pública de Vinnytsia'),
+    src: T('Prozorro · знеособлено', 'Prozorro · anonymised', 'Prozorro · anonimizado'),
+    fact: T('46% конкурентних лотів з одним учасником; 224 539 закупівель 2025 року', '46% of competitive lots had a single bidder; 224,539 procedures of 2025', '46% dos lotes concorrenciais com uma única proposta; 224 539 procedimentos de 2025') }
 ].filter(st => LINKS[st.key]);
 
 const ET = {
@@ -5299,7 +5304,7 @@ const SWARM = (() => {
   return out;
 })();
 const SWARM_COL = ['255,206,120', '150,220,255', '255,70,100'];
-const HUD_NUMS = '392307568 177 17 1980 2024 38 2035 2500 6 0001 7378 21848 2001 2025 9 3 129 2844 36 1082 10421 6378 12 11 6 25';
+const HUD_NUMS = '392307568 177 17 1980 2024 38 2035 2500 6 0001 7378 21848 2001 2025 9 3 129 2844 36 1082 10421 6378 12 11 6 25 224539 2076 6733';
 function drawSwarm(c, q, r, b, a, front) {
   const R = b.right, U = b.up, B = vmul(b.fwd, -1);
   const er = earthRadius();
@@ -5489,7 +5494,8 @@ const STUDY_SHORT = {
   'kyiv-bridges': T('Мости Києва', 'Kyiv bridges', 'Pontes de Kyiv'),
   'geo-regression': T('Острів тепла', 'Heat island', 'Ilha de calor'),
   'air-quality': T('Повітря', 'Air quality', 'Qualidade do ar'),
-  'snowmelt-flood': T('Повінь Бебжі', 'Biebrza flood', 'Cheia do Biebrza')
+  'snowmelt-flood': T('Повінь Бебжі', 'Biebrza flood', 'Cheia do Biebrza'),
+  'procurement-graph': T('Закупівлі', 'Procurement', 'Contratação')
 };
 
 // Підписи досліджень у двох колонках обабіч глобуса: точка → вихід за край атмосфери → підпис.

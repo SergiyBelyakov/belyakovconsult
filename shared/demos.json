@@ -1626,6 +1626,67 @@
         "donors",
         "learning"
       ]
+    },
+    {
+      "slug": "procurement-graph",
+      "dir": "prozorro-demo",
+      "attr": "data-pz-demo",
+      "anchor": "procurement-graph",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "data-analysis",
+        "business-intelligence",
+        "data-quality",
+        "data-governance"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "prozorro-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "prozorro-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors",
+        "business",
+        "learning"
+      ],
+      "lang": {
+        "uk": {
+          "title": "Закупівлі області: графи і дашборд на знеособлених даних Prozorro | Belyakov Consult",
+          "description": "Знеособлені закупівлі Вінницької області з Prozorro за 2025 рік: мережа «замовник → постачальник» зі спільнотами, дашборд, що перераховується за кліком у графі, конкуренція й ціна (регресії), граф спільної участі постачальників, концентрація, ціни за одиницю і сім сигналів до перевірки, методика, CSV і код.",
+          "name": "Закупівлі області: графи і дашборд на даних Prozorro",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує мережу закупівель Вінницької області на знеособлених даних Prozorro, дашборд, конкуренцію, концентрацію і сигнали до перевірки.",
+          "kind": "Відкриті дані · Графова аналітика",
+          "teaser": "46% конкурентних лотів з одним учасником, другий учасник дає ще 8,2 в.п. зниження ціни: мережа договорів 224 539 закупівель області, дашборд, ринки постачальників і сигнали до перевірки."
+        },
+        "en": {
+          "title": "Regional procurement: graphs and a dashboard on anonymised Prozorro data | Belyakov Consult",
+          "description": "Anonymised procurement of Vinnytsia region, Ukraine, from Prozorro for 2025: a buyer to supplier network with communities, a dashboard that recalculates with every click in the graph, competition and price (regressions), a co-bidding graph of suppliers, concentration, unit prices and seven signals to check, methods, CSV and code.",
+          "name": "Regional procurement: graphs and a dashboard on Prozorro data",
+          "noscript": "The demo needs JavaScript. It shows the procurement network of Vinnytsia region on anonymised Prozorro data, a dashboard, competition, concentration and signals to check.",
+          "kind": "Open data · Graph analytics",
+          "teaser": "46% of competitive lots had a single bidder, and a second bidder brings another 8.2 pp of price reduction: a contract network of 224,539 procedures, a dashboard, supplier markets and signals to check."
+        }
+      }
     }
   ],
   "exhibits": [
