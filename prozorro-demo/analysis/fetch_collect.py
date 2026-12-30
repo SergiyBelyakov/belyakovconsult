@@ -37,27 +37,41 @@ def sess():
     return s
 
 
-def get_json(path, params=None, tries=8):
+STATUS = collections.Counter()
+_rate = threading.Lock()
+_last = [0.0]
+MIN_GAP = 1 / 90                                  # не частіше 90 запитів на секунду на весь збір (API дозволяє 140)
+
+
+def get_json(path, params=None, tries=30, timeout=180):
     for i in range(tries):
+        with _rate:
+            wait = _last[0] + MIN_GAP - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _last[0] = time.time()
         try:
-            r = sess().get(B + path, params=params, timeout=90)
+            r = sess().get(B + path, params=params, timeout=timeout)
+            STATUS[str(r.status_code)] += 1
             if r.status_code == 200:
                 return r.json()
             if r.status_code == 404:
                 return None
-        except Exception:
-            pass
-        time.sleep(min(60, 1.5 * 2 ** i) + random.random())
+        except Exception as e:
+            STATUS[type(e).__name__] += 1
+        time.sleep(min(120, 2 * 2 ** i) + random.random() * 3)
     return None
 
 
-def scan(w0, w1, year, rx, stats):
-    off, found, pages, seen = str(w0), {}, 0, 0
+def scan(w0, w1, year, rx, stats, start=None):
+    """Одне вікно стрічки [w0, w1). Повертає знайдені закупівлі і зсув, на якому зупинилися (None, якщо вікно пройдено)."""
+    off, found, pages, seen = start or str(w0), {}, 0, 0
+    stop = None
     while True:
         js = get_json('/tenders', {'offset': off, 'limit': 1000,
                                    'opt_fields': 'dateCreated,procuringEntity,procurementMethodType,status'})
         if js is None:
-            stats['scan_fail'] += 1
+            stop = off
             break
         data = js.get('data') or []
         pages += 1
@@ -76,7 +90,7 @@ def scan(w0, w1, year, rx, stats):
     with stats['lock']:
         stats['pages'] += pages
         stats['seen'] += seen
-    return found
+    return found, stop
 
 
 def trunc3(x):
@@ -270,13 +284,30 @@ def main():
         now = datetime.now(TZ)
         while d < now:
             starts.append(d)
-            d = (d.replace(day=1) + timedelta(days=32)).replace(day=1)
+            d = d.replace(day=16) if d.day == 1 else (d.replace(day=1) + timedelta(days=32)).replace(day=1)
         bounds = [int(s.timestamp()) for s in starts] + [int(now.timestamp()) + 86400]
         wins = list(zip(bounds[:-1], bounds[1:]))
     found = {}
-    with ThreadPoolExecutor(max_workers=min(24, len(wins))) as ex:
-        for f in as_completed([ex.submit(scan, a, b, year, RX, stats) for a, b in wins]):
-            found.update(f.result())
+    todo = [(a, b, None) for a, b in wins]
+    passes = []
+    for attempt in range(4):                       # вікна, що зупинилися на збої, продовжуються з того самого зсуву
+        nxt = []
+        with ThreadPoolExecutor(max_workers=min(10, len(todo))) as ex:
+            futs = {ex.submit(scan, a, b, year, RX, stats, st): (a, b) for a, b, st in todo}
+            for f in as_completed(futs):
+                got, stop = f.result()
+                found.update(got)
+                if stop:
+                    a, b = futs[f]
+                    nxt.append((a, b, stop))
+        passes.append(len(nxt))
+        print(f'прохід {attempt + 1}: незавершених вікон {len(nxt)}, знайдено {len(found)}, {time.time() - t0:.0f} с', flush=True)
+        if not nxt:
+            break
+        todo = nxt
+        time.sleep(60)
+    stats['incomplete'] = len(nxt)
+    stats['passes'] = passes
     t_scan = time.time() - t0
     ids = list(found)
     if test:
@@ -391,7 +422,8 @@ def main():
     fop_lots = sum(1 for r in rows if r['win'] and sup.get(r['win'], {}).get('fop'))
     src = {'source': 'Prozorro, public-api.prozorro.gov.ua/api/2.5 (стрічка /tenders і повні закупівлі /tenders/{id})',
            'task': task, 'region_filter': RX, 'year': year, 'retrieved': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
-           'feed_windows': len(wins), 'feed_pages': stats['pages'], 'feed_records': stats['seen'], 'feed_fail': stats['scan_fail'],
+           'feed_windows': len(wins), 'feed_pages': stats['pages'], 'feed_records': stats['seen'], 'feed_incomplete': stats['incomplete'],
+           'feed_passes': stats['passes'], 'http_status': dict(STATUS),
            'tenders_found': len(found), 'tenders_fetched': len(ids) - fails, 'fetch_fail': fails, 'parse_err': stats['parse_err'],
            'lots_kept': kept, 'lots_dropped_currency': dropped_cur, 'methods_found': dict(meth.most_common()),
            'buyers': len(bcode), 'suppliers_coded': len(skeys), 'suppliers_fop': sum(1 for p in sup.values() if p['fop']),
