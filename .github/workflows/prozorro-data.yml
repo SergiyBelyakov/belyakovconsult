@@ -1,0 +1,68 @@
+# Дані для демо закупівель на Prozorro (/cases/procurement-graph/). Мережа сесії до public-api.prozorro.gov.ua
+# закрита, тож збір іде тут. Задачі через пробіл у prozorro-demo/analysis/task.txt або в ручному запуску; задача
+# «назва-параметр» запускає fetch_назва.py з аргументом. Репозиторій публічний: у raw/ потрапляють лише знеособлені
+# таблиці (коди замість назв і ЄДРПОУ, без ФОП, без ідентифікаторів закупівель); сирі відповіді API лишаються в
+# пам'яті job і не зберігаються.
+name: Дані демо закупівель Prozorro
+
+on:
+  push:
+    branches: [prozorro-demo]
+    paths: ["prozorro-demo/analysis/task.txt"]
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "probe collect-<регіон>-<рік>"
+        default: "probe"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.p.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: prozorro-demo/analysis
+          fetch-depth: 1
+      - id: p
+        run: |
+          T="${{ github.event.inputs.tasks }}"
+          [ -z "$T" ] && T=$(cat prozorro-demo/analysis/task.txt)
+          echo "tasks=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split()))' "$T")" >> "$GITHUB_OUTPUT"
+
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        task: ${{ fromJSON(needs.plan.outputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: prozorro-demo/analysis
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install requests
+      - name: Збір
+        run: |
+          TASK="${{ matrix.task }}"
+          cd prozorro-demo/analysis && python "fetch_${TASK%%-*}.py" "$TASK"
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A prozorro-demo/analysis/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Демо закупівель Prozorro: дані (${{ matrix.task }})"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && exit 0; sleep $((RANDOM % 15 + 5)); done; exit 1
