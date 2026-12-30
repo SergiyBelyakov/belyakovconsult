@@ -115,10 +115,17 @@ def btype(name, kind):
     return 'other'
 
 
+CITIES = {'vinnytsia': ['бар', 'бершадь', 'гайсин', 'гнівань', 'жмеринка', 'іллінці', 'калинівка', 'козятин', 'ладижин', 'липовець',
+                        'могилів-подільський', 'немирів', 'погребище', 'тульчин', 'хмільник', 'шаргород', 'ямпіль']}
+
+
 def place(loc):
     n = norm(loc)
     if re.search(r'вінниц', n) and not re.search(r'хутор|с\.|село', n):
         return 'center'
+    bare = re.sub(r'^(м\.|місто|м )\s*', '', n).strip(' ,')
+    if bare in CITIES.get(REGION, []):
+        return 'town'
     if re.match(r'(м\.|місто|м )', n):
         return 'town'
     if re.match(r'(смт|селище)', n):
@@ -231,13 +238,15 @@ def parse(t):
         if wbid and wbid['amt']:
             win_amt = wbid['amt']
         amts = [x['amt'] for x in part if isinstance(x['amt'], (int, float)) and x['amt'] > 0]
+        units = {((i.get('unit') or {}).get('code') or '') for i in its}
+        qty = sum((i.get('quantity') or 0) for i in its) if len(units) == 1 and len(cpvs) == 1 else None
         out.append({'lot_n': li, 'month': (t.get('dateCreated') or '')[:7], 'smonth': sdate[:7], 'method': method,
                     'cat': t.get('mainProcurementCategory') or '', 'cpv': cpv, 'cpv_desc': cpv_desc,
                     'buyer': buyer['key'], 'status': (L or t).get('status') or t.get('status'),
                     'exp': val.get('amount'), 'exp_vat': val.get('valueAddedTaxIncluded'), 'cur': val.get('currency') or 'UAH',
                     'part': part, 'win': win, 'nwin': len(act), 'win_amt': win_amt, 'win_vat': wbid['vat'] if wbid else None,
                     'con_amt': con_amt, 'ndisq': len(unsucc), 'lowest': min(amts) if amts else None,
-                    'ncompl': ncompl if li == 0 else 0})
+                    'ncompl': ncompl if li == 0 else 0, 'unit': units.pop() if qty else '', 'qty': qty})
     return out, buyer, parties
 
 
@@ -246,8 +255,9 @@ def main():
     parts = task.split('-')
     region, year = parts[1], parts[2]
     test = len(parts) > 3 and parts[3] == 'test'
-    global RX
+    global RX, REGION
     RX = REGIONS[region]
+    REGION = region
     t0 = time.time()
     stats = collections.Counter()
     stats['lock'] = threading.Lock()
@@ -330,7 +340,7 @@ def main():
             gzip.open(f'raw/{pre}bids.csv.gz', 'wt', encoding='utf8', newline='') as fb:
         wl, wb = csv.writer(fl), csv.writer(fb)
         wl.writerow(['row', 'tender', 'lot_n', 'month', 'smonth', 'method', 'comp', 'cat', 'cpv', 'buyer', 'status', 'exp3',
-                     'exp_vat', 'nb', 'winner', 'nwin', 'win3', 'con3', 'ndisq', 'sav', 'lowr', 'win_vat', 'ncompl'])
+                     'exp_vat', 'nb', 'winner', 'nwin', 'win3', 'con3', 'ndisq', 'sav', 'lowr', 'win_vat', 'ncompl', 'unit', 'qty3'])
         wb.writerow(['row', 'bidder', 'amt3', 'rank', 'st', 'won', 'dr', 'vat'])
         rid = 0
         for i in order:
@@ -352,7 +362,7 @@ def main():
             wl.writerow([rid, tcode[r['tender']], r['lot_n'], r['month'], r['smonth'], r['method'], int(comp), r['cat'], r['cpv'],
                          bcode[r['buyer']], r['status'], trunc3(exp), '' if r['exp_vat'] is None else int(bool(r['exp_vat'])),
                          nb, w, r['nwin'], trunc3(r['win_amt']), trunc3(r['con_amt']), r['ndisq'], sav, lowr,
-                         '' if r['win_vat'] is None else int(bool(r['win_vat'])), r['ncompl']])
+                         '' if r['win_vat'] is None else int(bool(r['win_vat'])), r['ncompl'], r['unit'], trunc3(r['qty'])])
             if comp:
                 am = sorted([x['amt'] for x in part if isinstance(x['amt'], (int, float))])
                 for x in part:
@@ -392,5 +402,6 @@ def main():
 
 
 RX = ''
+REGION = ''
 if __name__ == '__main__':
     main()
