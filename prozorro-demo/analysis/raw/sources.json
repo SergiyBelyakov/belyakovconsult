@@ -1,0 +1,32 @@
+{
+ "source": "Prozorro, public-api.prozorro.gov.ua/api/2.5 (стрічка /tenders і повні закупівлі /tenders/{id})",
+ "task": "collect-vinnytsia-2025",
+ "region_filter": "вінниц",
+ "year": "2025",
+ "retrieved": "2026-12-30T18:59:57Z",
+ "feed_windows": 24,
+ "feed_pages": 3526,
+ "feed_records": 3528494,
+ "feed_fail": 15,
+ "tenders_found": 124664,
+ "tenders_fetched": 124664,
+ "fetch_fail": 0,
+ "parse_err": 0,
+ "lots_kept": 124997,
+ "lots_dropped_currency": 3,
+ "methods_found": {
+  "reporting": 107992,
+  "priceQuotation": 11164,
+  "aboveThreshold": 4924,
+  "belowThreshold": 528,
+  "requestForProposal": 49,
+  "aboveThresholdUA": 5,
+  "esco": 2
+ },
+ "buyers": 2023,
+ "suppliers_coded": 5110,
+ "suppliers_fop": 6788,
+ "lots_won_by_fop": 73533,
+ "seconds": 3481,
+ "anonymisation": "random codes for buyers and suppliers, FOP as -1, amounts truncated to 3 significant digits, no names, EDRPOU, addresses or procurement ids"
+}
