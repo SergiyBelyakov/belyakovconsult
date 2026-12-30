@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Panel, Segmented } from '../../../dashboard/src/ui.jsx';
 import { Icon } from '../../../dashboard/src/icons.jsx';
-import { Graph } from '../graph.jsx';
+import { StarGraph } from '../stars.jsx';
 import { BarList, CoefPlot, QuartileRows } from '../charts.jsx';
 import { Tip } from '../../../sales-demo/src/charts.jsx';
 import { D, useCobid, cmColor, FORMS, BRAND, RUBY } from '../common.jsx';
@@ -75,8 +75,8 @@ export default function Competition({ ctx }) {
             options={[{ value: 'all', label: t.flAll }, { value: 'cover', label: t.flCover }, { value: 'rotation', label: t.flRot }, { value: 'close', label: t.flClose }]} />}>
           {cob ? (
             <div className="pz-graph-wrap">
-              <Graph T={T} nodes={cob.nodes} edges={edges} nodeV={nodeV} colorOf={n => cmColor(n.cm)} shapeOf={() => 1} selected={sel} hiEdges={flagSet}
-                clusters={(cob.markets || []).slice(0, 8).map(m => ({ x: m.x, y: m.y, text: String(m.c + 1), color: cmColor(m.c) }))}
+              <StarGraph T={T} nodes={cob.nodes} edges={edges} nodeV={nodeV} colorOf={n => cmColor(n.cm)} shapeOf={() => 1} selected={sel} hiEdges={flagSet}
+                clusters={(cob.markets || []).slice(0, 8).map(m => ({ x: m.x, y: m.y, cm: m.c, text: String(m.c + 1), color: cmColor(m.c), name: mk(m.c) }))} clusterWord={t.tipMarket}
                 height={typeof window !== 'undefined' && window.innerWidth < 700 ? 380 : 520} ariaLabel={t.cbTitle} labelOf={n => fmt.sup(n.code)} labelTop={5}
                 onPick={i => { setSel(i === sel ? -1 : i); if (i >= 0) track('cb_pick'); }}
                 onHover={(i, x, y, W) => setTip(i >= 0 ? { i, x, y, W } : null)} />
@@ -86,10 +86,11 @@ export default function Competition({ ctx }) {
             </div>
           ) : <p className="oe-note">{T.loading}</p>}
           <div className="pz-legend">
-            {(D.cobid.markets || []).slice(0, 8).map(m => <span key={m.c}><i style={{ background: cmColor(m.c) }} />{m.c + 1}. {T.marketLabel(m)}</span>)}
+            {(D.cobid.markets || []).slice(0, 8).map(m => <span key={m.c}><i style={{ background: cmColor(m.c), color: cmColor(m.c) }} />{m.c + 1}. {T.marketLabel(m)}</span>)}
             <span><i className="pz-lg-line" style={{ background: '#FFB020' }} />{t.legFlag}</span>
           </div>
           <p className="pz-note">{t.cbNote(fmt)}</p>
+          <p className="pz-note">{t.cbStars}</p>
         </Panel>
         <div className="pz-side">
           {node ? (

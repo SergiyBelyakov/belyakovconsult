@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Panel, Segmented, Select } from '../../../dashboard/src/ui.jsx';
 import { Icon } from '../../../dashboard/src/icons.jsx';
-import { Graph } from '../graph.jsx';
+import { StarGraph } from '../stars.jsx';
 import { BarList, MonthBars } from '../charts.jsx';
 import { Tip } from '../../../sales-demo/src/charts.jsx';
 import { D, F0, isF0, aggregate, cmColor, BT_COL, HOME_COL, DIVS, BTYPES, MG, HOMES, FORMS, FOP, RUBY, BRAND } from '../common.jsx';
@@ -75,8 +75,9 @@ export default function Overview({ ctx }) {
         <Panel title={t.graphTitle} sub={t.graphSub(fmt)} className="pz-graph-panel"
           aside={<Segmented value={mode} onChange={v => { setMode(v); track('color', { v }); }} label={t.colorLabel} options={[{ value: 'cm', label: t.colorCm }, { value: 'type', label: t.colorType }]} />}>
           <div className="pz-graph-wrap">
-            <Graph T={T} nodes={G.nodes} edges={A.edges} nodeV={A.nodeV} colorOf={colorOf} shapeOf={n => n.t} selected={selIdx} focusSet={focusSet}
-              clusters={mode === 'cm' ? D.graph.communities.filter(c => c.n >= 10).slice(0, 8).map(c => ({ x: c.x, y: c.y, text: String(c.c + 1), color: cmColor(c.c) })) : null}
+            <StarGraph T={T} nodes={G.nodes} edges={A.edges} nodeV={A.nodeV} colorOf={colorOf} colorKey={mode} shapeOf={n => n.t} selected={selIdx} focusSet={focusSet}
+              clusters={D.graph.communities.filter(c => c.n >= 10).slice(0, 8).map(c => ({ x: c.x, y: c.y, cm: c.c, text: String(c.c + 1), color: cmColor(c.c), name: cmName(c.c) }))}
+              clusterNums={mode === 'cm'} clusterWord={t.chipCm}
               height={typeof window !== 'undefined' && window.innerWidth < 700 ? 400 : 560} ariaLabel={t.graphTitle}
               labelOf={n => nodeName(n)} labelTop={6}
               onPick={pickNode}
@@ -95,7 +96,7 @@ export default function Overview({ ctx }) {
             {mode === 'cm'
               ? D.graph.communities.filter(c => c.n >= 10).slice(0, 8).map(c => (
                 <button key={c.c} type="button" className={'pz-lg-cm' + (F.cm === c.c ? ' on' : '')} onClick={() => { set({ cm: F.cm === c.c ? -1 : c.c, node: null }); track('comm', { c: c.c }); }}>
-                  <i style={{ background: cmColor(c.c) }} />{c.c + 1}. {cmName(c.c)}
+                  <i style={{ background: cmColor(c.c), color: cmColor(c.c) }} />{c.c + 1}. {cmName(c.c)}
                 </button>))
               : <>{['education', 'health', 'authority', 'utility'].map(b => <span key={b}><i style={{ background: BT_COL[b] }} />{T.btNames[b]}</span>)}
                 {['local', 'kyiv', 'other'].map(h => <span key={h}><i className="pz-lg-dia" style={{ background: HOME_COL[h] }} />{T.homeNames[h]}</span>)}</>}
