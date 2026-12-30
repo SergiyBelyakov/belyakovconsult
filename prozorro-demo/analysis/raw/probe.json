@@ -1,0 +1,3109 @@
+{
+ "base": "https://public-api.prozorro.gov.ua/api/2.5",
+ "started": "2026-12-30T17:54:33Z",
+ "offset_1735689600": {
+  "code": 200,
+  "sec": 0.6,
+  "data": [
+   {
+    "dateModified": "2025-01-01T02:01:12.416013+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-12-07T17:56:22.351246+02:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:12:42.577763+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-06-23T18:12:38.324446+03:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:15:59.905727+02:00",
+    "dateCreated": "2025-01-01T02:11:55.473500+02:00",
+    "procurementMethodType": "reporting",
+    "status": "complete"
+   }
+  ],
+  "next_offset": "1735690559.922.1.d0b723c173109d95e17cbd1a38d7396e"
+ },
+ "offset_1735689600.0": {
+  "code": 200,
+  "sec": 0.21,
+  "data": [
+   {
+    "dateModified": "2025-01-01T02:01:12.416013+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-12-07T17:56:22.351246+02:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:12:42.577763+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-06-23T18:12:38.324446+03:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:15:59.905727+02:00",
+    "dateCreated": "2025-01-01T02:11:55.473500+02:00",
+    "procurementMethodType": "reporting",
+    "status": "complete"
+   }
+  ],
+  "next_offset": "1735690559.922.1.d0b723c173109d95e17cbd1a38d7396e"
+ },
+ "offset_2025-01-01T00:00:00+02:00": {
+  "code": 200,
+  "sec": 0.2,
+  "data": [
+   {
+    "dateModified": "2025-01-01T00:00:03.514490+02:00",
+    "dateCreated": "2024-12-24T12:23:33.454021+02:00",
+    "status": "unsuccessful",
+    "procurementMethodType": "aboveThreshold"
+   },
+   {
+    "dateModified": "2025-01-01T00:00:03.512908+02:00",
+    "dateCreated": "2024-12-24T10:39:13.335735+02:00",
+    "status": "unsuccessful",
+    "procurementMethodType": "aboveThreshold"
+   },
+   {
+    "dateModified": "2025-01-01T00:00:03.530470+02:00",
+    "dateCreated": "2024-12-24T12:26:31.884607+02:00",
+    "status": "unsuccessful",
+    "procurementMethodType": "aboveThreshold"
+   }
+  ],
+  "next_offset": "1735682403.536.1.6954b1976aa60dc7b5211fdc428bc8a2"
+ },
+ "offset_2025-01-01": {
+  "code": 200,
+  "sec": 0.2,
+  "data": [
+   {
+    "dateModified": "2025-01-01T02:01:12.416013+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-12-07T17:56:22.351246+02:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:12:42.577763+02:00",
+    "procurementMethodType": "aboveThresholdUA",
+    "status": "active.awarded",
+    "dateCreated": "2021-06-23T18:12:38.324446+03:00"
+   },
+   {
+    "dateModified": "2025-01-01T02:15:59.905727+02:00",
+    "dateCreated": "2025-01-01T02:11:55.473500+02:00",
+    "procurementMethodType": "reporting",
+    "status": "complete"
+   }
+  ],
+  "next_offset": "1735690559.922.1.d0b723c173109d95e17cbd1a38d7396e"
+ },
+ "feed_pages": [
+  {
+   "sec": 2.56,
+   "bytes": 2295997,
+   "items": 1000,
+   "first_mod": "2025-06-04T04:41:13"
+  },
+  {
+   "sec": 1.42,
+   "bytes": 2200544,
+   "items": 1000,
+   "first_mod": "2025-06-04T09:30:20"
+  },
+  {
+   "sec": 1.55,
+   "bytes": 2268436,
+   "items": 1000,
+   "first_mod": "2025-06-04T10:13:10"
+  },
+  {
+   "sec": 1.62,
+   "bytes": 2198168,
+   "items": 1000,
+   "first_mod": "2025-06-04T10:50:48"
+  },
+  {
+   "sec": 1.58,
+   "bytes": 2232349,
+   "items": 1000,
+   "first_mod": "2025-06-04T11:26:02"
+  }
+ ],
+ "feed_counts": {
+  "region": [
+   [
+    "Київська область",
+    442
+   ],
+   [
+    "Дніпропетровська область",
+    360
+   ],
+   [
+    "Полтавська область",
+    336
+   ],
+   [
+    "Одеська область",
+    261
+   ],
+   [
+    "Черкаська область",
+    257
+   ],
+   [
+    "Хмельницька область",
+    256
+   ],
+   [
+    "Харківська область",
+    243
+   ],
+   [
+    "Львівська область",
+    240
+   ],
+   [
+    "Вінницька область",
+    222
+   ],
+   [
+    "Івано-Франківська область",
+    222
+   ],
+   [
+    "Чернігівська область",
+    220
+   ],
+   [
+    "Житомирська область",
+    217
+   ],
+   [
+    "Кіровоградська область",
+    205
+   ],
+   [
+    "Рівненська область",
+    189
+   ],
+   [
+    "Сумська область",
+    180
+   ],
+   [
+    "Тернопільська область",
+    175
+   ],
+   [
+    "?",
+    166
+   ],
+   [
+    "Миколаївська область",
+    165
+   ],
+   [
+    "Волинська область",
+    153
+   ],
+   [
+    "м. Київ",
+    139
+   ],
+   [
+    "Чернівецька область",
+    89
+   ],
+   [
+    "Запорізька область",
+    85
+   ],
+   [
+    "Закарпатська область",
+    75
+   ],
+   [
+    "Донецька область",
+    51
+   ],
+   [
+    "Херсонська область",
+    27
+   ],
+   [
+    "",
+    19
+   ],
+   [
+    "Луганська область",
+    6
+   ]
+  ],
+  "method": [
+   [
+    "reporting",
+    4291
+   ],
+   [
+    "aboveThreshold",
+    349
+   ],
+   [
+    "priceQuotation",
+    310
+   ],
+   [
+    "belowThreshold",
+    45
+   ],
+   [
+    "requestForProposal",
+    5
+   ]
+  ],
+  "status": [
+   [
+    "complete",
+    4878
+   ],
+   [
+    "unsuccessful",
+    99
+   ],
+   [
+    "cancelled",
+    13
+   ],
+   [
+    "active",
+    8
+   ],
+   [
+    "active.awarded",
+    2
+   ]
+  ],
+  "kind": [
+   [
+    "general",
+    3681
+   ],
+   [
+    "authority",
+    698
+   ],
+   [
+    "special",
+    387
+   ],
+   [
+    "defense",
+    195
+   ],
+   [
+    "other",
+    31
+   ],
+   [
+    "social",
+    6
+   ],
+   [
+    "central",
+    2
+   ]
+  ],
+  "scheme": [
+   [
+    "UA-EDR",
+    5000
+   ]
+  ],
+  "year": [
+   [
+    "2025",
+    4999
+   ],
+   [
+    "2024",
+    1
+   ]
+  ],
+  "idlen": []
+ },
+ "feed_item_skeleton": {
+  "dateModified": "2025-06-..",
+  "dateCreated": "2025-06-..",
+  "procurementMethodType": "reporting",
+  "procuringEntity": {
+   "name": "<рядок 103>",
+   "identifier": {
+    "scheme": "UA-EDR",
+    "id": "<8 цифр>",
+    "legalName": "<рядок 103>"
+   },
+   "address": {
+    "streetAddress": "<рядок 26>",
+    "locality": "<рядок 60>",
+    "region": "Запорізька область",
+    "postalCode": "<рядок 5>",
+    "countryName": "Україна"
+   },
+   "contactPoint": {
+    "name": "<рядок 14>",
+    "email": "<рядок 17>",
+    "telephone": "<рядок 13>"
+   },
+   "kind": "general"
+  },
+  "status": "complete",
+  "contracts": [
+   {
+    "id": "<рядок 32>",
+    "status": "active",
+    "awardID": "<рядок 32>",
+    "date": "2025-06-..",
+    "contractID": "<рядок 25>",
+    "value": {
+     "amount": 864.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amountNet": 864.0
+    }
+   }
+  ],
+  "id": "<рядок 32>"
+ },
+ "full": {
+  "priceQuotation": {
+   "sec": 0.2,
+   "bytes": 26920,
+   "skeleton": {
+    "date": "2025-06-..",
+    "dateModified": "2025-06-..",
+    "dateCreated": "2025-05-..",
+    "tenderID": "<рядок 22>",
+    "documents": [
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "contractProforma",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 46>",
+      "format": "<рядок 18>",
+      "url": "<рядок 196>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "notice",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 8>",
+      "format": "<рядок 27>",
+      "url": "<рядок 196>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     }
+    ],
+    "owner": "<рядок 12>",
+    "title": "<рядок 14>",
+    "mainProcurementCategory": "goods",
+    "procurementMethod": "selective",
+    "plans": [
+     {
+      "id": "<рядок 32>"
+     }
+    ],
+    "procurementMethodType": "priceQuotation",
+    "awardCriteria": "lowestCost",
+    "status": "complete",
+    "agreement": {
+     "id": "<рядок 32>"
+    },
+    "value": {
+     "amount": 18000.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true
+    },
+    "tenderPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "procuringEntity": {
+     "name": "<рядок 76>",
+     "identifier": {
+      "scheme": "UA-EDR",
+      "id": "<8 цифр>",
+      "legalName": "<рядок 76>"
+     },
+     "address": {
+      "streetAddress": "<рядок 24>",
+      "locality": "<рядок 5>",
+      "region": "Чернівецька область",
+      "postalCode": "<рядок 5>",
+      "countryName": "Україна"
+     },
+     "contactPoint": {
+      "name": "<рядок 11>",
+      "email": "<рядок 22>",
+      "telephone": "<рядок 12>"
+     },
+     "kind": "general"
+    },
+    "milestones": [
+     {
+      "id": "<рядок 32>",
+      "title": "<рядок 18>",
+      "type": "financing",
+      "code": "<рядок 11>",
+      "percentage": 100.0,
+      "duration": {
+       "days": 7,
+       "type": "working"
+      },
+      "sequenceNumber": 1
+     },
+     {
+      "id": "<рядок 32>",
+      "title": "<рядок 28>",
+      "type": "delivery",
+      "code": "<рядок 8>",
+      "percentage": 100.0,
+      "duration": {
+       "days": 7,
+       "type": "working"
+      },
+      "sequenceNumber": 2
+     }
+    ],
+    "items": [
+     {
+      "profile": "<рядок 31>",
+      "category": "<рядок 24>",
+      "id": "<рядок 32>",
+      "description": "<рядок 38>",
+      "quantity": 60.0,
+      "classification": {
+       "description": "<рядок 14>",
+       "scheme": "ДК021",
+       "id": "15530000-2"
+      },
+      "deliveryDate": {
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "streetAddress": "<рядок 11>",
+       "locality": "<рядок 5>",
+       "region": "Чернівецька область",
+       "postalCode": "<рядок 5>",
+       "countryName": "Україна"
+      },
+      "unit": {
+       "name": "<рядок 8>",
+       "code": "<рядок 3>"
+      }
+     }
+    ],
+    "criteria": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 399>",
+      "source": "<рядок 8>",
+      "relatesTo": "<рядок 4>",
+      "relatedItem": "<рядок 32>",
+      "classification": {
+       "scheme": "ESPD211",
+       "id": "<рядок 57>"
+      },
+      "title": "<рядок 63>",
+      "legislation": [
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 8>",
+         "legalName": "<рядок 38>",
+         "uri": "<рядок 48>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 6>"
+       },
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 8>",
+         "legalName": "<рядок 38>",
+         "uri": "<рядок 48>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 2>"
+       },
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 11>",
+         "legalName": "<рядок 116>",
+         "uri": "<рядок 56>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 3>"
+       }
+      ],
+      "requirementGroups": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 19>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 18>",
+          "dataType": "<рядок 6>",
+          "status": "active",
+          "expectedValues": [
+           "<рядок 9>"
+          ],
+          "expectedMinItems": 1,
+          "expectedMaxItems": 1,
+          "datePublished": "2025-05-.."
+         },
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 3>",
+          "dataType": "<рядок 6>",
+          "status": "active",
+          "expectedValues": [
+           "<рядок 15>"
+          ],
+          "expectedMinItems": 1,
+          "expectedMaxItems": 1,
+          "datePublished": "2025-05-.."
+         },
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 10>",
+          "dataType": "<рядок 6>",
+          "status": "active",
+          "unit": {
+           "code": "<рядок 2>",
+           "name": "<рядок 8>"
+          },
+          "expectedValue": 82.5,
+          "datePublished": "2025-05-.."
+         },
+         "... 4 шт."
+        ]
+       }
+      ]
+     }
+    ],
+    "noticePublicationDate": "2025-05-..",
+    "bids": [
+     {
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "financialDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 37>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 37>"
+        },
+        "address": {
+         "streetAddress": "<рядок 30>",
+         "locality": "<рядок 54>",
+         "region": "Хмельницька область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 17>",
+         "email": "<рядок 25>",
+         "telephone": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "value": {
+       "amount": 17940.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "requirementResponses": [
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 11>"
+        },
+        "value": false,
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 3>"
+        },
+        "values": [
+         "<рядок 15>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 18>"
+        },
+        "values": [
+         "<рядок 9>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       "... 4 шт."
+      ],
+      "status": "active",
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 44>",
+        "unit": {
+         "name": "<рядок 8>",
+         "value": {
+          "amount": 299.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+         },
+         "code": "<рядок 3>"
+        },
+        "quantity": 60.0,
+        "product": "<рядок 32>"
+       }
+      ],
+      "submissionDate": "2025-05-..",
+      "initialValue": {
+       "amount": 17940.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      }
+     },
+     {
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "title_en": "<рядок 8>",
+        "title_ru": "<рядок 8>",
+        "description": "<рядок 46>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 28>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 28>"
+        },
+        "address": {
+         "streetAddress": "<рядок 24>",
+         "locality": "<рядок 5>",
+         "region": "Чернівецька область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 24>",
+         "name_en": "<рядок 2>",
+         "name_ru": "<рядок 2>",
+         "email": "<рядок 20>",
+         "telephone": "<рядок 13>",
+         "faxNumber": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "value": {
+       "amount": 16440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "requirementResponses": [
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 18>"
+        },
+        "values": [
+         "<рядок 9>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 3>"
+        },
+        "values": [
+         "<рядок 15>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 10>"
+        },
+        "value": 82.5,
+        "id": "<рядок 32>",
+        "unit": {
+         "code": "<рядок 2>",
+         "name": "<рядок 8>"
+        },
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       "... 4 шт."
+      ],
+      "status": "active",
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 44>",
+        "unit": {
+         "name": "<рядок 8>",
+         "value": {
+          "amount": 274.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+         },
+         "code": "<рядок 3>"
+        },
+        "quantity": 60.0,
+        "product": "<рядок 32>"
+       }
+      ],
+      "submissionDate": "2025-05-..",
+      "initialValue": {
+       "amount": 16440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      }
+     },
+     {
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 34>",
+        "name_en": "<рядок 31>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 34>",
+         "legalName_en": "<рядок 31>"
+        },
+        "address": {
+         "streetAddress": "<рядок 12>",
+         "locality": "<рядок 15>",
+         "region": "Чернівецька область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 30>",
+         "name_en": "<рядок 31>",
+         "email": "<рядок 28>",
+         "telephone": "<рядок 12>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "value": {
+       "amount": 18000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "requirementResponses": [
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 3>"
+        },
+        "values": [
+         "<рядок 15>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 18>"
+        },
+        "values": [
+         "<рядок 9>"
+        ],
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 11>"
+        },
+        "value": false,
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 57>"
+        }
+       },
+       "... 4 шт."
+      ],
+      "status": "active",
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 44>",
+        "unit": {
+         "name": "<рядок 8>",
+         "value": {
+          "amount": 300.0,
+          "currency": "UAH",
+          "valueAddedTaxIncluded": false
+         },
+         "code": "<рядок 3>"
+        },
+        "quantity": 60.0,
+        "product": "<рядок 32>"
+       }
+      ],
+      "submissionDate": "2025-05-..",
+      "initialValue": {
+       "amount": 18000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      }
+     }
+    ],
+    "awardPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "awards": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "date": "2025-05-..",
+      "value": {
+       "amount": 16440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "suppliers": [
+       {
+        "name": "<рядок 28>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 28>"
+        },
+        "address": {
+         "streetAddress": "<рядок 24>",
+         "locality": "<рядок 5>",
+         "region": "Чернівецька область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 24>",
+         "name_en": "<рядок 2>",
+         "name_ru": "<рядок 2>",
+         "email": "<рядок 20>",
+         "telephone": "<рядок 13>",
+         "faxNumber": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "bid_id": "<рядок 32>",
+      "period": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-06-.."
+      },
+      "qualified": true
+     }
+    ],
+    "contracts": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "awardID": "<рядок 32>",
+      "date": "2025-06-..",
+      "contractID": "<рядок 25>",
+      "value": {
+       "amount": 16440.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false,
+       "amountNet": 16440.0
+      }
+     }
+    ],
+    "id": "<рядок 32>"
+   }
+  },
+  "reporting": {
+   "sec": 0.2,
+   "bytes": 7524,
+   "skeleton": {
+    "description": "<рядок 0>",
+    "date": "2025-06-..",
+    "dateModified": "2025-06-..",
+    "dateCreated": "2025-06-..",
+    "tenderID": "<рядок 22>",
+    "documents": [
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "notice",
+      "description": "<рядок 177>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-06-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 8>",
+      "format": "<рядок 27>",
+      "url": "<рядок 192>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-06-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     }
+    ],
+    "owner": "<рядок 7>",
+    "title": "<рядок 154>",
+    "mainProcurementCategory": "services",
+    "procurementMethod": "limited",
+    "plans": [
+     {
+      "id": "<рядок 32>"
+     }
+    ],
+    "procurementMethodType": "reporting",
+    "procuringEntity": {
+     "name": "<рядок 9>",
+     "identifier": {
+      "scheme": "UA-EDR",
+      "id": "<8 цифр>",
+      "legalName": "<рядок 9>"
+     },
+     "address": {
+      "streetAddress": "<рядок 18>",
+      "locality": "<рядок 14>",
+      "region": "Донецька область",
+      "postalCode": "<рядок 5>",
+      "countryName": "Україна"
+     },
+     "contactPoint": {
+      "name": "<рядок 14>",
+      "email": "<рядок 21>",
+      "telephone": "<рядок 13>"
+     },
+     "kind": "general"
+    },
+    "items": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 25>",
+      "unit": {
+       "name": "<рядок 7>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 10.0,
+      "classification": {
+       "description": "<рядок 53>",
+       "scheme": "ДК021",
+       "id": "50530000-9"
+      },
+      "deliveryDate": {
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "streetAddress": "<рядок 27>",
+       "locality": "<рядок 11>",
+       "region": "Донецька область",
+       "postalCode": "<рядок 5>",
+       "countryName": "Україна"
+      }
+     },
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 37>",
+      "unit": {
+       "name": "<рядок 7>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 2.0,
+      "classification": {
+       "description": "<рядок 53>",
+       "scheme": "ДК021",
+       "id": "50530000-9"
+      },
+      "deliveryDate": {
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "streetAddress": "<рядок 27>",
+       "locality": "<рядок 11>",
+       "region": "Донецька область",
+       "postalCode": "<рядок 5>",
+       "countryName": "Україна"
+      }
+     }
+    ],
+    "value": {
+     "amount": 2150.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "status": "complete",
+    "awards": [
+     {
+      "id": "<рядок 32>",
+      "qualified": true,
+      "status": "active",
+      "date": "2025-06-..",
+      "suppliers": [
+       {
+        "name": "<рядок 31>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 31>"
+        },
+        "address": {
+         "streetAddress": "<рядок 26>",
+         "locality": "<рядок 17>",
+         "region": "Донецька область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "scale": "<рядок 3>",
+        "contactPoint": {
+         "name": "<рядок 0>",
+         "telephone": "<рядок 13>"
+        }
+       }
+      ],
+      "value": {
+       "amount": 2150.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      }
+     }
+    ],
+    "contracts": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "awardID": "<рядок 32>",
+      "date": "2025-06-..",
+      "contractID": "<рядок 25>",
+      "value": {
+       "amount": 2150.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false,
+       "amountNet": 2150.0
+      }
+     }
+    ],
+    "id": "<рядок 32>"
+   }
+  },
+  "aboveThreshold": {
+   "sec": 0.23,
+   "bytes": 188962,
+   "skeleton": {
+    "criteria": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 857>",
+      "source": "<рядок 8>",
+      "relatesTo": "<рядок 6>",
+      "classification": {
+       "scheme": "ESPD211",
+       "id": "<рядок 58>"
+      },
+      "title": "<рядок 64>",
+      "legislation": [
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 11>",
+         "legalName": "<рядок 279>",
+         "uri": "<рядок 57>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 4>"
+       }
+      ],
+      "requirementGroups": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 90>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 218>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "expectedValue": true,
+          "datePublished": "2025-05-.."
+         }
+        ]
+       },
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 88>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 172>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "expectedValue": true,
+          "datePublished": "2025-05-.."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 377>",
+      "source": "<рядок 15>",
+      "relatesTo": "<рядок 6>",
+      "classification": {
+       "scheme": "ESPD211",
+       "id": "<рядок 58>"
+      },
+      "title": "<рядок 47>",
+      "legislation": [
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 11>",
+         "legalName": "<рядок 279>",
+         "uri": "<рядок 57>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 4>"
+       }
+      ],
+      "requirementGroups": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 19>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 388>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "datePublished": "2025-05-.."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 405>",
+      "source": "<рядок 6>",
+      "relatesTo": "<рядок 6>",
+      "classification": {
+       "scheme": "ESPD211",
+       "id": "<рядок 42>"
+      },
+      "title": "<рядок 34>",
+      "legislation": [
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 11>",
+         "legalName": "<рядок 279>",
+         "uri": "<рядок 57>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 4>"
+       },
+       {
+        "version": "<рядок 10>",
+        "identifier": {
+         "id": "<рядок 11>",
+         "legalName": "<рядок 279>",
+         "uri": "<рядок 57>"
+        },
+        "type": "NATIONAL_LEGISLATION",
+        "article": "<рядок 4>"
+       }
+      ],
+      "requirementGroups": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 36>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 153>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "expectedValue": true,
+          "datePublished": "2025-05-.."
+         },
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 180>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "expectedValue": true,
+          "datePublished": "2025-05-.."
+         }
+        ]
+       },
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 35>",
+        "requirements": [
+         {
+          "id": "<рядок 32>",
+          "title": "<рядок 169>",
+          "dataType": "<рядок 7>",
+          "status": "active",
+          "expectedValue": true,
+          "datePublished": "2025-05-.."
+         }
+        ]
+       }
+      ]
+     },
+     "... 16 шт."
+    ],
+    "date": "2025-06-..",
+    "dateModified": "2025-06-..",
+    "dateCreated": "2025-05-..",
+    "tenderID": "<рядок 22>",
+    "documents": [
+     {
+      "confidentiality": "<рядок 6>",
+      "title_en": "<рядок 28>",
+      "title_ru": "<рядок 28>",
+      "description": "<рядок 46>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 28>",
+      "format": "<рядок 18>",
+      "url": "<рядок 192>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "contractProforma",
+      "title_en": "<рядок 30>",
+      "title_ru": "<рядок 30>",
+      "description": "<рядок 46>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 30>",
+      "format": "<рядок 18>",
+      "url": "<рядок 192>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "title_en": "<рядок 33>",
+      "title_ru": "<рядок 33>",
+      "description": "<рядок 46>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 33>",
+      "format": "<рядок 71>",
+      "url": "<рядок 192>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     "... 8 шт."
+    ],
+    "owner": "<рядок 14>",
+    "title": "<рядок 169>",
+    "mainProcurementCategory": "services",
+    "procurementMethod": "open",
+    "plans": [
+     {
+      "id": "<рядок 32>"
+     }
+    ],
+    "submissionMethod": "electronicAuction",
+    "value": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amount": 546000.0
+    },
+    "guarantee": {
+     "amount": 0.0,
+     "currency": "UAH"
+    },
+    "minimalStep": {
+     "amount": 5460.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "lots": [
+     {
+      "title": "<рядок 169>",
+      "status": "complete",
+      "id": "<рядок 32>",
+      "date": "2025-06-..",
+      "value": {
+       "amount": 546000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "minimalStep": {
+       "amount": 5460.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "guarantee": {
+       "amount": 0.0,
+       "currency": "UAH"
+      }
+     }
+    ],
+    "milestones": [
+     {
+      "id": "<рядок 32>",
+      "title": "<рядок 18>",
+      "type": "financing",
+      "code": "<рядок 11>",
+      "percentage": 100.0,
+      "duration": {
+       "days": 30,
+       "type": "calendar"
+      },
+      "sequenceNumber": 1,
+      "relatedLot": "<рядок 32>"
+     }
+    ],
+    "complaintPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "procuringEntity": {
+     "name": "<рядок 25>",
+     "identifier": {
+      "scheme": "UA-EDR",
+      "id": "<8 цифр>",
+      "legalName": "<рядок 25>"
+     },
+     "address": {
+      "streetAddress": "<рядок 29>",
+      "locality": "<рядок 7>",
+      "region": "Житомирська область",
+      "postalCode": "<рядок 5>",
+      "countryName": "Україна"
+     },
+     "contactPoint": {
+      "name": "<рядок 28>",
+      "name_en": "<рядок 2>",
+      "name_ru": "<рядок 2>",
+      "email": "<рядок 23>",
+      "telephone": "<рядок 13>"
+     },
+     "kind": "general"
+    },
+    "status": "complete",
+    "procurementMethodType": "aboveThreshold",
+    "awardCriteria": "lowestCost",
+    "enquiryPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-..",
+     "clarificationsUntil": "2025-05-..",
+     "invalidationDate": "2025-05-.."
+    },
+    "tenderPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "items": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 126>",
+      "unit": {
+       "name": "<рядок 7>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 1.0,
+      "classification": {
+       "description": "<рядок 15>",
+       "scheme": "ДК021",
+       "id": "55510000-8"
+      },
+      "relatedLot": "<рядок 32>",
+      "deliveryDate": {
+       "startDate": "2025-06-..",
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "streetAddress": "<рядок 28>",
+       "locality": "<рядок 10>",
+       "region": "Житомирська область",
+       "postalCode": "<рядок 5>",
+       "countryName": "Україна"
+      }
+     }
+    ],
+    "noticePublicationDate": "2025-05-..",
+    "bids": [
+     {
+      "requirementResponses": [
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 218>"
+        },
+        "value": true,
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 58>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 153>"
+        },
+        "value": true,
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 42>"
+        }
+       },
+       {
+        "requirement": {
+         "id": "<рядок 32>",
+         "title": "<рядок 180>"
+        },
+        "value": true,
+        "id": "<рядок 32>",
+        "classification": {
+         "scheme": "ESPD211",
+         "id": "<рядок 42>"
+        }
+       },
+       "... 15 шт."
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 32>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 32>"
+        },
+        "address": {
+         "streetAddress": "<рядок 27>",
+         "locality": "<рядок 8>",
+         "region": "Житомирська область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 28>",
+         "email": "<рядок 21>",
+         "telephone": "<рядок 12>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "status": "active",
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "qualificationDocuments",
+        "hash": "<рядок 36>",
+        "title": "<рядок 16>",
+        "format": "<рядок 15>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "language": "<рядок 2>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "dateModified": "2025-05-.."
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 4 шт."
+      ],
+      "eligibilityDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 15>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 15>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 9 шт."
+      ],
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 126>",
+        "unit": {
+         "name": "<рядок 7>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 1.0
+       }
+      ],
+      "selfQualified": true,
+      "lotValues": [
+       {
+        "value": {
+         "amount": 546000.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        },
+        "relatedLot": "<рядок 32>",
+        "status": "active",
+        "date": "2025-05-..",
+        "initialValue": {
+         "amount": 546000.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        }
+       }
+      ],
+      "submissionDate": "2025-05-.."
+     }
+    ],
+    "awardPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "awards": [
+     {
+      "milestones": [
+       {
+        "id": "<рядок 32>",
+        "dueDate": "2025-05-..",
+        "description": "<рядок 4989>",
+        "date": "2025-05-..",
+        "code": "<рядок 3>"
+       }
+      ],
+      "id": "<рядок 32>",
+      "status": "active",
+      "date": "2025-05-..",
+      "value": {
+       "amount": 546000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "suppliers": [
+       {
+        "name": "<рядок 32>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<10 цифр>",
+         "legalName": "<рядок 32>"
+        },
+        "address": {
+         "streetAddress": "<рядок 27>",
+         "locality": "<рядок 8>",
+         "region": "Житомирська область",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 28>",
+         "email": "<рядок 21>",
+         "telephone": "<рядок 12>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "bid_id": "<рядок 32>",
+      "lotID": "<рядок 32>",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "registerExtract",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 23>",
+        "format": "<рядок 16>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 4>",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "title_en": "<рядок 48>",
+        "title_ru": "<рядок 48>",
+        "description": "<рядок 46>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 48>",
+        "format": "<рядок 15>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "notice",
+        "title_en": "<рядок 8>",
+        "title_ru": "<рядок 8>",
+        "description": "<рядок 46>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       },
+       "... 4 шт."
+      ],
+      "period": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-05-.."
+      },
+      "qualified": true,
+      "eligible": true,
+      "complaintPeriod": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-06-.."
+      }
+     }
+    ],
+    "contracts": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "awardID": "<рядок 32>",
+      "date": "2025-06-..",
+      "contractID": "<рядок 25>",
+      "value": {
+       "amount": 546000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false,
+       "amountNet": 546000.0
+      }
+     }
+    ],
+    "id": "<рядок 32>"
+   }
+  },
+  "belowThreshold": {
+   "sec": 0.26,
+   "bytes": 96010,
+   "skeleton": {
+    "date": "2025-06-..",
+    "dateModified": "2025-06-..",
+    "dateCreated": "2025-05-..",
+    "tenderID": "<рядок 22>",
+    "questions": [
+     {
+      "id": "<рядок 32>",
+      "author": {
+       "hash": "<рядок 32>"
+      },
+      "title": "<рядок 4>",
+      "description": "<рядок 6859>",
+      "date": "2025-05-..",
+      "answer": "<рядок 13>",
+      "questionOf": "<рядок 6>",
+      "dateAnswered": "2025-05-.."
+     }
+    ],
+    "documents": [
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "biddingDocuments",
+      "title_en": "<рядок 28>",
+      "title_ru": "<рядок 28>",
+      "description": "<рядок 46>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 28>",
+      "format": "<рядок 71>",
+      "url": "<рядок 192>",
+      "documentOf": "<рядок 3>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "biddingDocuments",
+      "title_en": "<рядок 28>",
+      "title_ru": "<рядок 28>",
+      "description": "<рядок 46>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 28>",
+      "format": "<рядок 71>",
+      "url": "<рядок 196>",
+      "documentOf": "<рядок 3>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "biddingDocuments",
+      "title_en": "<рядок 28>",
+      "title_ru": "<рядок 28>",
+      "description": "<рядок 46>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 28>",
+      "format": "<рядок 71>",
+      "url": "<рядок 200>",
+      "documentOf": "<рядок 3>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     "... 15 шт."
+    ],
+    "status": "complete",
+    "owner": "<рядок 14>",
+    "title": "<рядок 40>",
+    "mainProcurementCategory": "goods",
+    "procurementMethod": "open",
+    "noticePublicationDate": "2025-05-..",
+    "plans": [
+     {
+      "id": "<рядок 32>"
+     }
+    ],
+    "submissionMethod": "electronicAuction",
+    "awardCriteria": "lowestCost",
+    "procuringEntity": {
+     "name": "<рядок 23>",
+     "name_en": "<рядок 19>",
+     "identifier": {
+      "scheme": "UA-EDR",
+      "id": "<8 цифр>",
+      "legalName": "<рядок 23>",
+      "legalName_en": "<рядок 19>"
+     },
+     "address": {
+      "locality": "<рядок 6>",
+      "region": "Харківська область",
+      "countryName": "Україна"
+     },
+     "contactPoint": {
+      "name": "<рядок 31>",
+      "name_en": "<рядок 2>",
+      "name_ru": "<рядок 2>",
+      "email": "<рядок 21>",
+      "telephone": "<рядок 13>"
+     },
+     "kind": "defense"
+    },
+    "value": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true,
+     "amount": 2316500.0
+    },
+    "guarantee": {
+     "amount": 0.0,
+     "currency": "UAH"
+    },
+    "minimalStep": {
+     "amount": 23165.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": true
+    },
+    "tenderPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "lots": [
+     {
+      "title": "<рядок 40>",
+      "status": "complete",
+      "id": "<рядок 32>",
+      "date": "2025-06-..",
+      "value": {
+       "amount": 2316500.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "minimalStep": {
+       "amount": 23165.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "guarantee": {
+       "amount": 0.0,
+       "currency": "UAH"
+      }
+     }
+    ],
+    "milestones": [
+     {
+      "id": "<рядок 32>",
+      "title": "<рядок 15>",
+      "description": "<рядок 165>",
+      "type": "financing",
+      "code": "<рядок 11>",
+      "percentage": 100.0,
+      "duration": {
+       "days": 10,
+       "type": "calendar"
+      },
+      "sequenceNumber": 1,
+      "relatedLot": "<рядок 32>"
+     }
+    ],
+    "procurementMethodType": "belowThreshold",
+    "enquiryPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-..",
+     "clarificationsUntil": "2025-05-.."
+    },
+    "items": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 28>",
+      "unit": {
+       "name": "<рядок 5>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 213.0,
+      "classification": {
+       "description": "<рядок 22>",
+       "scheme": "ДК021",
+       "id": "30230000-0"
+      },
+      "deliveryDate": {
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "region": "Харківська область",
+       "countryName": "Україна"
+      },
+      "relatedLot": "<рядок 32>"
+     },
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 7>",
+      "unit": {
+       "name": "<рядок 5>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 150.0,
+      "classification": {
+       "description": "<рядок 22>",
+       "scheme": "ДК021",
+       "id": "30230000-0"
+      },
+      "deliveryDate": {
+       "endDate": "2025-06-.."
+      },
+      "deliveryAddress": {
+       "region": "Харківська область",
+       "countryName": "Україна"
+      },
+      "relatedLot": "<рядок 32>"
+     }
+    ],
+    "bids": [
+     {
+      "lotValues": [
+       {
+        "value": {
+         "amount": 2293983.18,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": true
+        },
+        "relatedLot": "<рядок 32>",
+        "subcontractingDetails": "<рядок 18>",
+        "status": "active",
+        "date": "2025-05-..",
+        "initialValue": {
+         "amount": 2293983.18,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": true
+        }
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 46>",
+        "name_en": "<рядок 10>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 46>",
+         "legalName_en": "<рядок 10>"
+        },
+        "address": {
+         "streetAddress": "<рядок 30>",
+         "locality": "<рядок 0>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 28>",
+         "name_en": "<рядок 18>",
+         "email": "<рядок 12>",
+         "telephone": "<рядок 12>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "status": "active",
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "eligibilityDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 27>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 25>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "eligibilityDocuments",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 30>",
+        "format": "<рядок 15>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 47 шт."
+      ],
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 28>",
+        "unit": {
+         "name": "<рядок 5>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 213.0
+       },
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 7>",
+        "unit": {
+         "name": "<рядок 5>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 150.0
+       }
+      ],
+      "submissionDate": "2025-05-.."
+     }
+    ],
+    "awardPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "awards": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "date": "2025-05-..",
+      "value": {
+       "amount": 2293983.18,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true
+      },
+      "suppliers": [
+       {
+        "name": "<рядок 46>",
+        "name_en": "<рядок 10>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 46>",
+         "legalName_en": "<рядок 10>"
+        },
+        "address": {
+         "streetAddress": "<рядок 30>",
+         "locality": "<рядок 0>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 28>",
+         "name_en": "<рядок 18>",
+         "email": "<рядок 12>",
+         "telephone": "<рядок 12>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "bid_id": "<рядок 32>",
+      "lotID": "<рядок 32>",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "winningBid",
+        "title_en": "<рядок 21>",
+        "title_ru": "<рядок 21>",
+        "description": "<рядок 46>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 15>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "notice",
+        "title_en": "<рядок 8>",
+        "title_ru": "<рядок 8>",
+        "description": "<рядок 46>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 190>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       }
+      ],
+      "period": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-06-.."
+      },
+      "qualified": true,
+      "complaintPeriod": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-06-.."
+      }
+     }
+    ],
+    "contracts": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "awardID": "<рядок 32>",
+      "date": "2025-06-..",
+      "contractID": "<рядок 25>",
+      "value": {
+       "amount": 2293983.18,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": true,
+       "amountNet": 1911652.65
+      }
+     }
+    ],
+    "id": "<рядок 32>"
+   }
+  },
+  "requestForProposal": {
+   "sec": 0.25,
+   "bytes": 204841,
+   "skeleton": {
+    "description": "<рядок 0>",
+    "date": "2025-06-..",
+    "dateModified": "2025-06-..",
+    "dateCreated": "2025-05-..",
+    "tenderID": "<рядок 22>",
+    "documents": [
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "biddingDocuments",
+      "description": "<рядок 177>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 29>",
+      "format": "<рядок 10>",
+      "url": "<рядок 198>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "contractProforma",
+      "description": "<рядок 177>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 30>",
+      "format": "<рядок 10>",
+      "url": "<рядок 196>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     {
+      "confidentiality": "<рядок 6>",
+      "documentType": "eligibilityCriteria",
+      "description": "<рядок 177>",
+      "relatedItem": "<рядок 32>",
+      "id": "<рядок 32>",
+      "datePublished": "2025-05-..",
+      "hash": "<рядок 36>",
+      "title": "<рядок 33>",
+      "format": "<рядок 24>",
+      "url": "<рядок 196>",
+      "documentOf": "<рядок 6>",
+      "dateModified": "2025-05-..",
+      "author": "<рядок 12>",
+      "language": "<рядок 2>"
+     },
+     "... 6 шт."
+    ],
+    "status": "complete",
+    "owner": "<рядок 7>",
+    "title": "<рядок 91>",
+    "mainProcurementCategory": "services",
+    "procurementMethod": "open",
+    "plans": [
+     {
+      "id": "<рядок 32>"
+     }
+    ],
+    "submissionMethod": "electronicAuction",
+    "awardCriteria": "lowestCost",
+    "procuringEntity": {
+     "name": "<рядок 91>",
+     "identifier": {
+      "scheme": "UA-EDR",
+      "id": "<8 цифр>",
+      "legalName": "<рядок 91>"
+     },
+     "address": {
+      "streetAddress": "<рядок 39>",
+      "locality": "<рядок 10>",
+      "region": "Закарпатська область",
+      "postalCode": "<рядок 5>",
+      "countryName": "Україна"
+     },
+     "contactPoint": {
+      "name": "<рядок 15>",
+      "email": "<рядок 24>",
+      "telephone": "<рядок 13>"
+     },
+     "kind": "other"
+    },
+    "value": {
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false,
+     "amount": 52000.0
+    },
+    "guarantee": {
+     "amount": 0.0,
+     "currency": "UAH"
+    },
+    "minimalStep": {
+     "amount": 260.0,
+     "currency": "UAH",
+     "valueAddedTaxIncluded": false
+    },
+    "tenderPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "lots": [
+     {
+      "title": "<рядок 91>",
+      "description": "<рядок 0>",
+      "status": "complete",
+      "id": "<рядок 32>",
+      "date": "2025-06-..",
+      "value": {
+       "amount": 52000.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "minimalStep": {
+       "amount": 260.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "guarantee": {
+       "amount": 0.0,
+       "currency": "UAH"
+      },
+      "auctionPeriod": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-05-.."
+      },
+      "auctionUrl": "<рядок 106>"
+     }
+    ],
+    "milestones": [
+     {
+      "id": "<рядок 32>",
+      "title": "<рядок 18>",
+      "description": "<рядок 0>",
+      "type": "financing",
+      "code": "<рядок 11>",
+      "percentage": 100.0,
+      "duration": {
+       "days": 15,
+       "type": "working"
+      },
+      "sequenceNumber": 1,
+      "relatedLot": "<рядок 32>"
+     }
+    ],
+    "procurementMethodType": "requestForProposal",
+    "enquiryPeriod": {
+     "startDate": "2025-05-..",
+     "clarificationsUntil": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "items": [
+     {
+      "id": "<рядок 32>",
+      "description": "<рядок 91>",
+      "unit": {
+       "name": "<рядок 7>",
+       "code": "<рядок 3>"
+      },
+      "quantity": 160.0,
+      "classification": {
+       "description": "<рядок 16>",
+       "scheme": "ДК021",
+       "id": "66510000-8"
+      },
+      "deliveryDate": {
+       "endDate": "2026-05-.."
+      },
+      "deliveryAddress": {
+       "region": "",
+       "countryName": "Україна"
+      },
+      "relatedLot": "<рядок 32>"
+     }
+    ],
+    "noticePublicationDate": "2025-05-..",
+    "bids": [
+     {
+      "lotValues": [
+       {
+        "value": {
+         "amount": 48000.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        },
+        "relatedLot": "<рядок 32>",
+        "subcontractingDetails": "<рядок 0>",
+        "status": "active",
+        "date": "2025-05-..",
+        "initialValue": {
+         "amount": 48000.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        }
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 26>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 26>",
+         "uri": "<рядок 21>"
+        },
+        "address": {
+         "streetAddress": "<рядок 40>",
+         "locality": "<рядок 6>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 15>",
+         "email": "<рядок 31>",
+         "telephone": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "status": "active",
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "financialDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "eligibilityDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 49>",
+        "format": "<рядок 15>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 35>",
+        "format": "<рядок 15>",
+        "url": "<рядок 200>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 35>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 32 шт."
+      ],
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 91>",
+        "unit": {
+         "name": "<рядок 7>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 160.0
+       }
+      ],
+      "submissionDate": "2025-05-.."
+     },
+     {
+      "lotValues": [
+       {
+        "value": {
+         "amount": 18940.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        },
+        "relatedLot": "<рядок 32>",
+        "subcontractingDetails": "<рядок 0>",
+        "status": "active",
+        "date": "2025-05-..",
+        "initialValue": {
+         "amount": 19200.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        }
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 39>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 39>",
+         "uri": "<рядок 27>"
+        },
+        "address": {
+         "streetAddress": "<рядок 70>",
+         "locality": "<рядок 6>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 16>",
+         "email": "<рядок 14>",
+         "telephone": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "status": "active",
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "qualificationDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 19>",
+        "format": "<рядок 15>",
+        "url": "<рядок 202>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "qualificationDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 23>",
+        "format": "<рядок 27>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "qualificationDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 33>",
+        "format": "<рядок 15>",
+        "url": "<рядок 200>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 43 шт."
+      ],
+      "financialDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "commercialProposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 25>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "commercialProposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 29>",
+        "format": "<рядок 27>",
+        "url": "<рядок 198>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 4 шт."
+      ],
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 91>",
+        "unit": {
+         "name": "<рядок 7>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 160.0
+       }
+      ],
+      "submissionDate": "2025-05-..",
+      "eligibilityDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 15>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 10>",
+        "format": "<рядок 15>",
+        "url": "<рядок 194>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "eligibilityDocuments",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 27>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 42 шт."
+      ]
+     },
+     {
+      "lotValues": [
+       {
+        "value": {
+         "amount": 46656.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        },
+        "relatedLot": "<рядок 32>",
+        "subcontractingDetails": "<рядок 0>",
+        "status": "active",
+        "date": "2025-05-..",
+        "initialValue": {
+         "amount": 46656.0,
+         "currency": "UAH",
+         "valueAddedTaxIncluded": false
+        }
+       }
+      ],
+      "tenderers": [
+       {
+        "name": "<рядок 81>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 81>"
+        },
+        "address": {
+         "streetAddress": "<рядок 33>",
+         "locality": "<рядок 10>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 17>",
+         "email": "<рядок 30>",
+         "telephone": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "status": "active",
+      "id": "<рядок 32>",
+      "date": "2025-05-..",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "technicalSpecifications",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 33>",
+        "format": "<рядок 15>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "technicalSpecifications",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 45>",
+        "format": "<рядок 15>",
+        "url": "<рядок 200>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "confidentialityRationale": "<рядок 0>",
+        "documentType": "technicalSpecifications",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 14>",
+        "format": "<рядок 15>",
+        "url": "<рядок 202>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       },
+       "... 18 шт."
+      ],
+      "financialDocuments": [
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "proposal",
+        "description": "<рядок 220>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 202>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "language": "<рядок 2>"
+       }
+      ],
+      "items": [
+       {
+        "id": "<рядок 32>",
+        "description": "<рядок 91>",
+        "unit": {
+         "name": "<рядок 7>",
+         "code": "<рядок 3>"
+        },
+        "quantity": 160.0
+       }
+      ],
+      "submissionDate": "2025-05-.."
+     },
+     "... 4 шт."
+    ],
+    "awardPeriod": {
+     "startDate": "2025-05-..",
+     "endDate": "2025-05-.."
+    },
+    "awards": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "date": "2025-05-..",
+      "value": {
+       "amount": 18940.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false
+      },
+      "suppliers": [
+       {
+        "name": "<рядок 39>",
+        "identifier": {
+         "scheme": "UA-EDR",
+         "id": "<8 цифр>",
+         "legalName": "<рядок 39>",
+         "uri": "<рядок 27>"
+        },
+        "address": {
+         "streetAddress": "<рядок 70>",
+         "locality": "<рядок 6>",
+         "region": "м. Київ",
+         "postalCode": "<рядок 5>",
+         "countryName": "Україна"
+        },
+        "contactPoint": {
+         "name": "<рядок 16>",
+         "email": "<рядок 14>",
+         "telephone": "<рядок 13>"
+        },
+        "scale": "<рядок 3>"
+       }
+      ],
+      "bid_id": "<рядок 32>",
+      "lotID": "<рядок 32>",
+      "documents": [
+       {
+        "confidentiality": "<рядок 6>",
+        "description": "<рядок 177>",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 16>",
+        "format": "<рядок 15>",
+        "url": "<рядок 192>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       },
+       {
+        "confidentiality": "<рядок 6>",
+        "documentType": "notice",
+        "id": "<рядок 32>",
+        "datePublished": "2025-05-..",
+        "hash": "<рядок 36>",
+        "title": "<рядок 8>",
+        "format": "<рядок 27>",
+        "url": "<рядок 196>",
+        "documentOf": "<рядок 6>",
+        "dateModified": "2025-05-..",
+        "author": "<рядок 12>",
+        "language": "<рядок 2>"
+       }
+      ],
+      "period": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-05-.."
+      },
+      "qualified": true,
+      "complaintPeriod": {
+       "startDate": "2025-05-..",
+       "endDate": "2025-05-.."
+      }
+     }
+    ],
+    "contracts": [
+     {
+      "id": "<рядок 32>",
+      "status": "active",
+      "awardID": "<рядок 32>",
+      "date": "2025-06-..",
+      "contractID": "<рядок 25>",
+      "value": {
+       "amount": 18940.0,
+       "currency": "UAH",
+       "valueAddedTaxIncluded": false,
+       "amountNet": 18940.0
+      }
+     }
+    ],
+    "id": "<рядок 32>"
+   }
+  }
+ },
+ "finished": "2026-12-30T17:54:44Z"
+}
