@@ -1,6 +1,6 @@
 """Розвідка API Prozorro: формати offset, поля стрічки, розподіл регіонів і методів, скелет повних закупівель.
 У файл ідуть лише агрегати й скелет без назв, кодів і ідентифікаторів (репозиторій публічний)."""
-import collections, json, re, sys, time
+import collections, json, os, re, sys, time
 import requests
 
 B = 'https://public-api.prozorro.gov.ua/api/2.5'
@@ -87,5 +87,7 @@ for m, tid in list(examples.items())[:12]:
         full[m] = {'sec': round(dt, 2), 'bytes': n, 'skeleton': skel(js.get('data', {}))}
 OUT['full'] = full
 OUT['finished'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+os.makedirs('raw', exist_ok=True)
 json.dump(OUT, open('raw/probe.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(json.dumps({k: v for k, v in OUT.items() if k.startswith('offset_')}, ensure_ascii=False)[:3000])
 print('ok', len(full), pages)

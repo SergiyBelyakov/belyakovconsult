@@ -62,6 +62,7 @@ jobs:
         run: |
           git config user.name "content-pipeline"
           git config user.email "content-pipeline@users.noreply.github.com"
+          mkdir -p prozorro-demo/analysis/raw
           git add -A prozorro-demo/analysis/raw
           git diff --cached --quiet && exit 0
           git commit -m "Демо закупівель Prozorro: дані (${{ matrix.task }})"
