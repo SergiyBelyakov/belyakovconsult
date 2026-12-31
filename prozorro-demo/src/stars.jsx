@@ -25,6 +25,7 @@ const hexRgb = h => (h && h[0] === '#' ? [1, 3, 5].map(i => parseInt(h.slice(i, 
 const mixRgb = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = t => 1 - Math.pow(1 - t, 3);
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const angDiff = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 function hash(i, s) {
   let x = Math.imul(i + 1, 374761393) ^ Math.imul(s + 7, 668265263);
@@ -410,17 +411,16 @@ function Stars(props) {
       const z = zOfCm(c.cm), f = (D0 - z) / D0, a = st.world.acc.get(c.cm);
       return { ...c, wx: mx + (c.x - mx) * f, wy: my + (c.y - my) * f, wz: z, r: a ? a.r : 0.25 };
     });
+    // порядок: найближчий сусід від центру графа, а потім навпаки, щоб проліт починався з краю і закінчувався в центрі:
+    // тоді після останнього скупчення попереду інші, і камера, піднімаючись, показує весь граф, а не порожнечу
     const order = [], rest = pts.slice();
-    let cur = { wx: st.cam.x, wy: st.cam.y };
+    let cur = { wx: st.cam0.x, wy: st.cam0.y };
     while (rest.length) {
       let bi = 0, bd = Infinity;
       rest.forEach((p, i) => { const d = (p.wx - cur.wx) ** 2 + (p.wy - cur.wy) ** 2; if (d < bd) { bd = d; bi = i; } });
       cur = rest.splice(bi, 1)[0]; order.push(cur);
     }
-    // з двох напрямків облету беремо той, де камері менше розвертатися на старті
-    const head = (a, b) => Math.atan2(b.wx - a.wx, -(b.wy - a.wy));
-    const nO = order.length;
-    if (Math.abs(angDiff(st.cam.yaw, head(order[nO - 1], order[nO - 2]))) + 0.3 < Math.abs(angDiff(st.cam.yaw, head(order[0], order[1])))) order.reverse();
+    order.reverse();
     const rm = reducedMotion();
     const t0 = performance.now();
     if (rm) {
@@ -439,20 +439,21 @@ function Stars(props) {
       C.push([p.wx, p.wy, p.wz + 0.22 + 0.35 * p.r]);
       if (k < K - 1) {
         const q = order[k + 1], [dx, dy, l] = dir(p, q), side = (k % 2 ? 1 : -1) * 0.18 * l;
-        C.push([(p.wx + q.wx) / 2 - dy * side, (p.wy + q.wy) / 2 + dx * side, (p.wz + q.wz) / 2 + 0.42 + 0.12 * l]);
+        C.push([(p.wx + q.wx) / 2 - dy * side, (p.wy + q.wy) / 2 + dx * side, (p.wz + q.wz) / 2 + 0.55 + 0.15 * l]);
       }
     }
     const dl = dir(order[K - 2], order[K - 1]);
-    C.push([order[K - 1].wx + dl[0] * 0.8, order[K - 1].wy + dl[1] * 0.8, order[K - 1].wz + 0.72]);
+    // після останнього (центрального) скупчення камера круто набирає висоту й поступово дивиться вниз: видно весь граф
+    C.push([order[K - 1].wx + dl[0] * 0.2, order[K - 1].wy + dl[1] * 0.2, order[K - 1].wz + 1.6]);
     const posAt = hermitePath(C, C.slice(1).map((c, i) => Math.max(0.05, Math.hypot(c[0] - C[i][0], c[1] - C[i][1], c[2] - C[i][2])) ** 0.7));
     // камера дивиться на площину скупчень на 0,8 одиниці попереду на шляху: наступне скупчення весь час у кадрі
     const NS = 720, tab = [], dist = [0];
     for (let i = 0; i <= NS; i++) tab.push(posAt(i / NS).p);
     for (let i = 1; i <= NS; i++) dist.push(dist[i - 1] + Math.hypot(tab[i][0] - tab[i - 1][0], tab[i][1] - tab[i - 1][1]));
     const endDir = (() => { const a = tab[NS], b = tab[NS - 8], l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; return [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; })();
-    const LOOK = 0.8;
+    const LOOK = 0.8, cx0 = st.cam0.x, cy0 = st.cam0.y, uLast = 2 * K - 1;
     const poseAt = s => {
-      const { p } = posAt(s);
+      const { p, u } = posAt(s);
       const f = clamp(s, 0, 1) * NS, i0 = Math.min(NS - 1, Math.floor(f));
       const d0 = dist[i0] + (dist[i0 + 1] - dist[i0]) * (f - i0) + LOOK;
       let L;
@@ -463,11 +464,24 @@ function Stars(props) {
         const t = (d0 - dist[lo]) / Math.max(1e-9, dist[hi] - dist[lo]);
         L = [tab[lo][0] + (tab[hi][0] - tab[lo][0]) * t, tab[lo][1] + (tab[hi][1] - tab[lo][1]) * t];
       }
-      const dx = L[0] - p[0], dy = L[1] - p[1], hor = Math.hypot(dx, dy);
-      return { x: p[0], y: p[1], z: p[2], yaw: Math.atan2(dx, -dy), pitch: clamp(Math.atan2(hor, Math.max(0.05, p[2] + 0.05)), 0.5, 1.2), lx: L[0], ly: L[1] };
+      // скупчення k стоїть у вузлі шляху 1 + 2k; між скупченнями погляд частково переходить на наступне
+      const nk = clamp(Math.floor((u - 1) / 2) + 1, 0, K - 1);
+      const uPrev = nk === 0 ? 0 : 2 * nk - 1, uNext = 2 * nk + 1;
+      const w = u > uNext ? 0 : 0.8 * smooth((u - uPrev) / 0.8) * (1 - smooth((u - uNext + 0.6) / 0.6));
+      const tx = L[0] + (order[nk].wx - L[0]) * w, ty = L[1] + (order[nk].wy - L[1]) * w;
+      const dx = tx - p[0], dy = ty - p[1];
+      let hor = Math.hypot(dx, dy), pmin = 0.5;
+      // підйом після останнього скупчення: курс той самий, а погляд поступово опускається до центру графа
+      const e = smooth(u - uLast);
+      if (e > 0) {
+        const ahead = Math.max(0.02, ((cx0 - p[0]) * dx + (cy0 - p[1]) * dy) / (hor || 1));
+        hor += (ahead - hor) * e;
+        pmin = 0.5 * (1 - e);
+      }
+      return { x: p[0], y: p[1], z: p[2], yaw: Math.atan2(dx, -dy), pitch: clamp(Math.atan2(hor, Math.max(0.05, p[2] + 0.05)), pmin, 1.2), lx: tx, ly: ty };
     };
     const from = { ...st.cam };
-    const ti = 2.6, tc = 3.3 * K + 1.6, to = 2.8;
+    const ti = 2.6, tc = 3.3 * K + 1.2, to = 3.0;
     return { rm, t0, order, from, posAt, poseAt, ti, tc, to };
   }
   const tourStep = now => {
@@ -494,7 +508,7 @@ function Stars(props) {
       showCap(k);
       return;
     }
-    if (t < tr.ti + tr.tc + tr.to) { st.cam = lerpPose(tr.poseAt(1), st.cam0, ease((t - tr.ti - tr.tc) / tr.to)); showCap(-1); return; }
+    if (t < tr.ti + tr.tc + tr.to) { st.cam = lerpPose(tr.poseAt(1), st.cam0, smooth((t - tr.ti - tr.tc) / tr.to)); showCap(-1); return; }
     endTour(); st.cam = { ...st.cam0 };
   };
 
