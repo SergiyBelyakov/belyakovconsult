@@ -1952,6 +1952,44 @@
     "status": "published",
     "url": "https://youtube.com/shorts/mrf0JQZEzxY"
   },
+  "hol-exec-year/instagram-en": {
+    "at": "2026-12-31 09:03",
+    "id": "18120377939166234",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DhmpcYJhN5u/"
+  },
+  "hol-exec-year/telegram-uk": {
+    "at": "2026-12-31 09:03",
+    "id": 134,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/134"
+  },
+  "hol-exec-year/threads-en": {
+    "at": "2026-12-31 09:34",
+    "id": "18188731699428342",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/Dhms5bqNwzR"
+  },
+  "hol-exec-year/threads-uk": {
+    "at": "2026-12-31 09:18",
+    "id": "18025502999950639",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhmrJQtiA0S"
+  },
+  "hol-exec-year/youtube-en": {
+    "at": "2026-12-31 09:34",
+    "id": "_xCysyYqjLU",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/_xCysyYqjLU"
+  },
+  "hol-exec-year/youtube-uk": {
+    "at": "2026-12-31 09:34",
+    "id": "D-T-IBMTBhU",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/D-T-IBMTBhU"
+  },
   "hol-fires-pulse/instagram-en": {
     "at": "2026-12-29 21:09",
     "id": "18117639952896121",
@@ -2125,6 +2163,12 @@
     "privacy": "public",
     "status": "published",
     "url": "https://youtube.com/shorts/2zd8HMQy5a4"
+  },
+  "hol-yearend-check/instagram-en": {
+    "at": "2026-12-31 11:35",
+    "id": "18114883016338847",
+    "status": "published",
+    "url": "https://www.instagram.com/p/Dhm6ybqG84s/"
   },
   "hospital-weights/instagram-en": {
     "at": "2026-12-08 21:40",

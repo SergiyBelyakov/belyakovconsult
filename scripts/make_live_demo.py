@@ -468,6 +468,18 @@ SCEN = {
         "note": {"en": "Learning demo on synthetic data", "uk": "Навчальне демо на синтетичних даних"},
         "end": {"en": "Send this to whoever writes the 2027 plan.", "uk": "Перешліть тому, хто пише план на 2027 рік."},
     },
+    # Редакція новин 31.12.2026 (слот C): Мінфін 30.12, офіційний курс НБУ на 31.12 і розрахунковий курс держбюджету-2026.
+    # Цифри курсу лише в дописах з джерелом; у кадрі тільки цифри сторінки демо.
+    "hol-forecast-2027-news": {
+        "path": "/cases/forecast-models/", "track": 4,
+        "start": None, "steps": None,
+        "hook": {"en": ("YEAR-END HRYVNIA RATE  ·  PLAN FOR 2027", "−14% / +19%", "The budget rate was one number too. Your order plan: stress and optimistic scenarios against last year."),
+                 "uk": ("КУРС НА КІНЕЦЬ РОКУ  ·  ПЛАН НА 2027", "−14% / +19%", "Курс у бюджеті теж був одним числом. Ваш план замовлень: стрес і оптимізм до минулого року.")},
+        "note": {"en": "Learning demo on synthetic data", "uk": "Навчальне демо на синтетичних даних"},
+        "gain": {"en": "Three scenarios instead of one number: the 2027 plan shows its room, from 133,175 to 184,027 orders, before the first January report.",
+                 "uk": "Три сценарії замість одного числа: план на 2027 показує запас від 133 175 до 184 027 замовлень ще до першого січневого звіту."},
+        "end": {"en": "Your 2027 plan: one number or three scenarios?", "uk": "Ваш план на 2027: одне число чи три сценарії?"},
+    },
     "hol-terrain-flood": {
         "path": "/cases/community-terrain/", "track": 2,
         "start": [("scroll", 280), ("wait", 2500)],
@@ -1553,6 +1565,9 @@ SCEN = {
         "end": {"en": "When is the fire peak in your region?", "uk": "Коли пік пожеж у вашому регіоні?"},
     },
 }
+# Новинні сценарії, що повторюють кроки запасного ролика слоту C (міняються лише хук, gain і фінал).
+for _news, _base in (("hol-forecast-2027-news", "hol-forecast-2027"),):
+    SCEN[_news]["start"], SCEN[_news]["steps"] = SCEN[_base]["start"], SCEN[_base]["steps"]
 
 
 _GLUE = "\ue000"                                         # тимчасовий нерозривний знак: split() його не ріже

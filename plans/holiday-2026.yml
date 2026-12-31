@@ -50,7 +50,7 @@ units:
   - {id: hol-exec-year, day: 2026-12-31, slot: A, demo: executive-dashboard, peg: "підсумки року для ради", angle: "три рішення на січень з причиною і ефектом", status: built}
   - {id: hol-yearend-check, day: 2026-12-31, slot: K, demo: "data-quality-dashboard, executive-dashboard, kpi-practice", peg: "чекліст закриття року", angle: "карусель: 5 перевірок цифр перед річним звітом", status: built}
   - {id: hol-charts-2026, day: 2026-12-31, slot: B, demo: chart-gallery, peg: "рік у графіках", angle: "42 типи графіків: який графік для якого питання підсумків року", status: built}
-  - {id: hol-forecast-2027, day: 2026-12-31, slot: C, demo: forecast-models, peg: "план на 2027", angle: "прогноз одним числом чи діапазоном: 22 моделі проти наївного", status: built}
+  - {id: hol-forecast-2027, day: 2026-12-31, slot: C, demo: forecast-models, peg: "план на 2027", angle: "прогноз одним числом чи діапазоном: 22 моделі проти наївного", status: built, news: "курс НБУ на 31.12 45,22 грн/$ проти 45,60 у бюджеті-2026, Мінфін (minfin.com.ua) 30.12"}
   - {id: hol-terrain-flood, day: 2026-12-31, slot: D, demo: community-terrain, peg: "новорічна ніч, служби на чергуванні", angle: "3D рельєф громади: де вода, сирени і зв'язок", status: built}
   # 01.01, пт: новий рік, нові звички
   - {id: hol-maturity-2027, day: 2027-01-01, slot: A, demo: data-maturity, peg: "новорічні обіцянки компанії", angle: "самоперевірка зрілості даних за 10 хвилин: 32 питання, 8 вимірів", status: built}
