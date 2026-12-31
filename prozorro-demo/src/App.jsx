@@ -4,7 +4,7 @@ import { makeFmt } from './format.js';
 import { Icon } from '../../dashboard/src/icons.jsx';
 import { Button, Segmented, Toast } from '../../dashboard/src/ui.jsx';
 import { LeadModal } from '../../dashboard/src/lead.jsx';
-import { useData, F0, DIVS, BTYPES } from './common.jsx';
+import { useData, F0, DIVS, BTYPES, TOPS } from './common.jsx';
 import { track } from './track.js';
 import Overview from './pages/Overview.jsx';
 import Competition from './pages/Competition.jsx';
@@ -28,7 +28,7 @@ function parseHash() {
   if (q.g === 'comp' || q.g === 'direct') F.g = q.g;
   if (q.t && BTYPES.includes(q.t)) F.t = BTYPES.indexOf(q.t);
   if (q.c && /^[0-2]$/.test(q.c)) F.c = +q.c;
-  if (q.top === 'sup' || q.top === 'buy') F.top = q.top;
+  if (q.top && TOPS[q.top]) F.top = q.top;
   if (q.m && /^\d{1,2}-\d{1,2}$/.test(q.m)) { const [a, b] = q.m.split('-').map(Number); if (a >= 1 && b <= 12 && a <= b) { F.m0 = a; F.m1 = b; } }
   return { view: PAGES[view] ? view : null, F };
 }

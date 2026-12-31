@@ -92,26 +92,35 @@ export function useCobid(base) {
 
 // ---------- фільтр і агрегування ----------
 // g: усі, конкурентні або прямі договори; c: категорія; d: розділ CPV; t: тип замовника; m0..m1: місяці оголошення;
-// node: обраний замовник чи постачальник; cm: спільнота графа; top: лише найбільші постачальники ('sup', за кількістю
-// замовників) чи замовники ('buy', за кількістю закупівель) за рештою фільтрів
+// node: обраний замовник чи постачальник; cm: спільнота графа; top: лише 10 найбільших сторін за рештою фільтрів (TOPS)
 export const F0 = { g: 'all', c: -1, d: -1, t: -1, m0: 1, m1: 12, node: null, cm: -1, top: null };
 export const isF0 = F => F.g === 'all' && F.c < 0 && F.d < 0 && F.t < 0 && F.m0 === 1 && F.m1 === 12 && !F.node && F.cm < 0 && !F.top;
 export const TOP_N = 10;
+// Фільтр «найбільші»: сторона і за чим рахувати. Постачальники за кількістю замовників (зв'язків) чи сумою договорів,
+// замовники за кількістю постачальників (зв'язків), закупівель (лотів) чи сумою договорів (разом з ФОП)
+export const TOPS = {
+  sup: { side: 'sup', by: 'links' }, supV: { side: 'sup', by: 'value' },
+  buyL: { side: 'buy', by: 'links' }, buy: { side: 'buy', by: 'lots' }, buyV: { side: 'buy', by: 'value' },
+};
+export const TOP_ORDER = ['sup', 'supV', 'buyL', 'buy', 'buyV'];
 
-// Фільтр «найбільші»: спершу підсумок за рештою фільтрів, з нього перші TOP_N сторін, потім підсумок лише з їхніми лотами
+// Спершу підсумок за рештою фільтрів, з нього перші TOP_N сторін за обраною мірою, потім підсумок лише з їхніми лотами
 export function aggregate(L, F, G, A) {
-  if (!F.top) return aggregateCore(L, F, G, A, null);
+  const kind = TOPS[F.top];
+  if (!kind) return aggregateCore(L, F, G, A, null);
   const base = aggregateCore(L, { ...F, top: null }, G, A, null);
   const list = [];
-  if (F.top === 'sup') {
-    for (let c = 1; c < FOP; c++) if (base.supDeg[c]) list.push({ code: c, n: base.supDeg[c], v: base.supVal[c], k: base.supN[c] });
+  if (kind.side === 'sup') {
+    for (let c = 1; c < FOP; c++) if (base.supN[c]) list.push({ code: c, links: base.supDeg[c], value: base.supVal[c], contracts: base.supN[c] });
   } else {
-    for (let c = 0; c < 65536; c++) if (base.buyN[c]) list.push({ code: c, n: base.buyN[c], v: base.buyV[c], k: base.buyDeg[c] });
+    for (let c = 0; c < 65536; c++) if (base.buyN[c]) list.push({ code: c, links: base.buyDeg[c], value: base.buyV[c], lots: base.buyN[c] });
   }
-  list.sort((a, b) => b.n - a.n || b.v - a.v);
-  const top = list.slice(0, TOP_N);
-  const res = aggregateCore(L, F, G, A, { sup: F.top === 'sup', set: new Set(top.map(x => x.code)) });
+  for (const x of list) x.n = x[kind.by];
+  list.sort((a, b) => b.n - a.n || b.value - a.value);
+  const top = list.filter(x => x.n > 0).slice(0, TOP_N);
+  const res = aggregateCore(L, F, G, A, { sup: kind.side === 'sup', set: new Set(top.map(x => x.code)) });
   res.topList = top;
+  res.topKind = kind;
   return res;
 }
 
@@ -191,7 +200,7 @@ function aggregateCore(L, F, G, A, R) {
   for (const [key, val] of edges) el.push([Math.floor(key / 65536), key % 65536, val]);
   return { cnt, nSigned, v, vComp, vFop, nComp, nCompBid, nSingle, bidSum, nUnsucc, nDisq, nNotLow, vNotLow, med, nSav: sav.length,
     hhi: vSup > 0 ? hhi : NaN, nSup: supV.size, top, months, monthsC, monthsN, byDiv, byMg, byBt, byHome, nodeV, edges: el,
-    buyN, buyV, supN, supVal, supDeg, buyDeg, topList: null };
+    buyN, buyV, supN, supVal, supDeg, buyDeg, topList: null, topKind: null };
 }
 
 // ---------- дрібниці ----------
