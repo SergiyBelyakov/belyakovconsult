@@ -1,18 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2026-12-31 21:04
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 0. Час: 2026-12-31 21:19
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Instagram: hol-terrain-flood
-https://www.instagram.com/reel/Dhn7379H8qn/
-```
-
-## 2
-
-```
-✅ Опубліковано в Telegram: hol-terrain-flood
-https://t.me/belyakovconsult/137
+🔑 Threads: ключ доступу недійсний, публікації в цю мережу стоять. Згенеруйте новий токен і оновіть секрет у GitHub. Дописи вийдуть самі, щойно ключ запрацює.
+Threads (публікація): HTTP 400 {"error":{"message":"The requested resource does not exist","code":24,"type":"OAuthException","error_subcode":4279009,"is_transient":false,"error_user_msg":"The media with id 17919269556486999 cannot be found.","error_user_title":"Media Not Found","fbtrace_id":"A-Fuzah
 ```

@@ -2,7 +2,7 @@
   "_auth_alerts": {
     "instagram": "2026-12-29 09:04",
     "linkedinpage": "2026-11-18 20:17",
-    "threads": "2026-12-29 09:18"
+    "threads": "2026-12-31 21:19"
   },
   "apache-spark-in-analytics/instagram-en": {
     "at": "2026-12-05 21:33",
@@ -2244,6 +2244,13 @@
     "id": 137,
     "status": "published",
     "url": "https://t.me/belyakovconsult/137"
+  },
+  "hol-terrain-flood/threads-uk": {
+    "at": "2026-12-31 21:19",
+    "auth_error": true,
+    "error": "Threads (публікація): HTTP 400 {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17919269556486999 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"A-Fuzah",
+    "publish_at": "2026-12-31 21:15",
+    "status": "retry"
   },
   "hol-yearend-check/instagram-en": {
     "at": "2026-12-31 11:35",
