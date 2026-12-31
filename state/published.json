@@ -2854,6 +2854,44 @@
     "status": "published",
     "url": "https://youtube.com/shorts/lxt4VzALM4I"
   },
+  "newyear-2027/instagram-en": {
+    "at": "2027-01-01 00:04",
+    "id": "18118417931522724",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DhoQk9fTB7e/"
+  },
+  "newyear-2027/telegram-uk": {
+    "at": "2027-01-01 00:04",
+    "id": 138,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/138"
+  },
+  "newyear-2027/threads-en": {
+    "at": "2027-01-01 00:04",
+    "id": "18243970180317581",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhoQrAaBitU"
+  },
+  "newyear-2027/threads-uk": {
+    "at": "2027-01-01 00:04",
+    "id": "18164125657525885",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhoQv53M9gQ"
+  },
+  "newyear-2027/youtube-en": {
+    "at": "2027-01-01 00:04",
+    "id": "ZmAtLVoX3Bk",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/ZmAtLVoX3Bk"
+  },
+  "newyear-2027/youtube-uk": {
+    "at": "2027-01-01 00:04",
+    "id": "HdjA-__WJ_E",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/HdjA-__WJ_E"
+  },
   "night-drive/instagram-en": {
     "at": "2026-11-13 18:33",
     "id": "18105263111384260",
