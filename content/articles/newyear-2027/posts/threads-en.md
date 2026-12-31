@@ -5,6 +5,6 @@ link: false
 media: motion
 video: en/newyear-2027.mp4
 ---
-Happy New Year 2027! Our vacuum found outliers in the data. The boss checked: not outliers, it's a party. The capybara agrees: seasonality, once a year.
+Happy New Year 2027! Wishing you a happy year, clean data and meaningful analytics.
 <!-- next -->
-Clean data, reports people trust and warm holidays. What will you check first in the new year?
+Thank you for being with us this year. Warm holidays with the people you love!

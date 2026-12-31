@@ -5,8 +5,8 @@ link: false
 media: motion
 video: en/newyear-2027.mp4
 ---
-Happy New Year 2027! Not outliers, it's a party
+Happy New Year 2027! Clean data and meaningful analytics
 
-Our vacuum found outliers in the data. The boss checked: not outliers, it's a party. The capybara agrees: seasonality, once a year. Clean data and warm holidays!
+Wishing you a happy new year, warm holidays, clean data and meaningful analytics.
 
 #Shorts #HappyNewYear #DataAnalytics

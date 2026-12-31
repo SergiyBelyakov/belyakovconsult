@@ -4,13 +4,13 @@
 аналітик-бос (окуляри, чорна водолазка, бенгальський вогник), капібара-аналітик у костюмі, три коти
 (один їде верхи на пилососі), рубіновий робот-пилосос. Фон: нічне небо з феєрверками, силует міста, конфеті.
 
-Сюжет (умовний жарт без цифр):
-  0.0   «З НОВИМ 2027 РОКОМ!» (хук повністю на кадрі 0), феєрверки, мелодія дзвоників на мотив «Щедрика»
-        (Леонтович, 1916, суспільне надбання)
-  3.0   «ПИЛОСОС ЗНАЙШОВ ВИКИДИ»: пилосос їде до купки конфеті з табличкою «ВИКИДИ?» і всмоктує їх
-  6.4   «БОС ПЕРЕВІРИВ»: бульбашка «Це не викиди. Це свято!», пилосос випльовує конфеті назад
-  9.4   «КАПІБАРА ПІДТВЕРДИЛА»: «Сезонність: раз на рік.», коти підкидають конфеті
-  12.6  фінал «ЧИСТИХ ДАНИХ І ТЕПЛИХ СВЯТ!», логотип, усі стрибають, великий салют
+Без сюжету, лише вітання (уточнення власника 31.12): написи змінюються, персонажі пританцьовують і підстрибують,
+коти підкидають конфеті на кожній зміні.
+  0.0   «З НОВИМ 2027 РОКОМ!» (хук повністю на кадрі 0), дзвоники на мотив «Щедрика» (Леонтович, 1916, суспільне надбання)
+  3.2   «ЩАСЛИВОГО НОВОГО РОКУ!»
+  6.4   «ЧИСТИХ ДАНИХ!»
+  9.4   «СЕНСОВОЇ АНАЛІТИКИ!»
+  12.6  фінал «З НОВИМ РОКОМ!», логотип, усі стрибають, великий салют
 
 Запуск: python scripts/make_newyear.py <папка> [uk en]  → newyear-2027-<мова>.mp4 і -cover.jpg
 """
@@ -28,13 +28,13 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brand  # noqa: E402
 from make_fun import (  # noqa: E402
-    CATS, FPS, INK, PINK, RUBY, SILVER, SR, WHITE, Mix, _t, back, clamp, crash, draw_capybara, draw_cat, ease, env,
-    epiano, fit_size, groove, hat, hp, kick, lp, melody, midi, noise, put, sfx_ding, sfx_pop, sfx_whoosh, snare,
-    sprite, sq, stamp, text_block, tri, xform)
+    CATS, FPS, INK, RUBY, SILVER, SR, WHITE, Mix, _t, back, clamp, crash, draw_capybara, draw_cat, ease, env,
+    epiano, fit_size, groove, hat, hp, kick, melody, midi, put, sfx_ding, sfx_pop, sfx_whoosh, sprite, sq, text_block,
+    tri, xform)
 
 W, H = 1080, 1920
 TOTAL = 16.0
-T_SPOT, T_SUCK, T_BOSS, T_SPIT, T_CAPY, T_TOSS, T_FIN = 3.0, 4.2, 6.4, 7.0, 9.4, 10.0, 12.6
+T_C2, T_C3, T_C4, T_FIN = 3.2, 6.4, 9.4, 12.6
 GOLD = (255, 206, 150)
 GOLD_D = (214, 160, 92)
 SKIN, SKIN_D = (240, 200, 170), (214, 166, 136)
@@ -44,21 +44,17 @@ FW_COLORS = [RUBY, GOLD, WHITE, (255, 120, 150), (190, 200, 220), (255, 170, 90)
 CONF_COLORS = [RUBY, GOLD, WHITE, (255, 120, 150), (120, 180, 255), (140, 210, 140)]
 
 TEXT = {
-    "uk": {"c1": ["З НОВИМ", "2027 РОКОМ!"], "c2": ["ПИЛОСОС ЗНАЙШОВ", "ВИКИДИ"], "c3": ["БОС", "ПЕРЕВІРИВ"],
-           "c4": ["КАПІБАРА", "ПІДТВЕРДИЛА"], "c5": ["ЧИСТИХ ДАНИХ", "І ТЕПЛИХ СВЯТ!"],
-           "sign": "ВИКИДИ?", "stamp": "СВЯТО!", "boss": ["Це не викиди.", "Це свято!"],
-           "capy": ["Сезонність:", "раз на рік."]},
-    "en": {"c1": ["HAPPY", "NEW YEAR 2027!"], "c2": ["THE VACUUM", "FOUND OUTLIERS"], "c3": ["THE BOSS", "CHECKED"],
-           "c4": ["THE CAPYBARA", "AGREES"], "c5": ["CLEAN DATA,", "WARM HOLIDAYS!"],
-           "sign": "OUTLIERS?", "stamp": "PARTY!", "boss": ["Not outliers.", "It's a party!"],
-           "capy": ["Seasonality:", "once a year."]},
+    "uk": {"c1": ["З НОВИМ", "2027 РОКОМ!"], "c2": ["ЩАСЛИВОГО", "НОВОГО РОКУ!"], "c3": ["ЧИСТИХ", "ДАНИХ!"],
+           "c4": ["СЕНСОВОЇ", "АНАЛІТИКИ!"], "c5": ["З НОВИМ", "РОКОМ!"]},
+    "en": {"c1": ["HAPPY", "NEW YEAR 2027!"], "c2": ["WISHING YOU", "A HAPPY YEAR!"], "c3": ["CLEAN", "DATA!"],
+           "c4": ["MEANINGFUL", "ANALYTICS!"], "c5": ["HAPPY", "NEW YEAR!"]},
 }
-CAPS = [("c1", -1.0, T_SPOT), ("c2", T_SPOT, T_BOSS), ("c3", T_BOSS, T_CAPY), ("c4", T_CAPY, T_FIN), ("c5", T_FIN, TOTAL + 1)]
+CAPS = [("c1", -1.0, T_C2), ("c2", T_C2, T_C3), ("c3", T_C3, T_C4), ("c4", T_C4, T_FIN), ("c5", T_FIN, TOTAL + 1)]
+CHANGES = (T_C2, T_C3, T_C4)
 
 GROUND = 1600
 SC = 1.25                                # масштаб персонажів
 BOSS_X, CAPY_X, CAT_XS = 0.25 * W, 0.75 * W, (0.10 * W, 0.90 * W)
-PILE_X = 0.64 * W
 
 
 # ---------------------------------------------------------------- персонажі й реквізит
@@ -148,37 +144,6 @@ def draw_vacuum(phase):
             ang = phase + a * 2 * math.pi / 3
             d.line(S(396, 212, 396 + 44 * math.cos(ang), 214 + 12 * math.sin(ang)), fill=GOLD_D, width=5 * k)
     return sprite(VAC_W, VAC_H, fn)
-
-
-def bubble(lines, size, tail="left"):
-    fb = brand.font("head", size)
-    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    bw = int(max(probe.textlength(l, font=fb) for l in lines)) + 70
-    lh = int(size * 1.25)
-    bh = lh * len(lines) + 48
-    im = Image.new("RGBA", (bw, bh + 56), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, bw - 1, bh], 28, fill=WHITE, outline=GOLD, width=5)
-    if tail == "left":
-        d.polygon([70, bh - 5, 130, bh - 5, 40, bh + 52], fill=WHITE)
-    else:
-        d.polygon([bw - 70, bh - 5, bw - 130, bh - 5, bw - 40, bh + 52], fill=WHITE)
-    colors = [INK, RUBY]
-    for i, l in enumerate(lines):
-        d.text(((bw - probe.textlength(l, font=fb)) / 2, 22 + i * lh), l, font=fb, fill=colors[i % 2])
-    return im
-
-
-def sign(text):
-    f = brand.font("head", 46)
-    probe = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    w = int(probe.textlength(text, font=f)) + 52
-    img = Image.new("RGBA", (w, 150), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.line([w // 2, 80, w // 2, 150], fill=SILVER, width=6)
-    d.rounded_rectangle([0, 0, w - 1, 84], 14, fill=WHITE, outline=INK, width=5)
-    d.text((26, 12), text, font=f, fill=INK)
-    return img
 
 
 # ---------------------------------------------------------------- феєрверки
@@ -284,10 +249,6 @@ class NewYear:
         self.capy = xform(draw_capybara(), 0.46 * SC)
         self.cats = [xform(draw_cat(CATS[i][0], CATS[i][1], "calm"), s * SC) for i, s in ((0, 0.46), (1, 0.46), (2, 0.4))]
         self.vacs = [xform(draw_vacuum(p), 0.78 * SC) for p in np.linspace(0, 2 * math.pi / 3, 6, endpoint=False)]
-        self.sign = sign(self.T["sign"])
-        self.stamp = stamp(self.T["stamp"], 52)
-        self.bub_boss = bubble(self.T["boss"], 58, "left")
-        self.bub_capy = bubble(self.T["capy"], 58, "right")
         self.caps = {}
         for key, _, _ in CAPS:
             lines = self.T[key]
@@ -295,7 +256,6 @@ class NewYear:
             self.caps[key] = text_block(lines, size, [WHITE, RUBY] if key != "c1" else [WHITE, GOLD], stroke=9)
         self.lock = brand.lockup(76)
         self.conf = rng.uniform(0, 1, (260, 6))               # x, швидкість, фаза, колір, розмір, затримка
-        self.pile = rng.uniform(-1, 1, (90, 3))
 
     # ---- допоміжне
     def hat_on(self, f, idx, cx, top, width, rot=0.0, a=1.0):
@@ -308,25 +268,16 @@ class NewYear:
         return -abs(math.sin((t - T_FIN) * 4.2 + phase)) * 70
 
     def vac_x(self, t):
-        x0, x1 = 0.46 * W, PILE_X - 170
-        if t < T_SPOT + 0.4:
-            return x0 + 14 * math.sin(t * 3)
-        if t < T_SUCK:
-            return x0 + (x1 - x0) * ease((t - T_SPOT - 0.4) / (T_SUCK - T_SPOT - 0.4))
-        if t < T_SPIT:
-            return x1 + 6 * math.sin(t * 40) * (t < T_BOSS)
-        if t < T_SPIT + 0.5:
-            return x1 - 90 * ease((t - T_SPIT) / 0.5)
         if t < T_FIN:
-            return x1 - 90 + 30 * math.sin((t - T_SPIT) * 2.2)
-        return x1 - 90 + 120 * math.sin((t - T_FIN) * 1.8)
+            return 0.5 * W - 10 + 70 * math.sin(t * 1.3)
+        return 0.5 * W - 10 + 120 * math.sin((t - T_FIN) * 1.8 + 0.4)
 
     # ---- шари
     def confetti(self, f, t):
         d = ImageDraw.Draw(f)
         for j, (cx, sp, ph, ci, sz, dl) in enumerate(self.conf):
-            if j < 150:
-                t0 = T_TOSS + dl * 1.2
+            if j < 180:
+                t0 = CHANGES[j % 3] + dl * 1.2
             elif j % 2:
                 t0 = T_FIN + dl * 1.5
             else:
@@ -343,33 +294,6 @@ class NewYear:
             cw = abs(math.cos(ang)) * s + 2
             col = CONF_COLORS[int(ci * len(CONF_COLORS)) % len(CONF_COLORS)]
             d.polygon([(x - cw, y - s * 0.4), (x + cw, y - s * 0.3), (x + cw, y + s * 0.4), (x - cw, y + s * 0.3)], fill=col)
-
-    def pile_and_suck(self, f, t, vx):
-        """Купка конфеті на снігу; пилосос всмоктує частину, потім випльовує назад угору."""
-        d = ImageDraw.Draw(f)
-        mouth = (vx + 150 * SC, GROUND + 20)
-        for j, (a, b, c) in enumerate(self.pile):
-            px, py = PILE_X + a * 120, GROUND + 26 - abs(b) * 34 * (1 - abs(a))
-            col = CONF_COLORS[j % len(CONF_COLORS)]
-            sucked = j % 2 == 0
-            x, y = px, py
-            if sucked and t > T_SUCK:
-                p = clamp((t - T_SUCK - (j / 90) * 1.6) / 0.5)
-                if t < T_SPIT and p >= 1:
-                    continue
-                x, y = px + (mouth[0] - px) * ease(p), py + (mouth[1] - py) * ease(p)
-                if t >= T_SPIT:                                # фонтан конфеті назад
-                    dt = t - T_SPIT
-                    if dt > 2.2:
-                        x, y = px, py
-                    else:
-                        vx0, vy0 = 160 * a + 40 * c, -620 - 200 * abs(b)
-                        x = mouth[0] - 90 * ease(clamp(dt / 0.5)) + vx0 * dt
-                        y = mouth[1] + vy0 * dt + 0.5 * 900 * dt * dt
-                        if y > py and dt > 0.6:
-                            x, y = px, py
-            s = 7
-            d.polygon([(x - s, y - 3), (x + s, y - 5), (x + s, y + 3), (x - s, y + 5)], fill=col)
 
     def sparkler(self, f, t, tip):
         d = ImageDraw.Draw(f)
@@ -412,7 +336,6 @@ class NewYear:
 
         # пилосос з котом верхи і купка конфеті
         vx = self.vac_x(t)
-        self.pile_and_suck(f, t, vx)
         vj = self.jump(t, 2.1) * 0.6 if t >= T_FIN else 0
         vim = self.vacs[int(t * FPS) % len(self.vacs)]
         vtop = GROUND + 70 - vim.height + vj
@@ -429,32 +352,14 @@ class NewYear:
         for i, cx in enumerate(CAT_XS):
             cat = self.cats[i]
             jj = self.jump(t, 0.7 + i * 1.9)
-            if T_TOSS - 0.2 < t < T_TOSS + 0.5:
-                jj -= 60 * math.sin(math.pi * clamp((t - T_TOSS + 0.2) / 0.7))
+            for tc in CHANGES:
+                if tc - 0.2 < t < tc + 0.5:
+                    jj -= 60 * math.sin(math.pi * clamp((t - tc + 0.2) / 0.7))
             top = GROUND + 150 - cat.height + jj
             put(f, cat, cx, top + cat.height / 2)
             self.hat_on(f, (3, 5)[i], cx, top + 70 * cat.width / 380, 136 * cat.width / 380, rot=(-12 if i == 0 else 12))
 
-        # табличка «ВИКИДИ?» і штамп «СВЯТО!»
-        if T_SPOT <= t < T_BOSS + 0.4:
-            p = back(clamp((t - T_SPOT) / 0.35))
-            a = 1 - clamp((t - T_BOSS) / 0.4)
-            put(f, xform(self.sign, max(0.05, p), 4 * math.sin(t * 6)), vx + 10, vtop - 120, a)
-        if T_BOSS + 0.2 <= t < T_FIN:
-            p = back(clamp((t - T_BOSS - 0.2) / 0.3))
-            put(f, xform(self.stamp, max(0.05, p * 1.1), -8), vx + 20, vtop - 110, 1 - clamp((t - T_FIN + 0.3) / 0.3))
-
         self.confetti(f, t)
-
-        # бульбашки
-        if T_BOSS + 0.15 <= t < T_CAPY:
-            p = back(clamp((t - T_BOSS - 0.15) / 0.35))
-            b = xform(self.bub_boss, max(0.05, p))
-            put(f, b, max(b.width / 2 + 30, BOSS_X + 160), btop - 170, 1 - clamp((t - T_CAPY + 0.25) / 0.25))
-        if T_CAPY + 0.15 <= t < T_FIN:
-            p = back(clamp((t - T_CAPY - 0.15) / 0.35))
-            b = xform(self.bub_capy, max(0.05, p))
-            put(f, b, min(W - b.width / 2 - 30, CAPY_X - 150), ctop - 40, 1 - clamp((t - T_FIN + 0.25) / 0.25))
 
         # підписи
         for key, t0, t1 in CAPS:
@@ -497,23 +402,23 @@ def soundtrack(path: Path, plan):
     qb = 0.34
     pat = [(70, 1), (69, 0.5), (70, 0.5), (67, 1)]
     at = 0.0
-    while at < T_SPOT - 0.1:
+    while at < T_C2 - 0.1:
         for note, beats in pat:
-            if at < T_SPOT - 0.1:
+            if at < T_C2 - 0.1:
                 m.put(bell(midi(note + 12)), at, 0.22)
                 m.put(epiano(midi(note), qb * beats * 1.6), at, 0.10)
             at += qb * beats
-    for i in range(int(T_SPOT / (qb / 2))):
+    for i in range(int(T_C2 / (qb / 2))):
         m.put(hat(500 + i), i * qb / 2, 0.06)
-    m.put(tri(midi(43), T_SPOT, decay=0.3), 0.0, 0.35)
+    m.put(tri(midi(43), T_C2, decay=0.3), 0.0, 0.35)
     # святковий груві до фіналу
     beat = 60 / 128
-    m.put(crash(1), T_SPOT, 0.25)
-    groove(m, T_SPOT, T_FIN, ["C", "G", "Am", "F"], beat, arp=True, seed=20)
-    melody(m, T_SPOT, T_BOSS - 0.05, beat, [(72, 2), (76, 2), (79, 2), (76, 2), (77, 2), (74, 2), (71, 4), (72, 2), (76, 2), (81, 2), (79, 1), (77, 1)], gain=0.11)
-    melody(m, T_BOSS, T_FIN - 0.05, beat, [(79, 1), (79, 1), (81, 2), (79, 2), (76, 2), (77, 2), (79, 2), (74, 4), (76, 1), (77, 1), (79, 2), (84, 2),
+    m.put(crash(1), T_C2, 0.25)
+    groove(m, T_C2, T_FIN, ["C", "G", "Am", "F"], beat, arp=True, seed=20)
+    melody(m, T_C2, T_C3 - 0.05, beat, [(72, 2), (76, 2), (79, 2), (76, 2), (77, 2), (74, 2), (71, 4), (72, 2), (76, 2), (81, 2), (79, 1), (77, 1)], gain=0.11)
+    melody(m, T_C3, T_FIN - 0.05, beat, [(79, 1), (79, 1), (81, 2), (79, 2), (76, 2), (77, 2), (79, 2), (74, 4), (76, 1), (77, 1), (79, 2), (84, 2),
                                            (83, 2), (81, 2), (79, 2), (77, 2), (76, 2), (74, 2), (72, 4)], gain=0.11)
-    for i, tt in enumerate((T_BOSS, T_CAPY)):
+    for tt in CHANGES:
         m.put(bell(midi(84)), tt, 0.2)
     # фінал
     m.put(crash(3), T_FIN, 0.3)
@@ -531,17 +436,11 @@ def soundtrack(path: Path, plan):
             if b["t0"] >= 0:
                 fx.put(sfx_pop(0.3, j), b["t0"], 0.32)
             fx.put(crackle(j), max(0.0, b["t0"] + 0.35), 0.10)
-    fx.put(sfx_whoosh(0.6, 2), T_SPOT, 0.3)
-    n = int(1.6 * SR)
-    tt = _t(n)
-    fx.put(lp(noise(n, 9), 4) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * tt)) * env(n, 0.05, 0.1), T_SUCK, 0.35)   # гудіння пилососа
-    fx.put(sfx_ding(1568, 0.6), T_SPOT + 0.1, 0.3)
-    fx.put(sfx_pop(0.3, 77), T_SPIT, 0.8)
-    fx.put(sfx_whoosh(0.5, 4), T_SPIT, 0.5)
-    fx.put(sfx_ding(2093, 0.8), T_BOSS + 0.2, 0.35)
-    fx.put(sfx_ding(2637, 0.8), T_CAPY + 0.2, 0.3)
-    for i in range(3):
-        fx.put(sfx_pop(0.2, 90 + i), T_TOSS + i * 0.12, 0.4)
+    for i, tc in enumerate(CHANGES):
+        fx.put(sfx_whoosh(0.5, 2 + i), tc - 0.1, 0.3)
+        fx.put(sfx_ding(1568 + 262 * i, 0.7), tc + 0.05, 0.3)
+        for k in range(3):
+            fx.put(sfx_pop(0.2, 90 + i * 3 + k), tc + 0.1 + k * 0.12, 0.35)
     sfx = fx.x / max(1e-9, np.abs(fx.x).max()) * 0.8
 
     total = int(TOTAL * SR)
