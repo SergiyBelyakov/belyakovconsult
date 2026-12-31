@@ -8,8 +8,8 @@ import { RUBY, rgba } from './common.jsx';
 
 const PAD = 18;
 
-export function Graph({ nodes, edges, nodeV, colorOf, shapeOf, selected = -1, selEdges = null, hiEdges = null, dimOthers = false,
-  onHover, onPick, height = 560, labelOf, labelTop = 8, ariaLabel, T, focusSet = null, clusters = null, maxEdges = 7000 }) {
+export function Graph({ nodes, edges, nodeV, sizeV = null, colorOf, shapeOf, selected = -1, selEdges = null, hiEdges = null, dimOthers = false,
+  onHover, onPick, height = 560, labelOf, labelTop = 8, labelIds = null, ariaLabel, T, focusSet = null, clusters = null, maxEdges = 7000 }) {
   const wrap = useRef(null), cv = useRef(null);
   const W = useWidth(wrap, 760);
   const H = height;
@@ -33,14 +33,16 @@ export function Graph({ nodes, edges, nodeV, colorOf, shapeOf, selected = -1, se
   }, [W, H, ext]);
   const X = n => base.cx + (n.x * base.s) * view.k + view.x;
   const Y = n => base.cy + (n.y * base.s) * view.k + view.y;
-  const maxV = useMemo(() => { let m = 0; if (nodeV) for (const v of nodeV) if (v > m) m = v; return m || 1; }, [nodeV]);
+  // розмір вузла за sizeV (кількість зв'язків за фільтром), якщо його передано, інакше за nodeV
+  const sv = sizeV || nodeV;
+  const maxV = useMemo(() => { let m = 0; if (sv) for (let i = 0; i < sv.length; i++) if ((!nodeV || nodeV[i] > 0) && sv[i] > m) m = sv[i]; return m || 1; }, [sv, nodeV]);
   const maxE = useMemo(() => { let m = 0; for (const e of edges) if (e[2] > m) m = e[2]; return m || 1; }, [edges]);
   // щоб граф не перетворювався на клубок, малюємо найважчі ребра (решта видна при виборі вузла)
   const shown = useMemo(() => (edges.length <= maxEdges ? edges : edges.slice().sort((a, b) => b[2] - a[2]).slice(0, maxEdges)), [edges, maxEdges]);
   const rad = i => {
-    const v = nodeV ? nodeV[i] : 0;
-    if (!nodeV) return 2.2 + Math.min(6, Math.sqrt(nodes[i].deg || 1));
-    return v > 0 ? 1.6 + 9.5 * Math.sqrt(v / maxV) : 1.1;
+    if (!sv) return 2.2 + Math.min(6, Math.sqrt(nodes[i].deg || 1));
+    const active = !nodeV || nodeV[i] > 0;
+    return active && sv[i] > 0 ? 1.6 + 9.5 * Math.sqrt(sv[i] / maxV) : 1.1;
   };
   // перехід при зміні ребер (фільтр): ребра проявляються за 350 мс
   useEffect(() => {
@@ -55,13 +57,13 @@ export function Graph({ nodes, edges, nodeV, colorOf, shapeOf, selected = -1, se
   // підписи: найбільші вузли за поточним фільтром, обраний і під курсором
   const labelled = useMemo(() => {
     if (!labelOf) return [];
-    const idx = [];
-    if (nodeV) {
-      const ord = Array.from(nodeV.keys()).filter(i => nodeV[i] > 0).sort((a, b) => nodeV[b] - nodeV[a]);
+    const idx = [...(labelIds || [])];
+    if (sv) {
+      const ord = Array.from(sv.keys()).filter(i => (!nodeV || nodeV[i] > 0) && sv[i] > 0).sort((a, b) => sv[b] - sv[a]);
       idx.push(...ord.slice(0, labelTop));
     }
     return idx;
-  }, [nodeV, labelTop, labelOf]);
+  }, [sv, nodeV, labelTop, labelIds, labelOf]);
 
   useEffect(() => {
     const c = cv.current; if (!c) return;

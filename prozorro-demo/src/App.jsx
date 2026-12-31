@@ -28,6 +28,7 @@ function parseHash() {
   if (q.g === 'comp' || q.g === 'direct') F.g = q.g;
   if (q.t && BTYPES.includes(q.t)) F.t = BTYPES.indexOf(q.t);
   if (q.c && /^[0-2]$/.test(q.c)) F.c = +q.c;
+  if (q.top === 'sup' || q.top === 'buy') F.top = q.top;
   if (q.m && /^\d{1,2}-\d{1,2}$/.test(q.m)) { const [a, b] = q.m.split('-').map(Number); if (a >= 1 && b <= 12 && a <= b) { F.m0 = a; F.m1 = b; } }
   return { view: PAGES[view] ? view : null, F };
 }
@@ -41,6 +42,7 @@ function hashOf(view, F) {
     if (F.t >= 0) p.push('t=' + BTYPES[F.t]);
     if (F.c >= 0) p.push('c=' + F.c);
     if (F.m0 !== 1 || F.m1 !== 12) p.push(`m=${F.m0}-${F.m1}`);
+    if (F.top) p.push('top=' + F.top);
   }
   return '#' + p.join('&');
 }

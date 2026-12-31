@@ -24,7 +24,7 @@ export default function Overview({ ctx }) {
     if (i < 0) { if (F.node) set({ node: null }); return; }
     const n = G.nodes[i];
     const same = F.node && F.node.t === n.t && F.node.code === n.code;
-    set({ node: same ? null : { t: n.t, code: n.code }, cm: -1 });
+    set({ node: same ? null : { t: n.t, code: n.code }, cm: -1, top: null });
     track('pick', { t: n.t });
   };
   const selIdx = F.node && G ? (F.node.t === 0 ? G.bIdx[F.node.code] : G.sIdx[F.node.code]) : -1;
@@ -32,9 +32,27 @@ export default function Overview({ ctx }) {
     if (!G || F.cm < 0) return null;
     const s = new Set(); G.nodes.forEach((n, i) => { if (n.cm === F.cm) s.add(i); }); return s;
   }, [G, F.cm]);
+  // розмір зорі: кількість зв'язків за фільтром (ребер графа з договорами)
+  const deg = useMemo(() => {
+    if (!A) return null;
+    const d = new Float64Array(G.nodes.length);
+    for (const e of A.edges) { d[e[0]]++; d[e[1]]++; }
+    return d;
+  }, [A]);
+  // фільтр «найбільші»: індекси цих сторін у графі (для підписів і прольоту) і їхні числа
+  const topIds = useMemo(() => (A && A.topList ? A.topList.map(x => (F.top === 'sup' ? G.sIdx[x.code] : G.bIdx[x.code])).filter(i => i >= 0) : null), [A]);
+  const topN = useMemo(() => new Map((A && A.topList ? A.topList : []).map(x => [x.code, x.n])), [A]);
   const colorOf = n => (mode === 'cm' ? cmColor(n.cm) : n.t === 0 ? BT_COL[BTYPES[n.cls]] || '#56627A' : HOME_COL[HOMES[n.home]] || '#56627A');
   const cmName = c => T.cmLabel(D.graph.communities[c]);
   const nodeName = n => (n.t === 0 ? fmt.buyer(n.code) : fmt.sup(n.code));
+  const labelOf = n => (F.top && n.t === (F.top === 'sup' ? 1 : 0) && topN.has(n.code) ? `${nodeName(n)} · ${fmt.int(topN.get(n.code))}` : nodeName(n));
+  // підписи прольоту: обрана сторона з її числами, партнери з сумою договорів з нею
+  const nodeCaption = (i, hub, w) => {
+    const n = G.nodes[i];
+    if (hub >= 0) return { kicker: n.t === 0 ? t.capBuyer : t.capSup, name: t.capPartner(fmt, nodeName(n), w, nodeName(G.nodes[hub])) };
+    return n.t === 0 ? { kicker: t.capBuyer, name: t.capHubBuyer(fmt, nodeName(n), A.buyN[n.code], A.buyDeg[n.code]) }
+      : { kicker: t.capSup, name: t.capHubSup(fmt, nodeName(n), A.supDeg[n.code], A.supN[n.code]) };
+  };
 
   if (!ready) return <><Kpis T={T} t={t} fmt={fmt} A={null} /><Panel title={t.graphTitle}><p className="oe-note">{T.loading}</p></Panel></>;
 
@@ -45,6 +63,7 @@ export default function Overview({ ctx }) {
   const chips = [];
   if (F.node) chips.push({ k: 'node', label: (F.node.t === 0 ? t.chipBuyer : t.chipSup) + ' ' + (F.node.t === 0 ? fmt.buyer(F.node.code) : fmt.sup(F.node.code)), clear: () => set({ node: null }) });
   if (F.cm >= 0) chips.push({ k: 'cm', label: t.chipCm + ' ' + (F.cm + 1) + ': ' + cmName(F.cm), clear: () => set({ cm: -1 }), color: cmColor(F.cm) });
+  if (F.top) chips.push({ k: 'top', label: F.top === 'sup' ? t.topSup : t.topBuy, clear: () => set({ top: null }) });
 
   return (
     <>
@@ -56,6 +75,8 @@ export default function Overview({ ctx }) {
         <Select value={String(F.d)} onChange={v => { set({ d: +v }); track('filter', { k: 'd' }); }} label={t.divLabel} options={divOpts} />
         <Select value={String(F.t)} onChange={v => { set({ t: +v }); track('filter', { k: 't' }); }} label={t.btLabel}
           options={[{ value: '-1', label: t.btAll }, ...BTYPES.map((b, i) => ({ value: String(i), label: T.btNames[b] })).filter(o => D.ov.byBt.some(x => x.b === BTYPES[+o.value]))]} />
+        <Select value={F.top || 'all'} onChange={v => { set({ top: v === 'all' ? null : v, node: null }); track('filter', { k: 'top', v }); }} label={t.topLabel}
+          options={[{ value: 'all', label: t.topAll }, { value: 'sup', label: t.topSup }, { value: 'buy', label: t.topBuy }]} />
         <div className="pz-months">
           <Select value={String(F.m0)} onChange={v => set({ m0: Math.min(+v, F.m1) })} label={t.mFrom} options={months.map((m, i) => ({ value: String(i + 1), label: m }))} />
           <span>…</span>
@@ -75,11 +96,12 @@ export default function Overview({ ctx }) {
         <Panel title={t.graphTitle} sub={t.graphSub(fmt)} className="pz-graph-panel"
           aside={<Segmented value={mode} onChange={v => { setMode(v); track('color', { v }); }} label={t.colorLabel} options={[{ value: 'cm', label: t.colorCm }, { value: 'type', label: t.colorType }]} />}>
           <div className="pz-graph-wrap">
-            <StarGraph T={T} nodes={G.nodes} edges={A.edges} nodeV={A.nodeV} colorOf={colorOf} colorKey={mode} shapeOf={n => n.t} selected={selIdx} focusSet={focusSet}
+            <StarGraph T={T} nodes={G.nodes} edges={A.edges} nodeV={A.nodeV} sizeV={deg} colorOf={colorOf} colorKey={mode} shapeOf={n => n.t} selected={selIdx} focusSet={focusSet}
+              labelIds={topIds} tourIds={topIds} nodeCaption={nodeCaption}
               clusters={D.graph.communities.filter(c => c.n >= 10).slice(0, 8).map(c => ({ x: c.x, y: c.y, cm: c.c, text: String(c.c + 1), color: cmColor(c.c), name: cmName(c.c) }))}
               clusterNums={mode === 'cm'} clusterWord={t.chipCm}
               height={typeof window !== 'undefined' && window.innerWidth < 700 ? 400 : 560} ariaLabel={t.graphTitle}
-              labelOf={n => nodeName(n)} labelTop={6}
+              labelOf={labelOf} labelTop={F.top ? 0 : 6}
               onPick={pickNode}
               onHover={(i, x, y, W) => setTip(i >= 0 ? { i, x, y, W } : null)} />
             {tip && <Tip W={tip.W} tip={(() => {
@@ -87,12 +109,15 @@ export default function Overview({ ctx }) {
               return { x: tip.x, y: tip.y, title: nodeName(n), rows: [
                 { label: n.t === 0 ? T.btNames[BTYPES[n.cls]] : T.formNames[FORMS[n.cls]] + ' · ' + T.homeNames[HOMES[n.home]], value: '' },
                 { label: t.tipValue, value: fmt.uahU(A.nodeV[tip.i]) },
+                { label: t.tipLinks, value: fmt.int(deg ? deg[tip.i] : 0) },
+                n.t === 0 ? { label: t.tipLots, value: fmt.int(A.buyN[n.code]) } : { label: t.tipWins, value: fmt.int(A.supN[n.code]) },
                 { label: t.tipCm, value: n.cm >= 0 ? `${n.cm + 1}: ${cmName(n.cm)}` : '·', color: cmColor(n.cm) },
               ], note: t.tipHint };
             })()} />}
           </div>
           <div className="pz-legend">
             <span><i className="pz-lg-b" />{t.legBuyer}</span><span><i className="pz-lg-s" />{t.legSup}</span>
+            <span className="pz-lg-size"><i /><i />{t.legSize}</span>
             {mode === 'cm'
               ? D.graph.communities.filter(c => c.n >= 10).slice(0, 8).map(c => (
                 <button key={c.c} type="button" className={'pz-lg-cm' + (F.cm === c.c ? ' on' : '')} onClick={() => { set({ cm: F.cm === c.c ? -1 : c.c, node: null }); track('comm', { c: c.c }); }}>
@@ -105,12 +130,12 @@ export default function Overview({ ctx }) {
         </Panel>
 
         <div className="pz-side">
-          {F.node ? <NodeCard ctx={ctx} A={A} /> : F.cm >= 0 ? <CommCard ctx={ctx} A={A} /> : (
+          {F.node ? <NodeCard ctx={ctx} A={A} /> : F.top ? <TopPanel ctx={ctx} A={A} /> : F.cm >= 0 ? <CommCard ctx={ctx} A={A} /> : (
             <Panel title={t.topTitle} sub={t.topSub}>
               <BarList label={t.topTitle} compact
                 rows={A.top.slice(0, 10).map(([code, v]) => ({ key: code, label: fmt.sup(code), value: v, valueText: fmt.uah(v), sub: fmt.share(v / Math.max(1, A.v), 1),
                   color: HOME_COL[HOMES[data.attrs.sh[code]]] }))}
-                onPick={code => { if (code != null) set({ node: { t: 1, code }, cm: -1 }); }} />
+                onPick={code => { if (code != null) set({ node: { t: 1, code }, cm: -1, top: null }); }} />
               <p className="pz-note">{t.topNote(fmt, A)}</p>
             </Panel>
           )}
@@ -239,6 +264,23 @@ function NodeCard({ ctx, A }) {
         rows={partners.map(([k, v]) => ({ key: k, label: nt === 0 ? fmt.sup(k) : fmt.buyer(k), value: v, valueText: fmt.uah(v), sub: fmt.share(v / Math.max(1, A.v)),
           color: nt === 0 ? (k === FOP ? BRAND.pale : HOME_COL[HOMES[at.sh[k]]]) : BT_COL[BTYPES[at.bt[k]]] }))}
         onPick={k => { if (k != null && k !== FOP) { setF(f => ({ ...f, node: { t: nt === 0 ? 1 : 0, code: k } })); track('partner'); } }} />
+    </Panel>
+  );
+}
+
+// Фільтр «найбільші»: десять постачальників за кількістю замовників чи замовників за кількістю закупівель за рештою фільтрів
+function TopPanel({ ctx, A }) {
+  const { T, fmt, data, F, setF, track } = ctx;
+  const t = T.ov, sup = F.top === 'sup', at = data.attrs;
+  const list = A.topList || [];
+  return (
+    <Panel title={sup ? t.topSupTitle : t.topBuyTitle} sub={sup ? t.topSupSub : t.topBuySub}>
+      <BarList label={sup ? t.topSupTitle : t.topBuyTitle} compact
+        rows={list.map(x => ({ key: x.code, label: sup ? fmt.sup(x.code) : fmt.buyer(x.code), value: x.n,
+          valueText: sup ? t.topSupVal(fmt, x) : t.topBuyVal(fmt, x), sub: sup ? t.topSupRow(fmt, x) : t.topBuyRow(fmt, x),
+          color: sup ? HOME_COL[HOMES[at.sh[x.code]]] : BT_COL[BTYPES[at.bt[x.code]]] }))}
+        onPick={code => { if (code != null) { setF(f => ({ ...f, node: { t: sup ? 1 : 0, code }, cm: -1, top: null })); track('top_pick', { t: sup ? 1 : 0 }); } }} />
+      <p className="pz-note">{t.topListNote}</p>
     </Panel>
   );
 }

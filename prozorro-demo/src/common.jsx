@@ -92,11 +92,30 @@ export function useCobid(base) {
 
 // ---------- фільтр і агрегування ----------
 // g: усі, конкурентні або прямі договори; c: категорія; d: розділ CPV; t: тип замовника; m0..m1: місяці оголошення;
-// node: обраний замовник чи постачальник; cm: спільнота графа
-export const F0 = { g: 'all', c: -1, d: -1, t: -1, m0: 1, m1: 12, node: null, cm: -1 };
-export const isF0 = F => F.g === 'all' && F.c < 0 && F.d < 0 && F.t < 0 && F.m0 === 1 && F.m1 === 12 && !F.node && F.cm < 0;
+// node: обраний замовник чи постачальник; cm: спільнота графа; top: лише найбільші постачальники ('sup', за кількістю
+// замовників) чи замовники ('buy', за кількістю закупівель) за рештою фільтрів
+export const F0 = { g: 'all', c: -1, d: -1, t: -1, m0: 1, m1: 12, node: null, cm: -1, top: null };
+export const isF0 = F => F.g === 'all' && F.c < 0 && F.d < 0 && F.t < 0 && F.m0 === 1 && F.m1 === 12 && !F.node && F.cm < 0 && !F.top;
+export const TOP_N = 10;
 
+// Фільтр «найбільші»: спершу підсумок за рештою фільтрів, з нього перші TOP_N сторін, потім підсумок лише з їхніми лотами
 export function aggregate(L, F, G, A) {
+  if (!F.top) return aggregateCore(L, F, G, A, null);
+  const base = aggregateCore(L, { ...F, top: null }, G, A, null);
+  const list = [];
+  if (F.top === 'sup') {
+    for (let c = 1; c < FOP; c++) if (base.supDeg[c]) list.push({ code: c, n: base.supDeg[c], v: base.supVal[c], k: base.supN[c] });
+  } else {
+    for (let c = 0; c < 65536; c++) if (base.buyN[c]) list.push({ code: c, n: base.buyN[c], v: base.buyV[c], k: base.buyDeg[c] });
+  }
+  list.sort((a, b) => b.n - a.n || b.v - a.v);
+  const top = list.slice(0, TOP_N);
+  const res = aggregateCore(L, F, G, A, { sup: F.top === 'sup', set: new Set(top.map(x => x.code)) });
+  res.topList = top;
+  return res;
+}
+
+function aggregateCore(L, F, G, A, R) {
   const n = L.n, nodes = G.nodes.length;
   const nodeV = new Float64Array(nodes);
   const edges = new Map();
@@ -104,6 +123,9 @@ export function aggregate(L, F, G, A) {
   const months = new Float64Array(14), monthsC = new Float64Array(14), monthsN = new Float64Array(13);
   const byDiv = new Float64Array(DIVS.length), byMg = new Float64Array(MG.length), byBt = new Float64Array(BTYPES.length), byHome = new Float64Array(HOMES.length);
   const sav = [];
+  // по сторонах за фільтром: закупівлі (лоти) і сума замовника, договори й сума постачальника, різні партнери з кодами
+  const buyN = new Uint32Array(65536), buyV = new Float64Array(65536), supN = new Uint32Array(65536), supVal = new Float64Array(65536);
+  const supDeg = new Uint16Array(65536), buyDeg = new Uint16Array(65536), seen = new Set();
   let cnt = 0, nSigned = 0, v = 0, vComp = 0, vFop = 0, nCompBid = 0, nSingle = 0, bidSum = 0, nNotLow = 0, vNotLow = 0, nUnsucc = 0, nComp = 0, nDisq = 0;
   const { m, sm, g, c, d, t, b, w, nb, v: vv, s, f } = L;
   const nodeT = F.node ? F.node.t : -1, nodeC = F.node ? F.node.code : -1;
@@ -122,7 +144,9 @@ export function aggregate(L, F, G, A) {
     if (nodeT === 0 && bi !== nodeC) continue;
     if (nodeT === 1 && wi !== nodeC) continue;
     if (F.cm >= 0 && (bComm[bi] !== F.cm || wi === FOP || sComm[wi] !== F.cm)) continue;
+    if (R && !R.set.has(R.sup ? wi : bi)) continue;
     cnt++;
+    buyN[bi]++;
     const isComp = nb[i] !== NA_N;
     if (isComp) {
       nComp++;
@@ -133,6 +157,7 @@ export function aggregate(L, F, G, A) {
     const val = vv[i];
     if (val > 0) {
       nSigned++; v += val;
+      buyV[bi] += val;
       if (isComp) vComp += val;
       const smi = sm[i]; months[smi] += val; if (isComp) monthsC[smi] += val;
       if (d[i] !== 255) byDiv[d[i]] += val;
@@ -140,6 +165,9 @@ export function aggregate(L, F, G, A) {
       if (wi === FOP) { vFop += val; byHome[HOMES.length - 1] += 0; }
       else if (wi > 0) {
         supV.set(wi, (supV.get(wi) || 0) + val);
+        supN[wi]++; supVal[wi] += val;
+        const pk = wi * 65536 + bi;
+        if (!seen.has(pk)) { seen.add(pk); supDeg[wi]++; buyDeg[bi]++; }
         byHome[A.sh[wi]] += val;
         const si = sIdx[wi], bj = bIdx[bi];
         if (si >= 0 && bj >= 0) {
@@ -162,7 +190,8 @@ export function aggregate(L, F, G, A) {
   const el = [];
   for (const [key, val] of edges) el.push([Math.floor(key / 65536), key % 65536, val]);
   return { cnt, nSigned, v, vComp, vFop, nComp, nCompBid, nSingle, bidSum, nUnsucc, nDisq, nNotLow, vNotLow, med, nSav: sav.length,
-    hhi: vSup > 0 ? hhi : NaN, nSup: supV.size, top, months, monthsC, monthsN, byDiv, byMg, byBt, byHome, nodeV, edges: el };
+    hhi: vSup > 0 ? hhi : NaN, nSup: supV.size, top, months, monthsC, monthsN, byDiv, byMg, byBt, byHome, nodeV, edges: el,
+    buyN, buyV, supN, supVal, supDeg, buyDeg, topList: null };
 }
 
 // ---------- дрібниці ----------

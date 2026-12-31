@@ -23,6 +23,12 @@ export default function Competition({ ctx }) {
   }, [cob, show]);
   const edges = useMemo(() => (cob ? cob.edges.map(e => [e[0], e[1], e[2]]) : []), [cob]);
   const nodeV = useMemo(() => (cob ? Float64Array.from(cob.nodes.map(n => n.bids)) : null), [cob]);
+  // розмір зорі: з кількома конкурентами постачальник зустрічався на торгах (ребра графа спільної участі)
+  const deg = useMemo(() => { if (!cob) return null; const d = new Float64Array(cob.nodes.length); for (const e of cob.edges) { d[e[0]]++; d[e[1]]++; } return d; }, [cob]);
+  const nodeCaption = (i, hub, w) => {
+    const n = cob.nodes[i];
+    return hub >= 0 ? { kicker: t.capRival, name: t.capPartner(fmt, fmt.sup(n.code), w) } : { kicker: t.capSup, name: t.capHub(fmt, fmt.sup(n.code), n.bids, deg ? deg[i] : 0) };
+  };
   const node = cob && sel >= 0 ? cob.nodes[sel] : null;
   const nodePairs = useMemo(() => {
     if (!cob || sel < 0) return [];
@@ -75,19 +81,21 @@ export default function Competition({ ctx }) {
             options={[{ value: 'all', label: t.flAll }, { value: 'cover', label: t.flCover }, { value: 'rotation', label: t.flRot }, { value: 'close', label: t.flClose }]} />}>
           {cob ? (
             <div className="pz-graph-wrap">
-              <StarGraph T={T} nodes={cob.nodes} edges={edges} nodeV={nodeV} colorOf={n => cmColor(n.cm)} shapeOf={() => 1} selected={sel} hiEdges={flagSet}
+              <StarGraph T={T} nodes={cob.nodes} edges={edges} nodeV={nodeV} sizeV={deg} nodeCaption={nodeCaption} colorOf={n => cmColor(n.cm)} shapeOf={() => 1} selected={sel} hiEdges={flagSet}
                 clusters={(cob.markets || []).slice(0, 8).map(m => ({ x: m.x, y: m.y, cm: m.c, text: String(m.c + 1), color: cmColor(m.c), name: mk(m.c) }))} clusterWord={t.tipMarket}
                 height={typeof window !== 'undefined' && window.innerWidth < 700 ? 380 : 520} ariaLabel={t.cbTitle} labelOf={n => fmt.sup(n.code)} labelTop={5}
                 onPick={i => { setSel(i === sel ? -1 : i); if (i >= 0) track('cb_pick'); }}
                 onHover={(i, x, y, W) => setTip(i >= 0 ? { i, x, y, W } : null)} />
               {tip && <Tip W={tip.W} tip={(() => { const n = cob.nodes[tip.i]; return { x: tip.x, y: tip.y, title: fmt.sup(n.code), rows: [
                 { label: t.tipBids, value: fmt.int(n.bids) }, { label: t.tipWins, value: `${fmt.int(n.wins)} (${fmt.share(n.wins / Math.max(1, n.bids))})` },
+                { label: t.tipRivals, value: fmt.int(deg ? deg[tip.i] : 0) },
                 { label: t.tipMarket, value: n.cm >= 0 ? `${n.cm + 1}: ${mk(n.cm)}` : '·', color: cmColor(n.cm) }] }; })()} />}
             </div>
           ) : <p className="oe-note">{T.loading}</p>}
           <div className="pz-legend">
             {(D.cobid.markets || []).slice(0, 8).map(m => <span key={m.c}><i style={{ background: cmColor(m.c), color: cmColor(m.c) }} />{m.c + 1}. {T.marketLabel(m)}</span>)}
             <span><i className="pz-lg-line" style={{ background: '#FFB020' }} />{t.legFlag}</span>
+            <span className="pz-lg-size"><i /><i />{t.legSize}</span>
           </div>
           <p className="pz-note">{t.cbNote(fmt)}</p>
           <p className="pz-note">{t.cbStars}</p>

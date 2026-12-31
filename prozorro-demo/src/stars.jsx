@@ -85,12 +85,12 @@ uniform vec3 uP, uR, uU, uF, uP0, uR0, uU0, uF0;
 uniform vec2 uHalf, uFog;
 uniform float uFocal, uDpr, uTime, uTw, uKind, uSpeed, uMaxPt, uVelK;
 varying vec3 vCol;
-varying float vA, vShape, vStretch, vRel;
+varying float vA, vShape, vStretch, vRel, vGlow;
 varying vec2 vDir;
 void main() {
   vec3 v = aPos - uP;
   float z = dot(v, uF);
-  vA = 0.0; vCol = vec3(0.0); vShape = 0.0; vStretch = 1.0; vRel = 1.0; vDir = vec2(1.0, 0.0);
+  vA = 0.0; vCol = vec3(0.0); vShape = 0.0; vStretch = 1.0; vRel = 1.0; vDir = vec2(1.0, 0.0); vGlow = 1.0;
   if (z < ${N3} || aCol.a <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 1.0; return; }
   vec2 s = vec2(dot(v, uR), dot(v, uU)) * (uFocal / z);
   vec3 w = aPos - uP0;
@@ -107,6 +107,7 @@ void main() {
   vRel = r / (0.5 * body);
   if (vl > 0.001) vDir = vel / vl;
   vShape = aShape;
+  vGlow = uKind < 0.5 ? clamp((r / uDpr - 0.7) / 3.2, 0.12, 1.0) : 1.0;
   float a = aCol.a;
   if (uKind < 0.5) a *= 1.0 - smoothstep(uFog.x, uFog.y, z);
   if (uKind > 1.5) a *= clamp(uSpeed * 1.8, 0.0, 1.0);
@@ -122,7 +123,7 @@ void main() {
 const STAR_FS = `
 precision mediump float;
 varying vec3 vCol;
-varying float vA, vShape, vStretch, vRel;
+varying float vA, vShape, vStretch, vRel, vGlow;
 varying vec2 vDir;
 void main() {
   if (vA <= 0.003) discard;
@@ -135,17 +136,17 @@ void main() {
   float d = length(c);
   if (d > 1.0) discard;
   float u = d / vRel;
-  float core = 1.0 - smoothstep(0.45, 1.05, u);
-  float glow = exp(-u * u * 0.32) * 0.36;
-  float halo = exp(-u * 0.85) * 0.13;
+  float core = (1.0 - smoothstep(0.45, 1.05, u)) * (1.0 + 2.2 * vGlow * vGlow);
+  float glow = exp(-u * u * 0.32) * 0.36 * vGlow;
+  float halo = exp(-u * 0.85) * 0.13 * vGlow;
   float sp = 0.0;
   if (vShape > 0.5) {
     vec2 cu = abs(c) / vRel;
-    sp = (exp(-cu.y * 2.4 - cu.x * 0.42) + exp(-cu.x * 2.4 - cu.y * 0.42)) * 0.6 / vStretch;
+    sp = (exp(-cu.y * 2.4 - cu.x * 0.42) + exp(-cu.x * 2.4 - cu.y * 0.42)) * 0.6 * (0.35 + 0.65 * vGlow) / vStretch;
   }
   float edge = 1.0 - smoothstep(0.75, 1.0, d);
   float a = (core + glow + halo + sp) * edge * vA / sqrt(vStretch);
-  vec3 col = mix(vCol, vec3(1.0), clamp(core * 0.7 + sp * 0.25, 0.0, 0.85));
+  vec3 col = mix(vCol, vec3(1.0), clamp(core * 0.7 + sp * 0.25, 0.0, 0.9));
   gl_FragColor = vec4(col * a, a);
 }`;
 const EDGE_VS = `
@@ -157,7 +158,7 @@ attribute vec4 aCol;
 attribute float aW;
 uniform vec3 uP, uR, uU, uF;
 uniform vec2 uHalf, uFog;
-uniform float uFocal, uDpr, uFade;
+uniform float uFocal, uDpr, uFade, uWmax;
 varying vec4 vCol;
 varying float vSide, vHw, vAA;
 void main() {
@@ -174,7 +175,7 @@ void main() {
   float len = length(dir);
   vec2 nrm = len > 0.0001 ? vec2(-dir.y, dir.x) / len : vec2(0.0, 1.0);
   float z = mix(dA, dB, aQ.x);
-  float wpx = aW * clamp(pow(${D0.toFixed(1)} / z, 0.5), 0.45, 4.0);
+  float wpx = aW * clamp(pow(${D0.toFixed(1)} / z, 0.5), 0.45, uWmax);
   float hw = max(wpx, 1.0) * 0.5;
   float aa = 0.7 / uDpr;
   vec2 s = mix(sA, sB, aQ.x) + nrm * aQ.y * (hw + aa);
@@ -264,6 +265,21 @@ void main() {
   gl_FragColor = vec4(c, 1.0);
 }`;
 
+// Світло зір і ниток збирається в буфер з плаваючою комою (half float), а тут стискається: густі ядра скупчень лишаються
+// кольоровими й не вигорають у біле, тож найбільші зорі з білим ядром видно окремо. Якщо такого буфера немає, малюємо як раніше.
+const TONE_FS = `
+precision mediump float;
+uniform sampler2D uTex;
+uniform vec2 uRes;
+void main() {
+  vec3 c = texture2D(uTex, gl_FragCoord.xy / uRes).rgb;
+  float L = max(max(c.r, c.g), c.b);
+  vec3 h = c / max(L, 0.0001);
+  float m = 1.0 - exp(-L * 2.0);
+  float white = smoothstep(1.6, 6.0, L) * 0.7;
+  gl_FragColor = vec4(mix(h * m, vec3(m), white), 1.0);
+}`;
+
 function program(gl, vs, fs) {
   const sh = (type, src) => {
     const s = gl.createShader(type);
@@ -306,8 +322,8 @@ export function StarGraph(props) {
 }
 
 function Stars(props) {
-  const { nodes, edges, nodeV, colorKey, selected = -1, selEdges = null, hiEdges = null, dimOthers = false, height = 560,
-    labelTop = 8, labelOf, ariaLabel, T, focusSet = null, clusterWord = '', maxEdges = 7000, onFail } = props;
+  const { nodes, edges, nodeV, sizeV = null, colorKey, selected = -1, selEdges = null, hiEdges = null, dimOthers = false, height = 560,
+    labelTop = 8, labelIds = null, labelOf, ariaLabel, T, focusSet = null, clusters = null, tourIds = null, maxEdges = 7000, onFail } = props;
   const wrap = useRef(null), cv = useRef(null), ov = useRef(null);
   const W = useWidth(wrap, 760), H = height;
   const P = useRef(props);
@@ -346,13 +362,17 @@ function Stars(props) {
     const s = Math.min((W - 2 * PAD) / (ext.w * 1.16), (H - 2 * PAD) / (ext.h * 1.16));
     return { F: s * D0, cam0: { x: ext.mx, y: ext.my, z: D0, yaw: 0, pitch: 0 } };
   }, [W, H, ext]);
-  const maxV = useMemo(() => { let m = 0; if (nodeV) for (const v of nodeV) if (v > m) m = v; return m || 1; }, [nodeV]);
+  // розмір зорі за sizeV (кількість зв'язків за фільтром), якщо його передано, інакше за nodeV
+  const sv = sizeV || nodeV;
+  const maxS = useMemo(() => { let m = 0; if (sv) for (let i = 0; i < sv.length; i++) if ((!nodeV || nodeV[i] > 0) && sv[i] > m) m = sv[i]; return m || 1; }, [sv, nodeV]);
+  const maxDeg0 = useMemo(() => { let m = 1; for (const n of nodes) if ((n.deg || 0) > m) m = n.deg; return m; }, [nodes]);
   const maxE = useMemo(() => { let m = 0; for (const e of edges) if (e[2] > m) m = e[2]; return m || 1; }, [edges]);
   const shown = useMemo(() => (edges.length <= maxEdges ? edges : edges.slice().sort((a, b) => b[2] - a[2]).slice(0, maxEdges)), [edges, maxEdges]);
   const labelled = useMemo(() => {
-    if (!labelOf || !nodeV) return [];
-    return Array.from(nodeV.keys()).filter(i => nodeV[i] > 0).sort((a, b) => nodeV[b] - nodeV[a]).slice(0, labelTop);
-  }, [nodeV, labelTop, !!labelOf]);
+    if (!labelOf || !sv) return [];
+    const top = Array.from(sv.keys()).filter(i => (!nodeV || nodeV[i] > 0) && sv[i] > 0).sort((a, b) => sv[b] - sv[a]).slice(0, labelTop);
+    return [...(labelIds || []), ...top];
+  }, [sv, nodeV, labelTop, labelIds, !!labelOf]);
 
   const st = S.current;
   st.ext = ext; st.world = world; st.F = fit.F; st.cam0 = fit.cam0; st.labelled = labelled;
@@ -386,60 +406,104 @@ function Stars(props) {
   };
   const finishLocked = () => { if (st.tw && st.tw.locked) { st.cam = { ...st.tw.to }; st.tw = null; st.dirty = true; } };
 
-  // ---------- проліт між зірками ----------
+  // ---------- проліт ----------
+  // Три режими: уздовж зв'язків обраного вузла (він сам і до 6 найсильніших партнерів), найбільшими вузлами (tourIds,
+  // наприклад фільтр «найбільші»), між скупченнями (clusters). Після прольоту камера повертається туди, звідки видно вибір.
+  const planOf = pr => {
+    const sel = pr.selected ?? -1;
+    if (sel >= 0 && pr.nodes[sel]) {
+      const w = new Map();
+      for (const e of pr.edges) { if (e[0] === sel) w.set(e[1], (w.get(e[1]) || 0) + e[2]); else if (e[1] === sel) w.set(e[0], (w.get(e[0]) || 0) + e[2]); }
+      if (w.size) return { kind: 'node', hub: sel, partners: [...w.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    }
+    const ids = (pr.tourIds || []).filter(i => pr.nodes[i]);
+    if (ids.length >= 2) return { kind: 'ids', ids: ids.slice(0, 6) };
+    const cl = (pr.clusters || []).filter(c => c.name && c.cm >= 0).slice(0, 5);
+    if (cl.length >= 2) return { kind: 'cl', cl };
+    return null;
+  };
+  const planKind = useMemo(() => { const p = planOf(props); return p ? p.kind : null; }, [selected, edges, tourIds, clusters, nodes]);
   const endTour = () => { st.tour = null; setTouring(false); setCap(null); };
   const stopTour = (ret = true) => {
     if (!st.tour) return;
+    const home = { ...(st.tour.home || st.cam0) };
     endTour();
-    if (ret) flyTo({ ...st.cam0 }, 1500, { arc: 0, locked: true });
-    else { st.tw = null; st.cam = { ...st.cam0 }; }
+    if (ret) flyTo(home, 1500, { arc: 0, locked: true });
+    else { st.tw = null; st.cam = home; }
     st.dirty = true;
   };
   const startTour = () => {
-    const pr = P.current;
-    const cl = (pr.clusters || []).filter(c => c.name && c.cm >= 0).slice(0, 5);
-    if (cl.length < 2 || !st.cam) return;
+    const pr = P.current, plan = planOf(pr);
+    if (!plan || !st.cam) return;
     finishLocked(); st.tw = null;
     pr.onHover && pr.onHover(-1);
-    st.tour = buildTour(cl);
+    const tr = buildTour(plan);
+    if (!tr) return;
+    st.tour = tr;
     setTouring(true);
     st.dirty = true;
   };
-  function buildTour(cl) {
-    const { mx, my } = st.ext;
-    const pts = cl.map(c => {
-      const z = zOfCm(c.cm), f = (D0 - z) / D0, a = st.world.acc.get(c.cm);
-      return { ...c, wx: mx + (c.x - mx) * f, wy: my + (c.y - my) * f, wz: z, r: a ? a.r : 0.25 };
-    });
-    // порядок: найближчий сусід від центру графа, а потім навпаки, щоб проліт починався з краю і закінчувався в центрі:
-    // тоді після останнього скупчення попереду інші, і камера, піднімаючись, показує весь граф, а не порожнечу
-    const order = [], rest = pts.slice();
-    let cur = { wx: st.cam0.x, wy: st.cam0.y };
-    while (rest.length) {
-      let bi = 0, bd = Infinity;
-      rest.forEach((p, i) => { const d = (p.wx - cur.wx) ** 2 + (p.wy - cur.wy) ** 2; if (d < bd) { bd = d; bi = i; } });
-      cur = rest.splice(bi, 1)[0]; order.push(cur);
+  function buildTour(plan) {
+    const pr = P.current, W3 = st.world, { mx, my } = st.ext;
+    const capOf = (i, hub, w) => (pr.nodeCaption ? pr.nodeCaption(i, hub, w) : null);
+    const nodeStop = (i, cap, color) => ({ i, wx: W3.X[i], wy: W3.Y[i], wz: W3.Z[i], r: 0.05, cap, color });
+    const nearestFirst = (start, pts, minGap = 0) => {
+      const out = [], rest = pts.slice();
+      let cur = start;
+      while (rest.length) {
+        let bi = 0, bd = Infinity;
+        rest.forEach((p, i) => { const d = (p.wx - cur.wx) ** 2 + (p.wy - cur.wy) ** 2; if (d < bd) { bd = d; bi = i; } });
+        const p = rest.splice(bi, 1)[0];
+        if (Math.sqrt(bd) < minGap && out.length) continue;   // майже в тій самій точці, що й попередня зупинка
+        out.push(p); cur = p;
+      }
+      return out;
+    };
+    let order, home;
+    if (plan.kind === 'node') {
+      // обраний вузол, потім партнери найкоротшим шляхом від нього; наприкінці камера показує всі зв'язки вибору
+      home = targetPose();
+      const hub = nodeStop(plan.hub, capOf(plan.hub, -1, 0), '#FF2A4D');
+      const parts = plan.partners.map(([i, w]) => nodeStop(i, capOf(i, plan.hub, w), pr.colorOf(pr.nodes[i])));
+      order = [hub, ...nearestFirst(hub, parts, 0.006).filter(p => Math.hypot(p.wx - hub.wx, p.wy - hub.wy) >= 0.006)];
+    } else {
+      home = { ...st.cam0 };
+      const pts = plan.kind === 'ids'
+        ? plan.ids.map(i => nodeStop(i, capOf(i, -1, 0), pr.colorOf(pr.nodes[i])))
+        : plan.cl.map(c => {
+          const z = zOfCm(c.cm), f = (D0 - z) / D0, a = W3.acc.get(c.cm);
+          return { ...c, wx: mx + (c.x - mx) * f, wy: my + (c.y - my) * f, wz: z, r: a ? a.r : 0.25 };
+        });
+      // найближчий сусід від центру графа, а потім навпаки: проліт починається з краю і закінчується в центрі, тож після
+      // останньої зупинки попереду інші, і камера, піднімаючись, показує весь граф, а не порожнечу
+      order = nearestFirst({ wx: st.cam0.x, wy: st.cam0.y }, pts, plan.kind === 'ids' ? 0.006 : 0).reverse();
     }
-    order.reverse();
+    if (order.length < 2) return null;
     const rm = reducedMotion();
     const t0 = performance.now();
     if (rm) {
       const poses = order.map(p => {
-        const ids = []; P.current.nodes.forEach((n, i) => { if (n.cm === p.cm) ids.push(i); });
+        if (p.i != null) return { x: pr.nodes[p.i].x, y: pr.nodes[p.i].y, z: 1.1, yaw: 0, pitch: 0 };
+        const ids = []; pr.nodes.forEach((n, i) => { if (n.cm === p.cm) ids.push(i); });
         return ids.length ? fitIds(ids) : { ...st.cam0 };
       });
-      return { rm, t0, order, poses };
+      return { rm, t0, order, poses, home };
+    }
+    if (plan.kind !== 'cl') {
+      const fl = starFlight(order, home, plan.kind === 'node');
+      return { rm, t0, order, from: { ...st.cam }, ...fl, ti: 2.6, tc: 2.6 * order.length + 1.2, to: 3.0, home, hubI: plan.kind === 'node' ? plan.hub : null };
     }
     const dir = (a, b) => { const dx = b.wx - a.wx, dy = b.wy - a.wy, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l, l]; };
-    const K = order.length, C = [];
-    const d0 = dir(order[0], order[1]);
-    C.push([order[0].wx - d0[0] * 1.0, order[0].wy - d0[1] * 1.0, order[0].wz + 0.72]);
+    const K = order.length, C = [], legs = [];
+    const d0 = dir(order[0], order[1]), back = plan.kind === 'cl' ? 1.0 : 0.8;
+    C.push([order[0].wx - d0[0] * back, order[0].wy - d0[1] * back, order[0].wz + 0.72]);
     for (let k = 0; k < K; k++) {
       const p = order[k];
       C.push([p.wx, p.wy, p.wz + 0.22 + 0.35 * p.r]);
       if (k < K - 1) {
         const q = order[k + 1], [dx, dy, l] = dir(p, q), side = (k % 2 ? 1 : -1) * 0.18 * l;
-        C.push([(p.wx + q.wx) / 2 - dy * side, (p.wy + q.wy) / 2 + dx * side, (p.wz + q.wz) / 2 + 0.55 + 0.15 * l]);
+        legs.push(l);
+        C.push([(p.wx + q.wx) / 2 - dy * side, (p.wy + q.wy) / 2 + dx * side, (p.wz + q.wz) / 2 + Math.min(0.55 + 0.15 * l, 0.22 + 0.8 * l)]);
       }
     }
     const dl = dir(order[K - 2], order[K - 1]);
@@ -451,7 +515,7 @@ function Stars(props) {
     for (let i = 0; i <= NS; i++) tab.push(posAt(i / NS).p);
     for (let i = 1; i <= NS; i++) dist.push(dist[i - 1] + Math.hypot(tab[i][0] - tab[i - 1][0], tab[i][1] - tab[i - 1][1]));
     const endDir = (() => { const a = tab[NS], b = tab[NS - 8], l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; return [(a[0] - b[0]) / l, (a[1] - b[1]) / l]; })();
-    const LOOK = 0.8, cx0 = st.cam0.x, cy0 = st.cam0.y, uLast = 2 * K - 1;
+    const LOOK = 0.8, cx0 = home.x, cy0 = home.y, uLast = 2 * K - 1;
     const poseAt = s => {
       const { p, u } = posAt(s);
       const f = clamp(s, 0, 1) * NS, i0 = Math.min(NS - 1, Math.floor(f));
@@ -481,8 +545,45 @@ function Stars(props) {
       return { x: p[0], y: p[1], z: p[2], yaw: Math.atan2(dx, -dy), pitch: clamp(Math.atan2(hor, Math.max(0.05, p[2] + 0.05)), pmin, 1.2), lx: tx, ly: ty };
     };
     const from = { ...st.cam };
-    const ti = 2.6, tc = 3.3 * K + 1.2, to = 3.0;
-    return { rm, t0, order, from, posAt, poseAt, ti, tc, to };
+    // скупчення далеко одне від одного: рівні відрізки по 3,3 с; вузли бувають поруч: час за довжиною перельоту
+    return { rm, t0, order, from, posAt, poseAt, ti: 2.6, tc: 3.3 * K + 1.2, to: 3.0, home };
+  }
+  // Проліт до окремих зірок: камера на кожній зупинці стоїть трохи позаду й вище зорі й дивиться просто на неї. Для вибору
+  // «позаду» означає на зв'язку від обраного вузла до партнера (камера летить уздовж зв'язків), для найбільших вузлів на
+  // шляху від попередньої зупинки. Між зупинками погляд плавно переходить на наступну зорю, наприкінці камера піднімається.
+  function starFlight(order, home, radial) {
+    const K = order.length, hub = order[0], BACK = 0.32, UP = 0.22;
+    const unit = (dx, dy) => { const l = Math.hypot(dx, dy); return l > 1e-6 ? [dx / l, dy / l] : null; };
+    const first = unit(order[1].wx - hub.wx, order[1].wy - hub.wy) || [0, -1];
+    const dirs = order.map((p, k) => {
+      if (k === 0) return first;
+      const q = radial ? hub : order[k - 1];
+      return unit(p.wx - q.wx, p.wy - q.wy) || unit(p.wx - order[k - 1].wx, p.wy - order[k - 1].wy) || first;
+    });
+    const V = order.map((p, k) => [p.wx - dirs[k][0] * BACK, p.wy - dirs[k][1] * BACK, p.wz + UP]);
+    const C = [[V[0][0] - first[0] * 0.55, V[0][1] - first[1] * 0.55, V[0][2] + 0.5], ...V, [V[K - 1][0], V[K - 1][1], V[K - 1][2] + 1.3]];
+    const posAt = hermitePath(C, C.slice(1).map((c, i) => 0.6 + Math.max(0.05, Math.hypot(c[0] - C[i][0], c[1] - C[i][1], c[2] - C[i][2])) ** 0.7));
+    const tg = k => [order[k].wx, order[k].wy, order[k].wz];
+    const look = (p, T) => { const dx = T[0] - p[0], dy = T[1] - p[1]; return { yaw: Math.atan2(dx, -dy), pitch: clamp(Math.atan2(Math.hypot(dx, dy), Math.max(0.02, p[2] - T[2])), 0, 1.25) }; };
+    const yawEnd = look(V[K - 1], tg(K - 1)).yaw;
+    const poseAt = s => {
+      const { p, u } = posAt(s);
+      let T;
+      if (u <= 1) T = tg(0);
+      else if (u >= K) T = tg(K - 1);
+      else { const k = Math.floor(u) - 1, f = smooth((u - k - 1) / 0.7), a = tg(k), b = tg(k + 1); T = a.map((x, j) => x + (b[j] - x) * f); }
+      let { yaw, pitch } = look(p, T);
+      if (u > K) {
+        // підйом: курс останнього перельоту, погляд опускається на центр вибору
+        const e = smooth(u - K), H = [home.x, home.y, 0];
+        yaw = yawEnd;
+        const ahead = Math.max(0.02, (H[0] - p[0]) * Math.sin(yaw) - (H[1] - p[1]) * Math.cos(yaw));
+        pitch = pitch + (clamp(Math.atan2(ahead, Math.max(0.05, p[2])), 0, 1.25) - pitch) * e;
+      }
+      return { x: p[0], y: p[1], z: p[2], yaw, pitch, lx: T[0], ly: T[1] };
+    };
+    const capAt = s => clamp(Math.floor(posAt(s).u - 0.5), 0, K - 1);
+    return { posAt, poseAt, capAt };
   }
   const tourStep = now => {
     const tr = st.tour, t = (now - tr.t0) / 1000;
@@ -490,26 +591,32 @@ function Stars(props) {
       if (tr.capK === k) return;
       tr.capK = k;
       const c = k >= 0 ? tr.order[k] : null;
-      setCap(c ? { k: k + 1, n: tr.order.length, text: c.text, name: c.name, color: c.color } : null);
+      if (!c) { setCap(null); return; }
+      const of = T.tourOf(k + 1, tr.order.length);
+      setCap(c.cap ? { k: k + 1, kicker: `${c.cap.kicker} · ${of}`, name: c.cap.name, color: c.color }
+        : { k: k + 1, kicker: `${P.current.clusterWord || ''} ${c.text} · ${of}`.trim(), name: c.name, color: c.color });
     };
     if (tr.rm) {
       const k = Math.floor(t / 2.8);
-      if (k >= tr.order.length) { endTour(); st.cam = { ...st.cam0 }; return; }
+      if (k >= tr.order.length) { endTour(); st.cam = { ...tr.home }; return; }
       st.cam = tr.poses[k]; showCap(k); return;
     }
     if (t < tr.ti) { st.cam = lerpPose(tr.from, tr.poseAt(0), ease(t / tr.ti)); showCap(0); return; }
     if (t < tr.ti + tr.tc) {
-      const pose = tr.poseAt(warp((t - tr.ti) / tr.tc));
+      const sw = warp((t - tr.ti) / tr.tc), pose = tr.poseAt(sw);
       st.cam = pose;
-      // підпис того скупчення, на яке зараз дивиться камера: поточне або наступне за порядком прольоту
       let k = Math.max(0, tr.capK ?? 0);
-      const dd = c => (c.wx - pose.lx) ** 2 + (c.wy - pose.ly) ** 2;
-      if (k < tr.order.length - 1 && dd(tr.order[k + 1]) < dd(tr.order[k])) k++;
+      if (tr.capAt) k = Math.max(k, tr.capAt(sw));
+      else {
+        // підпис того скупчення, на яке зараз дивиться камера: поточне або наступне за порядком прольоту
+        const dd = c => (c.wx - pose.lx) ** 2 + (c.wy - pose.ly) ** 2;
+        if (k < tr.order.length - 1 && dd(tr.order[k + 1]) < dd(tr.order[k])) k++;
+      }
       showCap(k);
       return;
     }
-    if (t < tr.ti + tr.tc + tr.to) { st.cam = lerpPose(tr.poseAt(1), st.cam0, smooth((t - tr.ti - tr.tc) / tr.to)); showCap(-1); return; }
-    endTour(); st.cam = { ...st.cam0 };
+    if (t < tr.ti + tr.tc + tr.to) { st.cam = lerpPose(tr.poseAt(1), tr.home, smooth((t - tr.ti - tr.tc) / tr.to)); showCap(-1); return; }
+    endTour(); st.cam = { ...tr.home };
   };
 
   // ---------- WebGL: створення, цикл малювання ----------
@@ -524,6 +631,7 @@ function Stars(props) {
       st.pEdge = program(gl, EDGE_VS, EDGE_FS);
       st.pNeb = program(gl, NEB_VS, NEB_FS);
       st.pBg = program(gl, BG_VS, BG_FS);
+      st.hdr = setupHdr(gl);
       st.buf = {};
       for (const k of ['star', 'edge', 'hi', 'neb', 'sky', 'dust', 'bg']) st.buf[k] = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, st.buf.bg);
@@ -589,6 +697,7 @@ function Stars(props) {
     if (W * H * dpr * dpr > 5.2e6) dpr = Math.sqrt(5.2e6 / (W * H));
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     o.width = c.width; o.height = c.height;
+    if (st.gl && st.hdr) sizeHdr(st.gl, st.hdr, c.width, c.height);
     st.W = W; st.H = H; st.dpr = dpr; st.cw = c.width; st.ch = c.height;
     if (!st.cam) st.cam = reducedMotion() ? targetPose() : farPose(targetPose());
     st.dirty = true;
@@ -604,7 +713,9 @@ function Stars(props) {
     const { X, Y, Z } = world;
     for (let i = 0; i < n; i++) {
       const nd = nodes[i], v = nodeV ? nodeV[i] : 0, active = !nodeV || v > 0;
-      let size = nodeV ? (v > 0 ? 0.9 + 5.2 * Math.sqrt(v / maxV) : 0.8) : 1.2 + Math.min(4, Math.sqrt(nd.deg || 1) * 0.8);
+      // активні зорі за кількістю зв'язків за фільтром, решта точок за зв'язками в усьому графі, менші й тьмяні
+      let size = active ? (sv ? 0.7 + 7.2 * Math.sqrt(Math.max(0, sv[i]) / maxS) : 1.2 + Math.min(4, Math.sqrt(nd.deg || 1) * 0.8))
+        : 0.5 + 1.4 * Math.sqrt((nd.deg || 1) / maxDeg0);
       let col = mixRgb(hexRgb(pr.colorOf(nd)), [1, 1, 1], 0.08), al = active ? 0.95 : 0.22;
       if (!active) col = mixRgb(col, [0.55, 0.6, 0.7], 0.55);
       if (focusSet && !focusSet.has(i)) al *= 0.16;
@@ -619,7 +730,7 @@ function Stars(props) {
     st.starArr = a; st.nStar = n;
     st.PX = new Float32Array(n); st.PY = new Float32Array(n); st.PR = new Float32Array(n);
     st.dirty = true; st.kick && st.kick();
-  }, [nodes, nodeV, colorKey, focusSet, selected, dimOthers, world, maxV]);
+  }, [nodes, nodeV, sv, colorKey, focusSet, selected, dimOthers, world, maxS, maxDeg0]);
 
   // світлові нитки: найважчі зв'язки; усередині спільноти її кольору, між спільнотами сірі
   useEffect(() => { st.fadeT0 = performance.now(); }, [shown]);
@@ -655,7 +766,7 @@ function Stars(props) {
     for (let k = 0; k < m; k++) {
       const [i, j, c, a, w] = L[k];
       if (!nodes[i] || !nodes[j]) continue;
-      putEdge(out, q++, world, i, j, c, a * 0.22, w * 3.2 + 2);
+      putEdge(out, q++, world, i, j, c, a * 0.16, w * 2.6 + 2);
       putEdge(out, q++, world, i, j, c, a, w);
     }
     upload(st.buf.hi, out.subarray(0, q * 52));
@@ -779,16 +890,21 @@ function Stars(props) {
 
   function draw(gl, c, c0, now, fadeT, velK) {
     const b = basis(c), b0 = basis(c0), Wc = st.W, Hc = st.H, dpr = st.dpr;
+    const hdr = st.hdr && st.hdr.w === st.cw && st.hdr.h === st.ch ? st.hdr : null;
     gl.viewport(0, 0, st.cw, st.ch);
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
     // небо
     const pb = st.pBg;
-    gl.useProgram(pb.p);
-    gl.uniform2f(pb.U.uAsp, Wc / Math.max(Wc, Hc), Hc / Math.max(Wc, Hc));
-    let used = bindAttrs(gl, pb, st.buf.bg, 8, [['aP', 2, 0]]);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    unbind(gl, used);
+    const sky = () => {
+      gl.useProgram(pb.p);
+      gl.uniform2f(pb.U.uAsp, Wc / Math.max(Wc, Hc), Hc / Math.max(Wc, Hc));
+      const u = bindAttrs(gl, pb, st.buf.bg, 8, [['aP', 2, 0]]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      unbind(gl, u);
+    };
+    if (hdr) { gl.bindFramebuffer(gl.FRAMEBUFFER, hdr.fbo); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    else sky();
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
     const fogN = Math.max(c.z * 1.6, 3.6), fogF = fogN * 2.4;
@@ -830,10 +946,27 @@ function Stars(props) {
     };
     stars(st.buf.sky, st.nSky, 1);
     quads(st.pNeb, st.buf.neb, st.nNeb, LAYOUT.neb);
-    quads(st.pEdge, st.buf.edge, st.nEdge, LAYOUT.edge, p => gl.uniform1f(p.U.uFade, fadeT));
-    quads(st.pEdge, st.buf.hi, st.nHi, LAYOUT.edge, p => gl.uniform1f(p.U.uFade, 1));
+    quads(st.pEdge, st.buf.edge, st.nEdge, LAYOUT.edge, p => { gl.uniform1f(p.U.uFade, fadeT); gl.uniform1f(p.U.uWmax, 4); });
+    quads(st.pEdge, st.buf.hi, st.nHi, LAYOUT.edge, p => { gl.uniform1f(p.U.uFade, 1); gl.uniform1f(p.U.uWmax, 2); });
     stars(st.buf.star, st.nStar, 0);
     if (st.speed > 0.01) stars(st.buf.dust, st.nDust, 2);
+    if (hdr) {
+      // небо, а поверх нього стиснене світло з буфера
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.disable(gl.BLEND);
+      sky();
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      const pt = hdr.prog;
+      gl.useProgram(pt.p);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, hdr.tex);
+      gl.uniform1i(pt.U.uTex, 0);
+      gl.uniform2f(pt.U.uRes, st.cw, st.ch);
+      const u = bindAttrs(gl, pt, st.buf.bg, 8, [['aP', 2, 0]]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      unbind(gl, u);
+    }
     // ті самі проєкції для підписів і наведення
     const A = st.starArr, n = st.nStar, PX = st.PX, PY = st.PY, PR = st.PR;
     if (!A || !PX) return;
@@ -866,6 +999,7 @@ function Stars(props) {
     const fast = st.speed > 0.5 || !!st.tour || !!(st.tw && st.tw.locked);
     const sel = pr.selected ?? -1, hov = st.hover;
     const ringR = i => Math.max(6, PR[i] * 2.1) + 3;
+    const boxes = [];
     // номери спільнот біля їхніх центрів (зблизька, коли скупчення на весь кадр, не потрібні)
     if (pr.clusters && pr.clusterNums !== false && !fast && st.cam.z > D0 * 0.55) {
       x.font = '800 15px Montserrat, Inter, system-ui, sans-serif';
@@ -876,6 +1010,7 @@ function Stars(props) {
         const p = project(mx + (cl.x - mx) * f, my + (cl.y - my) * f, z);
         if (!p || p[0] < 10 || p[0] > Wc - 10 || p[1] < 10 || p[1] > Hc - 10) continue;
         if (sel >= 0 && PX[sel] > -1e4 && Math.hypot(p[0] - PX[sel], p[1] - PY[sel]) < ringR(sel) + 14) continue;
+        boxes.push([p[0] - 9, p[1] - 10, p[0] + 9, p[1] + 10]);
         x.lineWidth = 5; x.strokeStyle = 'rgba(3,5,10,.85)'; x.strokeText(cl.text, p[0], p[1]);
         x.fillStyle = cl.color; x.fillText(cl.text, p[0], p[1]);
       }
@@ -888,6 +1023,42 @@ function Stars(props) {
       x.strokeStyle = 'rgba(217,4,41,.35)'; x.lineWidth = 1;
       x.beginPath(); x.arc(PX[sel], PY[sel], ringR(sel) + 7 + pulse * 3, 0, Math.PI * 2); x.stroke();
     }
+    // проліт до зірок: зв'язок, уздовж якого летить камера, і приціл на зорі, яку зараз показує підпис
+    const tr = st.tour, stop = tr && tr.capK >= 0 ? tr.order[tr.capK] : null;
+    if (stop && stop.i != null && PX[stop.i] > -1e4) {
+      const i = stop.i, px = PX[i], py = PY[i], pulse = st.twinkle ? Math.sin(now / 260) : 0;
+      if (tr.hubI != null && tr.hubI !== i && PX[tr.hubI] > -1e4) {
+        x.lineCap = 'round';
+        x.strokeStyle = 'rgba(255,214,224,.22)'; x.lineWidth = 7;
+        x.beginPath(); x.moveTo(PX[tr.hubI], PY[tr.hubI]); x.lineTo(px, py); x.stroke();
+        x.strokeStyle = 'rgba(255,240,244,.9)'; x.lineWidth = 1.6;
+        x.beginPath(); x.moveTo(PX[tr.hubI], PY[tr.hubI]); x.lineTo(px, py); x.stroke();
+      }
+      const r = Math.max(9, PR[i] * 2.2) + 5 + pulse * 2;
+      x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 1.8;
+      x.beginPath(); x.arc(px, py, r, 0, Math.PI * 2); x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 1;
+      x.beginPath(); x.arc(px, py, r + 6 + pulse * 2, 0, Math.PI * 2); x.stroke();
+      const lab = pr.labelOf && pr.nodes[i] ? pr.labelOf(pr.nodes[i]) : '';
+      if (lab) {
+        x.font = '700 12px Inter, system-ui, sans-serif'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+        const w = x.measureText(lab).width, lx = px + r + 8 + w > Wc - 6 ? px - r - 8 - w : px + r + 8;
+        x.lineWidth = 4; x.strokeStyle = 'rgba(3,5,10,.9)'; x.strokeText(lab, lx, py);
+        x.fillStyle = '#FFFFFF'; x.fillText(lab, lx, py);
+      }
+    }
+    // найбільші зорі (за розміром або з фільтра «найбільші») обведені тонким кільцем, щоб їх було видно одразу
+    if (!fast) {
+      x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 1;
+      const ids = pr.labelIds && pr.labelIds.length ? pr.labelIds : st.labelled.slice(0, 6), done = [];
+      for (const i of ids) {
+        if (i === sel || PX[i] < -1e4 || (pr.nodeV && !(pr.nodeV[i] > 0))) continue;
+        const r = Math.max(6, PR[i] * 1.5) + 3;
+        if (done.some(([px, py]) => Math.hypot(px - PX[i], py - PY[i]) < r * 0.9)) continue;   // кільця майже на тому самому місці
+        done.push([PX[i], PY[i]]);
+        x.beginPath(); x.arc(PX[i], PY[i], r, 0, Math.PI * 2); x.stroke();
+      }
+    }
     if (hov >= 0 && hov !== sel && PX[hov] > -1e4) {
       x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 1.4;
       x.beginPath(); x.arc(PX[hov], PY[hov], ringR(hov), 0, Math.PI * 2); x.stroke();
@@ -896,7 +1067,6 @@ function Stars(props) {
       x.font = '600 11px Inter, system-ui, sans-serif';
       x.textBaseline = 'middle'; x.lineJoin = 'round';
       const lab = [...new Set([...(sel >= 0 ? [sel] : []), ...(hov >= 0 ? [hov] : []), ...st.labelled])];
-      const boxes = [];
       for (const i of lab) {
         const nd = pr.nodes[i];
         if (!nd || PX[i] < -1e4) continue;
@@ -1004,7 +1174,7 @@ function Stars(props) {
     return () => c.removeEventListener('wheel', wheel);
   }, []);
 
-  const canTour = (props.clusters || []).filter(c => c.name && c.cm >= 0).length >= 2;
+  const tourLabel = planKind === 'node' ? T.tourSel : planKind === 'ids' ? T.tourTop : T.tour;
   return (
     <div className="pz-graph pz-stars" ref={wrap} style={{ height: H }}>
       <canvas ref={cv} style={{ width: W, height: H }} role="img" aria-label={ariaLabel}
@@ -1016,7 +1186,7 @@ function Stars(props) {
       <canvas ref={ov} className="pz-ov" style={{ width: W, height: H }} aria-hidden="true" />
       {cap && (
         <div key={cap.k} className="pz-tour-cap" style={{ '--c': cap.color }} aria-live="polite">
-          <small>{clusterWord} {cap.text} · {T.tourOf(cap.k, cap.n)}</small>
+          <small>{cap.kicker}</small>
           <b>{cap.name}</b>
         </div>
       )}
@@ -1025,14 +1195,53 @@ function Stars(props) {
         <button type="button" onClick={() => zoomAt(1 / 1.4)} aria-label={T.zoomOut} title={T.zoomOut}><Icon name="minus" size={15} /></button>
         <button type="button" onClick={() => { if (st.tour) stopTour(false); finishLocked(); flyTo({ ...st.cam0 }, 900); st.kick && st.kick(); }} aria-label={T.zoomFit} title={T.zoomFit}><Icon name="expand" size={15} /></button>
       </div>
-      {canTour && (
+      {(planKind || touring) && (
         <button type="button" className={'pz-tour' + (touring ? ' on' : '')} aria-pressed={touring}
           onClick={() => { if (touring) stopTour(true); else startTour(); st.kick && st.kick(); }}>
-          <Icon name={touring ? 'stop' : 'sparkle'} size={15} />{touring ? T.tourStop : T.tour}
+          <Icon name={touring ? 'stop' : 'sparkle'} size={15} />{touring ? T.tourStop : tourLabel}
         </button>
       )}
     </div>
   );
+}
+
+// буфер з плаваючою комою для стиснення світла; null, якщо браузер не вміє малювати в half float з додаванням
+function setupHdr(gl) {
+  try {
+    const hf = gl.getExtension('OES_texture_half_float');
+    gl.getExtension('EXT_color_buffer_half_float');
+    if (!hf) return null;
+    const h = { type: hf.HALF_FLOAT_OES, tex: gl.createTexture(), fbo: gl.createFramebuffer(), w: 0, h: 0, prog: program(gl, BG_VS, TONE_FS) };
+    gl.bindTexture(gl.TEXTURE_2D, h.tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (!sizeHdr(gl, h, 4, 4)) return null;
+    // перевірка: додавання в цей буфер без помилок
+    gl.bindFramebuffer(gl.FRAMEBUFFER, h.fbo);
+    gl.viewport(0, 0, 4, 4);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.BLEND);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (gl.getError() !== gl.NO_ERROR) return null;
+    return h;
+  } catch (e) {
+    return null;
+  }
+}
+function sizeHdr(gl, h, w, hh) {
+  gl.bindTexture(gl.TEXTURE_2D, h.tex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, hh, 0, gl.RGBA, h.type, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, h.fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, h.tex, 0);
+  const ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.bindTexture(gl.TEXTURE_2D, null);
+  if (ok) { h.w = w; h.h = hh; } else { h.w = 0; h.h = 0; }
+  return ok;
 }
 
 function bindAttrs(gl, p, buf, stride, list) {

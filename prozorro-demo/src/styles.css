@@ -68,6 +68,10 @@
   clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); }
 .pz-legend i.pz-lg-s { background: #E6EAF0; }
 .pz-legend i.pz-lg-line { box-shadow: 0 0 6px rgba(255, 176, 32, .7); }
+.pz-legend .pz-lg-size { gap: 4px; }
+.pz-legend .pz-lg-size i { background: #C9D2DF; box-shadow: 0 0 6px rgba(201, 210, 223, .55); }
+.pz-legend .pz-lg-size i:first-child { width: 5px; height: 5px; }
+.pz-legend .pz-lg-size i:nth-child(2) { width: 11px; height: 11px; margin-right: 3px; }
 .pz-legend i.pz-lg-line { width: 16px; height: 2px; border-radius: 1px; }
 .pz-lg-cm { padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 500 12px var(--body); cursor: pointer; }
 .pz-lg-cm:hover { color: var(--ink); border-color: var(--line-3); }
