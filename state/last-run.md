@@ -1,25 +1,18 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 3. Час: 2026-12-31 17:35
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2026-12-31 21:04
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Threads: hol-forecast-2027
-https://www.threads.com/@belyakovconsult/post/Dhnj79QhhOA
+✅ Опубліковано в Instagram: hol-terrain-flood
+https://www.instagram.com/reel/Dhn7379H8qn/
 ```
 
 ## 2
 
 ```
-✅ Опубліковано в YouTube Shorts: hol-forecast-2027
-https://youtube.com/shorts/sw9caBeFZtk
-```
-
-## 3
-
-```
-✅ Опубліковано в YouTube Shorts: hol-forecast-2027
-https://youtube.com/shorts/TBUyFpbcg1Q
+✅ Опубліковано в Telegram: hol-terrain-flood
+https://t.me/belyakovconsult/137
 ```
