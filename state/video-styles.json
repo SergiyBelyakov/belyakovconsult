@@ -1115,6 +1115,15 @@
     "music": "cinematic",
     "wave": "wave-7.jpg"
   },
+  "newyear-2027#1": {
+    "cover": "icon",
+    "globe": "globe-2.jpg",
+    "icon": "service-management-analytics.webp",
+    "k": 148,
+    "look": "glass",
+    "music": "cinematic",
+    "wave": "wave-4.jpg"
+  },
   "night-drive#1": {
     "cover": "icon",
     "frozen": true,
