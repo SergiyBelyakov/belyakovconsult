@@ -1883,6 +1883,37 @@
     "status": "published",
     "url": "https://youtube.com/shorts/EuqFx60XtpM"
   },
+  "hol-charts-2026/instagram-en": {
+    "at": "2026-12-31 13:04",
+    "id": "17992373535103553",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DhnE_5ZOj2U/"
+  },
+  "hol-charts-2026/telegram-uk": {
+    "at": "2026-12-31 13:04",
+    "id": 135,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/135"
+  },
+  "hol-charts-2026/threads-en": {
+    "at": "2026-12-31 13:34",
+    "id": "18115748360329265",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhnIZulBnSg"
+  },
+  "hol-charts-2026/threads-uk": {
+    "at": "2026-12-31 13:19",
+    "id": "18119944931030623",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhnGtx-xLZS"
+  },
+  "hol-charts-2026/youtube-en": {
+    "at": "2026-12-31 13:34",
+    "id": "_G8aaiV_obw",
+    "privacy": "public",
+    "status": "published",
+    "url": "https://youtube.com/shorts/_G8aaiV_obw"
+  },
   "hol-digital-earth/instagram-en": {
     "at": "2026-12-29 17:05",
     "id": "18126250592059013",
@@ -2051,6 +2082,24 @@
     "privacy": "public",
     "status": "published",
     "url": "https://youtube.com/shorts/j0d1qgDhzHw"
+  },
+  "hol-forecast-2027/instagram-en": {
+    "at": "2026-12-31 17:03",
+    "id": "18125928853977166",
+    "status": "published",
+    "url": "https://www.instagram.com/reel/DhngWZ4BRUK/"
+  },
+  "hol-forecast-2027/telegram-uk": {
+    "at": "2026-12-31 17:03",
+    "id": 136,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/136"
+  },
+  "hol-forecast-2027/threads-uk": {
+    "at": "2026-12-31 17:18",
+    "id": "18087198587371830",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhniG1Dovsh"
   },
   "hol-gis-cards/instagram-en": {
     "at": "2026-12-29 15:10",
