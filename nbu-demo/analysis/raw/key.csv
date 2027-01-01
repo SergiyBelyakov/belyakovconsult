@@ -21357,3 +21357,6 @@ date,id,value
 2027-01-01,KEY_PolicyRate,16.5
 2027-01-01,KEY_RateOvernightCD,16.5
 2027-01-01,KEY_RateOvernightLoans,20.5
+2027-01-02,KEY_PolicyRate,16.5
+2027-01-02,KEY_RateOvernightCD,16.5
+2027-01-02,KEY_RateOvernightLoans,20.5
