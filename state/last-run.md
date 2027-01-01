@@ -1,25 +1,18 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 3. Час: 2027-01-01 17:34
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 2. Час: 2027-01-01 21:05
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в Threads: hol-access-holiday
-https://www.threads.com/@belyakovconsult/post/DhqInvCJ5gU
+✅ Опубліковано в Instagram: hol-graph-ties
+https://www.instagram.com/reel/DhqgyTdBcJn/
 ```
 
 ## 2
 
 ```
-✅ Опубліковано в YouTube Shorts: hol-access-holiday
-https://youtube.com/shorts/N7jvJMIWKZU
-```
-
-## 3
-
-```
-✅ Опубліковано в YouTube Shorts: hol-access-holiday
-https://youtube.com/shorts/zOfusLayeFs
+✅ Опубліковано в Telegram: hol-graph-ties
+https://t.me/belyakovconsult/142
 ```
