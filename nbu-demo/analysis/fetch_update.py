@@ -1,4 +1,4 @@
-"""Щоденне оновлення: останні 60 днів курсів, ставок і UONIA, останні 4 місяці місячних наборів."""
+"""Щоденне оновлення: останні 60 днів курсів, ставок і останні 4 місяці місячних наборів."""
 import datetime as dt
 import nbu_fetch as N
 
@@ -13,5 +13,4 @@ N.res(m4, today)
 N.monetary(m4, today)
 N.kursf(m4, today)
 N.banks(m4, today)
-N.uonia(d60, today)
 N.write_log("update")
