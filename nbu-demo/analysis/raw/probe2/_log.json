@@ -1,0 +1,107 @@
+{
+ "infl_202411": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=202411&json",
+  "status": 200,
+  "len": 188665
+ },
+ "key_20241201": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=20241201&json",
+  "status": 200,
+  "len": 889
+ },
+ "key_range": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?start=20150101&end=20241231&json",
+  "status": 200,
+  "len": 3247713
+ },
+ "key_20150301": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=20150301&json",
+  "status": 200,
+  "len": 891
+ },
+ "mir_20241101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=20241101&json",
+  "status": 200,
+  "len": 20605338
+ },
+ "deposit_20241101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=20241101&json",
+  "status": 200,
+  "len": 15144569
+ },
+ "loan_20241101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=20241101&json",
+  "status": 200,
+  "len": 16583380
+ },
+ "kursf_d_20241202": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20241202&period=d&json",
+  "status": 400,
+  "len": 124
+ },
+ "kursf_m_20241101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20241101&period=m&json",
+  "status": 200,
+  "len": 6715
+ },
+ "bop_2024": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/balanceofpayments?start=20240101&end=20241101&json",
+  "status": 200,
+  "len": 6053725
+ },
+ "basind_20241101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20241101&period=m&json",
+  "status": 200,
+  "len": 24571
+ },
+ "uiir_20241202": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=20241202&json",
+  "status": 400,
+  "len": 124
+ },
+ "res_200212": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=200212&json",
+  "status": 200,
+  "len": 2
+ },
+ "monetary_20030101": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?date=20030101&json",
+  "status": 200,
+  "len": 2
+ },
+ "usd_1996": {
+  "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=19960901&end=19961231&valcode=usd&sort=exchangedate&order=asc&json",
+  "status": 200,
+  "len": 22478
+ },
+ "usd_2000_2004": {
+  "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20000101&end=20041231&valcode=usd&sort=exchangedate&order=asc&json",
+  "status": 200,
+  "len": 348309
+ },
+ "eur_1999": {
+  "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=19990101&end=19990131&valcode=eur&sort=exchangedate&order=asc&json",
+  "status": 200,
+  "len": 5763
+ },
+ "exch_all_20261231": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20261231&json",
+  "status": 200,
+  "len": 5550
+ },
+ "dims": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/stat/dim",
+  "status": 200,
+  "len": 105937
+ },
+ "core_202411": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=202411&json&id_api=prices_price_cpi_core",
+  "status": 200,
+  "len": 2
+ },
+ "infl_y_202401": {
+  "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=202401&json",
+  "status": 200,
+  "len": 93973
+ }
+}

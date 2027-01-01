@@ -1,0 +1,95 @@
+[
+{ 
+"exchangedate":"01.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.8452,"units":100,"rate_per_unit":3.998452,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"02.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.8452,"units":100,"rate_per_unit":3.998452,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"03.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.8452,"units":100,"rate_per_unit":3.998452,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"04.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.8452,"units":100,"rate_per_unit":3.998452,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"05.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":404.009,"units":100,"rate_per_unit":4.04009,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"06.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":404.0433,"units":100,"rate_per_unit":4.040433,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"07.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":402.4326,"units":100,"rate_per_unit":4.024326,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"08.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":402.4326,"units":100,"rate_per_unit":4.024326,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"09.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":402.4326,"units":100,"rate_per_unit":4.024326,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"10.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":402.4326,"units":100,"rate_per_unit":4.024326,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"11.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.5539,"units":100,"rate_per_unit":3.995539,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"12.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.4696,"units":100,"rate_per_unit":3.964696,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"13.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":394.7904,"units":100,"rate_per_unit":3.947904,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"14.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":402.4669,"units":100,"rate_per_unit":4.024669,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"15.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":399.3483,"units":100,"rate_per_unit":3.993483,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"16.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":398.423,"units":100,"rate_per_unit":3.98423,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"17.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":398.423,"units":100,"rate_per_unit":3.98423,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"18.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":398.423,"units":100,"rate_per_unit":3.98423,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"19.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":397.9432,"units":100,"rate_per_unit":3.979432,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"20.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":398.0803,"units":100,"rate_per_unit":3.980803,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"21.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.6753,"units":100,"rate_per_unit":3.966753,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"22.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.5724,"units":100,"rate_per_unit":3.965724,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"23.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.4011,"units":100,"rate_per_unit":3.964011,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"24.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.4011,"units":100,"rate_per_unit":3.964011,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"25.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.4011,"units":100,"rate_per_unit":3.964011,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"26.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.9837,"units":100,"rate_per_unit":3.969837,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"27.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":396.9151,"units":100,"rate_per_unit":3.969151,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"28.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":395.0988,"units":100,"rate_per_unit":3.950988,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"29.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":391.0207,"units":100,"rate_per_unit":3.910207,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"30.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":390.1297,"units":100,"rate_per_unit":3.901297,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"31.01.1999","r030":978,"cc":"EUR","txt":"Євро","enname":null,"rate":390.1297,"units":100,"rate_per_unit":3.901297,"group":"1","calcdate":" ","special":null
+ }
+]

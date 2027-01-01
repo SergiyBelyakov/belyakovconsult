@@ -1,0 +1,365 @@
+[
+{ 
+"exchangedate":"01.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176100,"units":1,"rate_per_unit":176100,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"02.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176.1,"units":100,"rate_per_unit":1.761,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"03.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"04.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"05.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"06.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"07.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"08.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"09.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"10.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"11.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"12.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"13.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"14.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"15.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"16.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"17.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"18.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"19.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"20.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"21.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"22.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"23.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"24.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"25.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"26.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"27.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"28.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"29.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"30.09.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"01.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"02.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"03.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"04.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"05.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"06.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"07.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176,"units":100,"rate_per_unit":1.76,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"08.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176.9,"units":100,"rate_per_unit":1.769,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"09.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176.9,"units":100,"rate_per_unit":1.769,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"10.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":176.8,"units":100,"rate_per_unit":1.768,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"11.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177,"units":100,"rate_per_unit":1.77,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"12.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177,"units":100,"rate_per_unit":1.77,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"13.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177,"units":100,"rate_per_unit":1.77,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"14.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177,"units":100,"rate_per_unit":1.77,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"15.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177,"units":100,"rate_per_unit":1.77,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"16.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.4,"units":100,"rate_per_unit":1.774,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"17.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.2,"units":100,"rate_per_unit":1.772,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"18.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.7,"units":100,"rate_per_unit":1.777,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"19.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.5,"units":100,"rate_per_unit":1.775,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"20.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.5,"units":100,"rate_per_unit":1.775,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"21.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":177.5,"units":100,"rate_per_unit":1.775,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"22.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178,"units":100,"rate_per_unit":1.78,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"23.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178,"units":100,"rate_per_unit":1.78,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"24.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178.2,"units":100,"rate_per_unit":1.782,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"25.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178.5,"units":100,"rate_per_unit":1.785,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"26.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178.8,"units":100,"rate_per_unit":1.788,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"27.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178.8,"units":100,"rate_per_unit":1.788,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"28.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":178.8,"units":100,"rate_per_unit":1.788,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"29.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":179.3,"units":100,"rate_per_unit":1.793,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"30.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":180,"units":100,"rate_per_unit":1.8,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"31.10.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":181,"units":100,"rate_per_unit":1.81,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"01.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":182,"units":100,"rate_per_unit":1.82,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"02.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":182.4,"units":100,"rate_per_unit":1.824,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"03.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":182.4,"units":100,"rate_per_unit":1.824,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"04.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":182.4,"units":100,"rate_per_unit":1.824,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"05.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":183.4,"units":100,"rate_per_unit":1.834,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"06.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":184.4,"units":100,"rate_per_unit":1.844,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"07.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":185.4,"units":100,"rate_per_unit":1.854,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"08.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":185.4,"units":100,"rate_per_unit":1.854,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"09.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":185.4,"units":100,"rate_per_unit":1.854,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"10.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":185.4,"units":100,"rate_per_unit":1.854,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"11.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":185.4,"units":100,"rate_per_unit":1.854,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"12.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":186,"units":100,"rate_per_unit":1.86,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"13.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187,"units":100,"rate_per_unit":1.87,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"14.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187,"units":100,"rate_per_unit":1.87,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"15.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187,"units":100,"rate_per_unit":1.87,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"16.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":186.9,"units":100,"rate_per_unit":1.869,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"17.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":186.9,"units":100,"rate_per_unit":1.869,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"19.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":186.9,"units":100,"rate_per_unit":1.869,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"20.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":186.9,"units":100,"rate_per_unit":1.869,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"21.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187,"units":100,"rate_per_unit":1.87,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"22.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.1,"units":100,"rate_per_unit":1.871,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"23.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.1,"units":100,"rate_per_unit":1.871,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"24.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.1,"units":100,"rate_per_unit":1.871,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"25.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.1,"units":100,"rate_per_unit":1.871,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"26.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.2,"units":100,"rate_per_unit":1.872,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"27.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.2,"units":100,"rate_per_unit":1.872,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"28.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.4,"units":100,"rate_per_unit":1.874,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"29.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.4,"units":100,"rate_per_unit":1.874,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"30.11.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.4,"units":100,"rate_per_unit":1.874,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"01.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.4,"units":100,"rate_per_unit":1.874,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"02.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":187.4,"units":100,"rate_per_unit":1.874,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"03.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188,"units":100,"rate_per_unit":1.88,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"04.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.1,"units":100,"rate_per_unit":1.881,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"05.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.2,"units":100,"rate_per_unit":1.882,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"06.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.2,"units":100,"rate_per_unit":1.882,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"07.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.3,"units":100,"rate_per_unit":1.883,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"08.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.3,"units":100,"rate_per_unit":1.883,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"09.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.3,"units":100,"rate_per_unit":1.883,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"10.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.4,"units":100,"rate_per_unit":1.884,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"11.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"12.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"13.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"14.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"15.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"16.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"17.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"18.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"19.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"20.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"21.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"22.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"23.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.5,"units":100,"rate_per_unit":1.885,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"24.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"25.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"26.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"27.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"28.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"29.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"30.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.6,"units":100,"rate_per_unit":1.886,"group":"1","calcdate":" ","special":null
+ }
+,{ 
+"exchangedate":"31.12.1996","r030":1,"cc":"USD","txt":"Долар США","enname":null,"rate":188.9,"units":100,"rate_per_unit":1.889,"group":"1","calcdate":" ","special":null
+ }
+]
