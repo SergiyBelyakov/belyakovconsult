@@ -1,0 +1,782 @@
+{
+ "pages": {
+  "https://bank.gov.ua/open-data/api-dev": {
+   "status": 200,
+   "len": 257478
+  },
+  "https://bank.gov.ua/en/open-data/api-dev": {
+   "status": 200,
+   "len": 223175
+  },
+  "https://bank.gov.ua/ua/open-data": {
+   "status": 200,
+   "len": 132821
+  }
+ },
+ "links": [
+  "/frontend/icon/manifest.json?v=19",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json",
+  "https://bank.gov.ua/NBU_Exchange/exchange",
+  "https://bank.gov.ua/NBU_Exchange/exchange?json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20200302",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20200302&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302&json",
+  "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc",
+  "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/dollar_info",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/dollar_info?json",
+  "https://bank.gov.ua/NBU_uonia?id_api=UONIA_UnsecLoansDepo&json",
+  "https://bank.gov.ua/NBU_uonia?id_api=REF-SWAP_Swaps&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBU_ovdp?json",
+  "https://bank.gov.ua/depo_securities?json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/securities?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/securities?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q&json",
+  "https://bank.gov.ua/files/from_api/bank_managers.json",
+  "https://bank.gov.ua/NBU_BankInfo/get_data_branch?typ=0&json",
+  "https://bank.gov.ua/NBU_BankInfo/get_data_branch_glbank?json",
+  "https://bank.gov.ua/NBU_BankInfo/rcukru?json",
+  "https://bank.gov.ua/NBU_BankInfo/foreing_office?json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?date=20150401",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?date=20150401&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/klk?date=20170901",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/klk?date=20170901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/osb?date=20170901",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/osb?date=20170901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr1?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr1?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/re?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/re?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr2?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr2?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcor?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcor?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcornbu?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcornbu?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr4?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr4?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/ofcs?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/ofcs?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fcs?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fcs?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=201708",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=201708&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory//balanceofpayments?start=20100201&end=20110101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/balanceofpayments?start=20100201&end=20110101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/interinvestpos?date=200101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/interinvestpos?date=200101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fdis",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fdis?json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fdif",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fdif?json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/grossextdebt?date=200401",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/grossextdebt?date=200401&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/shotextdebt?date=201101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/shotextdebt?date=201101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190603&period=d",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190603&period=d&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190601&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190601&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/casflow?date=20220101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/casflow?date=20220101&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/liquidity?date=20170802",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/liquidity?date=20170802&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20200302&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302&json",
+  "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc",
+  "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc&json",
+  "https://bank.gov.ua/NBU_uonia?id_api=UONIA_UnsecLoansDepo&json",
+  "https://bank.gov.ua/NBU_uonia?id_api=REF-SWAP_Swaps&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/securities?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q&json",
+  "https://bank.gov.ua/NBU_BankInfo/get_data_branch?typ=0&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?period=m&date=20150401",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?period=m&date=20150401&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/klk?date=20170901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/osb?date=20170901&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr1?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr1?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/re?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/re?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr2?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr2?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcor?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcor?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcornbu?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/depcornbu?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr4?sort=nomernb&order=asc&date=20180101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/sr4?sort=nomernb&order=asc&date=20180101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/ofcs?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/ofcs?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fcs?sort=nomernb&order=asc&date=20170101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/fcs?sort=nomernb&order=asc&date=20170101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=201708&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory//balanceofpayments?start=20100201&end=20110101",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/balanceofpayments?start=20100201&end=20110101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/interinvestpos?date=200101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/grossextdebt?date=200401&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/shotextdebt?date=201101&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/liquidity?date=20170802&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190603&period=d",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190603&period=d&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190601&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/kursf?date=20190601&period=m&json",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/casflow?date=20220101&period=m",
+  "https://bank.gov.ua/NBUStatService/v1/statdirectory/casflow?date=20220101&period=m&json"
+ ],
+ "tests": [
+  {
+   "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20241201&end=20241210&valcode=usd&sort=exchangedate&order=asc&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 2075,
+   "head": "[\r\n{ \r\n\"exchangedate\":\"01.12.2024\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":41.5956,\"units\":1,\"rate_per_unit\":41.5956,\"group\":\"1\",\"calcdate\":\"28.11.2024\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"02.12.2024\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":41.5847,\"units\":1,\"rate_per_unit\":41.5847,\"group\":\"1\",\"calcdate\":\"29.11.2024\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"03.12.2024\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":41.6461,\"units\":1,\"rate_per_unit\":41.6461,\"group\":\"1\",\"calcdate\":\"02.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"04.12.2024\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":41.6972,\"units\":1,\"rate_per_unit\":41.6972,\"group\":\"1\",\"calcdate\":\"03.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"05.12.2024\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":4"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20241231&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 7616,
+   "head": "[\r\n{ \r\n\"r030\":36,\"txt\":\"Австралійський долар\",\"rate\":26.2239,\"cc\":\"AUD\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":124,\"txt\":\"Канадський долар\",\"rate\":29.2211,\"cc\":\"CAD\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":156,\"txt\":\"Юань Женьміньбі\",\"rate\":5.7594,\"cc\":\"CNY\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":203,\"txt\":\"Чеська крона\",\"rate\":1.7413,\"cc\":\"CZK\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":208,\"txt\":\"Данська крона\",\"rate\":5.8888,\"cc\":\"DKK\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":344,\"txt\":\"Гонконгівський долар\",\"rate\":5.4166,\"cc\":\"HKD\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":348,\"txt\":\"Форинт\",\"rate\":0.106809,\"cc\":\"HUF\",\"exchangedate\":\"31.12.2024\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":356,\"txt\":\"Індійська рупія\",\"rate\":0.49144,\"cc\":\"INR\",\"exchangedate\":\"31.12.2024\",\"special\":nul"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&date=19970102&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 117,
+   "head": "[\r\n{ \r\n\"r030\":1,\"txt\":\"Долар США\",\"rate\":1.893,\"cc\":\"USD\",\"exchangedate\":\"02.01.1997\",\"special\":null\r\n }\r\n]\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/discount?json",
+   "status": 404,
+   "type": "application/json",
+   "len": 135,
+   "head": "{\"message\":\"Помилка ідентифікатора.\",\"httpStatus\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T23:37:29.8749472+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?json",
+   "status": 200,
+   "type": "application/json",
+   "len": 6713879,
+   "head": "[{\"dt\":\"19920727\",\"txt\":\"Облікова ставка Національного банку України \",\"txten\":\"NBU key policy rate \",\"id_api\":\"KEY_PolicyRate\",\"leveli\":1,\"parent\":\"Key_Rates_NBU\",\"freq\":\"D\",\"tzep\":\"T90\",\"value\":30},{\"dt\":\"19920728\",\"txt\":\"Облікова ставка Національного банку України \",\"txten\":\"NBU key policy rate \",\"id_api\":\"KEY_PolicyRate\",\"leveli\":1,\"parent\":\"Key_Rates_NBU\",\"freq\":\"D\",\"tzep\":\"T90\",\"value\":30},{\"dt\":\"19920729\",\"txt\":\"Облікова ставка Національного банку України \",\"txten\":\"NBU key policy rate \",\"id_api\":\"KEY_PolicyRate\",\"leveli\":1,\"parent\":\"Key_Rates_NBU\",\"freq\":\"D\",\"tzep\":\"T90\",\"value\":30},{\"dt\":\"19920730\",\"txt\":\"Облікова ставка Національного банку України \",\"txten\":\"NBU key policy rate \",\"id_api\":\"KEY_PolicyRate\",\"leveli\":1,\"parent\":\"Key_Rates_NBU\",\"freq\":\"D\",\"tzep\":\"T90\",\"value\":30},{\"dt\":\"19920731\",\"txt\":\"Облікова ставка Національного банку України \",\"txten\":\"NBU key policy rate \",\"i"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/discount-rate?json",
+   "status": 404,
+   "type": "application/json",
+   "len": 135,
+   "head": "{\"message\":\"Помилка ідентифікатора.\",\"httpStatus\":\"404 NOT_FOUND\",\"timestamp\":\"2027-01-01T23:37:31.6942474+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/discount?date=20240101&json",
+   "error": "HTTPSConnectionPool(host='bank.gov.ua', port=443): Read timed out. (read timeout=60)"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=202411&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 188665,
+   "head": "[{\"dt\":\"20241101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"10\",\"ku\":\"4\",\"mcrk110\":\"NULL\",\"tzep\":\"PCPM_\",\"value\":0},{\"dt\":\"20241101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"10\",\"ku\":\"4\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":10.3},{\"dt\":\"20241101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"10\",\"ku\":\"5\",\"mcrk110\":\"NULL\",\"tzep\":\"PCPM_\",\"value\":0.4},{\"dt\":\"20241101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"10\",\"ku\":\"5\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":6},{\"dt\":\"20241101\",\"txt\":\"Індекс спо"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/res?date=202411&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 1257,
+   "head": "[{\"dt\":\"20241101\",\"txt\":\"Інші резервні активи\",\"txten\":\"Other reserve assets\",\"id_api\":\"RES_OthReserveAssets\",\"leveli\":2,\"parent\":\"RES_OffReserveAssets\",\"freq\":\"M\",\"tzep\":\"T071USD_7\",\"value\":0},{\"dt\":\"20241101\",\"txt\":\"Офіційні резервні активи\",\"txten\":\"Official reserve assets\",\"id_api\":\"RES_OffReserveAssets\",\"leveli\":1,\"parent\":\"Off_Reserve_Assets\",\"freq\":\"M\",\"tzep\":\"T071USD_7\",\"value\":36580.39},{\"dt\":\"20241101\",\"txt\":\"Резерви в іноземній валюті\",\"txten\":\"Foreign currency reserves\",\"id_api\":\"RES_ForCurrencyAssets\",\"leveli\":2,\"parent\":\"RES_OffReserveAssets\",\"freq\":\"M\",\"tzep\":\"T071USD_7\",\"value\":32695.85},{\"dt\":\"20241101\",\"txt\":\"Резервна позиція в МВФ\",\"txten\":\"IMF reserve position\",\"id_api\":\"RES_IMFResPosition\",\"leveli\":2,\"parent\":\"RES_OffReserveAssets\",\"freq\":\"M\",\"tzep\":\"T071USD_7\",\"value\":0.32},{\"dt\":\"20241101\",\"txt\":\"Спеціальні права запозичення\",\"txten\":\"SDRs\",\"id_api\":\"RES_SDRs\",\"lev"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?date=20241101&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 18373,
+   "head": "[{\"dt\":\"20241101\",\"txt\":\"Грошовий агрегат M3\",\"txten\":\"Monetary aggregate M3\",\"id_api\":\"M3\",\"leveli\":1,\"parent\":\"Monetary\",\"freq\":\"M\",\"k076\":\"Total\",\"ind\":\"4\",\"tzep\":\"t070_7\",\"value\":3297041.4268},{\"dt\":\"20241101\",\"txt\":\"Готівкові кошти в обігу поза депозитними корпораціями (M0)\",\"txten\":\"Currency in circulation outside deposit-taking corporations (M0)\",\"id_api\":\"M0\",\"leveli\":4,\"parent\":\"M1\",\"freq\":\"M\",\"k076\":\"Total\",\"ind\":\"1\",\"tzep\":\"t070_7\",\"value\":744749.5358},{\"dt\":\"20241101\",\"txt\":\"Грошовий агрегат M2\",\"txten\":\"Monetary aggregate M2\",\"id_api\":\"M2\",\"leveli\":2,\"parent\":\"M3\",\"freq\":\"M\",\"k076\":\"Total\",\"ind\":\"3\",\"tzep\":\"t070_7\",\"value\":3296497.4691},{\"dt\":\"20241101\",\"txt\":\"Інші депозити, що включаються в грошовий агрегат M2 (M2-M1)\",\"txten\":\"Other deposits included in monetary agregat M2 (M2-M1)\",\"id_api\":\"OtherDep\",\"leveli\":3,\"parent\":\"M3\",\"freq\":\"M\",\"k076\":\"3\",\"ind\":\"5\",\"tzep\":\"t070_7\""
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20241101&period=m&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 24571,
+   "head": "[{\"dt\":\"20241101\",\"txt\":\"Пасиви\",\"txten\":\"Liabilities\",\"id_api\":\"BS3_Liab\",\"leveli\":1,\"parent\":\"Main_Indicators\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":3224870.7034},{\"dt\":\"20241101\",\"txt\":\"Кошти небанківських фінансових установ\",\"txten\":\"Amounts due to non-bank financial institutions\",\"id_api\":\"BS3_AmountsDueNonBankFinInst\",\"leveli\":3,\"parent\":\"BS3_BanksLiab\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":60737.4374},{\"dt\":\"20241101\",\"txt\":\"Нараховані доходи до отримання за кредитами наданими клієнтам\",\"txten\":\"Accrued interest receivable of loans granted to customers\",\"id_api\":\"BS3_LoansGrantCustAccruedInter\",\"leveli\":3,\"parent\":\"BS3_LoansGrantCust\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":91634.6719},{\"dt\":\"20241101\",\"txt\":\"Капітал\",\"txten\":\"Equity\",\"id_api\":\"BS3_Equity\",\"leveli\":2,\"parent\":\"BS3_Liab\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T07"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange",
+   "status": 200,
+   "type": "text/xml; charset=utf-8",
+   "len": 9605,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<exchange>\r\n  <currency>\r\n    <r030>12</r030>\r\n    <txt>Алжирський динар</txt>\r\n    <rate>0.32288</rate>\r\n    <cc>DZD</cc>\r\n    <exchangedate>04.01.2027</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>36</r030>\r\n    <txt>Австралійський долар</txt>\r\n    <rate>29.3285</rate>\r\n    <cc>AUD</cc>\r\n    <exchangedate>04.01.2027</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>50</r030>\r\n    <txt>Така</txt>\r\n    <rate>0.35997</rate>\r\n    <cc>BDT</cc>\r\n    <exchangedate>04.01.2027</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>124</r030>\r\n    <txt>Канадський долар</txt>\r\n    <rate>31.3035</rate>\r\n    <cc>CAD</cc>\r\n    <exchangedate>04.01.2027</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>156</r030>\r\n    <tx"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 5546,
+   "head": "[\r\n{ \r\n\"r030\":12,\"txt\":\"Алжирський динар\",\"rate\":0.32288,\"cc\":\"DZD\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":36,\"txt\":\"Австралійський долар\",\"rate\":29.3285,\"cc\":\"AUD\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":50,\"txt\":\"Така\",\"rate\":0.35997,\"cc\":\"BDT\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":124,\"txt\":\"Канадський долар\",\"rate\":31.3035,\"cc\":\"CAD\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":156,\"txt\":\"Юань Женьміньбі\",\"rate\":6.745,\"cc\":\"CNY\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":203,\"txt\":\"Чеська крона\",\"rate\":1.951,\"cc\":\"CZK\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":208,\"txt\":\"Данська крона\",\"rate\":6.461,\"cc\":\"DKK\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":344,\"txt\":\"Гонконгівський долар\",\"rate\":5.8024,\"cc\":\"HKD\",\"exchangedate\":\"04.01.2027\",\"special\":null\r\n }\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_Exchange/exchange",
+   "status": 200,
+   "type": "text/xml; charset=windows-1251",
+   "len": 11323,
+   "head": "<?xml version=\"1.0\" encoding=\"windows-1251\"?>\r\n<CURRENCYCOURSE>\r\n  <ROW>\r\n    <StartDate>04.01.2027</StartDate>\r\n    <TimeSign>0000</TimeSign>\r\n    <CurrencyCode>036</CurrencyCode>\r\n    <CurrencyCodeL>AUD</CurrencyCodeL>\r\n    <Units>1</Units>\r\n    <Amount>29.3285</Amount>\r\n    <special>\r\n    </special>\r\n  </ROW>\r\n  <ROW>\r\n    <StartDate>04.01.2027</StartDate>\r\n    <TimeSign>0000</TimeSign>\r\n    <CurrencyCode>944</CurrencyCode>\r\n    <CurrencyCodeL>AZN</CurrencyCodeL>\r\n    <Units>1</Units>\r\n    <Amount>26.5785</Amount>\r\n    <special>\r\n    </special>\r\n  </ROW>\r\n  <ROW>\r\n    <StartDate>04.01.2027</StartDate>\r\n    <TimeSign>0000</TimeSign>\r\n    <CurrencyCode>012</CurrencyCode>\r\n    <CurrencyCodeL>DZD</CurrencyCodeL>\r\n    <Units>10</Units>\r\n    <Amount>3.2288</Amount>\r\n    <special>\r\n    </special>\r\n  </ROW>\r\n  <ROW>\r\n    <StartDate>04.01.2027</StartDate>\r\n    <TimeSign>0000</TimeSign>\r\n    <C"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_Exchange/exchange?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 6210,
+   "head": "[\r\n{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"036\",\"CurrencyCodeL\":\"AUD\",\"Units\":1,\"Amount\":29.3285,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"944\",\"CurrencyCodeL\":\"AZN\",\"Units\":1,\"Amount\":26.5785,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"012\",\"CurrencyCodeL\":\"DZD\",\"Units\":10,\"Amount\":3.2288,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"764\",\"CurrencyCodeL\":\"THB\",\"Units\":10,\"Amount\":13.3025,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"410\",\"CurrencyCodeL\":\"KRW\",\"Units\":100,\"Amount\":3.385,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"344\",\"CurrencyCodeL\":\"HKD\",\"Units\":1,\"Amount\":5.8024,\"special\":null\r\n }\r\n,{ \r\n\"StartDate\":\"04.01.2027\",\"TimeSign\":\"0000\",\"CurrencyCode\":\"208\",\""
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20200302",
+   "status": 200,
+   "type": "text/xml; charset=utf-8",
+   "len": 13272,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<exchange>\r\n  <currency>\r\n    <r030>36</r030>\r\n    <txt>Австралійський долар</txt>\r\n    <rate>15.9946</rate>\r\n    <cc>AUD</cc>\r\n    <exchangedate>02.03.2020</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>124</r030>\r\n    <txt>Канадський долар</txt>\r\n    <rate>18.3002</rate>\r\n    <cc>CAD</cc>\r\n    <exchangedate>02.03.2020</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>156</r030>\r\n    <txt>Юань Женьмiньбi</txt>\r\n    <rate>3.5199</rate>\r\n    <cc>CNY</cc>\r\n    <exchangedate>02.03.2020</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>191</r030>\r\n    <txt>Куна</txt>\r\n    <rate>3.6122</rate>\r\n    <cc>HRK</cc>\r\n    <exchangedate>02.03.2020</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <r030>203</r030>\r\n    <txt"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?date=20200302&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 7694,
+   "head": "[\r\n{ \r\n\"r030\":36,\"txt\":\"Австралійський долар\",\"rate\":15.9946,\"cc\":\"AUD\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":124,\"txt\":\"Канадський долар\",\"rate\":18.3002,\"cc\":\"CAD\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":156,\"txt\":\"Юань Женьмiньбi\",\"rate\":3.5199,\"cc\":\"CNY\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":191,\"txt\":\"Куна\",\"rate\":3.6122,\"cc\":\"HRK\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":203,\"txt\":\"Чеська крона\",\"rate\":1.0624,\"cc\":\"CZK\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":208,\"txt\":\"Данська крона\",\"rate\":3.6106,\"cc\":\"DKK\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":344,\"txt\":\"Гонконгівський долар\",\"rate\":3.1548,\"cc\":\"HKD\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n\"r030\":348,\"txt\":\"Форинт\",\"rate\":0.079931,\"cc\":\"HUF\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n,{ \r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302",
+   "status": 200,
+   "type": "text/xml; charset=utf-8",
+   "len": 261,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<exchange>\r\n  <currency>\r\n    <r030>978</r030>\r\n    <txt>Євро</txt>\r\n    <rate>26.9789</rate>\r\n    <cc>EUR</cc>\r\n    <exchangedate>02.03.2020</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n</exchange>\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=EUR&date=20200302&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 112,
+   "head": "[\r\n{ \r\n\"r030\":978,\"txt\":\"Євро\",\"rate\":26.9789,\"cc\":\"EUR\",\"exchangedate\":\"02.03.2020\",\"special\":null\r\n }\r\n]\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc",
+   "status": 200,
+   "type": "text/xml; charset=utf-8",
+   "len": 6217,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<exchange>\r\n  <currency>\r\n    <exchangedate>31.01.2022</exchangedate>\r\n    <r030>840</r030>\r\n    <cc>USD</cc>\r\n    <txt>Долар США</txt>\r\n    <enname>US Dollar</enname>\r\n    <rate>28.7839</rate>\r\n    <units>1</units>\r\n    <rate_per_unit>28.7839</rate_per_unit>\r\n    <group>1</group>\r\n    <calcdate>28.01.2022</calcdate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <exchangedate>30.01.2022</exchangedate>\r\n    <r030>840</r030>\r\n    <cc>USD</cc>\r\n    <txt>Долар США</txt>\r\n    <enname>US Dollar</enname>\r\n    <rate>28.9879</rate>\r\n    <units>1</units>\r\n    <rate_per_unit>28.9879</rate_per_unit>\r\n    <group>1</group>\r\n    <calcdate>27.01.2022</calcdate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n  <currency>\r\n    <exchangedate>29.01.2022</exchangedate>\r\n    <r030>840</r030>\r\n    <cc>USD</cc>\r\n    <txt>Долар США</txt>\r\n    <enname>US "
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20220115&end=20220131&valcode=usd&sort=exchangedate&order=desc&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 3522,
+   "head": "[\r\n{ \r\n\"exchangedate\":\"31.01.2022\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":28.7839,\"units\":1,\"rate_per_unit\":28.7839,\"group\":\"1\",\"calcdate\":\"28.01.2022\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"30.01.2022\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":28.9879,\"units\":1,\"rate_per_unit\":28.9879,\"group\":\"1\",\"calcdate\":\"27.01.2022\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"29.01.2022\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":28.9879,\"units\":1,\"rate_per_unit\":28.9879,\"group\":\"1\",\"calcdate\":\"27.01.2022\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"28.01.2022\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":28.9879,\"units\":1,\"rate_per_unit\":28.9879,\"group\":\"1\",\"calcdate\":\"27.01.2022\",\"special\":null\r\n }\r\n,{ \r\n\"exchangedate\":\"27.01.2022\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":2"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/dollar_info",
+   "status": 200,
+   "type": "text/xml; charset=utf-8",
+   "len": 500,
+   "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<exchange>\r\n  <currency>\r\n    <r030>840</r030>\r\n    <txt>Долар США(довідковий)</txt>\r\n    <rate>45.2</rate>\r\n    <cc>USD</cc>\r\n    <exchangedate>01.01.2027</exchangedate>\r\n    <special>N</special>\r\n</currency>\r\n  <currency>\r\n    <r030>978</r030>\r\n    <txt>Євро(довідковий)</txt>\r\n    <rate>47.8442</rate>\r\n    <cc>EUR</cc>\r\n    <exchangedate>01.01.2027</exchangedate>\r\n    <special>\r\n    </special>\r\n  </currency>\r\n</exchange>\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/dollar_info?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 268,
+   "head": "[\r\n{ \r\n\"r030\":840,\"txt\":\"Долар США(довідковий)\",\"rate\":45.2,\"cc\":\"USD\",\"exchangedate\":\"01.01.2027\",\"special\":\"N\"\r\n }\r\n,{ \r\n\"r030\":978,\"txt\":\"Євро(довідковий)\",\"rate\":47.8442,\"cc\":\"EUR\",\"exchangedate\":\"01.01.2027\",\"special\":null\r\n }\r\n]\r\n"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_uonia?id_api=UONIA_UnsecLoansDepo&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 125,
+   "head": "[ \r\n  { \r\n    \"dt\": \"31.12.2026\",\r\n    \"id_api\": \"UONIA_UnsecLoansDepo\",\r\n    \"value\": \"16.4902\",\r\n    \"special\": \"N\"\r\n  }\r\n]"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_uonia?id_api=REF-SWAP_Swaps&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 113,
+   "head": "[ \r\n  { \r\n    \"dt\": \"31.12.2026\",\r\n    \"id_api\": \"REF-SWAP_Swaps\",\r\n    \"value\": \"-\",\r\n    \"special\": \"N\"\r\n  }\r\n]"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:43.5681384+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/uiir?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:44.1414388+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 321,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:44.726431+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/key?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:45.3160945+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_ovdp?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 1243,
+   "head": "[ \r\n  { \r\n    \"AuctionDate\": \"22.12.2026\",\r\n    \"AuctionNum\": \"135\",\r\n    \"ValCode\": \"UAH\",\r\n    \"StockCode\": \"UA4000239149\",\r\n    \"PayDate\": \"23.12.2026\",\r\n    \"RepayDate\": \"19.01.2028\",\r\n    \"DaysToRepay\": 392,\r\n    \"StockRestrict\": 1000000,\r\n    \"StockRestrictN\": 300000,\r\n    \"StockRestrictMF\": 1000000,\r\n    \"Bucket\": \"1y\",\r\n    \"IncomeLevel\": 14.5,\r\n    \"AvgLevel\": 14.5,\r\n    \"Amount\": 1000000,\r\n    \"AmountN\": 300000,\r\n    \"BTC\": 7.6,\r\n    \"VolumeSubmit\": 7556620000,\r\n    \"VolumeSold\": 1000000000,\r\n    \"VolumeSoldN\": 300000000,\r\n    \"Attraction\": 1069330000,\r\n    \"MinLevel\": 14.5,\r\n    \"MaxLevel\": 15\r\n  },\r\n  { \r\n    \"AuctionDate\": \"22.12.2026\",\r\n    \"AuctionNum\": \"136\",\r\n    \"ValCode\": \"UAH\",\r\n    \"StockCode\": \"UA4000239081\",\r\n    \"PayDate\": \"23.12.2026\",\r\n    \"RepayDate\": \"20.02.2030\",\r\n    \"DaysToRepay\": 1155,\r\n    \"StockRestrict\": 1000000,\r\n    \"StockRestrictN\": 300000,\r\n    \"Sto"
+  },
+  {
+   "url": "https://bank.gov.ua/depo_securities?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 563730,
+   "head": "[ \r\n  { \r\n    \"cpcode\": \"UA4000187348\",\r\n    \"nominal\": 1000,\r\n    \"auk_proc\": 12.5,\r\n    \"pgs_date\": \"2029-10-12\",\r\n    \"razm_date\": \"2014-10-31\",\r\n    \"cptype\": \"DCP\",\r\n    \"cpdescr\": \"Довгострокові\",\r\n    \"pay_period\": 182,\r\n    \"val_code\": \"UAH\",\r\n    \"emit_okpo\": \"00013480\",\r\n    \"emit_name\": \"Міністерство фінансів України\",\r\n    \"cptype_nkcpfr\": \"01120240\",\r\n    \"cpcode_cfi\": \"DBFTFR\",\r\n    \"total_bonds\": 1000000,\r\n    \"payments\": [ \r\n      { \r\n        \"pay_date\": \"2015-05-01\",\r\n        \"pay_type\": \"1\",\r\n        \"pay_val\": 62.5,\r\n        \"array\": \"true\"\r\n      },\r\n      { \r\n        \"pay_date\": \"2015-10-30\",\r\n        \"pay_type\": \"1\",\r\n        \"pay_val\": 62.5,\r\n        \"array\": \"true\"\r\n      },\r\n      { \r\n        \"pay_date\": \"2016-04-29\",\r\n        \"pay_type\": \"1\",\r\n        \"pay_val\": 62.5,\r\n        \"array\": \"true\"\r\n      },\r\n      { \r\n        \"pay_date\": \"2016-10-28\",\r\n        \"pay_t"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:47.1536253+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/loan?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:47.7194167+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:48.3196939+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/deposit?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:48.8943407+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/securities?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:49.4728947+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/securities?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 263,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:50.44973+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:38:51.0165593+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/mir?date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:38:51.5898147+02:00\"}"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 5172,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <banksincexp>\r\n    <dt>20160101</dt>\r\n    <txt>Процентні доходи</txt>\r\n    <txten>Interest income</txten>\r\n    <id_api>BS2_IncomeInterest</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS2_IncomeTotal</parent>\r\n    <freq>M</freq>\r\n    <tzep>F_M_VC</tzep>\r\n    <value>135144.545</value>\r\n  </banksincexp>\r\n  <banksincexp>\r\n    <dt>20160101</dt>\r\n    <txt>Комісійні доходи</txt>\r\n    <txten>Fee and commission income</txten>\r\n    <id_api>BS2_IncomeFeeComm</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS2_IncomeTotal</parent>\r\n    <freq>M</freq>\r\n    <tzep>F_M_VC</tzep>\r\n    <value>28414.4877</value>\r\n  </banksincexp>\r\n  <banksincexp>\r\n    <dt>20160101</dt>\r\n    <txt>Результат від переоцінки та від операцій купівлі-продажу</txt>\r\n    <txten>Result from revaluation and from purchase/sale operations</txten>\r\n    <id_api>BS2_IncomeTrading</id_"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=20160101&period=m&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 3259,
+   "head": "[{\"dt\":\"20160101\",\"txt\":\"Процентні доходи\",\"txten\":\"Interest income\",\"id_api\":\"BS2_IncomeInterest\",\"leveli\":3,\"parent\":\"BS2_IncomeTotal\",\"freq\":\"M\",\"tzep\":\"F_M_VC\",\"value\":135144.545},{\"dt\":\"20160101\",\"txt\":\"Комісійні доходи\",\"txten\":\"Fee and commission income\",\"id_api\":\"BS2_IncomeFeeComm\",\"leveli\":3,\"parent\":\"BS2_IncomeTotal\",\"freq\":\"M\",\"tzep\":\"F_M_VC\",\"value\":28414.4877},{\"dt\":\"20160101\",\"txt\":\"Результат від переоцінки та від операцій купівлі-продажу\",\"txten\":\"Result from revaluation and from purchase/sale operations\",\"id_api\":\"BS2_IncomeTrading\",\"leveli\":3,\"parent\":\"BS2_IncomeTotal\",\"freq\":\"M\",\"tzep\":\"F_M_VC\",\"value\":21490.4636},{\"dt\":\"20160101\",\"txt\":\"Інші операційні доходи\",\"txten\":\"Other operating income\",\"id_api\":\"BS2_IncomeOthOper\",\"leveli\":3,\"parent\":\"BS2_IncomeTotal\",\"freq\":\"M\",\"tzep\":\"F_M_VC\",\"value\":9566.6926},{\"dt\":\"20160101\",\"txt\":\"Інші доходи\",\"txten\":\"Other income\",\"id_ap"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 5468,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <banksincexp>\r\n    <dt>20180401</dt>\r\n    <txt>Комісійні витрати</txt>\r\n    <txten>Fee and commission expense</txten>\r\n    <id_api>BS2_ExpFeeComm</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS2_ExpensesTotal</parent>\r\n    <freq>Q</freq>\r\n    <tzep>F_M_VC</tzep>\r\n    <value>2920.8281</value>\r\n  </banksincexp>\r\n  <banksincexp>\r\n    <dt>20180401</dt>\r\n    <txt>Інші операційні витрати</txt>\r\n    <txten>Other operating expenses</txten>\r\n    <id_api>BS2_ExpOthOper</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS2_ExpensesTotal</parent>\r\n    <freq>Q</freq>\r\n    <tzep>F_M_VC</tzep>\r\n    <value>2599.1071</value>\r\n  </banksincexp>\r\n  <banksincexp>\r\n    <dt>20180401</dt>\r\n    <txt>Загальні адміністративні витрати</txt>\r\n    <txten>General administrative expenses</txten>\r\n    <id_api>BS2_ExpGeneralAdmin</id_api>\r\n    <leveli>3</leveli>\r\n    <"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksincexp?date=201804&period=q&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 3432,
+   "head": "[{\"dt\":\"20180401\",\"txt\":\"Комісійні витрати\",\"txten\":\"Fee and commission expense\",\"id_api\":\"BS2_ExpFeeComm\",\"leveli\":3,\"parent\":\"BS2_ExpensesTotal\",\"freq\":\"Q\",\"tzep\":\"F_M_VC\",\"value\":2920.8281},{\"dt\":\"20180401\",\"txt\":\"Інші операційні витрати\",\"txten\":\"Other operating expenses\",\"id_api\":\"BS2_ExpOthOper\",\"leveli\":3,\"parent\":\"BS2_ExpensesTotal\",\"freq\":\"Q\",\"tzep\":\"F_M_VC\",\"value\":2599.1071},{\"dt\":\"20180401\",\"txt\":\"Загальні адміністративні витрати\",\"txten\":\"General administrative expenses\",\"id_api\":\"BS2_ExpGeneralAdmin\",\"leveli\":3,\"parent\":\"BS2_ExpensesTotal\",\"freq\":\"Q\",\"tzep\":\"F_M_VC\",\"value\":12074.9584},{\"dt\":\"20180401\",\"txt\":\"Доходи, усього\",\"txten\":\"Income, total\",\"id_api\":\"BS2_IncomeTotal\",\"leveli\":2,\"parent\":\"BS2_NetProfitLoss\",\"freq\":\"Q\",\"tzep\":\"F_M_VC\",\"value\":45100.9876},{\"dt\":\"20180401\",\"txt\":\"Процентні доходи\",\"txten\":\"Interest income\",\"id_api\":\"BS2_IncomeInterest\",\"leveli\":3,\"paren"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 33798,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <basindbank>\r\n    <dt>20160101</dt>\r\n    <txt>Строкові кошти фізичних осіб (з ощадними (депозитними) сертифікатами)</txt>\r\n    <txten>Term deposits of  individuals (including saving (deposit) certificates)</txten>\r\n    <id_api>BS3_TermDepIndivid</id_api>\r\n    <leveli>4</leveli>\r\n    <parent>BS3_AmountsDueIndivid</parent>\r\n    <freq>M</freq>\r\n    <fullname>0 Банки</fullname>\r\n    <tzep>T070_7</tzep>\r\n    <value>294154.7883</value>\r\n  </basindbank>\r\n  <basindbank>\r\n    <dt>20160101</dt>\r\n    <txt>Активи</txt>\r\n    <txten>Assets</txten>\r\n    <id_api>BS3_Assets</id_api>\r\n    <leveli>1</leveli>\r\n    <parent>Main_Indicators</parent>\r\n    <freq>M</freq>\r\n    <fullname>0 Банки</fullname>\r\n    <tzep>T070_7</tzep>\r\n    <value>1254385.2384</value>\r\n  </basindbank>\r\n  <basindbank>\r\n    <dt>20160101</dt>\r\n    <txt>Активи в іноземній валюті</txt>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=20160101&period=m&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 24216,
+   "head": "[{\"dt\":\"20160101\",\"txt\":\"Строкові кошти фізичних осіб (з ощадними (депозитними) сертифікатами)\",\"txten\":\"Term deposits of  individuals (including saving (deposit) certificates)\",\"id_api\":\"BS3_TermDepIndivid\",\"leveli\":4,\"parent\":\"BS3_AmountsDueIndivid\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":294154.7883},{\"dt\":\"20160101\",\"txt\":\"Активи\",\"txten\":\"Assets\",\"id_api\":\"BS3_Assets\",\"leveli\":1,\"parent\":\"Main_Indicators\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":1254385.2384},{\"dt\":\"20160101\",\"txt\":\"Активи в іноземній валюті\",\"txten\":\"Assets in foreign currency\",\"id_api\":\"BS3_AssetsFC\",\"leveli\":2,\"parent\":\"BS3_Assets\",\"freq\":\"M\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":581701.2192},{\"dt\":\"20160101\",\"txt\":\"Загальні активи (не скориговані на резерви за активними операціями)\",\"txten\":\"Total assets (not adjusted for assets provisions)\",\"id_api\":\"BS3_AssetsTotalNotAdj\","
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 33796,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <basindbank>\r\n    <dt>20180401</dt>\r\n    <txt>Дисконт/премія за строковими вкладами в інших банках та кредитами, наданими іншим банкам</txt>\r\n    <txten>Term deposits with other banks and loans granted to other banks discount/premium</txten>\r\n    <id_api>BS3_TermDepLoansGrantDiscountOtherBanks</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS3_TermDepLoansGrantOtherBanks</parent>\r\n    <freq>Q</freq>\r\n    <fullname>0 Банки</fullname>\r\n    <tzep>T070_7</tzep>\r\n    <value>-1.8276</value>\r\n  </basindbank>\r\n  <basindbank>\r\n    <dt>20180401</dt>\r\n    <txt>Строкові вклади в інших банках та кредити, надані іншим банкам в іноземній валюті</txt>\r\n    <txten>Term deposits with other banks and loans granted to other banks in foreign currency</txten>\r\n    <id_api>BS3_TermDepLoansGrantOtherBanksFC</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS3_"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/basindbank?date=201804&period=q&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 24214,
+   "head": "[{\"dt\":\"20180401\",\"txt\":\"Дисконт/премія за строковими вкладами в інших банках та кредитами, наданими іншим банкам\",\"txten\":\"Term deposits with other banks and loans granted to other banks discount/premium\",\"id_api\":\"BS3_TermDepLoansGrantDiscountOtherBanks\",\"leveli\":3,\"parent\":\"BS3_TermDepLoansGrantOtherBanks\",\"freq\":\"Q\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":-1.8276},{\"dt\":\"20180401\",\"txt\":\"Строкові вклади в інших банках та кредити, надані іншим банкам в іноземній валюті\",\"txten\":\"Term deposits with other banks and loans granted to other banks in foreign currency\",\"id_api\":\"BS3_TermDepLoansGrantOtherBanksFC\",\"leveli\":3,\"parent\":\"BS3_TermDepLoansGrantOtherBanks\",\"freq\":\"Q\",\"fullname\":\"0 Банки\",\"tzep\":\"T070_7\",\"value\":24184.5043},{\"dt\":\"20180401\",\"txt\":\"Строкові вклади в інших банках та кредити, надані іншим банкам в національній валюті\",\"txten\":\"Term deposits with other banks and lo"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 4539754,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <banksfinrep>\r\n    <dt>20180201</dt>\r\n    <txt>Доходи і витрати - Заробітна плата персоналу</txt>\r\n    <txten>Income and Expences - Payroll costs</txten>\r\n    <id_api>BS1_Payroll</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS1_AdminOperCosts</parent>\r\n    <freq>M</freq>\r\n    <nkb>295</nkb>\r\n    <mfo>300539</mfo>\r\n    <fullname>АТ \"ІНГ Банк Україна\"</fullname>\r\n    <gr_bank>B</gr_bank>\r\n    <r034>1</r034>\r\n    <tzep>T070_7</tzep>\r\n    <value>9.3136</value>\r\n  </banksfinrep>\r\n  <banksfinrep>\r\n    <dt>20180201</dt>\r\n    <txt>Доходи і витрати - Заробітна плата персоналу</txt>\r\n    <txten>Income and Expences - Payroll costs</txten>\r\n    <id_api>BS1_Payroll</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS1_AdminOperCosts</parent>\r\n    <freq>M</freq>\r\n    <nkb>146</nkb>\r\n    <mfo>320371</mfo>\r\n    <fullname>АТ \"БАНК \"УКРАЇНСЬКИЙ КАПІТАЛ\""
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20180201&period=m&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 3155135,
+   "head": "[{\"dt\":\"20180201\",\"txt\":\"Доходи і витрати - Заробітна плата персоналу\",\"txten\":\"Income and Expences - Payroll costs\",\"id_api\":\"BS1_Payroll\",\"leveli\":3,\"parent\":\"BS1_AdminOperCosts\",\"freq\":\"M\",\"nkb\":\"295\",\"mfo\":\"300539\",\"fullname\":\"АТ \\\"ІНГ Банк Україна\\\"\",\"gr_bank\":\"B\",\"r034\":\"1\",\"tzep\":\"T070_7\",\"value\":9.3136},{\"dt\":\"20180201\",\"txt\":\"Доходи і витрати - Заробітна плата персоналу\",\"txten\":\"Income and Expences - Payroll costs\",\"id_api\":\"BS1_Payroll\",\"leveli\":3,\"parent\":\"BS1_AdminOperCosts\",\"freq\":\"M\",\"nkb\":\"146\",\"mfo\":\"320371\",\"fullname\":\"АТ \\\"БАНК \\\"УКРАЇНСЬКИЙ КАПІТАЛ\\\"\",\"gr_bank\":\"E\",\"r034\":\"1\",\"tzep\":\"T070_7\",\"value\":2.7005},{\"dt\":\"20180201\",\"txt\":\"Доходи і витрати - Заробітна плата персоналу\",\"txten\":\"Income and Expences - Payroll costs\",\"id_api\":\"BS1_Payroll\",\"leveli\":3,\"parent\":\"BS1_AdminOperCosts\",\"freq\":\"M\",\"nkb\":\"115\",\"mfo\":\"334851\",\"fullname\":\"АТ \\\"ПУМБ\\\"\",\"gr_bank\":\"E\",\"r034\":\""
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 8195447,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <banksfinrep>\r\n    <dt>20120401</dt>\r\n    <txt>Доходи і витрати - Чистий прибуток/збиток на одну просту акцію від припиненої діяльності</txt>\r\n    <txten>Income and Expences - Net profit/ (loss) per ordinary (common) share from suspended activity</txten>\r\n    <id_api>BS1_NetProfitShareSuspendActivity</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>BS1_ProfitSuspendActivity</parent>\r\n    <freq>Q</freq>\r\n    <nkb>225</nkb>\r\n    <mfo>380764</mfo>\r\n    <fullname>ПАТ \"КБ \"НАДРА\"</fullname>\r\n    <gr_bank>1</gr_bank>\r\n    <r034>#</r034>\r\n    <tzep>F_Y_4</tzep>\r\n    <value>0</value>\r\n  </banksfinrep>\r\n  <banksfinrep>\r\n    <dt>20120401</dt>\r\n    <txt>Доходи і витрати - Чистий прибуток/збиток на одну просту акцію від припиненої діяльності</txt>\r\n    <txten>Income and Expences - Net profit/ (loss) per ordinary (common) share from suspended activ"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/banksfinrep?date=20120401&period=q&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 5785146,
+   "head": "[{\"dt\":\"20120401\",\"txt\":\"Доходи і витрати - Чистий прибуток/збиток на одну просту акцію від припиненої діяльності\",\"txten\":\"Income and Expences - Net profit/ (loss) per ordinary (common) share from suspended activity\",\"id_api\":\"BS1_NetProfitShareSuspendActivity\",\"leveli\":3,\"parent\":\"BS1_ProfitSuspendActivity\",\"freq\":\"Q\",\"nkb\":\"225\",\"mfo\":\"380764\",\"fullname\":\"ПАТ \\\"КБ \\\"НАДРА\\\"\",\"gr_bank\":\"1\",\"r034\":\"#\",\"tzep\":\"F_Y_4\",\"value\":0},{\"dt\":\"20120401\",\"txt\":\"Доходи і витрати - Чистий прибуток/збиток на одну просту акцію від припиненої діяльності\",\"txten\":\"Income and Expences - Net profit/ (loss) per ordinary (common) share from suspended activity\",\"id_api\":\"BS1_NetProfitShareSuspendActivity\",\"leveli\":3,\"parent\":\"BS1_ProfitSuspendActivity\",\"freq\":\"Q\",\"nkb\":\"242\",\"mfo\":\"322001\",\"fullname\":\"АТ \\\"УНІВЕРСАЛ БАНК\\\"\",\"gr_bank\":\"2\",\"r034\":\"#\",\"tzep\":\"F_Y_4\",\"value\":0},{\"dt\":\"20120401\",\"txt\":\"Доходи і в"
+  },
+  {
+   "url": "https://bank.gov.ua/files/from_api/bank_managers.json",
+   "status": 200,
+   "type": "application/json",
+   "len": 24702961,
+   "head": "[{\"PERSON_ID\":7644,\"SHORTNAME\":\"АТ \\\"МЕГАБАНК\\\"\",\"FULLNAME\":\"АКЦІОНЕРНЕ ТОВАРИСТВО \\\"МЕГАБАНК\\\"\",\"MFO\":351629,\"COD_STATE\":19,\"NAME_STATE\":\"Режим ліквідації\",\"DATE_BANK\":\"2021-07-29T00:00:00\",\"DATE_CHANGE\":\"2018-06-23T00:00:00\",\"COD_DOLGN\":13,\"NAME_DOLGN\":\"Голова Наглядової ради\",\"DOLGN_GROUP_ID\":1,\"DOLGN_GROUP_NAME\":\"Голова ради\",\"MAIN_DOLGN_GROUP_ID\":21,\"MAIN_DOLGN_GROUP_NAME\":\"Рада Банку\",\"LAST_NAME\":\"О'Майнік\",\"FIRST_NAME\":\"Дезмонд\",\"FATHER_NAME\":\"Сильвестр\",\"DATE_UVOL\":null,\"DATE_ENTRY_OFFICE\":\"2021-07-30T00:00:00\",\"IKOD\":\"09804119\",\"BANK_NAMES_HISTORY\":\"ХАРКІВСЬКИЙ КБ \\\"ДОБРОДІЙ\\\" (з 28.10.1991)\\nХАРКІВСЬКИЙ АКБ \\\"ДОБРОДІЙ\\\" (з 11.08.1995)\\nАБ  \\\"МЕГАБАНК\\\" (з 27.10.1995)\\n\\\"Мегабанк\\\" (з 06.11.1996)\\nВАТ \\\"Мегабанк\\\" (з 28.12.2001)\\nПАТ \\\"МЕГАБАНК\\\" (з 21.08.2009)\\nПАТ \\\"МЕГАБАНК\\\" (з 14.06.2018)\\nАТ \\\"МЕГАБАНК\\\" (з 24.10.2018)\",\"BANK_NAMES_HISTORY_JSON\":\"{\\n\\t\\\"BANK_NAMES\\\":\\n\\t[\\"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_BankInfo/get_data_branch?typ=0&json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 102233,
+   "head": "[ \r\n  { \r\n    \"GLMFO\": 300012,\r\n    \"N_GOL\": \"ПАТ \\\"Промінвестбанк\\\"\",\r\n    \"NAME_E\": \"Public stock company \\\"Joint-Stock Commercial Industrial & Investment Bank\\\"\",\r\n    \"KOD_EDRPOU\": \"00039002\",\r\n    \"SHORTNAME\": \"ПАТ \\\"Промінвестбанк\\\"\",\r\n    \"FULLNAME\": \"Публічне акціонерне товариство \\\"Акціонерний комерційний промислово-інвестиційний банк\\\"\",\r\n    \"NKB\": \"003\",\r\n    \"TYP\": 0,\r\n    \"KU\": 26,\r\n    \"N_OBL\": \"м.Київ\",\r\n    \"DEPCODE\": null,\r\n    \"P_IND\": \"01001\",\r\n    \"TNP\": \"м.\",\r\n    \"NP\": \"Київ\",\r\n    \"ADRESS\": \"вул. Малопідвальна, 8\",\r\n    \"KODT\": null,\r\n    \"TELEFON\": null,\r\n    \"KSTAN\": 4,\r\n    \"N_STAN\": \"Ліквідація\",\r\n    \"D_STAN\": \"25.02.2022\",\r\n    \"D_OPEN\": \"26.08.1992\",\r\n    \"D_CLOSE\": null,\r\n    \"STAN_GOL\": 4,\r\n    \"NSTAN_GOL\": \"Ліквідація\",\r\n    \"MFO\": 300012,\r\n    \"IDNBU\": \"300012\",\r\n    \"UNIQ_NUM\": null,\r\n    \"ID_NBU_PARENT\": null\r\n  },\r\n  { \r\n    \"GLMFO\": 300119,\r\n    \"N_"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_BankInfo/get_data_branch_glbank?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 64935,
+   "head": "[ \r\n  { \r\n    \"GLMFO\": 300119,\r\n    \"NAME_E\": \"JOINT STOCK COMPANY \\\"BANK ALLIANCE\\\"\",\r\n    \"KOD_EDRPOU\": \"14360506\",\r\n    \"SHORTNAME\": \"АТ \\\"БАНК АЛЬЯНС\\\"\",\r\n    \"FULLNAME\": \"АКЦІОНЕРНЕ ТОВАРИСТВО \\\"БАНК АЛЬЯНС\\\"\",\r\n    \"NKB\": \"029\",\r\n    \"TYP\": 0,\r\n    \"KU\": 26,\r\n    \"N_OBL\": \"м.Київ\",\r\n    \"OBL_UR\": 26,\r\n    \"N_OBL_UR\": \"м.Київ\",\r\n    \"P_IND\": \"04053\",\r\n    \"TNP\": \"м.\",\r\n    \"NP\": \"Київ\",\r\n    \"ADRESS\": \"вулиця Січових Стрільців, будинок 50\",\r\n    \"KODT\": null,\r\n    \"TELEFON\": \"0 (800) 602 222\",\r\n    \"KSTAN\": 1,\r\n    \"N_STAN\": \"Нормальний\",\r\n    \"D_STAN\": null,\r\n    \"D_OPEN\": \"10.03.1992\",\r\n    \"D_CLOSE\": null,\r\n    \"IDNBU\": \"300119\",\r\n    \"NUM_LIC\": 97,\r\n    \"DT_GRAND_LIC\": \"17.11.2011\",\r\n    \"PR_LIC\": 1,\r\n    \"N_PR_LIC\": \"чинна банківська ліцензія\",\r\n    \"DT_LIC\": \"05.08.2021\",\r\n    \"SHORTNAME_EN\": \"JSC \\\"BANK ALLIANCE\\\"\",\r\n    \"GR_SP\": \"B\",\r\n    \"D_GR_SP\": null,\r\n    \"WEBSITE\": \"ht"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_BankInfo/rcukru?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 158247,
+   "head": "[ \r\n  { \r\n    \"REESTR\": \"1\",\r\n    \"GR\": null,\r\n    \"GR1\": null,\r\n    \"GLB\": \"1\",\r\n    \"PRKB\": \"1\",\r\n    \"KB\": \"102\",\r\n    \"NB\": \"Національний банк України\",\r\n    \"MFO\": 300001,\r\n    \"GLMFO\": 300001,\r\n    \"PI\": \"01008\",\r\n    \"NCKS\": \"U1HA\",\r\n    \"N_ISEP\": \"1HA\",\r\n    \"ISEP\": \"11HA\",\r\n    \"HCKS\": \"U1H0\",\r\n    \"TNP\": \"м.\",\r\n    \"NP\": \"Київ\",\r\n    \"NAI_R\": null,\r\n    \"KOD_R\": null,\r\n    \"ADRESS\": \"вул. Інститутська, 9\",\r\n    \"DATAR\": null,\r\n    \"D_OPEN\": \"24.08.1991\",\r\n    \"K040\": \"804\",\r\n    \"REGN\": \"501\",\r\n    \"KU\": 27,\r\n    \"KO\": 27,\r\n    \"TB\": \"HБУ\",\r\n    \"PR_EP\": \"A\",\r\n    \"VID\": null,\r\n    \"IKOD\": \"00032106\",\r\n    \"PR_F\": \"0\",\r\n    \"FULLNAME\": \"Національний банк України\",\r\n    \"SHORTNAME\": \"Національний банк України\",\r\n    \"SID\": 1,\r\n    \"IDNBU\": \"300001\"\r\n  },\r\n  { \r\n    \"REESTR\": \"Л\",\r\n    \"GR\": \"2\",\r\n    \"GR1\": \"F\",\r\n    \"GLB\": \"003\",\r\n    \"PRKB\": \"003\",\r\n    \"KB\": \"347\",\r\n    \"NB\":"
+  },
+  {
+   "url": "https://bank.gov.ua/NBU_BankInfo/foreing_office?json",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "len": 4509,
+   "head": "[ \r\n  { \r\n    \"FULLNAME\": \"Представництво Акціонерного товариства \\\"Регіональний інвестиційний банк\\\" в Україні\",\r\n    \"TYPE_N\": \"p\",\r\n    \"ADDRESS\": \"Одеська область, м. Одеса, Сабанський провулок, 2\",\r\n    \"REG_ID\": \"46\",\r\n    \"DT_B_REE\": \"01.07.2005\",\r\n    \"NAME_F\": \"Акціонерне товариство \\\"Регіональний інвестиційний банк\\\"\",\r\n    \"COUNTRY\": \"Латвiя\"\r\n  },\r\n  { \r\n    \"FULLNAME\": \"Представництво \\\"Амерікен Експрес Банк Лтд.\\\"\",\r\n    \"TYPE_N\": \"p\",\r\n    \"ADDRESS\": \"м. Київ, вул.Шовковична, 42-44\",\r\n    \"REG_ID\": \"49\",\r\n    \"DT_B_REE\": \"19.10.2006\",\r\n    \"NAME_F\": \"Амерікен Експрес Лтд.\",\r\n    \"COUNTRY\": \"Сполученi Штати Америки\"\r\n  },\r\n  { \r\n    \"FULLNAME\": \"Представництво \\\"Банк Господарства Крайового\\\" в місті Києві, Україна\",\r\n    \"TYPE_N\": \"p\",\r\n    \"ADDRESS\": \"Київ район, м. Київ, вул. Сагайдачного Петра,11, Квартира/приміщення: офіс 104\",\r\n    \"REG_ID\": \"81\",\r\n    \"DT_B_REE\": \"09."
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 49669,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <survey>\r\n    <dt>20190801</dt>\r\n    <txt>Послуги</txt>\r\n    <txten>Services</txten>\r\n    <id_api>m_survey_sector_GDP_Services</id_api>\r\n    <leveli>1</leveli>\r\n    <parent>m_survey_sector_GDP</parent>\r\n    <freq>M</freq>\r\n    <tzep>PCGDP_</tzep>\r\n    <value>32.2516</value>\r\n  </survey>\r\n  <survey>\r\n    <dt>20190801</dt>\r\n    <txt>Торгівля</txt>\r\n    <txten>Trade</txten>\r\n    <id_api>m_survey_sector_number_respondents_Trade</id_api>\r\n    <leveli>1</leveli>\r\n    <parent>m_survey_sector_number_respondents</parent>\r\n    <freq>M</freq>\r\n    <tzep>T080</tzep>\r\n    <value>23</value>\r\n  </survey>\r\n  <survey>\r\n    <dt>20190801</dt>\r\n    <txt>Структура вибірки за сектором, %</txt>\r\n    <txten>Sample by sector, %</txten>\r\n    <id_api>m_survey_sample_Total_sectors</id_api>\r\n    <leveli>0</leveli>\r\n    <freq>M</freq>\r\n    <tzep>PCT_</tzep>\r\n   "
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/survey?period=m&date=20190801&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 32837,
+   "head": "[{\"dt\":\"20190801\",\"txt\":\"Послуги\",\"txten\":\"Services\",\"id_api\":\"m_survey_sector_GDP_Services\",\"leveli\":1,\"parent\":\"m_survey_sector_GDP\",\"freq\":\"M\",\"tzep\":\"PCGDP_\",\"value\":32.2516},{\"dt\":\"20190801\",\"txt\":\"Торгівля\",\"txten\":\"Trade\",\"id_api\":\"m_survey_sector_number_respondents_Trade\",\"leveli\":1,\"parent\":\"m_survey_sector_number_respondents\",\"freq\":\"M\",\"tzep\":\"T080\",\"value\":23},{\"dt\":\"20190801\",\"txt\":\"Структура вибірки за сектором, %\",\"txten\":\"Sample by sector, %\",\"id_api\":\"m_survey_sample_Total_sectors\",\"leveli\":0,\"parent\":null,\"freq\":\"M\",\"tzep\":\"PCT_\",\"value\":100},{\"dt\":\"20190801\",\"txt\":\"Здійснюють лише імпортні операції\",\"txten\":\"import\",\"id_api\":\"m_survey_sample_import\",\"leveli\":1,\"parent\":\"m_survey_sample_total_exp-imp\",\"freq\":\"M\",\"tzep\":\"PCT_\",\"value\":0},{\"dt\":\"20190801\",\"txt\":\"Будівництво\",\"txten\":\"construction\",\"id_api\":\"m_survey_DI_sector_construction\",\"leveli\":1,\"parent\":\"m_survey_DI"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?date=20150401",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 257138,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <qsurvey>\r\n    <dt>20150401</dt>\r\n    <txt>Очікування респондентів щодо змін витрат на оплату праці одного найманого працівника на їх підприємствах у наступні 12 місяців</txt>\r\n    <txten>Expectations of wage costs per staff member for next 12 months </txten>\r\n    <id_api>q_survey_wage_costs_total</id_api>\r\n    <leveli>0</leveli>\r\n    <freq>Q</freq>\r\n    <kod_esrv>SECT_ELECTR</kod_esrv>\r\n    <tzep>PC_balance</tzep>\r\n    <odku>Усього</odku>\r\n    <value>-2.17</value>\r\n  </qsurvey>\r\n  <qsurvey>\r\n    <dt>20150401</dt>\r\n    <txt>Очікування респондентів щодо змін витрат на оплату праці одного найманого працівника на їх підприємствах у наступні 12 місяців</txt>\r\n    <txten>Expectations of wage costs per staff member for next 12 months </txten>\r\n    <id_api>q_survey_wage_costs_total</id_api>\r\n    <leveli>0</leveli>\r\n    <freq>Q</freq>\r\n    "
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/qsurvey?date=20150401&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 204894,
+   "head": "[{\"dt\":\"20150401\",\"txt\":\"Очікування респондентів щодо змін витрат на оплату праці одного найманого працівника на їх підприємствах у наступні 12 місяців\",\"txten\":\"Expectations of wage costs per staff member for next 12 months \",\"id_api\":\"q_survey_wage_costs_total\",\"leveli\":0,\"parent\":null,\"freq\":\"Q\",\"kod_esrv\":\"SECT_ELECTR\",\"tzep\":\"PC_balance\",\"odku\":\"Усього\",\"value\":-2.17},{\"dt\":\"20150401\",\"txt\":\"Очікування респондентів щодо змін витрат на оплату праці одного найманого працівника на їх підприємствах у наступні 12 місяців\",\"txten\":\"Expectations of wage costs per staff member for next 12 months \",\"id_api\":\"q_survey_wage_costs_total\",\"leveli\":0,\"parent\":null,\"freq\":\"Q\",\"kod_esrv\":\"SECT_CONSTR\",\"tzep\":\"PC_balance\",\"odku\":\"Усього\",\"value\":8.82},{\"dt\":\"20150401\",\"txt\":\"Очікування респондентів щодо змін витрат на оплату праці одного найманого працівника на їх підприємствах у наступні 12 місяців"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 282890,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <inflation>\r\n    <dt>20150101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcrd081>04</mcrd081>\r\n    <ku>24</ku>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>PCPM_</tzep>\r\n    <value>0.5</value>\r\n  </inflation>\r\n  <inflation>\r\n    <dt>20150101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcrd081>03</mcrd081>\r\n    <ku>24</ku>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>DTPY_</tzep>\r\n    <value>21.6</value>\r\n  </inflation>\r\n  <inflation>\r\n    <dt>20150101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n   "
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=m&date=201501&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 188880,
+   "head": "[{\"dt\":\"20150101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"04\",\"ku\":\"24\",\"mcrk110\":\"NULL\",\"tzep\":\"PCPM_\",\"value\":0.5},{\"dt\":\"20150101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"03\",\"ku\":\"24\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":21.6},{\"dt\":\"20150101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"03\",\"ku\":\"24\",\"mcrk110\":\"NULL\",\"tzep\":\"PCPM_\",\"value\":1.4},{\"dt\":\"20150101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcrd081\":\"12\",\"ku\":\"24\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":28.1},{\"dt\":\"20150101\",\"txt\":\"І"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 140834,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <inflation>\r\n    <dt>20170101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Y</freq>\r\n    <mcrd081>07</mcrd081>\r\n    <ku>6</ku>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>DTPY_</tzep>\r\n    <value>12.5</value>\r\n  </inflation>\r\n  <inflation>\r\n    <dt>20170101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Y</freq>\r\n    <mcrd081>04</mcrd081>\r\n    <ku>6</ku>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>DTPY_</tzep>\r\n    <value>36.3</value>\r\n  </inflation>\r\n  <inflation>\r\n    <dt>20170101</dt>\r\n    <txt>Індекс споживчих цін </txt>\r\n    <txten>Consumer price indices </txten>\r\n    <id_api>prices_price_cpi_</id_api>\r\n    "
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/inflation?period=y&date=201701&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 94007,
+   "head": "[{\"dt\":\"20170101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcrd081\":\"07\",\"ku\":\"6\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":12.5},{\"dt\":\"20170101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcrd081\":\"04\",\"ku\":\"6\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":36.3},{\"dt\":\"20170101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcrd081\":\"06\",\"ku\":\"6\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":8.9},{\"dt\":\"20170101\",\"txt\":\"Індекс споживчих цін \",\"txten\":\"Consumer price indices \",\"id_api\":\"prices_price_cpi_\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcrd081\":\"05\",\"ku\":\"6\",\"mcrk110\":\"NULL\",\"tzep\":\"DTPY_\",\"value\":5.4},{\"dt\":\"20170101\",\"txt\":\"Індек"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 35294,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <economicactivity>\r\n    <dt>20150401</dt>\r\n    <txt>Обсяг реалізованої промислової продукції (товарів, послуг)</txt>\r\n    <txten>Volume of industrial products (goods, services)</txten>\r\n    <id_api>ea_indust_vol_indprod</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>E2</mcrk110>\r\n    <tzep>N_</tzep>\r\n    <value>4294.6</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20150401</dt>\r\n    <txt>Індекси промислової продукції</txt>\r\n    <txten>industrial products Indices</txten>\r\n    <id_api>ea_indust_ind_indprod</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>B3</mcrk110>\r\n    <tzep>PCCM_</tzep>\r\n    <value>82.2</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20150401</dt>\r\n    <txt>Індекси промислової продукції</t"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=m&date=201504&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 23786,
+   "head": "[{\"dt\":\"20150401\",\"txt\":\"Обсяг реалізованої промислової продукції (товарів, послуг)\",\"txten\":\"Volume of industrial products (goods, services)\",\"id_api\":\"ea_indust_vol_indprod\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"N_\",\"value\":4294.6},{\"dt\":\"20150401\",\"txt\":\"Індекси промислової продукції\",\"txten\":\"industrial products Indices\",\"id_api\":\"ea_indust_ind_indprod\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"B3\",\"tzep\":\"PCCM_\",\"value\":82.2},{\"dt\":\"20150401\",\"txt\":\"Індекси промислової продукції\",\"txten\":\"industrial products Indices\",\"id_api\":\"ea_indust_ind_indprod\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"B3\",\"tzep\":\"PCCP_\",\"value\":85.2},{\"dt\":\"20150401\",\"txt\":\"Індекси промислової продукції\",\"txten\":\"industrial products Indices\",\"id_api\":\"ea_indust_ind_indprod\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"M\",\"mcr210i\""
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 43029,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <economicactivity>\r\n    <dt>20161001</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Q</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>E2</mcrk110>\r\n    <tzep>PCT_</tzep>\r\n    <value>0.4</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20161001</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Q</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>E2</mcrk110>\r\n    <tzep>F_</tzep>\r\n    <value>2582</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20161001</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</leveli>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=q&date=201610&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 28401,
+   "head": "[{\"dt\":\"20161001\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"PCT_\",\"value\":0.4},{\"dt\":\"20161001\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"F_\",\"value\":2582},{\"dt\":\"20161001\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"PC_C_3\",\"value\":0.4},{\"dt\":\"20161001\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"J\",\"tzep\":\"PCT_\",\"value\":3.5},{\"dt\":\"20161001\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gd"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 55032,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <economicactivity>\r\n    <dt>20190101</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Y</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>E2</mcrk110>\r\n    <tzep>PC_P_3</tzep>\r\n    <value>-0.5</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20190101</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Y</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>E2</mcrk110>\r\n    <tzep>PCT_</tzep>\r\n    <value>0.3</value>\r\n  </economicactivity>\r\n  <economicactivity>\r\n    <dt>20190101</dt>\r\n    <txt>Валова додана вартість</txt>\r\n    <txten>Gross value added</txten>\r\n    <id_api>ea_gdp_ps_gv_add</id_api>\r\n    <leveli>1</lev"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/economicactivity?period=y&date=201901&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 36764,
+   "head": "[{\"dt\":\"20190101\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"PC_P_3\",\"value\":-0.5},{\"dt\":\"20190101\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"PCT_\",\"value\":0.3},{\"dt\":\"20190101\",\"txt\":\"Валова додана вартість\",\"txten\":\"Gross value added\",\"id_api\":\"ea_gdp_ps_gv_add\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"F_\",\"value\":11394},{\"dt\":\"20190101\",\"txt\":\"Обсяг реалізованої промислової продукції (товарів, послуг)\",\"txten\":\"Volume of industrial products (goods, services)\",\"id_api\":\"ea_indust_vol_indprod\",\"leveli\":\"1\",\"parent\":null,\"freq\":\"Y\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"E2\",\"tzep\":\"N_\",\"value\":32222.1},{\"dt\":\"20190101"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 1191,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <labormarket>\r\n    <dt>20130101</dt>\r\n    <txt>Індекси реальної заробітної плати</txt>\r\n    <txten>Real wage indices</txten>\r\n    <id_api>lmss_fund_pay_realwage</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>PCCM_</tzep>\r\n    <value>111.1</value>\r\n  </labormarket>\r\n  <labormarket>\r\n    <dt>20130101</dt>\r\n    <txt>Індекси реальної заробітної плати</txt>\r\n    <txten>Real wage indices</txten>\r\n    <id_api>lmss_fund_pay_realwage</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>M</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>PCCP_</tzep>\r\n    <value>114.4</value>\r\n  </labormarket>\r\n  <labormarket>\r\n    <dt>20130101</dt>\r\n    <txt>Індекси реальної заробітної плати</txt>\r\n    <txten>Real wage indices</txten>\r\n    <id_api>lmss_fund_pay_real"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=m&date=201301&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 757,
+   "head": "[{\"dt\":\"20130101\",\"txt\":\"Індекси реальної заробітної плати\",\"txten\":\"Real wage indices\",\"id_api\":\"lmss_fund_pay_realwage\",\"leveli\":1,\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"NULL\",\"tzep\":\"PCCM_\",\"value\":111.1},{\"dt\":\"20130101\",\"txt\":\"Індекси реальної заробітної плати\",\"txten\":\"Real wage indices\",\"id_api\":\"lmss_fund_pay_realwage\",\"leveli\":1,\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"NULL\",\"tzep\":\"PCCP_\",\"value\":114.4},{\"dt\":\"20130101\",\"txt\":\"Індекси реальної заробітної плати\",\"txten\":\"Real wage indices\",\"id_api\":\"lmss_fund_pay_realwage\",\"leveli\":1,\"parent\":null,\"freq\":\"M\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"NULL\",\"tzep\":\"PCPM_\",\"value\":108.6}]"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 2392,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <labormarket>\r\n    <dt>20130101</dt>\r\n    <txt>Безробітне населення (за методологією МОП) у віці 15-70 років, в середньому за період, кумулятивно з початку року</txt>\r\n    <txten>Unemployment population between 15-70, average for the period, cumulative from the beginning of the year</txten>\r\n    <id_api>lmss_actnas_up1570ap_</id_api>\r\n    <leveli>1</leveli>\r\n    <freq>Q</freq>\r\n    <mcr210i>TOTAL</mcr210i>\r\n    <mcrk110>NULL</mcrk110>\r\n    <tzep>C_THP</tzep>\r\n    <value>1657.2</value>\r\n  </labormarket>\r\n  <labormarket>\r\n    <dt>20130101</dt>\r\n    <txt>Зайняте населення у віці 15-70 років, в середньому за період, кумулятивно з початку року</txt>\r\n    <txten>Employed population between 15-70, average for the period, cumulative from the beginning of the year</txten>\r\n    <id_api>lmss_actnas_ep1570ap_</id_api>\r\n    <leveli>1</leveli>\r\n "
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/labormarket?period=q&date=201301&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 1836,
+   "head": "[{\"dt\":\"20130101\",\"txt\":\"Безробітне населення (за методологією МОП) у віці 15-70 років, в середньому за період, кумулятивно з початку року\",\"txten\":\"Unemployment population between 15-70, average for the period, cumulative from the beginning of the year\",\"id_api\":\"lmss_actnas_up1570ap_\",\"leveli\":1,\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"NULL\",\"tzep\":\"C_THP\",\"value\":1657.2},{\"dt\":\"20130101\",\"txt\":\"Зайняте населення у віці 15-70 років, в середньому за період, кумулятивно з початку року\",\"txten\":\"Employed population between 15-70, average for the period, cumulative from the beginning of the year\",\"id_api\":\"lmss_actnas_ep1570ap_\",\"leveli\":1,\"parent\":null,\"freq\":\"Q\",\"mcr210i\":\"TOTAL\",\"mcrk110\":\"NULL\",\"tzep\":\"C_THP\",\"value\":20354.3},{\"dt\":\"20130101\",\"txt\":\"Економічно активне населення у віці 15-70 років, в середньому за період, кумулятивно з початку року \",\"txten\":\"Economically a"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 43742,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <budget>\r\n    <dt>20151201</dt>\r\n    <txt>Поточні трансферти</txt>\r\n    <txten>Current transfers</txten>\r\n    <id_api>gf_budgtee_2600</id_api>\r\n    <leveli>2</leveli>\r\n    <parent>budgtee_2000</parent>\r\n    <freq>M</freq>\r\n    <mcr200p>CBU</mcr200p>\r\n    <tzep>F_M_VC</tzep>\r\n    <value>20057.5</value>\r\n  </budget>\r\n  <budget>\r\n    <dt>20151201</dt>\r\n    <txt>Частина чистого прибутку (доходу) державних або комунальних унітарних підприємств та їх об'єднань та дивіденди (дохід), нараховані на акції (частки, паї) господарських товариств, у статутних капіталах яких є державна або комунальна власність</txt>\r\n    <txten>Part of net profit and dividends</txten>\r\n    <id_api>gf_budgtr_21010000</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>budgtr_20000000</parent>\r\n    <freq>M</freq>\r\n    <mcr200p>CBU</mcr200p>\r\n    <tzep>F_M_VC</tzep>\r\n    <"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=m&date=201512&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 29882,
+   "head": "[{\"dt\":\"20151201\",\"txt\":\"Поточні трансферти\",\"txten\":\"Current transfers\",\"id_api\":\"gf_budgtee_2600\",\"leveli\":2,\"parent\":\"budgtee_2000\",\"freq\":\"M\",\"mcr200p\":\"CBU\",\"tzep\":\"F_M_VC\",\"value\":20057.5},{\"dt\":\"20151201\",\"txt\":\"Частина чистого прибутку (доходу) державних або комунальних унітарних підприємств та їх об'єднань та дивіденди (дохід), нараховані на акції (частки, паї) господарських товариств, у статутних капіталах яких є державна або комунальна власність\",\"txten\":\"Part of net profit and dividends\",\"id_api\":\"gf_budgtr_21010000\",\"leveli\":3,\"parent\":\"budgtr_20000000\",\"freq\":\"M\",\"mcr200p\":\"CBU\",\"tzep\":\"F_M_VC\",\"value\":5360.9},{\"dt\":\"20151201\",\"txt\":\"Всього видатки\",\"txten\":\"Expenditure\",\"id_api\":\"gf_budgtee_Total\",\"leveli\":0,\"parent\":null,\"freq\":\"M\",\"mcr200p\":\"CBU\",\"tzep\":\"F_M_VC\",\"value\":561512.4},{\"dt\":\"20151201\",\"txt\":\"Запозичення\",\"txten\":\"Borrowing\",\"id_api\":\"gf_budgtfd_401000\",\"level"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601",
+   "status": 200,
+   "type": "application/xml;charset=UTF-8",
+   "len": 43663,
+   "head": "<?xml version='1.0' encoding='UTF-8'?>\r\n<indicators>\r\n  <budget>\r\n    <dt>20160101</dt>\r\n    <txt>Поточні трансферти</txt>\r\n    <txten>Current transfers</txten>\r\n    <id_api>gf_budgtee_2600</id_api>\r\n    <leveli>2</leveli>\r\n    <parent>budgtee_2000</parent>\r\n    <freq>Y</freq>\r\n    <mcr200p>CBU</mcr200p>\r\n    <tzep>F_Y_V</tzep>\r\n    <value>27217.2</value>\r\n  </budget>\r\n  <budget>\r\n    <dt>20160101</dt>\r\n    <txt>Частина чистого прибутку (доходу) державних або комунальних унітарних підприємств та їх об'єднань та дивіденди (дохід), нараховані на акції (частки, паї) господарських товариств, у статутних капіталах яких є державна або комунальна власність</txt>\r\n    <txten>Part of net profit and dividends</txten>\r\n    <id_api>gf_budgtr_21010000</id_api>\r\n    <leveli>3</leveli>\r\n    <parent>budgtr_20000000</parent>\r\n    <freq>Y</freq>\r\n    <mcr200p>CBU</mcr200p>\r\n    <tzep>F_Y_V</tzep>\r\n    <va"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/budget?period=y&date=201601&json",
+   "status": 200,
+   "type": "application/json",
+   "len": 29803,
+   "head": "[{\"dt\":\"20160101\",\"txt\":\"Поточні трансферти\",\"txten\":\"Current transfers\",\"id_api\":\"gf_budgtee_2600\",\"leveli\":2,\"parent\":\"budgtee_2000\",\"freq\":\"Y\",\"mcr200p\":\"CBU\",\"tzep\":\"F_Y_V\",\"value\":27217.2},{\"dt\":\"20160101\",\"txt\":\"Частина чистого прибутку (доходу) державних або комунальних унітарних підприємств та їх об'єднань та дивіденди (дохід), нараховані на акції (частки, паї) господарських товариств, у статутних капіталах яких є державна або комунальна власність\",\"txten\":\"Part of net profit and dividends\",\"id_api\":\"gf_budgtr_21010000\",\"leveli\":3,\"parent\":\"budgtr_20000000\",\"freq\":\"Y\",\"mcr200p\":\"CBU\",\"tzep\":\"F_Y_V\",\"value\":7321.6},{\"dt\":\"20160101\",\"txt\":\"Всього видатки\",\"txten\":\"Expenditure\",\"id_api\":\"gf_budgtee_Total\",\"leveli\":0,\"parent\":null,\"freq\":\"Y\",\"mcr200p\":\"CBU\",\"tzep\":\"F_Y_V\",\"value\":679871.4},{\"dt\":\"20160101\",\"txt\":\"Надання внутрішніх кредитів\",\"txten\":\"Loans extended\",\"id_api\":\"gf_budg"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd",
+   "status": 400,
+   "type": "application/xml",
+   "len": 322,
+   "head": "<ExceptionEntity><message>Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.</message><httpStatus>400 BAD_REQUEST</httpStatus><timestamp>2027-01-01T23:39:22.6453017+02:00</timestamp></ExceptionEntity>"
+  },
+  {
+   "url": "https://bank.gov.ua/NBUStatService/v1/statdirectory/monetary?sort=ind&order=asc&date=yyyymmdd&json",
+   "status": 400,
+   "type": "application/json",
+   "len": 265,
+   "head": "{\"message\":\"Параметри запиту не визначені або визначені неправильно: формат дати визначений неправильно.\",\"httpStatus\":\"400 BAD_REQUEST\",\"timestamp\":\"2027-01-01T23:39:23.2114344+02:00\"}"
+  }
+ ]
+}
