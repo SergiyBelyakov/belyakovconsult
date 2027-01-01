@@ -12,7 +12,7 @@ import os
 import re
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -96,6 +96,17 @@ def main() -> int:
         if n > 1:
             errors.append(f"{k}: дубль допису")
 
+    # Межі на тиждень (cadence.weekly_limits, з 11.01.2027): більше дописів, ніж у графіку, це попередження, а не помилка,
+    # бо один слот на тиждень можна віддати новині дня.
+    wl = (cfg.get("cadence") or {}).get("weekly_limits") or {}
+    if wl.get("from"):
+        start = datetime.strptime(str(wl["from"]), "%Y-%m-%d").date()
+        weeks = Counter((p.publish_at.date() - timedelta(days=p.publish_at.weekday()), p.channel) for p in posts
+                        if p.publish_at.date() >= start and (p.publish_lang or p.lang in (cfg["channels"].get(p.channel, {}).get("languages") or [p.lang])))
+        for (wk, ch), n in sorted(weeks.items()):
+            if ch in wl and ch != "from" and n > int(wl[ch]):
+                warns.append(f"тиждень {wk}: у {ch} {n} дописів, у графіку не більше {wl[ch]} (plans/cadence-2027.yml)")
+
     for p in posts:
         where = str(p.path.relative_to(p.path.parents[3 if p.kind == "article" else 2]))
         if p.channel not in CHANNELS:
@@ -113,7 +124,7 @@ def main() -> int:
             warns.append(f"{where}: є тире «—» або «–»; за профілем голосу їх не використовуємо (список: «•» або 1., 2.)")
         langs = cfg["channels"][p.channel].get("languages")
         yt_src = p.channel == "instagram" and p.lang in ((cfg["channels"].get("youtube") or {}).get("languages") or [])
-        if langs and p.lang not in langs and not yt_src:   # UA-файли Instagram лишаються джерелом для YouTube Shorts
+        if langs and p.lang not in langs and not yt_src and not p.publish_lang:   # UA-файли Instagram лишаються джерелом для YouTube Shorts
             errors.append(f"{where}: канал {p.channel} публікує лише {', '.join(langs)}, допис мовою {p.lang} не вийде")
         limit = cfg["channels"][p.channel]["max_chars"]
         parts = post_parts(p, cfg)

@@ -232,6 +232,13 @@
 
 Секрети: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` (OAuth-клієнт Google Cloud із YouTube Data API v3, дозвіл `youtube.upload`). Без них Shorts чекають у черзі. Перевірка ключа: Actions → «Перевірка YouTube» → Run (результат у `state/youtube-check.md` і в Telegram). Поки проєкт Google не пройшов перевірку YouTube API Services, YouTube приймає відео лише як приватні; конвеєр тоді пише в Telegram посилання, щоб зробити відео публічним у Studio.
 
+### Графік з 11.01.2027
+
+Тиждень складається за `plans/cadence-2027.yml`: 4 ролики, 9 нотаток Threads, дайджест у Telegram щоп'ятниці. Межі на тиждень стоять у
+`cadence.weekly_limits` (config.yml), `validate.py` попереджає про перевищення. Shorts у цьому графіку мають власні файли
+`youtube-<мова>.md` з явним `publish_at`. Поле `publish_lang: true` у дописі дозволяє вийти мовою, якої немає в `channels.<канал>.languages`
+(так раз на тиждень виходить Reels українською з окремим відео, без англійської копії).
+
 ### Найкращий час і планування наперед (з 03.11.2026)
 
 Жоден допис не публікується «прямо зараз». Плановий конвеєр ставить дописи на кращий час кожного каналу (`cadence.times`), а у дні піків Threads за статистикою акаунта (нд 8–11, сб 14–17, вт 17–20, київський час) допис до статті йде в пік (`cadence.times_by_weekday`), а нотатки цього дня зсуваються, щоб не стояти ближче ніж за 90 хв (`notes.times_by_weekday`).
