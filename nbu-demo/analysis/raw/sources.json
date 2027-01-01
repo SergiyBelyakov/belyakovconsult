@@ -1,0 +1,22 @@
+{
+ "requests": 1145,
+ "errors": [],
+ "rows": {
+  "fx_USD.csv": 11068,
+  "fx_EUR.csv": 10226,
+  "fx_PLN.csv": 9864,
+  "fx_GBP.csv": 9864,
+  "fx_CNY.csv": 8409,
+  "fx_CHF.csv": 9864,
+  "key.csv": 21358,
+  "cpi.csv": 22093,
+  "res.csv": 1722,
+  "monetary.csv": 14924,
+  "kursf.csv": 1802,
+  "banks.csv": 9675,
+  "uonia.csv": 0,
+  "regions.csv": 29
+ },
+ "task": "collect",
+ "fetched_at": "2027-01-01T22:05:46Z"
+}
