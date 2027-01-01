@@ -99,6 +99,7 @@ class Post:
     promo: dict | None = None    # окремий допис із власним промо-відео (hook, tag, points, cta, icon, wave)
     video: str | None = None     # готове відео допису: «<мова>/<файл>» в assets/insights/<slug>/ (обкладинка поруч: <файл>-cover.jpg)
     max_late: float | None = None  # власна межа запізнення в годинах (святкові дописи), інакше max_late_hours з config.yml
+    publish_lang: bool = False   # publish_lang: true у дописі: вийти цією мовою, навіть якщо її немає в channels.<канал>.languages
 
     @property
     def key(self) -> str:
@@ -236,6 +237,7 @@ def load_posts(cfg: dict) -> list[Post]:
             promo=meta.get("promo"),
             video=meta.get("video"),
             max_late=float(meta["max_late_hours"]) if meta.get("max_late_hours") is not None else None,
+            publish_lang=bool(meta.get("publish_lang", False)),
         ))
     out += youtube_posts(cfg, out)
     out += load_notes(cfg)

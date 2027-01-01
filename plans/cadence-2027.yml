@@ -1,0 +1,29 @@
+# Графік соцмереж з 11.01.2027 (рішення власника 01.01.2027). Діє після святкового періоду (plans/holiday-2026.yml, до 08.01).
+# Для тижневого циклу: план тижня складається за цими слотами, а не за старим «ролик тижня + нотатки щодня».
+# Чому: медіана роликів про мости 191,5 перегляду проти 19 у статей, гідів і промо; охоплення дає тема, а не кількість.
+# LinkedIn у конвеєр не повертаємо: власник публікує там вручну.
+start: 2027-01-11
+per_week: {instagram: 4, threads: 12, youtube: 7, telegram: 2, threads_live_by_owner: 3}   # разом 28 тут + 2 дописи LinkedIn вручну = 30
+rubrics:                 # частка тем за місяць
+  city: {share: 40, name: "Місто в цифрах", demos: [kyiv-bridges, route-planning, transport-accessibility, community-terrain]}
+  money: {share: 25, name: "Гроші без ілюзій", demos: [sales-margin, executive-dashboard, forecast-models]}
+  world: {share: 20, name: "Світ на одному графіку", demos: [world-bank-research, oecd-research, world-fires]}
+  trap: {share: 15, name: "Пастка в даних", demos: [sql-trainer, anomaly-detection, data-quality-dashboard]}
+week:                    # час київський, у дописах ставимо явний publish_at; Shorts мають власні файли youtube-<мова>.md
+  mon: {notes: {uk: "22:00", en: "22:30"}}
+  tue: {clip: city, youtube-uk: "10:00", telegram-uk: "10:00", threads-uk: "17:30", threads-en: "19:00", instagram-en: "21:30"}
+  wed: {youtube-en: "22:00 (ролик вівторка)", notes: {uk: "22:00", en: "22:30"}}
+  thu: {clip: money, youtube-uk: "10:00", instagram-en: "18:30", youtube-en: "22:00", notes: {en: "22:30"}}
+  fri: {telegram-uk: "10:00 (дайджест тижня)", notes: {uk: "22:00", en: "22:30"}}
+  sat: {clip: world, youtube-uk: "10:00", threads-en: "16:00", instagram-en: "18:30", youtube-en: "22:00"}
+  sun: {clip: "city або trap, лише UA з окремим відео", youtube-uk: "10:00", instagram-uk: "14:00 (publish_lang: true)", notes: {uk: "22:00", en: "22:30"}}
+rules:
+  - "Один слот на тиждень можна замінити роликом про новину дня."
+  - "Не робимо: ролики-гіди по BI-інструментах, преміум-історії без події чи демо, взаємопідписку, обстріли й жертви як гачок."
+  - "Сценарій перекриття мосту завжди позначаємо як модель у гачку і в першому абзаці."
+review:
+  date: 2027-02-01
+  rule: "Якщо медіана Shorts за три тижні не зросла, повертаємо Shorts до 12 на тиждень."
+  baseline: {instagram: 32, threads: 19, youtube-uk: 44.5}   # медіани грудня, дописи старші за 72 год
+weeks:
+  2027-01-11: {tue: bridges-south-closed, thu: sales-price-cut, fri: digest-2027-01-15, sat: oecd-hours-pay, sun: bridges-snowfall, status: built}
