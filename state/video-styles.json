@@ -763,6 +763,7 @@
   },
   "hol-kpi-2027#1": {
     "cover": "icon",
+    "frozen": true,
     "globe": "globe-2.jpg",
     "icon": "service-architecture.webp",
     "k": 79,
