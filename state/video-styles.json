@@ -1553,6 +1553,15 @@
     "music": "ambient",
     "wave": "wave-4.jpg"
   },
+  "pz-research-cats#1": {
+    "cover": "icon",
+    "globe": "globe-3.jpg",
+    "icon": "service-bi.webp",
+    "k": 149,
+    "look": "glass",
+    "music": "analytic",
+    "wave": "wave-7.jpg"
+  },
   "qlik-sense-guide#1": {
     "cover": "icon",
     "frozen": true,
