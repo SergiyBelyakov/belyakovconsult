@@ -25,7 +25,8 @@ export default function Fx({ ctx }) {
 
   // порівняння: база 100 на початок вікна
   const [iw, setIw] = useState([last - 3 * 365, last]);
-  const [hidden, setHidden] = useState({});
+  // за замовчуванням три валюти: шість ліній разом не розрізнити при дальтонізмі (перевірка палітри)
+  const [hidden, setHidden] = useState({ GBP: true, CNY: true, CHF: true });
   const idx = useMemo(() => CUR.filter(c => D.fx[c]).map(c => {
     const f = D.fx[c], base = rateOn(c, Math.max(iw[0], f.s));
     const i0 = Math.max(0, Math.round(iw[0] - f.s) - 40);

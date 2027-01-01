@@ -61,7 +61,8 @@
 /* календар, хребти, теплова карта */
 .nb-cal rect { cursor: pointer; transition: opacity .15s; }
 .nb-cal rect.nb-cal-on { stroke: #fff; stroke-width: 1.5; }
-.nb-ridge { cursor: pointer; transition: opacity .2s; }
+.nb-ridge { transition: opacity .2s; }
+.nb-ridge-hit { cursor: pointer; }
 .nb-ridge.dim { opacity: .45; }
 .nb-ridge-sd { fill: #fff; font: 700 11px var(--body); }
 .nb-heat rect { cursor: crosshair; }

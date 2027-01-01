@@ -53,7 +53,7 @@ export default function Pulse({ ctx }) {
         <Tile icon="coins" label={t.kNbu(fmt.monthIn(mIdx(K.nbu.k)))} value={fmt.num(Math.abs(K.nbu.net) / 1e3, 1)} unit={T.bnUsdShort} chipText={K.nbu.net < 0 ? t.sold : t.bought} up="neutral"
           sub={t.kNbuSub(fmt, K.nbu)} spark={<Spark pts={netP} color={C.neg} zero />} onClick={() => go('reserves')} />
         <Tile icon="scale" label={t.kReal(fmt.monthIn(mIdx(K.real.k)))} value={fmt.signed(K.real.v, 1)} unit={T.ppShort} up="neutral"
-          sub={t.kRealSub(fmt, K.real, streak(D.an.real.v, v => v > 0))} spark={<Spark pts={realP} color={K.real.v >= 0 ? C.res : C.neg} zero />} onClick={() => go('inflation')} />
+          sub={t.kRealSub(fmt, K.real, streak(D.an.real.v, v => v > 0))} spark={<Spark pts={realP} color={K.real.v >= 0 ? C.pos : C.neg} zero />} onClick={() => go('inflation')} />
         <Tile icon="wallet" label={t.kDollar(fmt.dayIso(K.dollar.d))} value={fmt.num(K.dollar.v, 1)} unit="%" up="neutral"
           sub={t.kDollarSub(fmt, dollarP)} spark={<Spark pts={dollarP} color={C.fc} />} onClick={() => go('money')} />
       </div>

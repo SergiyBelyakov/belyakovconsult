@@ -17,7 +17,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia && matc
 
 // Кольори ролей. Перевірено validate_palette.js на темній поверхні для пар, що стоять поруч (див. методику).
 export const C = {
-  usd: BRAND.cyan, eur: BRAND.amber, pln: BRAND.emerald, gbp: BRAND.violet, cny: BRAND.coral, chf: BRAND.silver,
+  usd: BRAND.cyan, eur: BRAND.amber, pln: BRAND.emerald, gbp: BRAND.violet, cny: BRAND.coral, chf: BRAND.cobalt,
   cpi: BRAND.magenta, core: BRAND.violet, key: BRAND.amber, ruby: BRAND.ruby, band: '#CBD5E1', corr: '#64748B',
   res: BRAND.emerald, pos: BRAND.cyan, neg: BRAND.coral, nc: BRAND.cyan, fc: BRAND.amber, muted: '#56627A',
 };
@@ -526,16 +526,19 @@ export function Ridges({ rows, range = 3, fmt, T, sel, onSel }) {
           const line = 'M' + pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
           const on = hov === k || sel === r.label;
           return (
-            <g key={r.label} className={'nb-ridge' + (on ? ' on' : '') + (hov != null && !on ? ' dim' : '')}
-              onPointerEnter={() => setHov(k)} onPointerLeave={() => setHov(null)} onClick={() => onSel && onSel(r.label)}>
+            <g key={r.label} className={'nb-ridge' + (on ? ' on' : '') + (hov != null && !on ? ' dim' : '')} pointerEvents="none">
               <path d={line + `L${f1(X(range))} ${base}L${f1(X(-range))} ${base}Z`} fill={c} fillOpacity={on ? 0.55 : 0.28} stroke="#0B0F16" strokeWidth="1.5" />
               <path d={line} fill="none" stroke={c} strokeWidth={on ? 2 : 1.2} />
               <text x={L - 6} y={base - 2} textAnchor="end" className={'nb-ax' + (on ? ' nb-ax-on' : '')}>{r.label}</text>
-              <rect x={0} y={base - rowH} width={W} height={rowH} fill="transparent" />
               {on && <text x={W - R + 6} y={base - 2} className="nb-ridge-sd">σ {fmt.num(d.sd, 2)}%</text>}
             </g>
           );
         })}
+        {/* шар влучання поверх: кожен рядок ловить свій рік, хоч хребти й заходять на сусідні рядки */}
+        {rows.map((r, k) => dens[k] && (
+          <rect key={'h' + r.label} className="nb-ridge-hit" data-year={r.label} x={0} y={top + k * rowH - rowH} width={W} height={rowH} fill="transparent"
+            onPointerEnter={() => setHov(k)} onPointerLeave={() => setHov(null)} onClick={() => onSel && onSel(r.label)} />
+        ))}
       </svg>
     </div>
   );
@@ -639,7 +642,7 @@ export function Spiral({ k0, vals, fmt, T, target = 5, playing, setPlaying, ring
         ))}
         {Array.from({ length: 12 }, (_, m) => { const ang = (m / 12) * 2 * Math.PI - Math.PI / 2; return <text key={m} x={cx + (R + 16) * Math.cos(ang)} y={cy + (R + 16) * Math.sin(ang) + 4} textAnchor="middle" className="nb-ax">{fmt.monShort(m)}</text>; })}
         <g filter={`url(#${u}-glow)`}>
-          {segs.map(s => <path key={s.k} d={s.d} stroke={s.c} strokeWidth={s.last ? 2.4 : 1.5} strokeLinecap="round" opacity={s.last ? 1 : 0.85} />)}
+          {segs.map(s => <path key={s.k} d={s.d} fill="none" stroke={s.c} strokeWidth={s.last ? 2.4 : 1.5} strokeLinecap="round" strokeLinejoin="round" opacity={s.last ? 1 : 0.85} />)}
         </g>
         <circle cx={cp[0]} cy={cp[1]} r="8" fill={C.ruby} className="nb-live-ring" />
         <circle cx={cp[0]} cy={cp[1]} r="4" fill={C.ruby} stroke="#0B0F16" strokeWidth="1.5" />
@@ -749,7 +752,8 @@ export function LagBars({ r, best, fmt, T, height = 180 }) {
 // ---------- гантелі: тоді і зараз за групами ----------
 export function Dumbbell({ rows, fmt, T, aLabel, bLabel }) {
   const ref = useRef(null), W = useWidth(ref, 560);
-  const mob = W < 560, L = mob ? 118 : 200, R = 52, rh = 26;
+  const mob = W < 560, R = 52, rh = 26;
+  const L = Math.min(Math.round(W * (mob ? 0.42 : 0.4)), Math.max(...rows.map(r => r.label.length)) * (mob ? 5.9 : 6.3) + 14);
   const all = rows.flatMap(r => [r.a, r.b]).filter(Number.isFinite);
   const xt = niceTicks(Math.min(0, ...all), Math.max(...all), mob ? 4 : 6);
   const X = v => L + ((v - xt[0]) / (xt[xt.length - 1] - xt[0] || 1)) * (W - L - R);

@@ -44,7 +44,7 @@ export default function Inflation({ ctx }) {
   const vs = Object.values(mapVals);
   const vmin = Math.min(...vs), vmax = Math.max(...vs);
   const breaks = Array.from({ length: 6 }, (_, i) => vmin + ((vmax - vmin) * i) / 5);
-  const scale = v => SEQW[1 + Math.min(4, Math.floor(((v - vmin) / (vmax - vmin || 1)) * 5))];
+  const scale = v => SEQW[2 + Math.min(4, Math.floor(((v - vmin) / (vmax - vmin || 1)) * 5))];
   const ranked = Object.entries(mapVals).sort((a, b) => b[1] - a[1]);
 
   // переніс курсу
@@ -61,16 +61,16 @@ export default function Inflation({ ctx }) {
           <span className="nb-lg">
             <i className="nb-lg-line" style={{ background: C.key }} />{t.sKey}
             <i className="nb-lg-line" style={{ background: C.cpi }} />{t.sCpi}
-            <i className="nb-lg-area" style={{ background: C.res }} />{t.lgPos}
+            <i className="nb-lg-area" style={{ background: C.pos }} />{t.lgPos}
             <i className="nb-lg-area" style={{ background: C.neg }} />{t.lgNeg}
             <i className="nb-lg-band" />{t.lgTarget}
           </span>
           <button type="button" className={'nb-toggle' + (core ? ' on' : '')} aria-pressed={core} onClick={() => setCore(!core)}><i style={{ background: C.core }} />{t.sCore}</button>
         </div>
         <TimeChart series={series} win={win} height={380} zero yFmt={v => fmt.num(v, 0) + '%'} fmt={fmt} fmtX={xMon} label={t.mainTitle}
-          between={{ a: 'key', b: 'cpi', pos: C.res, neg: C.neg }}
+          between={{ a: 'key', b: 'cpi', pos: C.pos, neg: C.neg }}
           bands={[{ y0: 4, y1: 6, x0: dn('2020-01-01'), line: 5, label: t.target, fit: false }]}
-          tipNote={x => { const k = mIdx(new Date(x * 864e5).toISOString().slice(0, 7)); const rv = D.an.real.v[k - mIdx(D.an.real.k0)]; return rv != null ? <span className="nb-tip-note"><i style={{ background: rv >= 0 ? C.res : C.neg }} /><em>{t.sReal}</em><b>{fmt.pp(rv, 1)}</b></span> : null; }}
+          tipNote={x => { const k = mIdx(new Date(x * 864e5).toISOString().slice(0, 7)); const rv = D.an.real.v[k - mIdx(D.an.real.k0)]; return rv != null ? <span className="nb-tip-note"><i style={{ background: rv >= 0 ? C.pos : C.neg }} /><em>{t.sReal}</em><b>{fmt.pp(rv, 1)}</b></span> : null; }}
           nav={{ pts: cpi.yyP, lo: lo0, hi: last, setWin: w => { setPreset(''); setWin(w); }, color: C.cpi, label: T.navLabel, minSpan: 180 }} />
         <p className="oe-note">{t.mainNote(fmt, D)}</p>
       </Panel>
@@ -98,7 +98,7 @@ export default function Inflation({ ctx }) {
           <UaMap values={mapVals} fmt={fmt} T={t} scale={scale} />
           <div className="nb-map-side">
             <div className="nb-scale">
-              {SEQW.slice(1, 6).map((c, i) => <span key={c}><i style={{ background: c }} />{fmt.num(breaks[i], 1)}…{fmt.num(breaks[i + 1], 1)}%</span>)}
+              {SEQW.slice(2, 7).map((c, i) => <span key={c}><i style={{ background: c }} />{fmt.num(breaks[i], 1)}…{fmt.num(breaks[i + 1], 1)}%</span>)}
               <span><i className="nb-hatch" />{t.noData}</span>
             </div>
             <ol className="nb-rank">
