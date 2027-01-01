@@ -305,6 +305,7 @@ post_links:
   air: /cases/air-quality/
   flood: /cases/snowmelt-flood/
   procurement: /cases/procurement-graph/
+  nbu: /cases/nbu-statistics/
 
 # Мітки для аналітики: кожне посилання з соцмереж отримує utm_source=<канал>
 utm:

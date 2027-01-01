@@ -1,0 +1,59 @@
+# Щоденне оновлення демо «Статистика НБУ» (/cases/nbu-statistics/). Мережа робочих сесій до bank.gov.ua закрита,
+# тож збір і аналіз ідуть тут: fetch_update.py бере останні 60 днів курсів і ставок та останні чотири місяці
+# місячних наборів, analyze.py перераховує все й кладе data.json і CSV у nbu-demo/public/nbu та в зібраний сайт.
+# Коміт лише тоді, коли змінилися самі дані (час збору не рахується), тож у дні без нових даних коміту немає.
+# Ручний запуск: task = update (звичайний) або collect (повний перезбір історії).
+name: Дані демо НБУ
+
+on:
+  schedule:
+    - cron: "47 14 * * *"   # щодня 16:47 за Києвом узимку (17:47 влітку): НБУ вже встановив курс на наступний день
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "update або collect"
+        default: "update"
+  push:
+    branches: [nbu-demo]
+    paths: ["nbu-demo/analysis/task.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nbu-data-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install requests
+      - name: Збір
+        run: |
+          T="${{ github.event.inputs.task }}"
+          if [ -z "$T" ] && [ "${{ github.event_name }}" = "push" ]; then T=$(cat nbu-demo/analysis/task.txt); fi
+          [ -z "$T" ] && T=update
+          cd nbu-demo/analysis && for t in $T; do python "fetch_${t%%-*}.py" "$t" || echo "::warning::fetch_$t завершився з помилкою"; done
+      - name: Аналіз
+        run: cd nbu-demo/analysis && python analyze.py
+      - name: Зберегти
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A nbu-demo/analysis/raw nbu-demo/public/nbu
+          [ -d site/cases/nbu-statistics ] && git add -A site/cases/nbu-statistics/assets/data/nbu
+          # лише журнал збору без нових даних: не комітимо
+          if [ -z "$(git diff --cached --name-only | grep -v 'raw/sources.json')" ]; then echo "Нових даних немає"; exit 0; fi
+          git commit -m "Демо НБУ: оновлення даних $(date -u +'%Y-%m-%d %H:%M')"
+          B="${{ github.ref_name }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs origin "$B" && git push origin "HEAD:$B" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 15 + 5)); done
+          exit 1

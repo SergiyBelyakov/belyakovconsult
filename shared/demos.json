@@ -1687,6 +1687,66 @@
           "teaser": "46% of competitive lots had a single bidder, and a second bidder brings another 8.2 pp of price reduction: a contract network of 224,539 procedures, a dashboard, supplier markets and signals to check."
         }
       }
+    },
+    {
+      "slug": "nbu-statistics",
+      "dir": "nbu-demo",
+      "attr": "data-nb-demo",
+      "anchor": "nbu-statistics",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "financial-analytics",
+        "business-intelligence",
+        "data-analysis",
+        "data-architecture"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "nbu-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "nbu-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "audiences": [
+        "public",
+        "business",
+        "donors",
+        "learning"
+      ],
+      "lang": {
+        "uk": {
+          "title": "Статистика НБУ з щоденним оновленням: курс, інфляція, резерви | Belyakov Consult",
+          "description": "Живий дашборд на відкритому API Національного банку України, що оновлюється щодня: офіційний курс гривні з 1996 року з режимами й кризами девальвації, календар і розподіли денних змін, інфляція і облікова ставка з реальною ставкою, спіраль інфляції, карта областей, переніс курсу в ціни, резерви й інтервенції, гроші й банки, методика, CSV і код.",
+          "name": "Статистика НБУ з щоденним оновленням",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує курс гривні, інфляцію, облікову ставку, резерви, гроші й банки на відкритих даних Національного банку України, що оновлюються щодня.",
+          "kind": "Відкриті дані · Живий дашборд",
+          "teaser": "Курс гривні за 30 років, інфляція і ставка, резерви й інтервенції: дашборд на відкритому API НБУ, який щодня оновлюється сам, з календарем змін курсу, спіраллю інфляції й картою областей."
+        },
+        "en": {
+          "title": "NBU statistics updated daily: the hryvnia, inflation, reserves | Belyakov Consult",
+          "description": "A live dashboard on the National Bank of Ukraine open data API that updates itself every day: the official hryvnia rate since 1996 with regimes and devaluation crises, a calendar and distributions of daily changes, inflation and the policy rate with the real rate, an inflation spiral, a regional map, exchange rate pass-through, reserves and interventions, money and banks, methods, CSV and code.",
+          "name": "NBU statistics, updated daily",
+          "noscript": "The demo needs JavaScript. It shows the hryvnia exchange rate, inflation, the policy rate, reserves, money and banks on National Bank of Ukraine open data, updated daily.",
+          "kind": "Open data · Live dashboard",
+          "teaser": "Thirty years of the hryvnia, inflation and the policy rate, reserves and interventions: a dashboard on the NBU open data API that refreshes itself every day, with a calendar of rate changes, an inflation spiral and a regional map."
+        }
+      }
     }
   ],
   "exhibits": [
