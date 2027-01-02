@@ -1,0 +1,133 @@
+imgw files 267
+strwiaz rows 9026 [['149220170', 'KROŚCIENKO', 'Strwiąż (76)', '2001', '01', '01', '104', '.510', '99.9', '11'], ['149220170', 'KROŚCIENKO', 'Strwiąż (76)', '2001', '01', '02', '106', '.690', '99.9', '11']] [('149220170', 'KROŚCIENKO', 'Strwiąż (76)')]
+api [{'id_stacji': '149220170', 'stacja': 'Krościenko', 'rzeka': 'Strwiąż', 'wojewodztwo': None, 'lon': '22.6628', 'lat': '49.4731', 'rok_zalozenia_stacji': '1959', 'rzedna_zerawodowskazu': '400.869', 'kilometr_biegu_rzeki': '34.51', 'stan_alarmowy': '210', 'stan_ostrzegawczy': '160', 'stan_wody': '128', 'stan_wody_data_pomiaru': '2027-01-02 07:50:00', 'temperatura_wody': None, 'temperatura_wody_data_pomiaru': None, 'przeplyw': '7.78', 'przeplyw_data': '2027-01-02 08:10:00', 'zjawisko_lodowe': '3', 'zjawisko_lodowe_data_pomiaru': '2026-12-11 10:10:00', 'zjawisko_zarastania': '0', 'zjawisko_zarastania_data_pomiaru': '2026-09-03 09:00:00'}]
+zenodo EStreams: An Integrated Dataset and Catalogue of Streamflow, Hydro-Climatic Variables and Landscape Descriptors for Europe 1.4 {'id': 'cc-by-nc-4.0'}
+file README.md 5173
+file appendix.zip 12434
+file shapefiles.zip 270413359
+file hydroclimatic_signatures.zip 1020124
+file attributes.zip 30328417
+file streamflow_gauges.zip 2845468
+file streamflow_indices.zip 2324031564
+file meteorology.zip 11342250831
+zip appendix.zip 10 [] ['appendix/', '__MACOSX/._appendix', 'appendix/GLiM_lithological_classes.txt', '__MACOSX/appendix/._GLiM_lithological_classes.txt', 'appendix/CORINE_landcover_classes.txt', '__MACOSX/appendix/._CORINE_landcover_classes.txt', 'appendix/IHME_lithological_classes.txt', '__MACOSX/appendix/._IHME_lithological_classes.txt', 'appendix/licenses.txt', '__MACOSX/appendix/._licenses.txt']
+zip shapefiles.zip 20 [] ['shapefiles/', '__MACOSX/._shapefiles', 'shapefiles/estreams_catchments.dbf', '__MACOSX/shapefiles/._estreams_catchments.dbf', 'shapefiles/estreams_catchments.shx', '__MACOSX/shapefiles/._estreams_catchments.shx', 'shapefiles/estreams_catchments.cpg', '__MACOSX/shapefiles/._estreams_catchments.cpg', 'shapefiles/estreams_catchments.shp', '__MACOSX/shapefiles/._estreams_catchments.shp', 'shapefiles/estreams_gauging_stations.dbf', '__MACOSX/shapefiles/._estreams_gauging_stations.dbf', 'shapefiles/estreams_gauging_stations.shx', '__MACOSX/shapefiles/._estreams_gauging_stations.shx', 'shapefiles/estreams_gauging_stations.cpg', '__MACOSX/shapefiles/._estreams_gauging_stations.cpg', 'shapefiles/estreams_gauging_stations.shp', '__MACOSX/shapefiles/._estreams_gauging_stations.shp', 'shapefiles/estreams_catchments.prj', '__MACOSX/shapefiles/._estreams_catchments.prj']
+zip hydroclimatic_signatures.zip 4 [] ['hydroclimatic_signatures/', '__MACOSX/._hydroclimatic_signatures', 'hydroclimatic_signatures/estreams_hydrometeo_signatures.csv', '__MACOSX/hydroclimatic_signatures/._estreams_hydrometeo_signatures.csv']
+zip attributes.zip 40 [] ['attributes/', '__MACOSX/._attributes', 'attributes/.DS_Store', '__MACOSX/attributes/._.DS_Store', 'attributes/static_attributes/', '__MACOSX/attributes/._static_attributes', 'attributes/temporal_attributes/', '__MACOSX/attributes/._temporal_attributes', 'attributes/static_attributes/estreams_meteorology_density.csv', '__MACOSX/attributes/static_attributes/._estreams_meteorology_density.csv', 'attributes/static_attributes/estreams_vegetation_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_vegetation_attributes.csv', 'attributes/static_attributes/estreams_geology_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_geology_attributes.csv', 'attributes/static_attributes/estreams_geologycontinental_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_geologycontinental_attributes.csv', 'attributes/static_attributes/estreams_topography_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_topography_attributes.csv', 'attributes/static_attributes/estreams_snowcover_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_snowcover_attributes.csv', 'attributes/static_attributes/estreams_soil_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_soil_attributes.csv', 'attributes/static_attributes/estreams_hydrology_attributes.csv', '__MACOSX/attributes/static_attributes/._estreams_hydrology_attributes.csv', 'attributes/temporal_attributes/estreams_LAI_monhtly.csv']
+zip streamflow_gauges.zip 8 [] ['streamflow_gauges/', '__MACOSX/._streamflow_gauges', 'streamflow_gauges/estreams_catchments_hierarchy.csv', '__MACOSX/streamflow_gauges/._estreams_catchments_hierarchy.csv', 'streamflow_gauges/estreams_streamflow_catalogue.csv', '__MACOSX/streamflow_gauges/._estreams_streamflow_catalogue.csv', 'streamflow_gauges/estreams_gauging_stations.csv', '__MACOSX/streamflow_gauges/._estreams_gauging_stations.csv']
+table streamflow_gauges/estreams_catchments_hierarchy.csv 3 rows 1
+table __MACOSX/streamflow_gauges/._estreams_catchments_hierarchy.csv 1 rows 1
+table streamflow_gauges/estreams_streamflow_catalogue.csv 17 rows 1
+table __MACOSX/streamflow_gauges/._estreams_streamflow_catalogue.csv 1 rows 1
+table streamflow_gauges/estreams_gauging_stations.csv 30 rows 1
+table __MACOSX/streamflow_gauges/._estreams_gauging_stations.csv 1 rows 1
+zip streamflow_indices.zip 128 [] ['streamflow_indices/', '__MACOSX/._streamflow_indices', 'streamflow_indices/.DS_Store', '__MACOSX/streamflow_indices/._.DS_Store', 'streamflow_indices/monthly/', '__MACOSX/streamflow_indices/._monthly', 'streamflow_indices/yearly/', '__MACOSX/streamflow_indices/._yearly', 'streamflow_indices/weekly/', '__MACOSX/streamflow_indices/._weekly', 'streamflow_indices/seasonal/', '__MACOSX/streamflow_indices/._seasonal', 'streamflow_indices/monthly/monthly_streamflow_mean.csv', '__MACOSX/streamflow_indices/monthly/._monthly_streamflow_mean.csv', 'streamflow_indices/monthly/monthly_streamflow_iqr.csv', '__MACOSX/streamflow_indices/monthly/._monthly_streamflow_iqr.csv', 'streamflow_indices/monthly/monthly_streamflow_max.csv', '__MACOSX/streamflow_indices/monthly/._monthly_streamflow_max.csv', 'streamflow_indices/monthly/monthly_streamflow_cv.csv', '__MACOSX/streamflow_indices/monthly/._monthly_streamflow_cv.csv', 'streamflow_indices/monthly/monthly_streamflow_min7days.csv', '__MACOSX/streamflow_indices/monthly/._monthly_streamflow_min7days.csv', 'streamflow_indices/monthly/readme.txt', '__MACOSX/streamflow_indices/monthly/._readme.txt', 'streamflow_indices/monthly/monthly_streamflow_min.csv']
+table streamflow_indices/monthly/monthly_streamflow_mean.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_mean.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_iqr.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_iqr.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_max.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_max.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_cv.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_cv.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_min7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_min7days.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_min.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_min.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_max7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_max7days.csv 1 rows 1
+table streamflow_indices/monthly/monthly_streamflow_std.csv 17131 rows 1
+table __MACOSX/streamflow_indices/monthly/._monthly_streamflow_std.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_mean.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_mean.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p70.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p70.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p60.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p60.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_cv.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_cv.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_doymin.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_doymin.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_ct.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_ct.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_doy7min.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_doy7min.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p10.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p10.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_min.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_min.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_gini.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_gini.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_std.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_std.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p30.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p30.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_iqr.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_iqr.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_doymax.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_doymax.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_min7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_min7days.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p20.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p20.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_doy7max.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_doy7max.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p90.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p90.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p50.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p50.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_max7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_max7days.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_max.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_max.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p40.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p40.csv 1 rows 1
+table streamflow_indices/yearly/yearly_streamflow_p80.csv 17131 rows 1
+table __MACOSX/streamflow_indices/yearly/._yearly_streamflow_p80.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_cv.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_cv.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_std.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_std.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_min.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_min.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_max.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_max.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_iqr.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_iqr.csv 1 rows 1
+table streamflow_indices/weekly/weekly_streamflow_mean.csv 17131 rows 1
+table __MACOSX/streamflow_indices/weekly/._weekly_streamflow_mean.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p70.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p70.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p60.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p60.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_min.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_min.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p10.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p10.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_std.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_std.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_iqr.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_iqr.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p30.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p30.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p20.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p20.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_cv.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_cv.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_min7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_min7days.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_max.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_max.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p50.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p50.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p90.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p90.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_mean.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_mean.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_max7days.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_max7days.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p80.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p80.csv 1 rows 1
+table streamflow_indices/seasonal/seasonal_streamflow_p40.csv 17131 rows 1
+table __MACOSX/streamflow_indices/seasonal/._seasonal_streamflow_p40.csv 1 rows 1
+zip meteorology.zip 34264 [] ['meteorology/', '__MACOSX/._meteorology', 'meteorology/estreams_meteorology_NO000186.csv', '__MACOSX/meteorology/._estreams_meteorology_NO000186.csv', 'meteorology/estreams_meteorology_CH000042.csv', '__MACOSX/meteorology/._estreams_meteorology_CH000042.csv', 'meteorology/estreams_meteorology_PT000210.csv', '__MACOSX/meteorology/._estreams_meteorology_PT000210.csv', 'meteorology/estreams_meteorology_DK000011.csv', '__MACOSX/meteorology/._estreams_meteorology_DK000011.csv', 'meteorology/estreams_meteorology_CZ000437.csv', '__MACOSX/meteorology/._estreams_meteorology_CZ000437.csv', 'meteorology/estreams_meteorology_ES001349.csv', '__MACOSX/meteorology/._estreams_meteorology_ES001349.csv', 'meteorology/estreams_meteorology_ES000057.csv', '__MACOSX/meteorology/._estreams_meteorology_ES000057.csv', 'meteorology/estreams_meteorology_RUGR0028.csv', '__MACOSX/meteorology/._estreams_meteorology_RUGR0028.csv', 'meteorology/estreams_meteorology_PL001246.csv', '__MACOSX/meteorology/._estreams_meteorology_PL001246.csv', 'meteorology/estreams_meteorology_ES000731.csv', '__MACOSX/meteorology/._estreams_meteorology_ES000731.csv', 'meteorology/estreams_meteorology_DENW1148.csv', '__MACOSX/meteorology/._estreams_meteorology_DENW1148.csv', 'meteorology/estreams_meteorology_PL000158.csv']
