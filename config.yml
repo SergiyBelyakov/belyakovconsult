@@ -304,6 +304,7 @@ post_links:
   heat: /cases/geo-regression/
   air: /cases/air-quality/
   flood: /cases/snowmelt-flood/
+  dniester: /cases/dniester-flood/
   procurement: /cases/procurement-graph/
   nbu: /cases/nbu-statistics/
 

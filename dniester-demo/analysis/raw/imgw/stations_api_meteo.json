@@ -1,0 +1,226 @@
+[
+{
+"kod_stacji": "UPM00033288",
+"nazwa": "KAMENKA-BUGSKAYA",
+"lat": 50.1,
+"lon": 24.35,
+"elev": 228.0
+},
+{
+"kod_stacji": "UPM00033297",
+"nazwa": "BRODY",
+"lat": 50.1,
+"lon": 25.15,
+"elev": 228.0
+},
+{
+"kod_stacji": "UPM00033299",
+"nazwa": "KREMENEC",
+"lat": 50.1,
+"lon": 25.717,
+"elev": 302.0
+},
+{
+"kod_stacji": "UPM00033317",
+"nazwa": "SHEPETIVKA",
+"lat": 50.17,
+"lon": 27.05,
+"elev": 277.0
+},
+{
+"kod_stacji": "UPM00033391",
+"nazwa": "MOSTISKA",
+"lat": 49.8,
+"lon": 23.15,
+"elev": 216.0
+},
+{
+"kod_stacji": "UPM00033392",
+"nazwa": "YAVOROV",
+"lat": 49.933,
+"lon": 23.383,
+"elev": 229.0
+},
+{
+"kod_stacji": "UPM00033393",
+"nazwa": "LVIV",
+"lat": 49.8167,
+"lon": 23.95,
+"elev": 323.0
+},
+{
+"kod_stacji": "UPM00033397",
+"nazwa": "SAMBOR",
+"lat": 49.5,
+"lon": 23.2,
+"elev": 302.0
+},
+{
+"kod_stacji": "UPM00033398",
+"nazwa": "DROHOBYCH",
+"lat": 49.35,
+"lon": 23.517,
+"elev": 276.0
+},
+{
+"kod_stacji": "UPM00033409",
+"nazwa": "BEREZHANY",
+"lat": 49.433,
+"lon": 24.95,
+"elev": 304.0
+},
+{
+"kod_stacji": "UPM00033415",
+"nazwa": "TERNOPIL",
+"lat": 49.533,
+"lon": 25.667,
+"elev": 329.0
+},
+{
+"kod_stacji": "UPM00033421",
+"nazwa": "YAMPOL'",
+"lat": 49.9,
+"lon": 26.2,
+"elev": 251.0
+},
+{
+"kod_stacji": "UPM00033429",
+"nazwa": "KHMELNYTSKYI",
+"lat": 49.433,
+"lon": 26.983,
+"elev": 350.0
+},
+{
+"kod_stacji": "UPM00033511",
+"nazwa": "TURKA",
+"lat": 49.117,
+"lon": 23.033,
+"elev": 588.0
+},
+{
+"kod_stacji": "UPM00033513",
+"nazwa": "STPIY",
+"lat": 49.3,
+"lon": 23.9,
+"elev": 294.0
+},
+{
+"kod_stacji": "UPM00033514",
+"nazwa": "VELIKIY BEREZNY",
+"lat": 48.9,
+"lon": 22.467,
+"elev": 195.0
+},
+{
+"kod_stacji": "UPM00033515",
+"nazwa": "PLAY",
+"lat": 48.7,
+"lon": 23.2,
+"elev": -999.9
+},
+{
+"kod_stacji": "UPM00033516",
+"nazwa": "SLAVSKO",
+"lat": 48.9,
+"lon": 23.5,
+"elev": 592.0
+},
+{
+"kod_stacji": "UPM00033517",
+"nazwa": "NIGNIE_VOROTA",
+"lat": 48.8,
+"lon": 23.1,
+"elev": 496.0
+},
+{
+"kod_stacji": "UPM00033518",
+"nazwa": "NIGNIY_STUDENIY",
+"lat": 48.7,
+"lon": 23.4,
+"elev": 615.0
+},
+{
+"kod_stacji": "UPM00033524",
+"nazwa": "DOLINA",
+"lat": 48.9,
+"lon": 24.0,
+"elev": 470.0
+},
+{
+"kod_stacji": "UPM00033526",
+"nazwa": "IVANO-FRANKIVSK",
+"lat": 48.967,
+"lon": 24.7,
+"elev": 280.0
+},
+{
+"kod_stacji": "UPM00033536",
+"nazwa": "CHORTKIV",
+"lat": 49.017,
+"lon": 25.8,
+"elev": 318.0
+},
+{
+"kod_stacji": "UPM00033548",
+"nazwa": "KAMIANETS-PODIL SKY",
+"lat": 48.65,
+"lon": 26.667,
+"elev": 222.0
+},
+{
+"kod_stacji": "UPM00033633",
+"nazwa": "MEJGOR'E",
+"lat": 48.5,
+"lon": 23.5,
+"elev": 456.0
+},
+{
+"kod_stacji": "UPM00033634",
+"nazwa": "BEREGOVO",
+"lat": 48.2,
+"lon": 22.6,
+"elev": 112.0
+},
+{
+"kod_stacji": "UPM00033638",
+"nazwa": "KHUST",
+"lat": 48.183,
+"lon": 23.45,
+"elev": 182.0
+},
+{
+"kod_stacji": "UPM00033645",
+"nazwa": "YAREMCHA",
+"lat": 48.5,
+"lon": 24.6,
+"elev": 531.0
+},
+{
+"kod_stacji": "UPM00033646",
+"nazwa": "POGEGEVSKAYA",
+"lat": 48.2,
+"lon": 24.5,
+"elev": 1429.0
+},
+{
+"kod_stacji": "UPM00033651",
+"nazwa": "KOLOMYIA",
+"lat": 48.533,
+"lon": 25.033,
+"elev": 298.0
+},
+{
+"kod_stacji": "UPM00033658",
+"nazwa": "CHERNIVTSI",
+"lat": 48.3667,
+"lon": 25.9,
+"elev": 246.0
+},
+{
+"kod_stacji": "UPM00033664",
+"nazwa": "BRICENI",
+"lat": 48.35,
+"lon": 27.083,
+"elev": 261.0
+}
+]

@@ -1628,6 +1628,66 @@
       ]
     },
     {
+      "slug": "dniester-flood",
+      "dir": "dniester-demo",
+      "attr": "data-dn-demo",
+      "anchor": "dniester-flood",
+      "status": "live",
+      "langs": [
+        "uk",
+        "en"
+      ],
+      "services": [
+        "geospatial-analysis",
+        "data-analysis",
+        "data-quality",
+        "data-architecture"
+      ],
+      "stages": [],
+      "build": {
+        "entry": "dniester-demo/src/main.jsx",
+        "charset": "utf8",
+        "copy": [
+          [
+            "dashboard/public/img/wave.webp",
+            "img/wave.webp"
+          ],
+          [
+            "dashboard/public/img/bc-negative.png",
+            "img/bc-negative.png"
+          ],
+          [
+            "dniester-demo/public",
+            "data"
+          ]
+        ]
+      },
+      "lang": {
+        "uk": {
+          "title": "Повінь на Дністрі: моделі снігу, дощу й стоку на відкритих даних | Belyakov Consult",
+          "description": "Інтерактивне дослідження повеней верхнього Дністра за 25 років на відкритих даних: коли повінь приносить сніг, а коли дощ, сніг MODIS проти метеостанцій і моделі CemaNeige, сім оптичних і чотири радарні моделі води в долині Самбір - Галич, шість моделей стоку і три реконструкції витрати в Заліщиках, пастки супутникового аналізу, методика, CSV і код.",
+          "name": "Повінь на Дністрі: сніг, дощ і стік у моделях",
+          "noscript": "Для роботи демо потрібен JavaScript. Демо показує, коли повені верхнього Дністра приносить сніг, а коли дощ, що з цього бачать супутники MODIS, Sentinel-2 і Sentinel-1 і які моделі снігу, води й стоку працюють на відкритих даних.",
+          "kind": "Відкриті дані · Геоаналітика",
+          "teaser": "Звичайна повінь Дністра весняна, а найбільші приносить дощ: 25 років відкритих даних, сніг MODIS, знімки Sentinel, 11 моделей води, 6 моделей стоку і чесна перевірка еталона за виміряною притокою."
+        },
+        "en": {
+          "title": "Dniester floods: snow, rain and runoff models on open data | Belyakov Consult",
+          "description": "An interactive study of floods on the upper Dniester over 25 years of open data: when snow brings the flood and when rain does, MODIS snow against weather stations and the CemaNeige model, seven optical and four radar water models in the Sambir to Halych valley, six runoff models and three discharge reconstructions at Zalishchyky, the traps of satellite analysis, methods, CSV and code.",
+          "name": "Dniester floods: snow, rain and runoff models",
+          "noscript": "The demo needs JavaScript. It shows when snow brings floods to the upper Dniester and when rain does, what the MODIS, Sentinel-2 and Sentinel-1 satellites see of it, and which snow, water and runoff models work on open data.",
+          "kind": "Open data · Geospatial analytics",
+          "teaser": "A usual Dniester flood comes in spring, but the largest ones come from rain: 25 years of open data, MODIS snow, Sentinel images, 11 water models, 6 runoff models and an honest check of the reference against a measured tributary."
+        }
+      },
+      "audiences": [
+        "public",
+        "communities",
+        "donors",
+        "learning"
+      ]
+    },
+    {
       "slug": "procurement-graph",
       "dir": "prozorro-demo",
       "attr": "data-pz-demo",

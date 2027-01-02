@@ -1,0 +1,6 @@
+items 428
+window Window(col_off=1041, row_off=0, width=903, height=456) 456 903
+basin px 113468 forest px 50868
+stations in window 28
+read 408 49 s
+done 2022 images 408 max scf 1.0 mean cloud after fill 0.364 51 s

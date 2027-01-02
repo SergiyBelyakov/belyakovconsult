@@ -702,6 +702,33 @@ SCEN = {
                  "uk": "25 зим на одному графіку: видно, коли сніг підводить, ще до плану на велику воду."},
         "end": {"en": "What does your community watch: snow or rain?", "uk": "За чим стежить ваша громада: за снігом чи за дощем?"},
     },
+    # Демо повені на Дністрі (02.01.2027): найбільші витрати Заліщиків за реконструкцією Google 2026, сторінки «Повінь» і «Стік».
+    # Витрата модельна, не виміряна: це сказано в хуку, у підписах і в примітці.
+    "dniester-flood": {
+        "path": "/cases/dniester-flood/", "track": 3,
+        "start": [("wait", 1800), ("scroll", {"en": "Snow or rain", "uk": "Сніг чи дощ"}), ("wait", 1000), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("range", ({"en": "Snow animation day", "uk": "День анімації снігу"}, 52)), ("wait", 900), ("scroll", {"en": "The basin and MODIS snow", "uk": "Басейн і сніг MODIS"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("SNOW FROM SPACE", "24,504 km² above Zalishchyky, winter 2021. The peak came on 3 March: 646 m³/s."),
+                     "uk": ("СНІГ ІЗ КОСМОСУ", "24 504 км² до Заліщиків, зима 2021. Пік прийшов 3 березня: 646 м³/с.")}},
+            {"act": [("scroll", {"en": "Snow or rain", "uk": "Сніг чи дощ"}), ("wait", 700), ("click", {"en": "2006", "uk": "2006"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("1 APRIL 2006  ·  SNOW", "The largest snow flood: 1,732 m³/s, 74% of the water from melt."),
+                     "uk": ("1 КВІТНЯ 2006  ·  СНІГ", "Найбільша снігова повінь: 1 732 м³/с, 74% води дало танення.")}},
+            {"act": [("click", {"en": "2020", "uk": "2020"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("25 JUNE 2020  ·  RAIN", "1,862 m³/s after rain. The warm season beat spring in 10 of 25 years."),
+                     "uk": ("25 ЧЕРВНЯ 2020  ·  ДОЩ", "1 862 м³/с після дощів. Теплий сезон переважив весну в 10 з 25 років.")}},
+            {"act": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Runoff", "uk": "Стік"}), ("wait", 2200),
+                     ("scroll", {"en": "Can the reference be trusted", "uk": "Чи можна вірити еталону"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("CHECKED AGAINST A GAUGE", "Peak timing matches a measured tributary in 13 of 24 years. The model likely understates extremes."),
+                     "uk": ("ЗВІРЕНО З ВИМІРЯНИМ", "Час піку збігається з виміряною притокою у 13 з 24 років. Екстремуми модель, імовірно, занижує.")}},
+        ],
+        "hook": {"en": ("DNIESTER  ·  25 YEARS  ·  MODEL DATA", "2,886 M³/S", "the largest flood came in July 2008. With no snow at all: it was rain."),
+                 "uk": ("ДНІСТЕР  ·  25 РОКІВ  ·  ДАНІ МОДЕЛІ", "2 886 М³/С", "найбільша повінь прийшла в липні 2008 року. Без снігу зовсім: це був дощ.")},
+        "note": {"en": "Modelled discharge (Google 2026), not measurements, not a forecast", "uk": "Витрата за моделлю Google 2026, не вимірювання і не прогноз"},
+        "gain": {"en": "25 years on one chart: you see whether to watch the snow or the rain.",
+                 "uk": "25 років на одному графіку: видно, коли стежити за снігом, а коли за дощем."},
+        "end": {"en": "What does your community watch: snow or rain?", "uk": "За чим стежить ваша громада: за снігом чи за дощем?"},
+    },
     "hol-terrain-thaw": {
         "path": "/cases/community-terrain/", "track": 1,
         "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Flooding", "uk": "Затоплення"}), ("wait", 3500),
