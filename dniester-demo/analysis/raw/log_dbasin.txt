@@ -1,0 +1,13 @@
+grid60 5832 4061
+dem 87.0 2050.5251 nan 0.0
+osm rivers 3233
+conditioning 51 s
+catchment Zalishchyky 328 ref 24600
+catchment Halych 12794 ref 14700
+catchment Zhuravno 0 ref 9910
+catchment Rozdil 0 ref 5700
+catchment Sambir 14 ref 850
+catchment Zhydachiv 3164 ref None
+catchment Krościenko 0 ref None
+touches bbox edge False
+done basin km2 327.7 rivers 16 grid MB 74.2
