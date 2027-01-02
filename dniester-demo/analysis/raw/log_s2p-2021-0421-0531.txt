@@ -1,0 +1,25 @@
+grid 6429 4158 basin km2 9274.2 14 s
+items 182 dates 58
+part ('20210421', '20210531') dates 21
+20210421 clear 0.568 otsu 0.175 {'ndwi': 105.336, 'mndwi': 334.805, 'mndwi_otsu': 232.201, 'awei': 289.972, 'scl': 51.574, 'mndwi_nir': 134.446, 'rf': 77.142} snow 106.064 116 s
+20210423 clear 0.144 otsu 0.215 {'ndwi': 24.882, 'mndwi': 82.326, 'mndwi_otsu': 20.884, 'awei': 73.478, 'scl': 18.006, 'mndwi_nir': 35.694, 'rf': 27.746} snow 2.222 135 s
+20210424 skip clear 0.0
+20210426 clear 0.228 otsu 0.205 {'ndwi': 23.744, 'mndwi': 108.631, 'mndwi_otsu': 33.156, 'awei': 68.998, 'scl': 18.732, 'mndwi_nir': 50.72, 'rf': 29.674} snow 6.768 188 s
+20210428 clear 0.632 otsu 0.195 {'ndwi': 53.598, 'mndwi': 50.738, 'mndwi_otsu': 42.703, 'awei': 52.213, 'scl': 39.677, 'mndwi_nir': 50.718, 'rf': 71.244} snow 0.021 112 s
+20210429 skip clear 0.0
+20210501 skip clear 0.041
+20210503 skip clear 0.026
+20210504 skip clear 0.0
+20210506 clear 0.53 otsu 0.165 {'ndwi': 32.188, 'mndwi': 97.155, 'mndwi_otsu': 42.732, 'awei': 57.753, 'scl': 24.165, 'mndwi_nir': 34.943, 'rf': 62.81} snow 5.573 191 s
+20210509 skip clear 0.0
+20210511 clear 0.999 otsu 0.075 {'ndwi': 54.728, 'mndwi': 55.008, 'mndwi_otsu': 49.798, 'awei': 54.234, 'scl': 23.276, 'mndwi_nir': 54.787, 'rf': 82.374} snow 0.088 155 s
+20210514 skip clear 0.0
+20210516 clear 0.311 otsu 0.095 {'ndwi': 14.819, 'mndwi': 59.468, 'mndwi_otsu': 25.908, 'awei': 20.247, 'scl': 5.355, 'mndwi_nir': 14.981, 'rf': 44.536} snow 1.6 133 s
+20210518 skip clear 0.005
+20210521 clear 0.41 otsu 0.125 {'ndwi': 16.575, 'mndwi': 86.168, 'mndwi_otsu': 29.402, 'awei': 21.89, 'scl': 10.321, 'mndwi_nir': 29.418, 'rf': 29.824} snow 1.033 182 s
+20210523 skip clear 0.0
+20210524 skip clear 0.0
+20210526 clear 0.997 otsu 0.115 {'ndwi': 48.559, 'mndwi': 159.302, 'mndwi_otsu': 48.002, 'awei': 50.486, 'scl': 35.513, 'mndwi_nir': 53.166, 'rf': 75.314} snow 0.01 148 s
+20210529 skip clear 0.0
+20210531 clear 0.155 otsu 0.205 {'ndwi': 18.584, 'mndwi': 171.95, 'mndwi_otsu': 84.278, 'awei': 80.497, 'scl': 2.503, 'mndwi_nir': 8.771, 'rf': 14.81} snow 70.237 143 s
+done 10 1698 s
