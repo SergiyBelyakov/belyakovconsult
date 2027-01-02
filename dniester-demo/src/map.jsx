@@ -43,7 +43,7 @@ export function BasinMap({ T, base, anim, frame = null, sel, onGauge, showAoi = 
             <circle cx={g.x} cy={g.y} r={g.main ? 9 : 6} />
           </g>
         ))}
-        {!compact && main.map(g => <text key={g.code + 't'} x={g.x + 12} y={g.y + 5} className={'sf-gauge-t' + (g.main ? ' main' : '')}>{T.gaugeName(g)}</text>)}
+        {!compact && main.map(g => <text key={g.code + 't'} x={g.x + (g.x > M.w * 0.88 ? -14 : 12)} y={g.y + 5} textAnchor={g.x > M.w * 0.88 ? 'end' : 'start'} className={'sf-gauge-t' + (g.main ? ' main' : '')}>{T.gaugeName(g)}</text>)}
         {children}
       </svg>
     </div>

@@ -128,7 +128,7 @@ const uk = {
     chTitle: `Весна ${M.focal}: сніг і стік`, chSub: 'Частка басейну під снігом (MODIS) і щоденна витрата в Заліщиках (реконструкція Google).',
     axSnow: 'під снігом', sScf: 'Сніг MODIS, частка басейну', sQ: 'Витрата в Заліщиках', sW: 'Вода на радарі, км²',
     peakMark: 'пік стоку', meltMark: 'сніг зійшов',
-    chNote: fmt => `У ${M.focal} році сніг лежав до ${fmt.date(FP.melt)} (останній день, коли MODIS бачив сніг на половині басейну), а пік витрати прийшов ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} м³/с. У ${D.snow.lag.within14} з ${M.winters} зим весняний пік приходив не пізніше ніж за 14 днів після сходу снігу. Решта піків лютого-травня здебільшого дощові або прийшли під час танення.`,
+    chNote: fmt => `У ${M.focal} році сніг лежав до ${fmt.date(FP.melt)} (останній день, коли MODIS бачив сніг на половині басейну), а пік витрати прийшов ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} м³/с. У ${D.snow.lag.within14} з ${M.winters} зим весняний пік приходив не пізніше ніж за 14 днів після сходу снігу. Інші піки лютого-травня прийшли раніше, ще під час танення, або набагато пізніше, після дощів.`,
     drTitle: 'Сніг чи дощ: найбільша витрата кожного року', drSub: 'Реконструкція Google для Заліщиків. Наведіть на рік, щоб побачити дати й частку талої води за 10 днів до піку.',
     drSpring: 'лютий ... квітень', drSummer: 'травень ... жовтень',
     drRead: (a, fmt) => `${a.y}: навесні ${fmt.int(a.spring)} м³/с (${fmt.date(a.dSpring)}, талої води ${fmt.pct(a.shareSpring * 100, 0)}), у теплий сезон ${fmt.int(a.summer)} м³/с (${fmt.date(a.dSummer)}).`,
@@ -151,7 +151,7 @@ const uk = {
     ],
   },
   sn: {
-    wTitle: y => `Зима ${y - 1}/${String(y).slice(2)}: сніг на супутнику, у моделі і на станціях`,
+    wTitle: y => `Зима ${y - 1}/${String(y).slice(2)}: сніг на супутнику, у моделі і в ERA5-Land`,
     wSub: 'Частка басейну під снігом за MODIS (поріг NDSI 0,1, хмарні дні заповнено й інтерпольовано), частка снігового покриву моделі CemaNeige і середня висота снігу в басейні за ERA5-Land.',
     yearPick: 'Обрати зиму',
     axSnow: 'см', axShare: 'частка басейну',
@@ -168,7 +168,7 @@ const uk = {
     cX: 'висота снігу, см', cY: 'пік витрати, м³/с', cOld: `зими до 2013`, cNew: 'зими з 2014',
     rTitle: 'Що краще підказує пік', rSub: 'Рангова кореляція Спірмена з піком витрати, 25 зим (рубіновий: p < 0,05).',
     pred: { snowMax: 'Висота снігу (ERA5-Land)', sweMax: 'Запас води в снігу (модель)', snowDays: 'Дні зі снігом (ERA5-Land)', modisDays: 'Дні суцільного снігу (MODIS)' },
-    rNote: (fmt, rows) => `Найтісніше з піком пов’язана ознака «${uk.sn.pred[rows[0].k].toLowerCase()}» (ρ = ${fmt.num(rows[0].rho_max, 2)}). Дні суцільного снігу за MODIS дають ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: супутник добре бачить, чи є сніг, але не скільки в ньому води. ${lowSnowFlood ? `Великі піки бувають і після малосніжних зим: таких зим ${lowSnowFlood.n}, найбільший пік ${fmt.int(lowSnowFlood.qmax)} м³/с прийшов ${fmt.date(lowSnowFlood.qmaxDate)}, після снігу лише до ${fmt.int(lowSnowFlood.snowMax)} см.` : ''}`,
+    rNote: (fmt, rows) => `Найтісніше з піком пов’язана ознака «${uk.sn.pred[rows[0].k].toLowerCase()}» (ρ = ${fmt.num(rows[0].rho_max, 2)}). Дні суцільного снігу за MODIS дають ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: супутник добре бачить, чи є сніг, але не скільки в ньому води. ${lowSnowFlood ? `Вищі за медіану піки бувають і після зим зі снігом нижче медіани: таких зим ${lowSnowFlood.n}, найбільший пік ${fmt.int(lowSnowFlood.qmax)} м³/с прийшов ${fmt.date(lowSnowFlood.qmaxDate)}, після снігу лише до ${fmt.int(lowSnowFlood.snowMax)} см.` : ''}`,
     mTitle: 'Модель снігу CemaNeige проти MODIS',
     mSub: 'Частка снігового покриву моделі порівнюється з MODIS з листопада по травень.',
     mKv: fmt => [
@@ -243,8 +243,8 @@ const uk = {
       ['Потенційне випаровування (Oudin)', fmt.int(RG.cal.pet) + ' мм', fmt.int(RG.val.pet) + ' мм'],
       ['Частка опадів у стоці', fmt.num(RG.coef_cal, 2), fmt.num(RG.coef_val, 2)],
     ],
-    dNote: fmt => `Опадів за ERA5 майже стільки ж (${fmt.signed((RG.val.p / RG.cal.p - 1) * 100, 0)}%), а стоку в реконструкції менше на ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%. Тепліше на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C, потенційне випаровування більше на ${fmt.int((RG.val.pet / RG.cal.pet - 1) * 100)}%. Це не лише ефект моделі: виміряна витрата Стривігору в Кросьценку зменшилася на ${fmt.int(-OB.change.strwiaz * 100)}%. Моделі, навчені на минулому десятилітті, треба перекалібровувати на свіжих роках.`,
-    rcTitle: 'Чи можна вірити еталону', rcSub: 'Три глобальні реконструкції витрати в Заліщиках і єдиний відкритий щоденний ряд вимірювань, знайдений у басейні: Стривігір у Кросьценку (Польща).',
+    dNote: fmt => `Опадів за ERA5 майже стільки ж (${fmt.signed((RG.val.p / RG.cal.p - 1) * 100, 0)}%), а стоку в реконструкції менше на ${fmt.int((1 - RG.val.q / RG.cal.q) * 100)}%. Тепліше на ${fmt.num(RG.val.t - RG.cal.t, 1)} °C, потенційне випаровування більше на ${fmt.int((RG.val.pet / RG.cal.pet - 1) * 100)}%. Це не лише ефект моделі: виміряна витрата Стривігору на посту Krościenko зменшилася на ${fmt.int(-OB.change.strwiaz * 100)}%. Моделі, навчені на минулому десятилітті, треба перекалібровувати на свіжих роках.`,
+    rcTitle: 'Чи можна вірити еталону', rcSub: 'Три глобальні реконструкції витрати в Заліщиках і єдиний відкритий щоденний ряд вимірювань, знайдений у басейні: Стривігір, пост Krościenko (Польща).',
     rcCols: ['Реконструкція', 'Середня, м³/с', 'Кореляція з Google 2026', 'Пік липня 2008, м³/с', 'Пік червня 2020, м³/с', 'Пік року за 0-7 днів після Стривігору'],
     rcRows: fmt => RCK.map(([k, n, uN]) => Object.assign([n, fmt.int(RC.mean[k]), k === 'google26' ? '·' : fmt.num(RC.r[k], 2), fmt.int(RC.ev2008[k].q), fmt.int(RC.ev2020[k].q), OB[k] ? `${OB[k].match} з ${OB.nYears} років` : '·'], { note: uN })),
     rcNote: fmt => `Середня витрата в Заліщиках за сайтом dnister.meteo.gov.ua близько 230 м³/с: Google дає ${fmt.int(RC.mean.google26)}, GEOGLOWS лише ${fmt.int(RC.mean.geoglows)}. Екстремуми моделі, ймовірно, занижують: 27 липня 2008 року приплив до Дністровського водосховища нижче за течією оцінюють у 5 680 м³/с (NHESS, 2026), а Google дає в Заліщиках ${fmt.int(RC.ev2008.google26.q)}. Басейн там більший, але навряд чи це пояснює всю різницю. Час повеней Google вгадує краще: у ${OB.google26.match} з ${OB.nYears} років найбільший пік приходить за 0-7 днів після піку на Стривігорі, у GEOGLOWS у ${OB.geoglows.match}. Тому за еталон узято Google 2026.`,
@@ -266,6 +266,7 @@ const uk = {
     src: fmt => [
       ['Google Runoff Reanalysis 2026', 'щоденна витрата в Заліщиках: нейромережа LSTM, навчена на постах світу; тут це еталон, а не вимірювання', 'листопад 2000 ... жовтень 2025, підбасейн HydroBASINS 2120462710', 'CC BY 4.0'],
       ['Google 2024 і GEOGLOWS v2', 'ще дві глобальні реконструкції витрати для порівняння', 'Google 2024 до грудня 2023; GEOGLOWS: річка 220720172', 'CC BY 4.0'],
+      ['IMGW-PIB, пост Krościenko', 'виміряна щоденна витрата Стривігору, притоки верхнього Дністра: перевірка еталона', 'листопад 2000 ... жовтень 2025', 'відкриті дані IMGW-PIB (Źródłem pochodzenia danych jest IMGW-PIB), дані опрацьовано'],
       ['ERA5 і ERA5-Land (Copernicus C3S)', 'опади, температура (ERA5) і висота снігу (ERA5-Land)', '2000 ... 2025, 0,25° і 0,1°', 'CC BY 4.0; через відкритий архів Open-Meteo'],
       ['NOAA GHCN-Daily', `висота снігу на ${D.snow.nStations} станціях у басейні й навколо нього, для перевірки MODIS`, '2000 ... 2025', 'відкриті дані NOAA'],
       ['MODIS MOD10A1 і MYD10A1, колекція 6.1', 'NDSI Snow Cover, Terra і Aqua', `${M.winters} зим, листопад ... травень, 500 м, ${fmt.int(M.modisImages)} знімків`, 'NASA NSIDC DAAC, вільне використання; через Microsoft Planetary Computer'],
@@ -293,6 +294,7 @@ const uk = {
       'Під лісом і очеретом вода невидима і для оптики, і для радара C-діапазону; площі показують відкриту воду.',
       'Опади ERA5 на сітці 0,25° згладжують зливи в Карпатах, тому літні паводки моделюються гірше за весняні.',
       'Станції GHCN повідомляють лише про наявний сніг. Безсніжні дні взято за теплою погодою, тому частка хибного снігу рахується на легких днях і занижена.',
+      'Смужка басейну північніше від 50° півн. ш. (0,3% площі) лежить на сусідній плитці MODIS і в сніг не врахована.',
       'Воду на знімках пораховано лише для долини від Самбора до Галича, а не для всього басейну.',
 
     ],
@@ -317,7 +319,7 @@ const uk = {
   ctaTitle: 'Повені, сніг і супутники',
   ctaText: 'Карти затоплення з радара, моніторинг снігу, моделі стоку для громад і водного господарства: допоможу зібрати дані, порівняти моделі й показати результат картою та зрозумілими числами. Це дослідження зроблено для української річки без жодного закритого ряду.',
   foot: 'Аналітика даних для бізнесу, держсектору і громад',
-  dataNote: `Дані: Google Runoff Reanalysis, GEOGLOWS, ERA5 і ERA5-Land (Copernicus C3S, через Open-Meteo), NOAA GHCN-Daily, NASA MODIS (NSIDC), містить модифіковані дані Copernicus Sentinel (2017-2025) через Microsoft Planetary Computer, Copernicus DEM, JRC Global Surface Water, ESA WorldCover, © учасники OpenStreetMap (ODbL). Знімок ${dmy(M.snapshot)}. Розрахунки Belyakov Consult.`,
+  dataNote: `Дані: Google Runoff Reanalysis, GEOGLOWS, ERA5 і ERA5-Land (Copernicus C3S, через Open-Meteo), NOAA GHCN-Daily, IMGW-PIB, NASA MODIS (NSIDC), містить модифіковані дані Copernicus Sentinel (2017-2025) через Microsoft Planetary Computer, Copernicus DEM, JRC Global Surface Water, ESA WorldCover, © учасники OpenStreetMap (ODbL). Знімок ${dmy(M.snapshot)}. Розрахунки Belyakov Consult.`,
   close: 'Закрити', menu: 'Меню', language: 'Мова', copied: 'Посилання скопійовано', link: 'Посилання',
   leadMsg: page => `Демо: повінь на Дністрі, моделі снігу, дощу, води й стоку. Переглядав(ла): ${page}.`,
   lead: {
@@ -378,7 +380,7 @@ const en = {
     chTitle: `Spring ${M.focal}: snow and runoff`, chSub: 'Share of the basin under snow (MODIS) and daily discharge at Zalishchyky (Google reconstruction).',
     axSnow: 'under snow', sScf: 'MODIS snow, share of basin', sQ: 'Discharge at Zalishchyky', sW: 'Water on radar, km²',
     peakMark: 'runoff peak', meltMark: 'snow gone',
-    chNote: fmt => `In ${M.focal} snow lay until ${fmt.date(FP.melt)} (the last day MODIS saw snow on half of the basin), and the discharge peak came on ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} m³/s. In ${D.snow.lag.within14} of ${M.winters} winters the spring peak came within 14 days after the snow was gone. Most other February to May peaks were driven by rain or came during the melt.`,
+    chNote: fmt => `In ${M.focal} snow lay until ${fmt.date(FP.melt)} (the last day MODIS saw snow on half of the basin), and the discharge peak came on ${fmt.date(FP.qmaxDate)}: ${fmt.int(FP.qmax)} m³/s. In ${D.snow.lag.within14} of ${M.winters} winters the spring peak came within 14 days after the snow was gone. Other February to May peaks came earlier, during the melt, or much later, after rain.`,
     drTitle: 'Snow or rain: the largest discharge of each year', drSub: 'Google reconstruction for Zalishchyky. Hover over a year to see the dates and the share of meltwater in the 10 days before the peak.',
     drSpring: 'February to April', drSummer: 'May to October',
     drRead: (a, fmt) => `${a.y}: spring ${fmt.int(a.spring)} m³/s (${fmt.date(a.dSpring)}, ${fmt.pct(a.shareSpring * 100, 0)} meltwater), warm season ${fmt.int(a.summer)} m³/s (${fmt.date(a.dSummer)}).`,
@@ -401,7 +403,7 @@ const en = {
     ],
   },
   sn: {
-    wTitle: y => `Winter ${y - 1}/${String(y).slice(2)}: snow from the satellite, in the model and at stations`,
+    wTitle: y => `Winter ${y - 1}/${String(y).slice(2)}: snow from the satellite, in the model and in ERA5-Land`,
     wSub: 'Share of the basin under snow from MODIS (NDSI threshold 0.1, cloudy days filled and interpolated), snow cover fraction of the CemaNeige model and mean snow depth in the basin from ERA5-Land.',
     yearPick: 'Choose a winter',
     axSnow: 'cm', axShare: 'share of basin',
@@ -418,7 +420,7 @@ const en = {
     cX: 'snow depth, cm', cY: 'peak discharge, m³/s', cOld: 'winters to 2013', cNew: 'winters from 2014',
     rTitle: 'What hints at the peak best', rSub: 'Spearman rank correlation with peak discharge, 25 winters (ruby: p < 0.05).',
     pred: { snowMax: 'Snow depth (ERA5-Land)', sweMax: 'Water in the snowpack (model)', snowDays: 'Snow days (ERA5-Land)', modisDays: 'Days of full snow cover (MODIS)' },
-    rNote: (fmt, rows) => `The peak is most closely tied to ${en.sn.pred[rows[0].k].toLowerCase()} (ρ = ${fmt.num(rows[0].rho_max, 2)}). Days of full snow cover from MODIS give ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: the satellite sees well whether there is snow, but not how much water it holds. ${lowSnowFlood ? `Large peaks also follow winters with little snow: there were ${lowSnowFlood.n}, and the largest peak, ${fmt.int(lowSnowFlood.qmax)} m³/s, came on ${fmt.date(lowSnowFlood.qmaxDate)} after only ${fmt.int(lowSnowFlood.snowMax)} cm of snow.` : ''}`,
+    rNote: (fmt, rows) => `The peak is most closely tied to ${en.sn.pred[rows[0].k].toLowerCase()} (ρ = ${fmt.num(rows[0].rho_max, 2)}). Days of full snow cover from MODIS give ρ = ${fmt.num(D.snow.corr.modisDays.rho_max, 2)}: the satellite sees well whether there is snow, but not how much water it holds. ${lowSnowFlood ? `Peaks above the median also follow winters with snow below the median: there were ${lowSnowFlood.n}, and the largest peak, ${fmt.int(lowSnowFlood.qmax)} m³/s, came on ${fmt.date(lowSnowFlood.qmaxDate)} after only ${fmt.int(lowSnowFlood.snowMax)} cm of snow.` : ''}`,
     mTitle: 'CemaNeige snow model against MODIS',
     mSub: 'The model’s snow cover fraction is compared with MODIS from November to May.',
     mKv: fmt => [
@@ -516,6 +518,7 @@ const en = {
     src: fmt => [
       ['Google Runoff Reanalysis 2026', 'daily discharge at Zalishchyky: an LSTM network trained on gauges worldwide; here it is the reference, not a measurement', 'November 2000 to October 2025, HydroBASINS sub-basin 2120462710', 'CC BY 4.0'],
       ['Google 2024 and GEOGLOWS v2', 'two more global discharge reconstructions for comparison', 'Google 2024 to December 2023; GEOGLOWS river 220720172', 'CC BY 4.0'],
+      ['IMGW-PIB, Krościenko gauge', 'measured daily discharge of the Strwiąż, a tributary of the upper Dniester: a check of the reference', 'November 2000 to October 2025', 'IMGW-PIB open data (Źródłem pochodzenia danych jest IMGW-PIB), processed'],
       ['ERA5 and ERA5-Land (Copernicus C3S)', 'precipitation, temperature (ERA5) and snow depth (ERA5-Land)', '2000 to 2025, 0.25° and 0.1°', 'CC BY 4.0; via the open Open-Meteo archive'],
       ['NOAA GHCN-Daily', `snow depth at ${D.snow.nStations} stations in and around the basin, to check MODIS`, '2000 to 2025', 'NOAA open data'],
       ['MODIS MOD10A1 and MYD10A1, collection 6.1', 'NDSI Snow Cover, Terra and Aqua', `${M.winters} winters, November to May, 500 m, ${fmt.int(M.modisImages)} images`, 'NASA NSIDC DAAC, free use; via Microsoft Planetary Computer'],
@@ -543,6 +546,7 @@ const en = {
       'Under forest and reeds water is invisible to both optics and C-band radar; the areas show open water.',
       'ERA5 precipitation on a 0.25° grid smooths Carpathian downpours, so summer floods are modelled worse than spring ones.',
       'GHCN stations report only existing snow. Snow-free days are inferred from warm weather, so false snow is counted on easy days and understated.',
+      'A strip of the basin north of 50° N (0.3% of the area) lies on a neighbouring MODIS tile and is left out of the snow figures.',
       'Water in images is computed only for the valley from Sambir to Halych, not for the whole basin.',
 
     ],
@@ -567,7 +571,7 @@ const en = {
   ctaTitle: 'Floods, snow and satellites',
   ctaText: 'Flood maps from radar, snow monitoring, runoff models for communities and water management: I will help collect the data, compare models and present the result as a map and clear numbers. This study was made for a Ukrainian river without a single closed record.',
   foot: 'Data analytics for business, the public sector and communities',
-  dataNote: `Data: Google Runoff Reanalysis, GEOGLOWS, ERA5 and ERA5-Land (Copernicus C3S, via Open-Meteo), NOAA GHCN-Daily, NASA MODIS (NSIDC), contains modified Copernicus Sentinel data (2017-2025) via Microsoft Planetary Computer, Copernicus DEM, JRC Global Surface Water, ESA WorldCover, © OpenStreetMap contributors (ODbL). Snapshot of ${dmy(M.snapshot)}. Calculations by Belyakov Consult.`,
+  dataNote: `Data: Google Runoff Reanalysis, GEOGLOWS, ERA5 and ERA5-Land (Copernicus C3S, via Open-Meteo), NOAA GHCN-Daily, IMGW-PIB, NASA MODIS (NSIDC), contains modified Copernicus Sentinel data (2017-2025) via Microsoft Planetary Computer, Copernicus DEM, JRC Global Surface Water, ESA WorldCover, © OpenStreetMap contributors (ODbL). Snapshot of ${dmy(M.snapshot)}. Calculations by Belyakov Consult.`,
   close: 'Close', menu: 'Menu', language: 'Language', copied: 'Link copied', link: 'Link',
   leadMsg: page => `Demo: Dniester floods, snow, rain, water and runoff models. Looked at: ${page}.`,
   lead: {

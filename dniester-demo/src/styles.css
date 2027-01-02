@@ -7,3 +7,4 @@
 .dn-peaks .hit { fill: transparent; cursor: pointer; }
 .dn-peaks .hit:hover { fill: rgba(255, 255, 255, .05); }
 .dn-read { min-height: 38px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.sf-aoi text { paint-order: stroke; stroke: rgba(5, 8, 13, .85); stroke-width: 5px; }

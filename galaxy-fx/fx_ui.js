@@ -7,7 +7,6 @@ const STUDY_SHORT = {
   'geo-regression': T('Острів тепла', 'Heat island', 'Ilha de calor'),
   'air-quality': T('Повітря', 'Air quality', 'Qualidade do ar'),
   'snowmelt-flood': T('Повінь Бебжі', 'Biebrza flood', 'Cheia do Biebrza'),
-  'dniester-flood': T('Повінь на Дністрі', 'Dniester floods', 'Cheias do Dniester'),
   'procurement-graph': T('Закупівлі', 'Procurement', 'Contratação')
 };
 
