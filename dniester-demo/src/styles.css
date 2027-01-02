@@ -1,0 +1,9 @@
+/* Belyakov Consult · повінь на Дністрі. Основа: стилі демо Бебжі (flood-demo, класи sf-*), тут лише стовпці піків (dn-*). */
+.dn-peaks { display: grid; gap: 8px; }
+.dn-peaks svg { display: block; width: 100%; overflow: visible; }
+.dn-peaks text { font: 500 11px var(--body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.dn-peaks text.sel { fill: #fff; font-weight: 700; }
+.dn-peaks .ax { stroke: rgba(255, 255, 255, .08); }
+.dn-peaks .hit { fill: transparent; cursor: pointer; }
+.dn-peaks .hit:hover { fill: rgba(255, 255, 255, .05); }
+.dn-read { min-height: 38px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }

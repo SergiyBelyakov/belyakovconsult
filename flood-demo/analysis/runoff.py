@@ -4,8 +4,7 @@
 import json
 import numpy as np
 import pandas as pd
-from common import RAW, GAUGE
-from data_imgw import hydro, meteo, station_coords, basin_cells, basin_series
+from common import RAW, GAUGE, LAT
 from hydro_models import run, calibrate, oudin_pet, solid_fraction, nse, kge
 
 CAL = ('2002-11-01', '2013-10-31')
@@ -14,6 +13,7 @@ START = '2000-11-01'
 
 
 def forcing(cache):
+    from data_imgw import meteo, station_coords, basin_cells, basin_series
     p = cache / 'forcing.parquet'
     if p.exists():
         return pd.read_parquet(p), json.loads((cache / 'forcing_meta.json').read_text())
@@ -33,6 +33,7 @@ def forcing(cache):
 
 
 def obs_q(area_km2):
+    from data_imgw import hydro
     h = hydro()
     b = h[h.code == GAUGE['code']].set_index('date').sort_index()
     q = b.Q.astype(float)
@@ -89,14 +90,14 @@ def spring_peaks(idx, o, sims, years):
     return out
 
 
-def models(f, area_km2, scf, cache, log=print):
-    q_m3s, qmm, H = obs_q(area_km2)
+def models(f, area_km2, scf, cache, log=print, obs=None):
+    q_m3s, qmm, H = obs if obs is not None else obs_q(area_km2)
     idx = f.index
     Qo = qmm.reindex(idx).values
     P = f.p.fillna(0).values; T = f.tmean.interpolate(limit=5).fillna(0).values
     tmin = f.tmin.interpolate(limit=5).fillna(f.tmean).values; tmax = f.tmax.interpolate(limit=5).fillna(f.tmean).values
     fs = solid_fraction(tmin, tmax)
-    E = oudin_pet(T, idx.dayofyear.values, 53.55)
+    E = oudin_pet(T, idx.dayofyear.values, LAT)
     years = idx.year
     hy = np.where(idx.month >= 11, years + 1, years)
     solid = P * fs
