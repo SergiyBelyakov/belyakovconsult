@@ -10,13 +10,13 @@ from rasterio.enums import Resampling
 from shapely.geometry import shape
 from shapely.ops import transform as stransform
 import pyproj
-from common import RAW, CRS
+from common import RAW, CRS, ZONE, AOI_LL
 
 RES = 20.0
 
 
 def basin_poly_utm():
-    f = json.loads((RAW / 'static' / 'basin.geojson').read_text())
+    f = json.loads((RAW / 'static' / ZONE).read_text())
     tr = pyproj.Transformer.from_crs('EPSG:4326', CRS, always_xy=True)
     return stransform(lambda x, y, z=None: tr.transform(x, y), shape(f['geometry']))
 
@@ -88,10 +88,6 @@ def otsu(values, lo, hi, bins=200):
     m1 = (np.sum(h * c) - np.cumsum(h * c)) / np.maximum(w1, 1)
     var = w0 * w1 * (m0 - m1) ** 2
     return float(c[np.argmax(var)]), h.tolist(), [float(lo), float(hi)]
-
-
-# Долина Бебжі від Штабіна до Бурзина (довгота, широта) для збільшених карт
-AOI_LL = (22.33, 53.20, 23.22, 53.73)
 
 
 def aoi_window(T, W, H):

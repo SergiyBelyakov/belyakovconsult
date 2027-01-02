@@ -19,7 +19,7 @@ from rasterio.windows import Window
 import pyproj
 import planetary_computer as pcs
 import pystac_client
-from common import RAW, BBOX, GAUGE, CRS, log_to
+from common import RAW, BBOX, GAUGE, CRS, MODIS_TILE, log_to
 
 TASK = sys.argv[1] if len(sys.argv) > 1 else 'modis-2021'
 P = TASK.split('-')
@@ -52,7 +52,7 @@ def main():
 
     cat = pystac_client.Client.open('https://planetarycomputer.microsoft.com/api/stac/v1', modifier=pcs.sign_inplace)
     items = list(cat.search(collections=['modis-10A1-061'], bbox=BBOX, datetime=f'{D0}/{D1}').items())
-    items = [i for i in items if '.h19v03.' in i.id]
+    items = [i for i in items if f'.{MODIS_TILE}.' in i.id]
     log('items', len(items))
     # вікно у синусоїдальній проєкції
     tr = pyproj.Transformer.from_crs('EPSG:4326', SINU, always_xy=True)

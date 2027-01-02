@@ -1,0 +1,77 @@
+# Дані для демо повені на Дністрі (/cases/dniester-flood/), скрипти спільні з демо Бебжі (flood-demo/analysis):
+# стік, басейн, сніг MODIS, вода на Sentinel. Задачі через пробіл у dniester-demo/analysis/task.txt.
+name: Дані демо повені на Дністрі
+
+on:
+  push:
+    branches: ["claude/project-thread-mcoe89", "dniester-flood"]
+    paths: ["dniester-demo/analysis/task.txt"]
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "probe imgw-hydro imgw-meteo basin modis-2021 s2-2021 s1-2021 ..."
+        default: "probe"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tasks: ${{ steps.p.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flood-demo/analysis
+            dniester-demo/analysis
+          fetch-depth: 1
+      - id: p
+        run: |
+          T="${{ github.event.inputs.tasks }}"
+          [ -z "$T" ] && T=$(cat dniester-demo/analysis/task.txt)
+          echo "tasks=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1].split()))' "$T")" >> "$GITHUB_OUTPUT"
+
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        task: ${{ fromJSON(needs.plan.outputs.tasks) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            flood-demo/analysis
+            dniester-demo/analysis
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бібліотеки
+        run: pip install "numpy<2.3" scipy scikit-learn requests pystac-client planetary-computer rasterio shapely pyproj pillow
+      - name: Рельєф і OSM
+        if: startsWith(matrix.task, 'dbasin')
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install pysheds
+      - name: Збір
+        run: |
+          TASK="${{ matrix.task }}"
+          export PYTHONSAFEPATH=1 PYTHONPATH="$PWD/dniester-demo/analysis:$PWD/flood-demo/analysis"
+          S="fetch_${TASK%%-*}.py"
+          D=flood-demo/analysis; [ -f "dniester-demo/analysis/$S" ] && D=dniester-demo/analysis
+          python "$D/$S" "$TASK"
+      - name: Зберегти
+        if: always()
+        run: |
+          git config user.name "content-pipeline"
+          git config user.email "content-pipeline@users.noreply.github.com"
+          git add -A dniester-demo/analysis/raw
+          git diff --cached --quiet && exit 0
+          git commit -m "Демо повені на Дністрі: дані (${{ matrix.task }})"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && exit 0; sleep $((RANDOM % 15 + 5)); done; exit 1
