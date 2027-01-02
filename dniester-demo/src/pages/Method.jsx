@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { Panel, Button } from '../../../dashboard/src/ui.jsx';
 import { D } from '../common.jsx';
 
-export const PY = `# Water in the Biebrza valley from Sentinel-1 RTC (Microsoft Planetary Computer): VV backscatter below -18 dB.
+export const PY = `# Water in the upper Dniester valley from Sentinel-1 RTC (Microsoft Planetary Computer): VV backscatter below -18 dB.
 import numpy as np, planetary_computer as pc, pystac_client, rasterio
 from rasterio.vrt import WarpedVRT
 from rasterio.enums import Resampling
 from rasterio.transform import from_origin
 
-BBOX = (22.33, 53.20, 23.22, 53.73)                       # valley window, lon/lat
-GRID = dict(crs='EPSG:32634', transform=from_origin(587740, 5955780, 20, 20), width=3030, height=3025)
+BBOX = (23.25, 49.28, 24.20, 49.68)                       # valley window, lon/lat
+GRID = dict(crs='EPSG:32635', transform=from_origin(227280, 5509820, 20, 20), width=3537, height=2374)
 
 cat = pystac_client.Client.open('https://planetarycomputer.microsoft.com/api/stac/v1', modifier=pc.sign_inplace)
 items = cat.search(collections=['sentinel-1-rtc'], bbox=BBOX, datetime='2021-03-12/2021-03-16').item_collection()
@@ -62,7 +62,7 @@ export default function Method({ ctx }) {
         </div>
         <div className="oe-code-h"><b>{t.codeTitle}</b><Button icon="file" onClick={copy}>{copied ? T.copiedCode : T.copyCode}</Button></div>
         <pre className="oe-code"><code>{PY}</code></pre>
-        <p className="oe-note">{t.codeNote} <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc" target="_blank" rel="noopener">Sentinel-1 RTC</a> · <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a" target="_blank" rel="noopener">Sentinel-2 L2A</a> · <a href="https://planetarycomputer.microsoft.com/dataset/modis-10A1-061" target="_blank" rel="noopener">MODIS 10A1</a> · <a href="https://danepubliczne.imgw.pl/" target="_blank" rel="noopener">IMGW-PIB</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
+        <p className="oe-note">{t.codeNote} <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc" target="_blank" rel="noopener">Sentinel-1 RTC</a> · <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a" target="_blank" rel="noopener">Sentinel-2 L2A</a> · <a href="https://planetarycomputer.microsoft.com/dataset/modis-10A1-061" target="_blank" rel="noopener">MODIS 10A1</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo (ERA5)</a> · <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily" target="_blank" rel="noopener">GHCN-Daily</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></p>
       </Panel>
     </>
   );
