@@ -61,6 +61,7 @@ def main():
         Tm = ds.transform
         c0, r0 = ~Tm * (min(xs), max(ys)); c1, r1 = ~Tm * (max(xs), min(ys))
         c0, r0 = int(np.floor(c0)), int(np.floor(r0)); c1, r1 = int(np.ceil(c1)), int(np.ceil(r1))
+        c0, r0, c1, r1 = max(c0, 0), max(r0, 0), min(c1, ds.width), min(r1, ds.height)      # вікно не виходить за плитку
         win = Window(c0, r0, c1 - c0, r1 - r0)
         Hm, Wm = r1 - r0, c1 - c0
     log('window', win, Hm, Wm)
