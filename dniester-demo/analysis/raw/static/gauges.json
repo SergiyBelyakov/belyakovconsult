@@ -6,53 +6,9 @@
   "lon": 24.727,
   "lat": 49.127,
   "ref_km2": 14700,
-  "area_km2": 12793.9,
-  "snap_m": 1498,
+  "area_km2": 12793.4,
+  "snap_m": 716,
   "label": 1
- },
- {
-  "code": "STR",
-  "name": "Zhydachiv",
-  "river": "Stryi",
-  "lon": 24.14,
-  "lat": 49.38,
-  "ref_km2": null,
-  "area_km2": 3164.2,
-  "snap_m": 2141,
-  "label": 2
- },
- {
-  "code": "ZAL",
-  "name": "Zalishchyky",
-  "river": "Dniester",
-  "lon": 25.731,
-  "lat": 48.64,
-  "ref_km2": 24600,
-  "area_km2": 327.7,
-  "snap_m": 2044,
-  "label": 3
- },
- {
-  "code": "SAM",
-  "name": "Sambir",
-  "river": "Dniester",
-  "lon": 23.212,
-  "lat": 49.526,
-  "ref_km2": 850,
-  "area_km2": 13.7,
-  "snap_m": 1508,
-  "label": 4
- },
- {
-  "code": "ROZ",
-  "name": "Rozdil",
-  "river": "Dniester",
-  "lon": 24.063,
-  "lat": 49.446,
-  "ref_km2": 5700,
-  "area_km2": 0.0,
-  "snap_m": 1986,
-  "label": 5
  },
  {
   "code": "ZHU",
@@ -61,9 +17,31 @@
   "lon": 24.287,
   "lat": 49.262,
   "ref_km2": 9910,
-  "area_km2": 0.0,
-  "snap_m": 1543,
-  "label": 6
+  "area_km2": 9477.9,
+  "snap_m": 878,
+  "label": 2
+ },
+ {
+  "code": "STR",
+  "name": "Zhydachiv",
+  "river": "Stryi",
+  "lon": 24.14,
+  "lat": 49.38,
+  "ref_km2": null,
+  "area_km2": 3161.7,
+  "snap_m": 852,
+  "label": 3
+ },
+ {
+  "code": "ZAL",
+  "name": "Zalishchyky",
+  "river": "Dniester",
+  "lon": 25.731,
+  "lat": 48.64,
+  "ref_km2": 24600,
+  "area_km2": 321.2,
+  "snap_m": 1031,
+  "label": 4
  },
  {
   "code": "KRO",
@@ -72,8 +50,30 @@
   "lon": 22.69,
   "lat": 49.48,
   "ref_km2": null,
-  "area_km2": 0.0,
-  "snap_m": 1511,
+  "area_km2": 207.6,
+  "snap_m": 709,
+  "label": 5
+ },
+ {
+  "code": "ROZ",
+  "name": "Rozdil",
+  "river": "Dniester",
+  "lon": 24.063,
+  "lat": 49.446,
+  "ref_km2": 5700,
+  "area_km2": 64.9,
+  "snap_m": 1008,
+  "label": 6
+ },
+ {
+  "code": "SAM",
+  "name": "Sambir",
+  "river": "Dniester",
+  "lon": 23.212,
+  "lat": 49.526,
+  "ref_km2": 850,
+  "area_km2": 13.3,
+  "snap_m": 694,
   "label": 7
  }
 ]
