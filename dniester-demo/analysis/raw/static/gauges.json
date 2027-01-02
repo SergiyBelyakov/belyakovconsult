@@ -1,14 +1,25 @@
 [
  {
+  "code": "ZAL",
+  "name": "Zalishchyky",
+  "river": "Dniester",
+  "lon": 25.731,
+  "lat": 48.64,
+  "ref_km2": 24600,
+  "area_km2": 24503.8,
+  "snap_m": 1031,
+  "label": 1
+ },
+ {
   "code": "HAL",
   "name": "Halych",
   "river": "Dniester",
   "lon": 24.727,
   "lat": 49.127,
   "ref_km2": 14700,
-  "area_km2": 12793.4,
+  "area_km2": 14630.9,
   "snap_m": 716,
-  "label": 1
+  "label": 2
  },
  {
   "code": "ZHU",
@@ -17,9 +28,20 @@
   "lon": 24.287,
   "lat": 49.262,
   "ref_km2": 9910,
-  "area_km2": 9477.9,
-  "snap_m": 878,
-  "label": 2
+  "area_km2": 9810.6,
+  "snap_m": 914,
+  "label": 3
+ },
+ {
+  "code": "ROZ",
+  "name": "Rozdil",
+  "river": "Dniester",
+  "lon": 24.082,
+  "lat": 49.433,
+  "ref_km2": 5700,
+  "area_km2": 5430.0,
+  "snap_m": 894,
+  "label": 4
  },
  {
   "code": "STR",
@@ -28,20 +50,20 @@
   "lon": 24.14,
   "lat": 49.38,
   "ref_km2": null,
-  "area_km2": 3161.7,
+  "area_km2": 3163.2,
   "snap_m": 852,
-  "label": 3
+  "label": 5
  },
  {
-  "code": "ZAL",
-  "name": "Zalishchyky",
+  "code": "SAM",
+  "name": "Sambir",
   "river": "Dniester",
-  "lon": 25.731,
-  "lat": 48.64,
-  "ref_km2": 24600,
-  "area_km2": 321.2,
-  "snap_m": 1031,
-  "label": 4
+  "lon": 23.253,
+  "lat": 49.526,
+  "ref_km2": 850,
+  "area_km2": 901.6,
+  "snap_m": 896,
+  "label": 6
  },
  {
   "code": "KRO",
@@ -52,28 +74,6 @@
   "ref_km2": null,
   "area_km2": 207.6,
   "snap_m": 709,
-  "label": 5
- },
- {
-  "code": "ROZ",
-  "name": "Rozdil",
-  "river": "Dniester",
-  "lon": 24.063,
-  "lat": 49.446,
-  "ref_km2": 5700,
-  "area_km2": 64.9,
-  "snap_m": 1008,
-  "label": 6
- },
- {
-  "code": "SAM",
-  "name": "Sambir",
-  "river": "Dniester",
-  "lon": 23.212,
-  "lat": 49.526,
-  "ref_km2": 850,
-  "area_km2": 13.3,
-  "snap_m": 694,
   "label": 7
  }
 ]

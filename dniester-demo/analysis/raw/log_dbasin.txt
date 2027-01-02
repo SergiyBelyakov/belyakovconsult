@@ -24,3 +24,16 @@ catchment Zhydachiv 3162 acc 3162 ref None
 catchment Krościenko 208 acc 208 ref None
 touches bbox edge False
 done basin km2 321.2 rivers 16 grid MB 0.8
+grid60 5832 4061
+dem 87.0 2050.5251 nan 0.0
+osm rivers 3233
+flow directions 7 s complete True
+catchment Zalishchyky 24504 acc 24504 ref 24600
+catchment Halych 14631 acc 14631 ref 14700
+catchment Zhuravno 9811 acc 9811 ref 9910
+catchment Rozdil 5430 acc 5430 ref 5700
+catchment Sambir 902 acc 902 ref 850
+catchment Zhydachiv 3163 acc 3163 ref None
+catchment Krościenko 208 acc 208 ref None
+touches bbox edge False
+done basin km2 24503.8 rivers 856 grid MB 30.6
