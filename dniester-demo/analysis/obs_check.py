@@ -28,4 +28,7 @@ def run(FL, r):
     for k in ['google26', 'geoglows']:
         out[k]['match'] = int(sum(1 for x in out['years'] if 0 <= x[k] <= NEAR))
     out['nYears'] = len(out['years'])
+    # середня витрата 2013-2025 проти 2002-2013: виміряна притока і реконструкції Заліщиків
+    chg = lambda x: r(x['2013-11-01':'2025-10-31'].mean() / x['2002-11-01':'2013-10-31'].mean() - 1, 3)
+    out['change'] = {'strwiaz': chg(s), 'google26': chg(FL.google26), 'geoglows': chg(FL.geoglows)}
     return out
