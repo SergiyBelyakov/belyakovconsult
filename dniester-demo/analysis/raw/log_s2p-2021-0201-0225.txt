@@ -1,0 +1,16 @@
+grid 6429 4158 basin km2 9274.2 13 s
+items 182 dates 58
+part ('20210201', '20210225') dates 12
+20210203 skip clear 0.0
+20210205 skip clear 0.0
+20210210 skip clear 0.041
+20210212 clear 0.303 otsu 0.315 {'ndwi': 766.292, 'mndwi': 2809.391, 'mndwi_otsu': 2699.55, 'awei': 2800.553, 'scl': 8.166, 'mndwi_nir': 19.594, 'rf': 22.115} snow 2437.75 80 s
+20210213 skip clear 0.0
+20210215 skip clear 0.004
+20210217 skip clear 0.031
+20210218 skip clear 0.0
+20210220 clear 0.72 otsu 0.325 {'ndwi': 2566.598, 'mndwi': 6343.15, 'mndwi_otsu': 5881.168, 'awei': 6005.963, 'scl': 57.02, 'mndwi_nir': 123.317, 'rf': 29.001} snow 5534.05 104 s
+20210222 clear 0.604 otsu 0.235 {'ndwi': 3124.424, 'mndwi': 5122.177, 'mndwi_otsu': 4760.444, 'awei': 4709.066, 'scl': 19.37, 'mndwi_nir': 17.051, 'rf': 17.303} snow 4438.64 78 s
+20210223 skip clear 0.0
+20210225 clear 0.942 otsu 0.365 {'ndwi': 4525.449, 'mndwi': 8049.465, 'mndwi_otsu': 7073.144, 'awei': 7731.092, 'scl': 22.548, 'mndwi_nir': 24.434, 'rf': 23.95} snow 6841.949 102 s
+done 4 464 s
