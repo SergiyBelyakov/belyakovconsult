@@ -1,0 +1,13 @@
+items 417
+window Window(col_off=1041, row_off=-49, width=903, height=505) 505 903
+basin px 113757 forest px 51048
+stations in window 32
+read 417 70 s
+Traceback (most recent call last):
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_modis.py", line 179, in <module>
+    main()
+  File "/home/runner/work/belyakovconsult/belyakovconsult/flood-demo/analysis/fetch_modis.py", line 125, in main
+    S[(d - D0).days, sat] = classify(arr)
+    ~^^^^^^^^^^^^^^^^^^^^
+ValueError: could not broadcast input array from shape (456,903) into shape (505,903)
+
