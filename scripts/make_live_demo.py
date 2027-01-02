@@ -676,6 +676,32 @@ SCEN = {
         "note": {"en": "Teaching model on open data, simplified", "uk": "Навчальна модель на відкритих даних, спрощена"},
         "end": {"en": "Send this to whoever manages traffic in your city.", "uk": "Перешліть тому, хто керує організацією руху у вашому місті."},
     },
+    # Редакція новин 02.01.2027, слот C: підйом води в річках Закарпаття (Укргідрометцентр, Еспресо.Захід 01.01) і демо повені Бебжі:
+    # 2021: сніг 43 см, пік 74 м³/с; 2018: сніг 13 см, пік 127 м³/с. Числа зі сторінки «Сніг».
+    "hol-bridges-lane-news": {
+        "path": "/cases/snowmelt-flood/#snow", "track": 3,
+        "start": [("wait", 1500), ("click", {"en": "2018", "uk": "2018"}), ("wait", 1200), ("scroll", {"en": "Winter 2017/18", "uk": "Зима 2017/18"}), ("wait", 900), ("mouse", (420, 6))],
+        "steps": [
+            {"act": [("click", {"en": "2021", "uk": "2021"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("WINTER 2020/21  ·  BIEBRZA, POLAND", "Snow up to 43 cm. The peak came on 14 March: 74 m³/s."),
+                     "uk": ("ЗИМА 2020/21  ·  БЕБЖА, ПОЛЬЩА", "Снігу до 43 см. Весняний пік 14 березня: 74 м³/с.")}},
+            {"act": [("click", {"en": "2018", "uk": "2018"}), ("wait", 1500)], "shots": 1,
+             "cap": {"en": ("WINTER 2017/18", "Snow only up to 13 cm. The peak came on 6 February: 127 m³/s."),
+                     "uk": ("ЗИМА 2017/18", "Снігу лише до 13 см. Пік прийшов 6 лютого: 127 м³/с.")}},
+            {"act": [("scroll", {"en": "Winter snow and the spring peak", "uk": "Сніг зими і весняний пік"}), ("wait", 900)], "shots": 1,
+             "cap": {"en": ("25 WINTERS", "5 winters with less snow than the median had a peak above the median."),
+                     "uk": ("25 ЗИМ", "5 зим зі снігом нижче медіани мали пік вище медіани.")}},
+            {"act": [("scroll", {"en": "What hints at the peak", "uk": "Що краще підказує пік"}), ("wait", 900)], "shots": 1, "result": True,
+             "cap": {"en": ("SNOW IS ONLY A HINT", "Snow depth against the peak: correlation 0.57. Useful, but not enough on its own."),
+                     "uk": ("СНІГ ЛИШЕ ПІДКАЗУЄ", "Висота снігу і пік: кореляція 0,57. Корисно, але самого снігу замало.")}},
+        ],
+        "hook": {"en": ("RIVERS RISING IN ZAKARPATTIA  ·  1 JANUARY", "13 CM", "of snow on the Biebrza in Poland, yet a 127 m³/s peak. With 43 cm it was 74. Little snow, lots of water."),
+                 "uk": ("РІЧКИ ЗАКАРПАТТЯ ПІДНЯЛИСЯ  ·  1 СІЧНЯ", "13 СМ", "снігу на польській Бебжі, а пік води 127 м³/с. За 43 см було 74. Малий сніг не означає малу воду.")},
+        "note": {"en": "Real IMGW-PIB and MODIS data, not a forecast for Ukraine", "uk": "Реальні дані IMGW-PIB і MODIS, не прогноз для України"},
+        "gain": {"en": "25 winters on one chart: you see when snow misleads before you plan for high water.",
+                 "uk": "25 зим на одному графіку: видно, коли сніг підводить, ще до плану на велику воду."},
+        "end": {"en": "What does your community watch: snow or rain?", "uk": "За чим стежить ваша громада: за снігом чи за дощем?"},
+    },
     "hol-terrain-thaw": {
         "path": "/cases/community-terrain/", "track": 1,
         "start": [("click", {"en": "Menu", "uk": "Меню"}), ("wait", 800), ("click", {"en": "Flooding", "uk": "Затоплення"}), ("wait", 3500),

@@ -1,17 +1,19 @@
 ---
-publish_at: 2027-01-02 17:00   # holiday period x5, slot C (news slot, fallback), live demo make_live_demo.py
+publish_at: 2027-01-02 17:00   # holiday period x5, slot C (news desk 02.01), live demo make_live_demo.py
 link: false
 media: motion
-video: en/hol-bridges-lane.mp4
+video: en/hol-bridges-lane-news.mp4
 ---
-The first working Monday is close. In a teaching model of Kyiv, one reversible lane on Paton Bridge cuts 2,100 vehicle-hours of delay a day.
+Rivers in western Ukraine rose after precipitation, a reminder that little snow does not mean little water.
 
-Live demo, Kyiv bridges: in the morning the city drives to the right bank, in the evening back, while bridge lanes are split evenly. Paton Bridge has 2+2+1 lanes: the middle one goes to the right bank from 07:00 to 10:00 and to the left bank from 16:00 to 20:00.
+Espreso.Zahid, citing the Ukrainian Hydrometeorological Center on 1 January: in one day levels on some rivers in Zakarpattia, including the Latorica and the Uzh, rose by 0.6-2.1 m.
 
-Set as in the city, the model gives 8.4k vehicle-hours of delay a day on all bridges, −2.1k against no reversible lanes. Give reversible lanes to every three-lane bridge and it drops to 6.9k, −3.7k. The longest queue on Paton falls to 470 vehicles instead of 578.
+Live demo, Spring flood: 25 winters of real data from the Biebrza river in Poland. Winter 2020/21: snow up to 43 cm at stations, peak 74 m³/s. Winter 2017/18: snow only up to 13 cm, peak 127 m³/s, and it came on 6 February. Five winters with less snow than the median had a peak above the median. Snow depth is linked to the peak (correlation 0.57), but does not explain the flood on its own.
 
-Move the windows and lanes yourself: Data Lab, link in bio. Teaching model on open data, simplified, not current traffic rules.
+What changes: you see in which winters snow misleads, before you plan for high water.
 
-Send this to whoever manages traffic in your city.
+Pick your winter: Data Lab, link in bio. A study of a Polish river, not a forecast for Ukraine.
 
-#kyiv #trafficmanagement #transportplanning #urbanmobility #dataanalytics
+What does your community watch: snow or rain?
+
+#hydrology #floodrisk #opendata #remotesensing #dataanalytics
