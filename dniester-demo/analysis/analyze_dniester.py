@@ -428,8 +428,8 @@ if S1 is not None:
     s1['iou'] = iou_table(recs, S1M)
     s1['gauge'] = gauge_corr(recs, S1M, temp_area, 0.9, 'cover')
     s1['hist'] = {x['date'] + '_' + str(x['orbit']): x['vv_hist'] for x in recs}
-    # мокрий сніг: найбільша «вода» за Оцу на проході, коли MODIS бачить сніг щонайменше на 80% басейну, і найближчий
-    # ранковий (низхідний) прохід після нього; погода басейну тих днів з рядів IMGW
+    # мокрий сніг: найбільша «вода» за Оцу на проході, коли MODIS бачить сніг щонайменше на 75% басейну, і попередній
+    # прохід тієї самої орбіти, ще до відлиги; погода басейну тих днів за ERA5
     from zoneinfo import ZoneInfo
     def local_time(x):
         t = min(fr.split('_')[4] for fr in x['frames'])
@@ -438,22 +438,21 @@ if S1 is not None:
     # частка басейну під снігом у день проходу: ряд MODIS із заповненням хмар (той самий, що на графіках)
     scf_at = lambda d: float(scf.get(pd.Timestamp(d[:4] + '-' + d[4:6] + '-' + d[6:]), np.nan))
     s1['scf'] = [r(scf_at(x['date']), 3) if np.isfinite(scf_at(x['date'])) else None for x in recs]
-    snowy = [x for x in recs if x['cover'] >= 0.9 and scf_at(x['date']) >= 0.8]
+    snowy = [x for x in recs if x['cover'] >= 0.85 and scf_at(x['date']) >= 0.75]
     if snowy:
         w_ = max(snowy, key=lambda x: temp_area(x['water']['vv_otsu']))
         dw = pd.Timestamp(w_['date'])
-        mor = sorted([x for x in snowy if x['pass'] == 'descending' and 0 < (pd.Timestamp(x['date']) - dw).days <= 5], key=lambda x: x['date'])
+        prev = [x for x in snowy if x['orbit'] == w_['orbit'] and 0 < (dw - pd.Timestamp(x['date'])).days <= 12]      # той самий кут зйомки, ще до відлиги
         fx = lambda d, c: r(float(f[c].get(pd.Timestamp(d), np.nan)), 1)
         s1['wet'] = {'date': w_['date'], 'pass': w_['pass'], 'time': local_time(w_), 'scf': r(scf_at(w_['date']), 3),
                      'otsu': r(temp_area(w_['water']['vv_otsu']), 1),
                      'change': r(temp_area(w_['water']['change']), 1) if 'change' in w_['water'] else None,
                      'vh': r(temp_area(w_['water']['vh_fixed']), 1), 'tmax': fx(w_['date'], 'tmax'), 'tmin': fx(w_['date'], 'tmin'),
                      'snowSt': fx(w_['date'], 'snow')}
-        if mor:
-            m_ = mor[0]
-            s1['wet']['morning'] = {'date': m_['date'], 'time': local_time(m_), 'scf': r(scf_at(m_['date']), 3), 'otsu': r(temp_area(m_['water']['vv_otsu']), 1),
-                                    'change': r(temp_area(m_['water']['change']), 1) if 'change' in m_['water'] else None,
-                                    'tmin': fx(m_['date'], 'tmin'), 'tmax': fx(m_['date'], 'tmax')}
+        if prev:
+            m_ = max(prev, key=lambda x: x['date'])
+            s1['wet']['before'] = {'date': m_['date'], 'scf': r(scf_at(m_['date']), 3), 'otsu': r(temp_area(m_['water']['vv_otsu']), 1),
+                                   'tmin': fx(m_['date'], 'tmin'), 'tmax': fx(m_['date'], 'tmax')}
     D.setdefault('water', {})['s1'] = s1
     P['s1'] = {'n': len(recs), 'gauge': s1['gauge']}
 
