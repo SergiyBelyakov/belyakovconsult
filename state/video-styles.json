@@ -493,6 +493,7 @@
   },
   "hol-anomaly-spike#1": {
     "cover": "icon",
+    "frozen": true,
     "globe": "globe-2.jpg",
     "icon": "service-data-analysis.webp",
     "k": 82,
