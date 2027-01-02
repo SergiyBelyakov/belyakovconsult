@@ -1921,6 +1921,12 @@
     "status": "published",
     "url": "https://youtube.com/shorts/3E8Z5CKOfWs"
   },
+  "hol-bridges-cards/instagram-en": {
+    "at": "2027-01-02 11:33",
+    "id": "18121360883023725",
+    "status": "published",
+    "url": "https://www.instagram.com/p/DhsEPQdG2r1/"
+  },
   "hol-bridges-eve/instagram-en": {
     "at": "2026-12-30 17:05",
     "id": "18124461755097448",
@@ -4593,11 +4599,23 @@
     "status": "published",
     "url": "https://youtube.com/shorts/UrOh1xCT6G0"
   },
+  "pz-research-cats/telegram-uk": {
+    "at": "2027-01-02 10:34",
+    "id": 144,
+    "status": "published",
+    "url": "https://t.me/belyakovconsult/144"
+  },
   "pz-research-cats/threads-en": {
     "at": "2027-01-02 08:04",
     "id": "17937034668425398",
     "status": "published",
     "url": "https://www.threads.com/@belyakovconsult/post/DhrsO_6PrWQ"
+  },
+  "pz-research-cats/threads-uk": {
+    "at": "2027-01-02 11:03",
+    "id": "18353959927258944",
+    "status": "published",
+    "url": "https://www.threads.com/@belyakovconsult/post/DhsAuOuzDNw"
   },
   "qlik-sense-guide/instagram-en": {
     "at": "2026-12-14 15:04",
