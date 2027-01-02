@@ -125,7 +125,7 @@ export default function Runoff({ ctx }) {
         <Panel title={t.sTitle} sub={t.sSub(fmt)}>
           <div className="sf-side">
             <Scatter pts={satBest[1].pts.map((p, i) => ({ id: 'p' + i, x: p[0], y: p[1], lab: String(p[2]), c: p[2] === FOCAL ? BRAND.ruby : BRAND.cyan, r: 4.5 }))}
-              xLog yLog xFmt={v => fmt.int(v) + ' ' + T.km2} yFmt={v => fmt.int(v) + ' ' + T.m3s} xTitle={t.sX} yTitle={t.sY} height={330} label={t.sTitle} />
+              xLog yLog xFmt={v => fmt.int(v)} yFmt={v => fmt.int(v) + ' ' + T.m3s} xTitle={t.sX} yTitle={t.sY} height={330} label={t.sTitle} />
             <div className="oe-kv">
               {Object.entries(sat.fits).map(([k, f]) => (
                 <span key={k}><em>{T.wm[k]}</em><b>{fmt.num(f.rho, 2)}</b><small>{t.sFit(f, fmt)}</small></span>
