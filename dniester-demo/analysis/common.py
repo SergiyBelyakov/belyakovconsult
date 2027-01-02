@@ -8,13 +8,13 @@ RAW = HERE / 'raw'
 BBOX = (22.4, 48.1, 27.1, 50.2)
 # Закривний створ: Заліщики (вище Дністровського водосховища, стік не зарегульований великими греблями)
 GAUGE = {'code': 'ZAL', 'name': 'Zalishchyky', 'lon': 25.731, 'lat': 48.640}
-# Створи для перевірки площ водозборів: площі з Державного водного кадастру (км²)
+# Створи для перевірки площ водозборів: ref_km2 орієнтовні площі (км²), лише для контролю помилок
 POINTS = [
     {'code': 'ZAL', 'name': 'Zalishchyky', 'river': 'Dniester', 'lon': 25.731, 'lat': 48.640, 'ref_km2': 24600},
     {'code': 'HAL', 'name': 'Halych', 'river': 'Dniester', 'lon': 24.727, 'lat': 49.127, 'ref_km2': 14700},
     {'code': 'ZHU', 'name': 'Zhuravno', 'river': 'Dniester', 'lon': 24.287, 'lat': 49.262, 'ref_km2': 9910},
-    {'code': 'ROZ', 'name': 'Rozdil', 'river': 'Dniester', 'lon': 24.063, 'lat': 49.446, 'ref_km2': 5700},
-    {'code': 'SAM', 'name': 'Sambir', 'river': 'Dniester', 'lon': 23.212, 'lat': 49.526, 'ref_km2': 850},
+    {'code': 'ROZ', 'name': 'Rozdil', 'river': 'Dniester', 'lon': 24.082, 'lat': 49.433, 'ref_km2': 5700},
+    {'code': 'SAM', 'name': 'Sambir', 'river': 'Dniester', 'lon': 23.253, 'lat': 49.526, 'ref_km2': 850},
     {'code': 'STR', 'name': 'Zhydachiv', 'river': 'Stryi', 'lon': 24.140, 'lat': 49.380, 'ref_km2': None},
     {'code': 'KRO', 'name': 'Krościenko', 'river': 'Strwiąż', 'lon': 22.690, 'lat': 49.480, 'ref_km2': None},
 ]

@@ -58,7 +58,7 @@ jobs:
         if: startsWith(matrix.task, 'dbasin')
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-          pip install pysheds
+          pip install numba
       - name: Збір
         run: |
           TASK="${{ matrix.task }}"

@@ -10,6 +10,7 @@ from scipy import ndimage
 from shapely.geometry import shape, mapping, Polygon, box
 from shapely.ops import transform as stransform
 import fetch_basin as fb
+import flow60
 from common import RAW, BBOX, GAUGE, POINTS, CRS, ZONE, ZONE_LL, log_to
 
 OUT = fb.OUT; TMP = fb.TMP; RES = fb.RES; TO_UTM = fb.TO_UTM; TO_LL = fb.TO_LL
@@ -48,25 +49,19 @@ def main():
     rivers = osm_rivers()
     sh = [(stransform(lambda x, y, z=None: TO_UTM.transform(x, y), shape(f['geometry'])), 1) for f in rivers]
     burn = features.rasterize(sh, out_shape=(H, W), transform=T, all_touched=True, dtype='uint8') * 8.0
-    prof = {'driver': 'GTiff', 'height': H, 'width': W, 'count': 1, 'dtype': 'float32', 'crs': CRS, 'transform': T, 'nodata': -9999}
-    for nm, a in (('dem_burn.tif', dem - burn), ('dem.tif', dem)):
-        with rasterio.open(TMP / nm, 'w', **prof) as d:
-            d.write(a.astype('float32'), 1)
-    from pysheds.grid import Grid
-    grid = Grid.from_raster(str(TMP / 'dem_burn.tif')); dd = grid.read_raster(str(TMP / 'dem_burn.tif'))
     t0 = time.time()
-    fdir = grid.flowdir(grid.resolve_flats(grid.fill_depressions(grid.fill_pits(dd))))
-    acc = grid.accumulation(fdir)
-    log('conditioning', f'{time.time() - t0:.0f} s')
+    par, _ = flow60.receivers(dem - burn); up = flow60.topo(par)
+    acc = flow60.accumulate(par, up).reshape(H, W)
+    log('flow directions', f'{time.time() - t0:.0f} s', 'complete', len(up) == H * W)
     tmp = []
     for g in POINTS:
         gx, gy = TO_UTM.transform(g['lon'], g['lat'])
         # прилипання: комірка з найбільшим водозбором у радіусі 0,7 км (створи на головному руслі)
         c, r = int((gx - T.c) / RES), int((T.f - gy) / RES); k = 12
-        win = np.asarray(acc)[r - k:r + k + 1, c - k:c + k + 1]
+        win = acc[r - k:r + k + 1, c - k:c + k + 1]
         i, j = np.unravel_index(np.argmax(win), win.shape)
         sx, sy = T.c + (c - k + j + 0.5) * RES, T.f - (r - k + i + 0.5) * RES
-        m = np.asarray(grid.catchment(x=c - k + j, y=r - k + i, fdir=fdir, xytype='index')).astype(bool)
+        m = flow60.catchment(par, up, (r - k + i) * W + c - k + j).reshape(H, W).astype(bool)
         a = float(m.sum()) * km2
         tmp.append((a, dict(g, area_km2=round(a, 1), snap_m=round(float(np.hypot(sx - gx, sy - gy)))), m))
         log('catchment', g['name'], round(a), 'acc', round(float(win.max()) * km2), 'ref', g['ref_km2'])
@@ -78,7 +73,7 @@ def main():
             main_mask = ndimage.binary_fill_holes(m)
     edge = main_mask[0].any() or main_mask[-1].any() or main_mask[:, 0].any() or main_mask[:, -1].any()
     log('touches bbox edge', bool(edge))
-    hand = np.asarray(grid.compute_hand(fdir, grid.read_raster(str(TMP / 'dem.tif')), acc > 5 / km2), dtype='float32')
+    hand = flow60.hand(par, up, dem.astype('float32'), (acc > 5 / km2).ravel()).reshape(H, W)
     occ = fb.warp_items(list(cat.search(collections=['jrc-gsw'], bbox=BBOX).items()), 'occurrence', T, W, H, Resampling.average)
     wc = fb.warp_items([i for i in cat.search(collections=['esa-worldcover'], bbox=BBOX).items() if '2021' in i.id], 'map', T, W, H, Resampling.mode, dtype='uint8')
     polys = [shape(s) for s, v in features.shapes(main_mask.astype('uint8'), mask=main_mask, transform=T) if v == 1]
