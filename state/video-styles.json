@@ -1555,6 +1555,7 @@
   },
   "pz-research-cats#1": {
     "cover": "icon",
+    "frozen": true,
     "globe": "globe-3.jpg",
     "icon": "service-bi.webp",
     "k": 149,
