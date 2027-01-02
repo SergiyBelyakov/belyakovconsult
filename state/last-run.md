@@ -1,11 +1,11 @@
 # Останній запуск конвеєра
 
-Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2027-01-02 15:33
+Режим: live лише для: instagram, telegram, threads, youtube. Оброблено дописів: 1. Час: 2027-01-02 16:03
 Повідомлення в Telegram-адмінку: так
 
 ## 1
 
 ```
-✅ Опубліковано в YouTube Shorts: hol-heat-whatif
-https://youtube.com/shorts/O-gaUIrm9pc
+✅ Опубліковано в Threads: hol-heat-whatif
+https://www.threads.com/@belyakovconsult/post/DhsjCWtKJpt
 ```
