@@ -61,15 +61,15 @@ def main():
     tmp = []
     for g in POINTS:
         gx, gy = TO_UTM.transform(g['lon'], g['lat'])
-        # прилипання: комірка з найбільшим водозбором у радіусі 1,5 км (створи на головному руслі)
-        c, r = int((gx - T.c) / RES), int((T.f - gy) / RES); k = 25
+        # прилипання: комірка з найбільшим водозбором у радіусі 0,7 км (створи на головному руслі)
+        c, r = int((gx - T.c) / RES), int((T.f - gy) / RES); k = 12
         win = np.asarray(acc)[r - k:r + k + 1, c - k:c + k + 1]
         i, j = np.unravel_index(np.argmax(win), win.shape)
         sx, sy = T.c + (c - k + j + 0.5) * RES, T.f - (r - k + i + 0.5) * RES
-        m = np.asarray(grid.catchment(x=sx, y=sy, fdir=fdir, xytype='coordinate')).astype(bool)
+        m = np.asarray(grid.catchment(x=c - k + j, y=r - k + i, fdir=fdir, xytype='index')).astype(bool)
         a = float(m.sum()) * km2
         tmp.append((a, dict(g, area_km2=round(a, 1), snap_m=round(float(np.hypot(sx - gx, sy - gy)))), m))
-        log('catchment', g['name'], round(a), 'ref', g['ref_km2'])
+        log('catchment', g['name'], round(a), 'acc', round(float(win.max()) * km2), 'ref', g['ref_km2'])
     tmp.sort(key=lambda t: -t[0])
     labels = np.zeros((H, W), np.uint8); gs = []; main_mask = None
     for n, (a, g, m) in enumerate(tmp, 1):
@@ -95,6 +95,13 @@ def main():
             if not gi.is_empty:
                 keep.append({'type': 'Feature', 'properties': f['properties'], 'geometry': mapping(ll(gi))})
     (OUT / 'rivers.geojson').write_text(json.dumps({'type': 'FeatureCollection', 'features': keep}, ensure_ascii=False))
+    # сітку обрізано за басейном з полем 6 км, висоту й HAND округлено до метра: файл лежить у репозиторії
+    ri, ci = np.nonzero(main_mask); p = 100
+    r0, r1, c0, c1 = max(0, ri.min() - p), min(H, ri.max() + p), max(0, ci.min() - p), min(W, ci.max() + p)
+    cut = lambda a: a[r0:r1, c0:c1]
+    dem, hand, occ, wc, labels, main_mask = map(cut, (dem, hand, occ, wc, labels, main_mask))
+    dem = np.round(dem); hand = np.where(hand > 10, np.round(hand), np.round(hand, 1))
+    T = T * rasterio.Affine.translation(c0, r0); H, W = dem.shape
     np.savez_compressed(OUT / 'grid60.npz', transform=np.array(T)[:6], W=W, H=H, crs=CRS, basin=main_mask,
                         dem=np.round(dem * 10).clip(-32000, 32000).astype('int16'),
                         hand=np.round(np.nan_to_num(hand, nan=-1) * 10).clip(-1, 32000).astype('int16'), labels=labels,
